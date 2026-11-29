@@ -227,16 +227,25 @@ const Reader = (() => {
     // Когда страницы книги посчитаны — процент по ним, он честнее оценки
     // «глава из четырёх». Фолбэк оставлен на случай, если пересчёт ещё не
     // прошёл (первый кадр после открытия).
-    const read    = (st.page + 1) / Math.max(1, st.pages);
-    const percent = st.bookPages > 0
-      ? Math.max(0, Math.min(100, (bookPage() / st.bookPages) * 100))
-      : Math.max(0, Math.min(100, ((st.chIndex + read) / st.chTotal) * 100));
+    // Та же формула, что у счётчика в шапке ридера: первая страница — 0%,
+    // последняя — 100%. Раньше было «страница / всего», и у текста из
+    // четырёх коротких глав одно открытие давало 25%.
+    const read    = st.page / Math.max(1, st.pages - 1);
+    const total   = st.bookPages;
+    const here    = total > 0
+      ? (total > 1 ? ((bookPage() - 1) / (total - 1)) * 100 : 100)
+      : ((st.chIndex + (st.pages > 1 ? read : 1)) / st.chTotal) * 100;
+    // Прочитанное не убывает: вернулся к первой главе — процент остаётся.
+    // pv:2 — процент уже по новой формуле; старый (завышенный) не берём.
+    const prev    = readPos();
+    const best    = prev && prev.pv === 2 && typeof prev.percent === 'number' ? prev.percent : 0;
     const data = {
       chapter: st.chIndex,
       p:       st.anchor.p,
       s:       st.anchor.s,
       w:       st.anchor.w || 0,
-      percent: Math.round(percent),
+      percent: Math.round(Math.max(best, Math.max(0, Math.min(100, here)))),
+      pv:      2,
       ts:      Date.now()
     };
     try {

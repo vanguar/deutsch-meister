@@ -1505,19 +1505,38 @@ body.rd-open { overflow: hidden; }
 }
 .fc-old[hidden] { display: none; }
 
-/* 🔊 на обеих сторонах. Озвучивает js/reader-speak.js — теми же
+/* Динамик на обеих сторонах. Слово звучит само при перевороте,
+   кнопка — повторить. Озвучивает js/reader-speak.js — теми же
    вызовами, что и ридер; своей логики звука у карточек нет. */
 .fc-say {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
   background: var(--rd-accent-soft);
-  border: 1px solid var(--rd-accent);
-  border-radius: var(--r-full);
-  padding: 6px 14px;
-  font-size: 14px;
-  line-height: 1;
-  color: var(--rd-strong);
-  transition: all var(--t-fast);
+  color: var(--rd-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--rd-accent) 30%, transparent),
+              0 2px 8px color-mix(in srgb, var(--rd-accent) 18%, transparent);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
 }
+.fc-say svg { display: block; }
 .fc-say:hover { background: var(--rd-accent); color: var(--rd-bg); }
+.fc-say:active { transform: scale(.92); }
+.fc-say:focus-visible { outline: 2px solid var(--rd-accent); outline-offset: 2px; }
+/* Пока звучит — кнопка залита, волны «дышат» */
+.fc-say.is-playing { background: var(--rd-accent); color: var(--rd-bg); }
+.fc-say.is-playing .fc-say-w1 { animation: fc-say-wave 1s ease-in-out infinite; }
+.fc-say.is-playing .fc-say-w2 { animation: fc-say-wave 1s ease-in-out .2s infinite; }
+@keyframes fc-say-wave { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) {
+  .fc-say.is-playing .fc-say-w1, .fc-say.is-playing .fc-say-w2 { animation: none; }
+}
 
 .rd-cards .card-actions { max-width: 560px; width: 100%; margin: 0 auto; }
 .rd-cards .card-btn.again {

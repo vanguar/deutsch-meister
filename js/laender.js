@@ -516,7 +516,9 @@ const Laender = (() => {
     if (typeof Reader === 'undefined') return;
     if (typeof chapter === 'number') {
       // с начала выбранной главы: ридер читает позицию из того же ключа
-      writeStore(POS_KEY + tid, JSON.stringify({ chapter, p: 0, s: 0, w: 0, percent: percentOf(tid) }));
+      let prev = null;
+      try { prev = JSON.parse(readStore(POS_KEY + tid) || 'null'); } catch (e) { /* битая позиция */ }
+      writeStore(POS_KEY + tid, JSON.stringify(Object.assign({}, prev, { chapter, p: 0, s: 0, w: 0, percent: percentOf(tid) })));
     }
     Reader.open(tid);
   }

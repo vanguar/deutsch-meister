@@ -85,7 +85,7 @@ const ReaderShell = (() => {
         <div class="card-face front">
           <div class="card-de" id="rdCardDE">…</div>
           <button type="button" class="fc-say" id="rdCardSayFront"
-            aria-label="Озвучить слово">🔊</button>
+            aria-label="Озвучить ещё раз" title="Озвучить ещё раз"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a.6.6 0 0 0 1-.46V5.26a.6.6 0 0 0-1-.46L8 8.5H5a1 1 0 0 0-1 1z" fill="currentColor"/><path class="fc-say-w1" d="M16.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="fc-say-w2" d="M18.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           <div class="card-hint">Нажмите, чтобы увидеть перевод</div>
         </div>
         <div class="card-face back">
@@ -94,7 +94,7 @@ const ReaderShell = (() => {
           <div class="fc-old" id="rdCardOld" hidden></div>
           <div class="card-ipa" id="rdCardIPA"></div>
           <button type="button" class="fc-say" id="rdCardSayBack"
-            aria-label="Озвучить слово">🔊</button>
+            aria-label="Озвучить ещё раз" title="Озвучить ещё раз"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a.6.6 0 0 0 1-.46V5.26a.6.6 0 0 0-1-.46L8 8.5H5a1 1 0 0 0-1 1z" fill="currentColor"/><path class="fc-say-w1" d="M16.2 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="fc-say-w2" d="M18.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </div>
     </div>

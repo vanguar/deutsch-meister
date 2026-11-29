@@ -42,7 +42,7 @@ const ReaderCards = (() => {
   let open_   = false;
   let bookId  = null;
   let onClose = null;
-  let deck    = [];     // карточки сессии, нужны для 🔊 (см. currentCard)
+  let deck    = [];     // карточки сессии, нужны для озвучки (см. currentCard)
 
   /* ── Склейка карточки из записи сборника ── */
 
@@ -107,12 +107,29 @@ const ReaderCards = (() => {
     return deck.find(c => c.de === face) || null;
   }
 
-  function say() {
+  // Пока слово звучит, кнопки-динамики подсвечены (.is-playing)
+  function markPlaying(on) {
+    ['rdCardSayFront', 'rdCardSayBack'].forEach(id => {
+      document.getElementById(id)?.classList.toggle('is-playing', on);
+    });
+  }
+
+  // again: true — повтор по кнопке (второй тап во время звучания — стоп);
+  // false — автоозвучка при перевороте, всегда с начала.
+  function say(again) {
     if (typeof ReaderSpeak === 'undefined') return;
     const card = currentCard();
     if (!card) return;
-    if (ReaderSpeak.isPlaying('word')) { ReaderSpeak.stop(); return; }
-    ReaderSpeak.word(card.word);
+    if (again && ReaderSpeak.isPlaying('word')) { ReaderSpeak.stop(); return; }
+    ReaderSpeak.word(card.word, {
+      onSound: (item, on) => markPlaying(on),
+      onDone: () => markPlaying(false)
+    });
+  }
+
+  function hush() {
+    if (typeof ReaderSpeak !== 'undefined') ReaderSpeak.stop();
+    markPlaying(false);
   }
 
   /* ── Снятие подсветки в тексте ── */
@@ -145,12 +162,12 @@ const ReaderCards = (() => {
     document.getElementById('rdCardsBack')?.addEventListener('click', () => close());
     document.getElementById('rdCardsBackToRead')?.addEventListener('click', () => close());
     document.getElementById('rdCardSayFront')?.addEventListener('click', e => {
-      e.stopPropagation();   // тап по 🔊 не должен переворачивать карточку
-      say();
+      e.stopPropagation();   // тап по динамику не должен переворачивать карточку
+      say(true);
     });
     document.getElementById('rdCardSayBack')?.addEventListener('click', e => {
       e.stopPropagation();
-      say();
+      say(true);
     });
     document.getElementById('rdCardAgain')?.addEventListener('click', () => {
       if (typeof Flashcards !== 'undefined') Flashcards.handleAgain();
@@ -193,7 +210,9 @@ const ReaderCards = (() => {
       cards: deck,
       ids: IDS,
       showProgress: true,
-      onShow: card => { if (elCard) elCard.dataset.size = sizeOf(card); },
+      onShow: card => { hush(); if (elCard) elCard.dataset.size = sizeOf(card); },
+      // Перевернул — слово звучит сразу; динамик нужен, чтобы повторить
+      onFlip: (card, flipped) => { if (flipped) say(false); else hush(); },
       onGood: card => {
         if (typeof ReaderWords !== 'undefined') ReaderWords.setStatus(card.lemma, 'known');
         unmark(card.lemma);
@@ -212,7 +231,7 @@ const ReaderCards = (() => {
 
   function close() {
     if (!elView) return;
-    if (typeof ReaderSpeak !== 'undefined') ReaderSpeak.stop();
+    hush();
     if (typeof Flashcards !== 'undefined') Flashcards.destroy();
     elView.hidden = true;
     open_ = false;

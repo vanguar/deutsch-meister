@@ -17,7 +17,8 @@
    Озвучка: в режиме урока переворот озвучивает слово через TTS,
    как и раньше. В произвольном режиме модуль не озвучивает ничего —
    кнопки 🔊 рисует и обрабатывает вызывающая сторона (в ридере это
-   js/reader-speak.js). Своей логики озвучки здесь нет.
+   js/reader-speak.js). Своей логики озвучки здесь нет; о перевороте сообщает
+   cfg.onFlip(card, flipped).
 
    Переворот — тот же CSS: .flashcard / .flashcard.flipped /
    .card-face из css/exercises.css. Новых правил переворота нет.
@@ -328,6 +329,8 @@ const Flashcards = (() => {
     } else {
       setActions(false);
     }
+    // onFlip(card, flipped) — вызывающая сторона сама решает, озвучивать ли
+    if (cfg && typeof cfg.onFlip === 'function') safeCall(card => cfg.onFlip(card, flipped), deck[current]);
   }
 
   function setActions(visible) {
