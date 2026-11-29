@@ -71,6 +71,9 @@
   }
   function init() {
     if (typeof Progress === 'undefined') return;
+    // Outside Telegram there is no cloud copy: ask the browser not to evict
+    // localStorage under storage pressure (installed PWA gets it silently).
+    try { navigator.storage?.persist?.().catch(() => {}); } catch (_) {}
     Progress.subscribe(changed); paint(); start();
     let tries = 0;
     const poll = () => { start(); if (!started && ++tries < 40) setTimeout(poll, 250); };
