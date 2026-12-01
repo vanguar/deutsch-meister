@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "w": {
+    "advent": "Advent",
+    "an": "an",
+    "auf": "auf",
+    "bundestag": "Bundestag",
+    "dem": "der/die/das",
+    "denkmälern": "Denkmal",
+    "der": "der/die/das",
+    "deutschen": "deutsch",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "erinnert": "erinnern",
+    "ersten": "erste",
+    "es": "es",
+    "findet": "stattfinden",
+    "friedhöfen": "Friedhof",
+    "gedenkfeiern": "Gedenkfeier",
+    "gedenkstunde": "Gedenkstunde",
+    "gewalt": "Gewalt",
+    "gibt": "geben",
+    "im": "in",
+    "ist": "sein",
+    "krieg": "Krieg",
+    "man": "man",
+    "opfer": "Opfer",
+    "sonntage": "Sonntag",
+    "statt": "stattfinden",
+    "tag": "Tag",
+    "und": "und",
+    "volkstrauertag": "Volkstrauertag",
+    "von": "von",
+    "vor": "vor",
+    "zentrale": "zentral",
+    "zwei": "zwei"
+  },
+  "l": {
+    "Advent": {
+      "ru": "زمن المجيء",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Bundestag": {
+      "ru": "البوندستاغ (البرلمان الاتحادي الألماني)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Denkmal": {
+      "ru": "نصب تذكاري",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Denkmäler"
+    },
+    "Friedhof": {
+      "ru": "مقبرة",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Friedhöfe"
+    },
+    "Gedenkfeier": {
+      "ru": "مراسم إحياء الذكرى",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Gedenkfeiern"
+    },
+    "Gedenkstunde": {
+      "ru": "ساعة إحياء الذكرى",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Gedenkstunden"
+    },
+    "Gewalt": {
+      "ru": "قوّة، شدّة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Gewalten"
+    },
+    "Krieg": {
+      "ru": "حرب",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Kriege"
+    },
+    "Opfer": {
+      "ru": "ضحية",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Opfer"
+    },
+    "Sonntag": {
+      "ru": "الأحد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Volkstrauertag": {
+      "ru": "يوم الحداد الوطني",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auf": {
+      "ru": "على، في",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: aufspringen «يقفز واقفًا»، sich aufmachen"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "deutsch": {
+      "ru": "الألمانية",
+      "pos": "صفة"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "erinnern": {
+      "ru": "يذكّر",
+      "pos": "فعل",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "erste": {
+      "ru": "الأول",
+      "pos": "عدد"
+    },
+    "es": {
+      "ru": "هو (للمحايد)؛ هذا",
+      "pos": "ضمير"
+    },
+    "geben": {
+      "ru": "يعطي",
+      "pos": "فعل",
+      "forms": "gab · hat gegeben"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "man": {
+      "ru": "الضمير غير المحدّد «أحدهم، الناس، نحن»",
+      "pos": "ضمير"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "stattfinden": {
+      "ru": "يحدث، يوجد",
+      "pos": "فعل",
+      "forms": "fand statt · hat stattgefunden",
+      "note": "ein Zusammenhang findet statt — توجد صلة"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "vor": {
+      "ru": "أمام، قبل؛ من (الخوف)",
+      "pos": "حرف جر"
+    },
+    "zentral": {
+      "ru": "مركزي، أساسي",
+      "pos": "صفة"
+    },
+    "zwei": {
+      "ru": "اثنان",
+      "pos": "عدد"
+    }
+  }
+}

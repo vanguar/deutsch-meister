@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "auch": "auch",
+    "besuchen": "besuchen",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "dezember": "Dezember",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "feiertag": "Feiertag",
+    "freunde": "Freund",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "in": "in",
+    "ist": "sein",
+    "menschen": "Mensch",
+    "tag": "Tag",
+    "und": "und",
+    "verwandte": "Verwandte",
+    "viele": "viel"
+  },
+  "l": {
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Dezember": {
+      "ru": "ديسمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Freund": {
+      "ru": "صديقي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Freunde"
+    },
+    "Mensch": {
+      "ru": "إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Verwandte": {
+      "ru": "قريب",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Verwandten"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "besuchen": {
+      "ru": "يزور",
+      "pos": "فعل",
+      "forms": "besuchte · hat besucht"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    }
+  }
+}

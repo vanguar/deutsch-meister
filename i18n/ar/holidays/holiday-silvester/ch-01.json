@@ -1,0 +1,63 @@
+{
+  "id": "ch-01",
+  "title": "Silvester",
+  "titleRu": "ليلة رأس السنة",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der 31. Dezember ist kein gesetzlicher Feiertag.",
+          "ru": "الحادي والثلاثون من ديسمبر ليس عطلة رسمية."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "silvester"
+      ],
+      "s": [
+        {
+          "de": "Der Tag hat seinen Namen von Papst Silvester, der am 31. Dezember 335 gestorben ist.",
+          "ru": "يحمل هذا اليوم اسم البابا سيلفستر الذي توفي في الحادي والثلاثين من ديسمبر عام 335."
+        },
+        {
+          "de": "Um Mitternacht stoßen viele Menschen mit Sekt an.",
+          "ru": "عند منتصف الليل يرفع كثيرون كؤوس النبيذ الفوّار."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "feuerwerk"
+      ],
+      "s": [
+        {
+          "de": "Am 31. Dezember dürfen Erwachsene Feuerwerk abbrennen.",
+          "ru": "يُسمح للبالغين في الحادي والثلاثين من ديسمبر بإطلاق الألعاب النارية."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "silvester",
+      "name": "Evangelisch.de · Silvester",
+      "url": "https://www.evangelisch.de/themen/silvester"
+    },
+    {
+      "id": "feuerwerk",
+      "name": "Erste Verordnung zum Sprengstoffgesetz · § 23",
+      "url": "https://www.gesetze-im-internet.de/sprengv_1/__23.html"
+    }
+  ],
+  "checked": "2026-11-18"
+}

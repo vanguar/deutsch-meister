@@ -1,0 +1,51 @@
+{
+  "id": "ch-01",
+  "title": "Allerheiligen",
+  "titleRu": "День усіх святих",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Allerheiligen ist in Baden-Württemberg, Bayern, Nordrhein-Westfalen, Rheinland-Pfalz und im Saarland ein gesetzlicher Feiertag.",
+          "ru": "День усіх святих — офіційний вихідний у Баден-Вюртемберзі, Баварії, Північному Рейні — Вестфалії, Рейнланд-Пфальці та Саарі."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "zdf"
+      ],
+      "s": [
+        {
+          "de": "Katholiken erinnern an diesem Tag an alle Heiligen.",
+          "ru": "Цього дня католики згадують усіх святих."
+        },
+        {
+          "de": "Viele Familien besuchen die Gräber ihrer Verstorbenen und zünden dort Kerzen an.",
+          "ru": "Багато родин приходять на могили померлих рідних і запалюють там свічки."
+        },
+        {
+          "de": "Am 2. November folgt Allerseelen, der Gedenktag für alle Toten.",
+          "ru": "2 листопада настає День поминання всіх померлих."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "zdf",
+      "name": "ZDFheute · Allerheiligen und Allerseelen",
+      "url": "https://www.zdfheute.de/panorama/allerheiligen-allerseelen-feiertag-100.html"
+    }
+  ],
+  "checked": "2026-11-18"
+}

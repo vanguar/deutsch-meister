@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "arbeit": "Arbeit",
+    "arbeiter": "Arbeiter",
+    "arbeiterbewegung": "Arbeiterbewegung",
+    "auf": "auf",
+    "aus": "aus",
+    "demonstrationen": "Demonstration",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gewerkschaften": "Gewerkschaft",
+    "gingen": "gehen",
+    "heute": "heute",
+    "in": "in",
+    "ist": "sein",
+    "kommt": "kommen",
+    "kundgebungen": "Kundgebung",
+    "mai": "Mai",
+    "organisieren": "organisieren",
+    "schon": "schon",
+    "straße": "Straße",
+    "tag": "Tag",
+    "und": "und",
+    "viele": "viel"
+  },
+  "l": {
+    "Arbeit": {
+      "ru": "работа",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Arbeiten"
+    },
+    "Arbeiter": {
+      "ru": "рабочий",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Arbeiter"
+    },
+    "Arbeiterbewegung": {
+      "ru": "рабочее движение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Arbeiterbewegungen"
+    },
+    "Demonstration": {
+      "ru": "демонстрация",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Demonstrationen"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gewerkschaft": {
+      "ru": "профсоюз",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gewerkschaften"
+    },
+    "Kundgebung": {
+      "ru": "митинг",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kundgebungen"
+    },
+    "Mai": {
+      "ru": "май",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "сущ.",
+      "ru": "улица, дорога"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — ложиться спать. В тексте с отделяемой приставкой: ging das Rollen wieder an — angehen «начаться»",
+      "pos": "гл.",
+      "ru": "идти, ходить"
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "heute": {
+      "ru": "сегодня",
+      "pos": "нареч."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "kommen": {
+      "ru": "приходить",
+      "pos": "гл.",
+      "forms": "kam · ist gekommen"
+    },
+    "organisieren": {
+      "ru": "организовывать",
+      "pos": "гл.",
+      "forms": "organisierte · hat organisiert"
+    },
+    "schon": {
+      "ru": "уже",
+      "pos": "нареч."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    }
+  }
+}

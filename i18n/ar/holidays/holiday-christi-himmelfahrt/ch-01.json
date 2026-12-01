@@ -1,0 +1,67 @@
+{
+  "id": "ch-01",
+  "title": "Christi Himmelfahrt",
+  "titleRu": "عيد الصعود",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "Christi Himmelfahrt ist 39 Tage nach Ostern und immer an einem Donnerstag.",
+          "ru": "يأتي عيد الصعود بعد الفصح بتسعة وثلاثين يومًا، ويوافق دائمًا يوم خميس."
+        },
+        {
+          "de": "Christen feiern, dass Jesus zu Gott in den Himmel zurückgekehrt ist.",
+          "ru": "يحتفل المسيحيون بعودة يسوع إلى الله في السماء."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der Tag ist in ganz Deutschland ein gesetzlicher Feiertag.",
+          "ru": "هذا اليوم عطلة رسمية في جميع أنحاء ألمانيا."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "vatertag"
+      ],
+      "s": [
+        {
+          "de": "Viele Menschen kennen den Tag auch als Vatertag.",
+          "ru": "ويعرف كثيرون هذا اليوم أيضًا باسم يوم الأب."
+        },
+        {
+          "de": "Dann ziehen oft Gruppen von Männern mit einem Bollerwagen durch die Natur.",
+          "ru": "وفيه تخرج مجموعات من الرجال غالبًا إلى الطبيعة ومعهم عربة يد."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Christi Himmelfahrt",
+      "url": "https://www.evangelisch.de/themen/christi-himmelfahrt"
+    },
+    {
+      "id": "vatertag",
+      "name": "Evangelisch.de · Vatertag",
+      "url": "https://www.evangelisch.de/themen/vatertag"
+    }
+  ],
+  "checked": "2026-11-18"
+}

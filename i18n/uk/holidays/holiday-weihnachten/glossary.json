@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "christen": "Christ",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "ersten": "erste",
+    "essen": "essen",
+    "familien": "Familie",
+    "feiern": "feiern",
+    "feiertage": "Feiertag",
+    "ganz": "ganz",
+    "geburt": "Geburt",
+    "gesetzliche": "gesetzlich",
+    "in": "in",
+    "jesus": "Jesus",
+    "sind": "sein",
+    "und": "und",
+    "viele": "viel",
+    "von": "von",
+    "weihnachten": "Weihnachten",
+    "weihnachtstag": "Weihnachtstag",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Christ": {
+      "ru": "християнин",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "Німеччина",
+      "pos": "геогр."
+    },
+    "Dezember": {
+      "ru": "грудень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Familie": {
+      "ru": "сім'я; родина (у біології)",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Feiertag": {
+      "ru": "святковий (неробочий) день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Geburt": {
+      "ru": "народження, пологи",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Geburten"
+    },
+    "Jesus": {
+      "ru": "Ісус",
+      "pos": "ім'я"
+    },
+    "Weihnachten": {
+      "ru": "Різдво",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null,
+      "note": "vor Weihnachten — перед Різдвом"
+    },
+    "Weihnachtstag": {
+      "ru": "день Різдва",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Weihnachtstage"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "erste": {
+      "ru": "перший",
+      "pos": "числ."
+    },
+    "essen": {
+      "ru": "є",
+      "pos": "дієсл.",
+      "forms": "aß · hat gegessen"
+    },
+    "feiern": {
+      "ru": "святкувати",
+      "pos": "дієсл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "весь, цілий; зовсім",
+      "pos": "прикм."
+    },
+    "gesetzlich": {
+      "ru": "законний, офіційний",
+      "pos": "прикм."
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "und": {
+      "ru": "і, а",
+      "pos": "спол."
+    },
+    "viel": {
+      "ru": "багато, чимало",
+      "pos": "займ."
+    },
+    "von": {
+      "ru": "від, з, про (vom = von dem)",
+      "pos": "прийм."
+    },
+    "zusammen": {
+      "ru": "разом",
+      "pos": "присл."
+    }
+  }
+}

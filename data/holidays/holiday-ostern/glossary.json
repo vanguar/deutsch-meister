@@ -1,30 +1,50 @@
 {
   "version": 1,
   "w": {
+    "als": "als",
     "anderen": "ander",
     "auf": "auf",
     "aus": "aus",
+    "ausdrücklich": "ausdrücklich",
     "beim": "bei",
     "besonders": "besonders",
+    "brandenburg": "Brandenburg",
     "brauch": "Brauch",
     "brennende": "brennen",
     "bringt": "bringen",
+    "christen": "Christ",
+    "damit": "damit",
+    "das": "der/die/das",
     "den": "der/die/das",
     "der": "der/die/das",
+    "deutschland": "Deutschland",
     "die": "der/die/das",
     "dunkel": "Dunkel",
     "durch": "durch",
+    "ein": "ein/eine",
     "einen": "ein/eine",
     "es": "es",
+    "feiertag": "Feiertag",
+    "feiertagsgesetz": "Feiertagsgesetz",
+    "fest": "Fest",
+    "frei": "frei",
+    "ganz": "ganz",
+    "gefeiert": "feiern",
+    "gesetzlichen": "gesetzlich",
     "gäste": "Gast",
     "hinunter": "hinunter",
     "holzräder": "Holzrad",
+    "ihn": "er",
     "in": "in",
+    "ist": "sein",
     "katholische": "katholisch",
     "lügde": "Lügde",
     "menschen": "Mensch",
+    "nennt": "nennen",
     "oberlausitz": "Oberlausitz",
+    "ohnehin": "ohnehin",
     "osterberg": "Osterberg",
+    "ostern": "Ostern",
     "osterreiten": "Osterreiten",
     "osterräderlauf": "Osterräderlauf",
     "ostersonntag": "Ostersonntag",
@@ -32,29 +52,65 @@
     "pflegen": "pflegen",
     "region": "Region",
     "rollen": "rollen",
+    "seinem": "sein (его, свой)",
     "sie": "sie",
     "sieht": "sehen",
+    "sonntag": "Sonntag",
     "sorben": "Sorbe",
     "stadt": "Stadt",
     "sächsischen": "sächsisch",
+    "trotzdem": "trotzdem",
     "und": "und",
     "wenn": "wenn",
+    "wichtigste": "wichtig",
     "wird": "werden",
     "ziehen": "ziehen",
     "zusammen": "zusammen"
   },
   "l": {
+    "Brandenburg": {
+      "ru": "Бранденбург",
+      "pos": "геогр."
+    },
     "Brauch": {
       "ru": "обычай",
       "pos": "сущ.",
       "art": "der",
       "pl": "die Bräuche"
     },
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
     "Dunkel": {
       "ru": "тьма, темнота",
       "pos": "сущ.",
       "art": "das",
       "pl": null
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feiertagsgesetz": {
+      "ru": "закон о праздниках",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feiertagsgesetze"
+    },
+    "Fest": {
+      "ru": "праздник",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feste"
     },
     "Gast": {
       "ru": "гость",
@@ -87,6 +143,12 @@
       "ru": "Остерберг, гора в Люгде",
       "pos": "геогр."
     },
+    "Ostern": {
+      "ru": "Пасха",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
     "Osterreiten": {
       "ru": "пасхальная конная процессия (у сорбов)",
       "pos": "сущ.",
@@ -117,6 +179,12 @@
       "art": "die",
       "pl": "die Regionen"
     },
+    "Sonntag": {
+      "ru": "воскресенье",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
     "Sorbe": {
       "ru": "сорб, лужичанин",
       "pos": "сущ.",
@@ -129,6 +197,10 @@
       "pos": "сущ.",
       "art": "die",
       "pl": "die Städte"
+    },
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
     },
     "ander": {
       "pos": "прил.",
@@ -143,6 +215,10 @@
       "ru": "из",
       "pos": "предл.",
       "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "ausdrücklich": {
+      "ru": "прямо, нарочно оговаривая",
+      "pos": "нареч."
     },
     "bei": {
       "ru": "у, при, возле",
@@ -163,6 +239,10 @@
       "pos": "гл.",
       "forms": "brachte · hat gebracht"
     },
+    "damit": {
+      "ru": "чтобы; тем самым",
+      "pos": "союз"
+    },
     "der/die/das": {
       "ru": "определённый артикль",
       "pos": "артикль",
@@ -177,9 +257,31 @@
       "pos": "артикль",
       "note": "einer — «один, некто»"
     },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
     "es": {
       "ru": "оно; это",
       "pos": "мест."
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "frei": {
+      "ru": "свободный",
+      "pos": "прил."
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
     },
     "hinunter": {
       "ru": "вниз",
@@ -192,6 +294,15 @@
     "katholisch": {
       "ru": "католический",
       "pos": "прил."
+    },
+    "nennen": {
+      "pos": "гл.",
+      "ru": "называть",
+      "forms": "nennt · nannte · hat genannt"
+    },
+    "ohnehin": {
+      "ru": "и так, всё равно",
+      "pos": "нареч."
     },
     "pflegen": {
       "ru": "иметь обыкновение",
@@ -211,6 +322,16 @@
       "forms": "sah · hat gesehen",
       "note": "В тексте с отделяемой приставкой: sah sich um — sich umsehen «оглядеться»"
     },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
     "sie": {
       "ru": "она; они; Вы",
       "pos": "мест."
@@ -218,6 +339,10 @@
     "sächsisch": {
       "ru": "саксонский",
       "pos": "прил."
+    },
+    "trotzdem": {
+      "ru": "тем не менее, всё же",
+      "pos": "нареч."
     },
     "und": {
       "ru": "и, а",
@@ -232,6 +357,10 @@
       "pos": "гл.",
       "forms": "wurde · ist geworden",
       "note": "Вспомогательный глагол будущего времени и пассива"
+    },
+    "wichtig": {
+      "ru": "важный",
+      "pos": "прил."
     },
     "ziehen": {
       "ru": "двигаться, отправляться; тянуть",

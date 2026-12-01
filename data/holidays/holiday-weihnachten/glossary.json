@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "christen": "Christ",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "ersten": "erste",
+    "essen": "essen",
+    "familien": "Familie",
+    "feiern": "feiern",
+    "feiertage": "Feiertag",
+    "ganz": "ganz",
+    "geburt": "Geburt",
+    "gesetzliche": "gesetzlich",
+    "in": "in",
+    "jesus": "Jesus",
+    "sind": "sein",
+    "und": "und",
+    "viele": "viel",
+    "von": "von",
+    "weihnachten": "Weihnachten",
+    "weihnachtstag": "Weihnachtstag",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Dezember": {
+      "ru": "декабрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Familie": {
+      "ru": "семья; семейство (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Geburt": {
+      "ru": "рождение, роды",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Geburten"
+    },
+    "Jesus": {
+      "ru": "Иисус",
+      "pos": "имя"
+    },
+    "Weihnachten": {
+      "ru": "Рождество",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null,
+      "note": "vor Weihnachten — перед Рождеством"
+    },
+    "Weihnachtstag": {
+      "ru": "день Рождества",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Weihnachtstage"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "erste": {
+      "ru": "первый",
+      "pos": "числ."
+    },
+    "essen": {
+      "ru": "есть",
+      "pos": "гл.",
+      "forms": "aß · hat gegessen"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "zusammen": {
+      "ru": "вместе",
+      "pos": "нареч."
+    }
+  }
+}

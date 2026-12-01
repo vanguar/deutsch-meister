@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "an": "an",
+    "armen": "Arm",
+    "dabei": "dabei",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "durch": "durch",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
+    "einem": "ein/eine",
+    "er": "er",
+    "essen": "essen",
+    "familien": "Familie",
+    "fror": "frieren",
+    "gehen": "gehen",
+    "kinder": "Kind",
+    "laternen": "Laterne",
+    "legende": "Legende",
+    "mann": "Mann",
+    "mantel": "Mantel",
+    "martin": "Martin (Vorname)",
+    "martinsgans": "Martinsgans",
+    "martinslieder": "Martinslied",
+    "mit": "mit",
+    "nach": "nach",
+    "november": "November",
+    "römischer": "römisch",
+    "seinen": "sein (его, свой)",
+    "sie": "sie",
+    "singen": "singen",
+    "soldat": "Soldat",
+    "straßen": "Straße",
+    "tag": "Tag",
+    "teilte": "mitteilen",
+    "viele": "viel",
+    "war": "sein"
+  },
+  "l": {
+    "Abend": {
+      "ru": "вечер",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Arm": {
+      "ru": "рука (от плеча до кисти)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Arme"
+    },
+    "Familie": {
+      "ru": "семья; семейство (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Kind": {
+      "ru": "ребёнок",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Laterne": {
+      "ru": "фонарь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Laternen"
+    },
+    "Legende": {
+      "ru": "легенда",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Legenden"
+    },
+    "Mann": {
+      "ru": "мужчина, человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Männer"
+    },
+    "Mantel": {
+      "ru": "плащ, пальто",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Mäntel"
+    },
+    "Martin (Vorname)": {
+      "ru": "Мартин (имя)",
+      "pos": "имя собств."
+    },
+    "Martinsgans": {
+      "ru": "мартинский гусь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Martinsgänse"
+    },
+    "Martinslied": {
+      "ru": "песня о святом Мартине",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Martinslieder"
+    },
+    "November": {
+      "ru": "ноябрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Soldat": {
+      "pos": "сущ.",
+      "ru": "солдат",
+      "art": "der",
+      "pl": "die Soldaten"
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "сущ.",
+      "ru": "улица, дорога"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "dabei": {
+      "ru": "при этом, при том",
+      "pos": "нареч."
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "durch": {
+      "ru": "через, сквозь, из-за",
+      "pos": "предл."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "essen": {
+      "ru": "есть",
+      "pos": "гл.",
+      "forms": "aß · hat gegessen"
+    },
+    "frieren": {
+      "ru": "мёрзнуть",
+      "pos": "гл.",
+      "forms": "fror · hat gefroren",
+      "note": "es friert mich — мне холодно"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — ложиться спать. В тексте с отделяемой приставкой: ging das Rollen wieder an — angehen «начаться»",
+      "pos": "гл.",
+      "ru": "идти, ходить"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "mitteilen": {
+      "ru": "сообщать",
+      "pos": "гл.",
+      "forms": "teilte mit · hat mitgeteilt"
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "römisch": {
+      "pos": "прил.",
+      "ru": "римский"
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "singen": {
+      "ru": "петь",
+      "pos": "гл.",
+      "forms": "sang · hat gesungen"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    }
+  }
+}

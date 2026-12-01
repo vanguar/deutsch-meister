@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "anderes": "ander",
+    "bundesland": "Bundesland",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "feiertag": "Feiertag",
+    "frei": "frei",
+    "gemacht": "machen",
+    "gesetzlicher": "gesetzlich",
+    "hat": "haben",
+    "in": "in",
+    "ist": "sein",
+    "kein": "kein",
+    "kindern": "Kind",
+    "landtag": "Landtag",
+    "rechte": "Recht",
+    "september": "September",
+    "soll": "sollen",
+    "tag": "Tag",
+    "thüringen": "Thüringen",
+    "von": "von",
+    "weltkindertag": "Weltkindertag",
+    "zum": "zu"
+  },
+  "l": {
+    "Bundesland": {
+      "ru": "ولاية اتحادية",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Bundesländer"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Kind": {
+      "ru": "طفل",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Landtag": {
+      "ru": "برلمان الولاية (Landtag)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Landtage"
+    },
+    "Recht": {
+      "ru": "حق",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Rechte"
+    },
+    "September": {
+      "ru": "سبتمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die September"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Thüringen": {
+      "ru": "تورينغن (ولاية اتحادية ألمانية)",
+      "pos": "جغرافيا"
+    },
+    "Weltkindertag": {
+      "ru": "اليوم العالمي للطفل",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "ander": {
+      "pos": "صفة",
+      "ru": "آخر، مختلف"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "erinnern": {
+      "ru": "يذكّر",
+      "pos": "فعل",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "frei": {
+      "ru": "حر",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "haben": {
+      "ru": "يملك؛ فعل مساعد",
+      "pos": "فعل",
+      "forms": "hatte · hat gehabt"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "kein": {
+      "ru": "لا أيّ، ولا واحد",
+      "pos": "ضمير"
+    },
+    "machen": {
+      "ru": "يفعل",
+      "pos": "فعل",
+      "forms": "machte · hat gemacht",
+      "note": "sich auf den Weg machen — ينطلق في طريقه"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sollen": {
+      "ru": "ينبغي، يجب",
+      "pos": "فعل",
+      "forms": "sollte · hat gesollt"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "zu": {
+      "ru": "إلى، في؛ أكثر من اللازم",
+      "pos": "حرف جر",
+      "note": "zur = zu der, zum = zu dem"
+    }
+  }
+}

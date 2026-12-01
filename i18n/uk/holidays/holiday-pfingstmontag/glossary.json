@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "beiden": "beide",
+    "dem": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "ein": "ein/eine",
+    "entsteht": "entstehen",
+    "es": "es",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gibt": "geben",
+    "gottesdienste": "Gottesdienst",
+    "in": "in",
+    "ist": "sein",
+    "kirchen": "Kirche",
+    "langes": "lang",
+    "mit": "mit",
+    "montag": "Montag",
+    "nach": "nach",
+    "pfingsten": "Pfingsten",
+    "so": "so",
+    "sonntag": "Sonntag",
+    "tagen": "Tag",
+    "vielen": "viel",
+    "wochenende": "Wochenende",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Deutschland": {
+      "ru": "Німеччина",
+      "pos": "геогр."
+    },
+    "Feiertag": {
+      "ru": "святковий (неробочий) день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gottesdienst": {
+      "ru": "богослужіння",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Gottesdienste"
+    },
+    "Kirche": {
+      "ru": "церква",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Montag": {
+      "ru": "понеділок",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Montage"
+    },
+    "Pfingsten": {
+      "ru": "Трійця, Пʼятидесятниця",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "неділя",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Wochenende": {
+      "ru": "вихідні",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Wochenenden",
+      "note": "am Wochenende — у вихідні"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "beide": {
+      "ru": "обидва",
+      "pos": "займ."
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "entstehen": {
+      "pos": "дієсл.",
+      "ru": "виникати",
+      "forms": "entsteht · entstand · ist entstanden"
+    },
+    "es": {
+      "ru": "воно; це",
+      "pos": "займ."
+    },
+    "ganz": {
+      "ru": "весь, цілий; зовсім",
+      "pos": "прикм."
+    },
+    "geben": {
+      "ru": "давати",
+      "pos": "дієсл.",
+      "forms": "gab · hat gegeben"
+    },
+    "gesetzlich": {
+      "ru": "законний, офіційний",
+      "pos": "прикм."
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "lang": {
+      "ru": "довгий, тривалий",
+      "pos": "прикм.",
+      "forms": "lang · länger · am längsten"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: mitgehen «піти разом»"
+    },
+    "nach": {
+      "ru": "в, на, після, по",
+      "pos": "прийм."
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "so": {
+      "ru": "так; такий; то (у головному реченні)",
+      "pos": "присл."
+    },
+    "viel": {
+      "ru": "багато, чимало",
+      "pos": "займ."
+    },
+    "zusammen": {
+      "ru": "разом",
+      "pos": "присл."
+    }
+  }
+}

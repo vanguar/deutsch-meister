@@ -1,0 +1,23 @@
+{
+  "id": "holiday-muttertag",
+  "kind": "holiday",
+  "rule": {
+    "type": "sunday",
+    "month": 5,
+    "nth": 2
+  },
+  "title": "Muttertag",
+  "titleRu": "День матері",
+  "region": "Німеччина · традиція, не вихідний",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 27,
+  "minutes": 1,
+  "source": "Evangelisch.de · Muttertag",
+  "sourceUrl": "https://www.evangelisch.de/themen/muttertag",
+  "license": "Авторська навчальна адаптація German Morning.",
+  "checked": "2026-11-18"
+}

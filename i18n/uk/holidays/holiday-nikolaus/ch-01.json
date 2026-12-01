@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Nikolaustag",
+  "titleRu": "День святого Миколая",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "nikolaus"
+      ],
+      "s": [
+        {
+          "de": "Am Abend des 5. Dezember stellen Kinder ihre Stiefel vor die Tür.",
+          "ru": "Увечері 5 грудня діти виставляють свої чобітки за двері."
+        },
+        {
+          "de": "In der Nacht füllt der Nikolaus sie mit Süßigkeiten und kleinen Geschenken.",
+          "ru": "Уночі Миколай наповнює їх солодощами й маленькими подарунками."
+        },
+        {
+          "de": "Der Brauch geht auf den Bischof Nikolaus von Myra zurück.",
+          "ru": "Звичай походить від єпископа Миколая Мирлікійського."
+        },
+        {
+          "de": "Nach der Legende half er heimlich einer armen Familie.",
+          "ru": "За легендою він таємно допоміг бідній родині."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "nikolaus",
+      "name": "Evangelisch.de · Das wissen wir über den Nikolaus",
+      "url": "https://www.evangelisch.de/inhalte/193863/05-12-2021/das-wissen-wir-ueber-den-nikolaus"
+    }
+  ],
+  "checked": "2026-11-18"
+}

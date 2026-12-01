@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "w": {
+    "alten": "alt",
+    "an": "an",
+    "auferstehung": "Auferstehung",
+    "bringt": "bringen",
+    "bunte": "bunt",
+    "christen": "Christ",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "eier": "Ei",
+    "ein": "ein/eine",
+    "einer": "ein/eine",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "garten": "Garten",
+    "gesetzlicher": "gesetzlich",
+    "im": "in",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "kinder": "Kind",
+    "montag": "Montag",
+    "nach": "nach",
+    "osterhase": "Osterhase",
+    "ostern": "Ostern",
+    "schokolade": "Schokolade",
+    "suchen": "suchen",
+    "tradition": "Tradition",
+    "und": "und",
+    "von": "von"
+  },
+  "l": {
+    "Auferstehung": {
+      "ru": "воскресение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Ei": {
+      "ru": "яйцо",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Eier"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Garten": {
+      "ru": "сад",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gärten"
+    },
+    "Jesus": {
+      "ru": "Иисус",
+      "pos": "имя"
+    },
+    "Kind": {
+      "ru": "ребёнок",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Montag": {
+      "ru": "понедельник",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Montage"
+    },
+    "Osterhase": {
+      "ru": "пасхальный заяц",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Osterhasen"
+    },
+    "Ostern": {
+      "ru": "Пасха",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Schokolade": {
+      "ru": "шоколад",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Schokoladen"
+    },
+    "Tradition": {
+      "ru": "традиция",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Traditionen"
+    },
+    "alt": {
+      "ru": "старый",
+      "pos": "прил.",
+      "forms": "alt · älter · am ältesten"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "bringen": {
+      "ru": "приносить, приводить",
+      "pos": "гл.",
+      "forms": "brachte · hat gebracht"
+    },
+    "bunt": {
+      "ru": "пёстрый, разноцветный",
+      "pos": "прил."
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "suchen": {
+      "ru": "искать",
+      "pos": "гл.",
+      "forms": "suchte · hat gesucht",
+      "note": "sich etwas suchen — подыскать себе"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    }
+  }
+}

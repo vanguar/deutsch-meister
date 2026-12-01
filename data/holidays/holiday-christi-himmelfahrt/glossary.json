@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "w": {
+    "als": "als",
+    "an": "an",
+    "auch": "auch",
+    "bollerwagen": "Bollerwagen",
+    "christen": "Christ",
+    "christi": "Christus",
+    "dann": "dann",
+    "dass": "dass",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "donnerstag": "Donnerstag",
+    "durch": "durch",
+    "ein": "ein/eine",
+    "einem": "ein/eine",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gott": "Gott",
+    "gruppen": "Gruppe",
+    "himmel": "Himmel",
+    "himmelfahrt": "Himmelfahrt",
+    "immer": "immer",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "kennen": "kennen",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "männern": "Mann",
+    "nach": "nach",
+    "natur": "Natur",
+    "oft": "oft",
+    "ostern": "Ostern",
+    "tag": "Tag",
+    "tage": {
+      "l": "Tag",
+      "old": "в обороте in einem Tage — старый дательный с -e; сегодня an einem Tag. В «drei Tage Regenwetter» это обычное мн. ч."
+    },
+    "und": "und",
+    "vatertag": "Vatertag",
+    "viele": "viel",
+    "von": "von",
+    "ziehen": "ziehen",
+    "zu": "zu",
+    "zurückgekehrt": "zurückkehren"
+  },
+  "l": {
+    "Bollerwagen": {
+      "ru": "ручная тележка",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Bollerwagen"
+    },
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Christus": {
+      "ru": "Христос",
+      "pos": "имя"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Donnerstag": {
+      "ru": "четверг",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Donnerstage"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gott": {
+      "ru": "Бог",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Götter"
+    },
+    "Gruppe": {
+      "pos": "сущ.",
+      "ru": "группа",
+      "art": "die",
+      "pl": "die Gruppen"
+    },
+    "Himmel": {
+      "art": "der",
+      "pl": "die Himmel",
+      "pos": "сущ.",
+      "ru": "небо"
+    },
+    "Himmelfahrt": {
+      "ru": "вознесение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null,
+      "note": "Mariä Himmelfahrt (15 августа) — Успение Богородицы"
+    },
+    "Jesus": {
+      "ru": "Иисус",
+      "pos": "имя"
+    },
+    "Mann": {
+      "ru": "мужчина, человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Männer"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Natur": {
+      "ru": "природа, натура",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Naturen"
+    },
+    "Ostern": {
+      "ru": "Пасха",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Vatertag": {
+      "ru": "День отца",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "dann": {
+      "ru": "потом, затем",
+      "pos": "нареч."
+    },
+    "dass": {
+      "ru": "что; чтобы",
+      "pos": "союз"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "durch": {
+      "ru": "через, сквозь, из-за",
+      "pos": "предл."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "immer": {
+      "ru": "всегда, всё",
+      "pos": "нареч.",
+      "note": "immer größer — всё больше"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "kennen": {
+      "ru": "знать, быть знакомым",
+      "pos": "гл.",
+      "forms": "kannte · hat gekannt"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "oft": {
+      "ru": "часто",
+      "pos": "нареч."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "ziehen": {
+      "ru": "двигаться, отправляться; тянуть",
+      "pos": "гл.",
+      "forms": "zog · ist gezogen (двигаться) / hat gezogen (тянуть)",
+      "note": "В тексте — «двигаться, отправляться». С отделяемой приставкой: zieh fort — fortziehen «уходить, отправляться»"
+    },
+    "zu": {
+      "ru": "к, в; слишком",
+      "pos": "предл.",
+      "note": "zur = zu der, zum = zu dem"
+    },
+    "zurückkehren": {
+      "ru": "возвращаться",
+      "pos": "гл.",
+      "forms": "kehrte zurück · ist zurückgekehrt"
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "an": "an",
+    "armen": "Arm",
+    "dabei": "dabei",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "durch": "durch",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
+    "einem": "ein/eine",
+    "er": "er",
+    "essen": "essen",
+    "familien": "Familie",
+    "fror": "frieren",
+    "gehen": "gehen",
+    "kinder": "Kind",
+    "laternen": "Laterne",
+    "legende": "Legende",
+    "mann": "Mann",
+    "mantel": "Mantel",
+    "martin": "Martin (Vorname)",
+    "martinsgans": "Martinsgans",
+    "martinslieder": "Martinslied",
+    "mit": "mit",
+    "nach": "nach",
+    "november": "November",
+    "römischer": "römisch",
+    "seinen": "sein (его, свой)",
+    "sie": "sie",
+    "singen": "singen",
+    "soldat": "Soldat",
+    "straßen": "Straße",
+    "tag": "Tag",
+    "teilte": "mitteilen",
+    "viele": "viel",
+    "war": "sein"
+  },
+  "l": {
+    "Abend": {
+      "ru": "вечір",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Arm": {
+      "ru": "рука (від плеча до кисті)",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Arme"
+    },
+    "Familie": {
+      "ru": "сім'я; родина (у біології)",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Kind": {
+      "ru": "дитина",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Laterne": {
+      "ru": "ліхтар",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Laternen"
+    },
+    "Legende": {
+      "ru": "легенда",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Legenden"
+    },
+    "Mann": {
+      "ru": "чоловік, людина",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Männer"
+    },
+    "Mantel": {
+      "ru": "плащ, пальто",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Mäntel"
+    },
+    "Martin (Vorname)": {
+      "ru": "Мартін (ім’я)",
+      "pos": "власна назва"
+    },
+    "Martinsgans": {
+      "ru": "мартинський гусак",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Martinsgänse"
+    },
+    "Martinslied": {
+      "ru": "пісня про святого Мартина",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Martinslieder"
+    },
+    "November": {
+      "ru": "листопад",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Soldat": {
+      "pos": "ім.",
+      "ru": "солдат",
+      "art": "der",
+      "pl": "die Soldaten"
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "ім.",
+      "ru": "вулиця, дорога"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "dabei": {
+      "ru": "при цьому",
+      "pos": "присл."
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "dieser": {
+      "ru": "цей, ця, це",
+      "pos": "займ."
+    },
+    "durch": {
+      "ru": "через, крізь",
+      "pos": "прийм."
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "er": {
+      "ru": "він",
+      "pos": "займ.",
+      "note": "ihn — його, ihm — йому"
+    },
+    "essen": {
+      "ru": "є",
+      "pos": "дієсл.",
+      "forms": "aß · hat gegessen"
+    },
+    "frieren": {
+      "ru": "мерзнути",
+      "pos": "дієсл.",
+      "forms": "fror · hat gefroren",
+      "note": "es friert mich — мені холодно"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — лягати спати. У тексті з відокремлюваним префіксом: ging das Rollen wieder an — angehen «початися»",
+      "pos": "дієсл.",
+      "ru": "іти, ходити"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: mitgehen «піти разом»"
+    },
+    "mitteilen": {
+      "ru": "повідомляти",
+      "pos": "дієсл.",
+      "forms": "teilte mit · hat mitgeteilt"
+    },
+    "nach": {
+      "ru": "в, на, після, по",
+      "pos": "прийм."
+    },
+    "römisch": {
+      "pos": "прикм.",
+      "ru": "римський"
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "його, свій",
+      "pos": "займ."
+    },
+    "sie": {
+      "ru": "вона; вони; Ви",
+      "pos": "займ."
+    },
+    "singen": {
+      "ru": "співати",
+      "pos": "дієсл.",
+      "forms": "sang · hat gesungen"
+    },
+    "viel": {
+      "ru": "багато, чимало",
+      "pos": "займ."
+    }
+  }
+}

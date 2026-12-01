@@ -1,0 +1,35 @@
+{
+  "id": "ch-01",
+  "title": "Muttertag",
+  "titleRu": "День матери",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "muttertag"
+      ],
+      "s": [
+        {
+          "de": "Der Muttertag ist in Deutschland immer am zweiten Sonntag im Mai.",
+          "ru": "В Германии День матери всегда во второе воскресенье мая."
+        },
+        {
+          "de": "Kinder schenken ihren Müttern Blumen, Karten oder etwas Selbstgemachtes.",
+          "ru": "Дети дарят мамам цветы, открытки или что-то сделанное своими руками."
+        },
+        {
+          "de": "In Deutschland feiert man den Tag seit 1923.",
+          "ru": "В Германии этот день отмечают с 1923 года."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Источники и проверка фактов",
+  "sources": [
+    {
+      "id": "muttertag",
+      "name": "Evangelisch.de · Muttertag",
+      "url": "https://www.evangelisch.de/themen/muttertag"
+    }
+  ],
+  "checked": "2026-11-18"
+}

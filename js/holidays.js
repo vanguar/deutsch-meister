@@ -33,8 +33,13 @@ const HolidayDates = (() => {
       return sunday;
     }
     if (rule.type === 'repentance') {
+      // Buß- und Bettag; offset reaches Volkstrauertag, Totensonntag, 1st Advent.
       const last = date(year, 11, 22);
-      return date(year, 11, 22 - (last.getUTCDay() + 4) % 7);
+      return date(year, 11, 22 - (last.getUTCDay() + 4) % 7 + (rule.offset || 0));
+    }
+    if (rule.type === 'sunday') {
+      const first = date(year, rule.month, 1);
+      return date(year, rule.month, 1 + (7 - first.getUTCDay()) % 7 + 7 * (rule.nth - 1));
     }
     return date(year, rule.month, rule.day);
   }
@@ -45,7 +50,9 @@ const HolidayDates = (() => {
   }
 
   function validRule(rule) {
-    if (rule?.type === 'repentance') return true;
+    if (rule?.type === 'repentance') return rule.offset === undefined || Number.isInteger(rule.offset);
+    if (rule?.type === 'sunday') return Number.isInteger(rule.month) && rule.month >= 1 && rule.month <= 12
+      && Number.isInteger(rule.nth) && rule.nth >= 1 && rule.nth <= 4;
     if (rule?.type === 'easter') return Number.isInteger(rule.offset) && Number.isFinite(+occurrence(rule, 2026));
     if (rule?.type !== 'fixed' || !Number.isInteger(rule.month) || !Number.isInteger(rule.day)) return false;
     const when = occurrence(rule, 2026);

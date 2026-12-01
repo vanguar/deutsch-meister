@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "w": {
+    "als": "als",
+    "an": "an",
+    "auch": "auch",
+    "ausdrücklich": "ausdrücklich",
+    "brandenburg": "Brandenburg",
+    "christen": "Christ",
+    "damit": "damit",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deshalb": "deshalb",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "feiertagsgesetz": "Feiertagsgesetz",
+    "frei": "frei",
+    "geburtstag": "Geburtstag",
+    "geist": "Geist",
+    "gesetzlichen": "gesetzlich",
+    "heiligen": "heilig",
+    "ihn": "er",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "jüngern": "Jünger",
+    "kam": "kommen",
+    "kirche": "Kirche",
+    "man": "man",
+    "nach": "nach",
+    "nennt": "nennen",
+    "ohnehin": "ohnehin",
+    "ostern": "Ostern",
+    "pfingsten": "Pfingsten",
+    "pfingstsonntag": "Pfingstsonntag",
+    "seinem": "sein (его, свой)",
+    "sie": "sie",
+    "sonntag": "Sonntag",
+    "tage": {
+      "l": "Tag",
+      "old": "в обороте in einem Tage — старый дательный с -e; сегодня an einem Tag. В «drei Tage Regenwetter» это обычное мн. ч."
+    },
+    "trotzdem": "trotzdem",
+    "und": "und",
+    "von": "von",
+    "zu": "zu"
+  },
+  "l": {
+    "Brandenburg": {
+      "ru": "براندنبورغ",
+      "pos": "جغرافيا"
+    },
+    "Christ": {
+      "ru": "مسيحي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feiertagsgesetz": {
+      "ru": "قانون العطلات",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Feiertagsgesetze"
+    },
+    "Geburtstag": {
+      "ru": "عيد ميلاد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Geburtstage"
+    },
+    "Geist": {
+      "ru": "روح، ذهن",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Geister",
+      "note": "Gegenwart des Geistes — حضور الذهن"
+    },
+    "Jesus": {
+      "ru": "يسوع",
+      "pos": "الاسم"
+    },
+    "Jünger": {
+      "ru": "تلميذ (من تلاميذ يسوع)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Jünger"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Ostern": {
+      "ru": "عيد الفصح",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Pfingsten": {
+      "ru": "عيد العنصرة",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Pfingstsonntag": {
+      "ru": "أحد العنصرة",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "الأحد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "als": {
+      "ru": "عندما؛ كـ؛ من (في المقارنة)",
+      "pos": "أداة ربط"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "ausdrücklich": {
+      "ru": "صراحةً، بنصّ واضح",
+      "pos": "ظرف"
+    },
+    "damit": {
+      "ru": "لكي؛ بذلك",
+      "pos": "أداة ربط"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "deshalb": {
+      "ru": "لذلك",
+      "pos": "ظرف"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "er": {
+      "ru": "هو",
+      "pos": "ضمير",
+      "note": "ihn — إيّاه، ihm — له"
+    },
+    "erinnern": {
+      "ru": "يذكّر",
+      "pos": "فعل",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "frei": {
+      "ru": "حر",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "heilig": {
+      "ru": "مقدّس",
+      "pos": "صفة",
+      "note": "an heiliger Stätte — في المكان المقدّس"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "kommen": {
+      "ru": "يأتي",
+      "pos": "فعل",
+      "forms": "kam · ist gekommen"
+    },
+    "man": {
+      "ru": "الضمير غير المحدّد «أحدهم، الناس، نحن»",
+      "pos": "ضمير"
+    },
+    "nach": {
+      "ru": "إلى، بعد، حسب",
+      "pos": "حرف جر"
+    },
+    "nennen": {
+      "pos": "فعل",
+      "ru": "يسمّي",
+      "forms": "nennt · nannte · hat genannt"
+    },
+    "ohnehin": {
+      "ru": "في كل الأحوال",
+      "pos": "ظرف"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "ـه (ضمير الملكية)، خاصّته",
+      "pos": "ضمير"
+    },
+    "sie": {
+      "ru": "هي؛ هم؛ حضرتك",
+      "pos": "ضمير"
+    },
+    "trotzdem": {
+      "ru": "مع ذلك، رغم ذلك",
+      "pos": "ظرف"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "zu": {
+      "ru": "إلى، في؛ أكثر من اللازم",
+      "pos": "حرف جر",
+      "note": "zur = zu der, zum = zu dem"
+    }
+  }
+}

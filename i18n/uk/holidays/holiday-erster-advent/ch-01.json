@@ -1,0 +1,43 @@
+{
+  "id": "ch-01",
+  "title": "Erster Advent",
+  "titleRu": "Перша неділя Адвенту",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "advent"
+      ],
+      "s": [
+        {
+          "de": "Der erste Advent ist der vierte Sonntag vor Weihnachten.",
+          "ru": "Перший Адвент — четверта неділя перед Різдвом."
+        },
+        {
+          "de": "Mit ihm beginnt das neue Kirchenjahr.",
+          "ru": "З нього починається новий церковний рік."
+        },
+        {
+          "de": "Viele Familien haben einen Adventskranz mit vier Kerzen.",
+          "ru": "У багатьох родин є адвентовий вінок із чотирма свічками."
+        },
+        {
+          "de": "An jedem Sonntag im Advent zündet man eine Kerze mehr an.",
+          "ru": "Щонеділі Адвенту запалюють на одну свічку більше."
+        },
+        {
+          "de": "Kinder öffnen jeden Tag ein Türchen im Adventskalender.",
+          "ru": "Діти щодня відкривають віконце в адвентовому календарі."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "advent",
+      "name": "Evangelisch.de · Advent",
+      "url": "https://www.evangelisch.de/themen/advent"
+    }
+  ],
+  "checked": "2026-11-18"
+}

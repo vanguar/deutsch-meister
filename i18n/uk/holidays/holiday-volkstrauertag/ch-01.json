@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Volkstrauertag",
+  "titleRu": "День народної скорботи",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "volksbund"
+      ],
+      "s": [
+        {
+          "de": "Der Volkstrauertag ist zwei Sonntage vor dem ersten Advent.",
+          "ru": "День народної скорботи — за дві неділі до першого Адвенту."
+        },
+        {
+          "de": "An diesem Tag erinnert man an die Opfer von Krieg und Gewalt.",
+          "ru": "Цього дня згадують жертв війни та насильства."
+        },
+        {
+          "de": "Auf Friedhöfen und an Denkmälern gibt es Gedenkfeiern.",
+          "ru": "На цвинтарях і біля памʼятників відбуваються жалобні церемонії."
+        },
+        {
+          "de": "Die zentrale Gedenkstunde findet im Deutschen Bundestag statt.",
+          "ru": "Головна жалобна церемонія відбувається в Бундестазі."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "volksbund",
+      "name": "Volksbund Deutsche Kriegsgräberfürsorge · Volkstrauertag",
+      "url": "https://www.volksbund.de/erinnern-gedenken/volkstrauertag"
+    }
+  ],
+  "checked": "2026-11-18"
+}

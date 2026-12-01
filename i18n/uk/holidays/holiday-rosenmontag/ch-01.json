@@ -1,0 +1,55 @@
+{
+  "id": "ch-01",
+  "title": "Rosenmontag",
+  "titleRu": "Трояндовий понеділок, карнавал",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "unesco"
+      ],
+      "s": [
+        {
+          "de": "Der Rosenmontag ist der Höhepunkt des Karnevals.",
+          "ru": "Трояндовий понеділок — кульмінація карнавалу."
+        },
+        {
+          "de": "In Köln, Düsseldorf, Bonn und Aachen ziehen große Umzüge durch die Straßen.",
+          "ru": "У Кельні, Дюссельдорфі, Бонні та Ахені вулицями йдуть великі ходи."
+        },
+        {
+          "de": "Die Menschen tragen Kostüme und feiern zusammen.",
+          "ru": "Люди вдягають костюми й святкують разом."
+        },
+        {
+          "de": "Der Rheinische Karneval gehört seit 2014 zum Immateriellen Kulturerbe in Deutschland.",
+          "ru": "З 2014 року Рейнський карнавал входить до переліку нематеріальної культурної спадщини Німеччини."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der Rosenmontag ist aber kein gesetzlicher Feiertag.",
+          "ru": "Але Трояндовий понеділок — не офіційний вихідний."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "unesco",
+      "name": "Deutsche UNESCO-Kommission · Rheinischer Karneval",
+      "url": "https://www.unesco.de/staette/rheinischer-karneval-mit-all-seinen-lokalen-varianten/"
+    },
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    }
+  ],
+  "checked": "2026-11-18"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "holiday-martinstag",
+  "kind": "holiday",
+  "rule": {
+    "type": "fixed",
+    "month": 11,
+    "day": 11
+  },
+  "title": "Martinstag",
+  "titleRu": "عيد القديس مارتن",
+  "region": "ألمانيا · تقليد، وليس يوم عطلة",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 41,
+  "minutes": 1,
+  "source": "Evangelisch.de · Sankt Martin: Laternelaufen und knusprige Gänse",
+  "sourceUrl": "https://www.evangelisch.de/inhalte/102385/10-11-2010/sankt-martin-laternelaufen-und-knusprige-gaense",
+  "license": "نص تعليمي من إعداد German Morning.",
+  "checked": "2026-11-18"
+}

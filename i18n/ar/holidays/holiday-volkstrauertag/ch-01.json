@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Volkstrauertag",
+  "titleRu": "يوم الحداد الوطني",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "volksbund"
+      ],
+      "s": [
+        {
+          "de": "Der Volkstrauertag ist zwei Sonntage vor dem ersten Advent.",
+          "ru": "يأتي يوم الحداد الوطني قبل الأحد الأول من زمن المجيء بأسبوعين."
+        },
+        {
+          "de": "An diesem Tag erinnert man an die Opfer von Krieg und Gewalt.",
+          "ru": "يُستذكر في هذا اليوم ضحايا الحرب والعنف."
+        },
+        {
+          "de": "Auf Friedhöfen und an Denkmälern gibt es Gedenkfeiern.",
+          "ru": "تُقام مراسم إحياء الذكرى في المقابر وعند النصب التذكارية."
+        },
+        {
+          "de": "Die zentrale Gedenkstunde findet im Deutschen Bundestag statt.",
+          "ru": "وتُقام مراسم الذكرى الرئيسية في البوندستاغ الألماني."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "volksbund",
+      "name": "Volksbund Deutsche Kriegsgräberfürsorge · Volkstrauertag",
+      "url": "https://www.volksbund.de/erinnern-gedenken/volkstrauertag"
+    }
+  ],
+  "checked": "2026-11-18"
+}

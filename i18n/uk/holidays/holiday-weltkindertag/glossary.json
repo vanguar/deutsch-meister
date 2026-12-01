@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "anderes": "ander",
+    "bundesland": "Bundesland",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "feiertag": "Feiertag",
+    "frei": "frei",
+    "gemacht": "machen",
+    "gesetzlicher": "gesetzlich",
+    "hat": "haben",
+    "in": "in",
+    "ist": "sein",
+    "kein": "kein",
+    "kindern": "Kind",
+    "landtag": "Landtag",
+    "rechte": "Recht",
+    "september": "September",
+    "soll": "sollen",
+    "tag": "Tag",
+    "thüringen": "Thüringen",
+    "von": "von",
+    "weltkindertag": "Weltkindertag",
+    "zum": "zu"
+  },
+  "l": {
+    "Bundesland": {
+      "ru": "федеральна земля",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Bundesländer"
+    },
+    "Feiertag": {
+      "ru": "святковий (неробочий) день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Kind": {
+      "ru": "дитина",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Landtag": {
+      "ru": "ландтаг (парламент землі)",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Landtage"
+    },
+    "Recht": {
+      "ru": "право",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Rechte"
+    },
+    "September": {
+      "ru": "вересень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die September"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Thüringen": {
+      "ru": "Тюрингія (федеральна земля Німеччини)",
+      "pos": "геогр."
+    },
+    "Weltkindertag": {
+      "ru": "Всесвітній день дитини",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "ander": {
+      "pos": "прикм.",
+      "ru": "інший"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "dieser": {
+      "ru": "цей, ця, це",
+      "pos": "займ."
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "erinnern": {
+      "ru": "нагадувати",
+      "pos": "дієсл.",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "frei": {
+      "ru": "вільний",
+      "pos": "прикм."
+    },
+    "gesetzlich": {
+      "ru": "законний, офіційний",
+      "pos": "прикм."
+    },
+    "haben": {
+      "ru": "мати; допоміжне дієслово",
+      "pos": "дієсл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "kein": {
+      "ru": "жодний, ні один",
+      "pos": "займ."
+    },
+    "machen": {
+      "ru": "робити",
+      "pos": "дієсл.",
+      "forms": "machte · hat gemacht",
+      "note": "sich auf den Weg machen — вирушити в путь"
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "sollen": {
+      "ru": "бути повинним, слід",
+      "pos": "дієсл.",
+      "forms": "sollte · hat gesollt"
+    },
+    "von": {
+      "ru": "від, з, про (vom = von dem)",
+      "pos": "прийм."
+    },
+    "zu": {
+      "ru": "до, в; занадто",
+      "pos": "прийм.",
+      "note": "zur = zu der, zum = zu dem"
+    }
+  }
+}

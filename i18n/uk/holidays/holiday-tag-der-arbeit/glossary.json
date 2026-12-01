@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "arbeit": "Arbeit",
+    "arbeiter": "Arbeiter",
+    "arbeiterbewegung": "Arbeiterbewegung",
+    "auf": "auf",
+    "aus": "aus",
+    "demonstrationen": "Demonstration",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gewerkschaften": "Gewerkschaft",
+    "gingen": "gehen",
+    "heute": "heute",
+    "in": "in",
+    "ist": "sein",
+    "kommt": "kommen",
+    "kundgebungen": "Kundgebung",
+    "mai": "Mai",
+    "organisieren": "organisieren",
+    "schon": "schon",
+    "straße": "Straße",
+    "tag": "Tag",
+    "und": "und",
+    "viele": "viel"
+  },
+  "l": {
+    "Arbeit": {
+      "ru": "робота",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Arbeiten"
+    },
+    "Arbeiter": {
+      "ru": "робітник",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Arbeiter"
+    },
+    "Arbeiterbewegung": {
+      "ru": "робітничий рух",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Arbeiterbewegungen"
+    },
+    "Demonstration": {
+      "ru": "демонстрація",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Demonstrationen"
+    },
+    "Deutschland": {
+      "ru": "Німеччина",
+      "pos": "геогр."
+    },
+    "Feiertag": {
+      "ru": "святковий (неробочий) день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gewerkschaft": {
+      "ru": "профспілка",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Gewerkschaften"
+    },
+    "Kundgebung": {
+      "ru": "мітинг",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Kundgebungen"
+    },
+    "Mai": {
+      "ru": "травень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "ім.",
+      "ru": "вулиця, дорога"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: aufspringen «схопитися», sich aufmachen"
+    },
+    "aus": {
+      "ru": "з",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: auslöschen «погасити»"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "dieser": {
+      "ru": "цей, ця, це",
+      "pos": "займ."
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "ganz": {
+      "ru": "весь, цілий; зовсім",
+      "pos": "прикм."
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — лягати спати. У тексті з відокремлюваним префіксом: ging das Rollen wieder an — angehen «початися»",
+      "pos": "дієсл.",
+      "ru": "іти, ходити"
+    },
+    "gesetzlich": {
+      "ru": "законний, офіційний",
+      "pos": "прикм."
+    },
+    "heute": {
+      "ru": "сьогодні",
+      "pos": "присл."
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "kommen": {
+      "ru": "приходити",
+      "pos": "дієсл.",
+      "forms": "kam · ist gekommen"
+    },
+    "organisieren": {
+      "ru": "організовувати",
+      "pos": "дієсл.",
+      "forms": "organisierte · hat organisiert"
+    },
+    "schon": {
+      "ru": "вже",
+      "pos": "присл."
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "und": {
+      "ru": "і, а",
+      "pos": "спол."
+    },
+    "viel": {
+      "ru": "багато, чимало",
+      "pos": "займ."
+    }
+  }
+}

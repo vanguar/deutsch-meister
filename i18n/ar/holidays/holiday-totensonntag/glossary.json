@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "w": {
+    "advent": "Advent",
+    "an": "an",
+    "auch": "auch",
+    "besuchen": "besuchen",
+    "christen": "Christ",
+    "dem": "der/die/das",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "ersten": "erste",
+    "evangelische": "evangelisch",
+    "ewigkeitssonntag": "Ewigkeitssonntag",
+    "friedrich": "Friedrich",
+    "führte": "führen",
+    "gedenktag": "Gedenktag",
+    "gräber": "Grab",
+    "ihn": "er",
+    "iii": "III.",
+    "ist": "sein",
+    "könig": "König",
+    "letzte": "letzt",
+    "nennen": "nennen",
+    "preußische": "preußisch",
+    "sie": "sie",
+    "sonntag": "Sonntag",
+    "totensonntag": "Totensonntag",
+    "und": "und",
+    "verstorbenen": "Verstorbene",
+    "vor": "vor",
+    "wilhelm": "Wilhelm"
+  },
+  "l": {
+    "Advent": {
+      "ru": "زمن المجيء",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Christ": {
+      "ru": "مسيحي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Ewigkeitssonntag": {
+      "ru": "أحد الأبدية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Friedrich": {
+      "ru": "فريدريش (اسم، اسم عائلة)",
+      "pos": "اسم علم"
+    },
+    "Gedenktag": {
+      "ru": "يوم ذكرى",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Gedenktage"
+    },
+    "Grab": {
+      "art": "das",
+      "pl": "die Gräber",
+      "pos": "اسم",
+      "ru": "قبر"
+    },
+    "III.": {
+      "ru": "الثالث (عن الملوك)",
+      "pos": "عدد",
+      "note": "Friedrich III. — فريدريك الثالث"
+    },
+    "König": {
+      "ru": "ملك",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Könige"
+    },
+    "Sonntag": {
+      "ru": "الأحد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Totensonntag": {
+      "ru": "أحد ذكرى الموتى",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Verstorbene": {
+      "ru": "الفقيد، المتوفّى",
+      "pos": "صفة بمعنى الاسم",
+      "decl": "der Verstorbene / ein Verstorbener / die Verstorbenen"
+    },
+    "Wilhelm": {
+      "ru": "فيلهلم (اسم)",
+      "pos": "اسم علم"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "besuchen": {
+      "ru": "يزور",
+      "pos": "فعل",
+      "forms": "besuchte · hat besucht"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "er": {
+      "ru": "هو",
+      "pos": "ضمير",
+      "note": "ihn — إيّاه، ihm — له"
+    },
+    "erinnern": {
+      "ru": "يذكّر",
+      "pos": "فعل",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "erste": {
+      "ru": "الأول",
+      "pos": "عدد"
+    },
+    "evangelisch": {
+      "ru": "إنجيلي (بروتستانتي)",
+      "pos": "صفة"
+    },
+    "führen": {
+      "ru": "يقود",
+      "pos": "فعل",
+      "forms": "führte · hat geführt",
+      "note": "einen Beweis führen — يقيم دليلًا"
+    },
+    "letzt": {
+      "ru": "الأخيرة",
+      "pos": "صفة"
+    },
+    "nennen": {
+      "pos": "فعل",
+      "ru": "يسمّي",
+      "forms": "nennt · nannte · hat genannt"
+    },
+    "preußisch": {
+      "ru": "بروسي",
+      "pos": "صفة"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sie": {
+      "ru": "هي؛ هم؛ حضرتك",
+      "pos": "ضمير"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "vor": {
+      "ru": "أمام، قبل؛ من (الخوف)",
+      "pos": "حرف جر"
+    }
+  }
+}

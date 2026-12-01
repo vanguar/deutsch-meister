@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "armen": "Arm",
+    "auf": "auf",
+    "bischof": "Bischof",
+    "brauch": "Brauch",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "einer": "ein/eine",
+    "er": "er",
+    "familie": "Familie",
+    "füllt": "füllen",
+    "geht": "gehen",
+    "geschenken": "Geschenk",
+    "half": "helfen",
+    "heimlich": "heimlich",
+    "ihre": "ihr (её, их)",
+    "in": "in",
+    "kinder": "Kind",
+    "kleinen": "klein",
+    "legende": "Legende",
+    "mit": "mit",
+    "myra": "Myra",
+    "nach": "nach",
+    "nacht": "Nacht",
+    "nikolaus": "Nikolaus",
+    "sie": "sie",
+    "stellen": "Stelle",
+    "stiefel": "Stiefel",
+    "süßigkeiten": "Süßigkeit",
+    "tür": "Tür",
+    "und": "und",
+    "von": "von",
+    "vor": "vor",
+    "zurück": "zurück"
+  },
+  "l": {
+    "Abend": {
+      "ru": "вечір",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Arm": {
+      "ru": "рука (від плеча до кисті)",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Arme"
+    },
+    "Bischof": {
+      "ru": "єпископ",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Bischöfe"
+    },
+    "Brauch": {
+      "ru": "звичай",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Bräuche"
+    },
+    "Dezember": {
+      "ru": "грудень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Familie": {
+      "ru": "сім'я; родина (у біології)",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Geschenk": {
+      "ru": "подарунок",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Geschenke"
+    },
+    "Kind": {
+      "ru": "дитина",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Legende": {
+      "ru": "легенда",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Legenden"
+    },
+    "Myra": {
+      "ru": "Міра (давнє місто)",
+      "pos": "геогр."
+    },
+    "Nacht": {
+      "ru": "ніч",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Nächte"
+    },
+    "Nikolaus": {
+      "ru": "святий Миколай",
+      "pos": "ім'я"
+    },
+    "Stelle": {
+      "ru": "місце",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Stellen",
+      "note": "an Ort und Stelle — на своє місце"
+    },
+    "Stiefel": {
+      "ru": "чобіт",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Stiefel"
+    },
+    "Süßigkeit": {
+      "ru": "солодощі",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Süßigkeiten"
+    },
+    "Tür": {
+      "art": "die",
+      "pl": "die Türen",
+      "pos": "ім.",
+      "ru": "двері"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: aufspringen «схопитися», sich aufmachen"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "er": {
+      "ru": "він",
+      "pos": "займ.",
+      "note": "ihn — його, ihm — йому"
+    },
+    "füllen": {
+      "ru": "наповнювати",
+      "pos": "дієсл.",
+      "forms": "füllte · hat gefüllt"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — лягати спати. У тексті з відокремлюваним префіксом: ging das Rollen wieder an — angehen «початися»",
+      "pos": "дієсл.",
+      "ru": "іти, ходити"
+    },
+    "heimlich": {
+      "ru": "таємний, нишком",
+      "pos": "прикм."
+    },
+    "helfen": {
+      "ru": "допомагати",
+      "pos": "дієсл.",
+      "forms": "half · hat geholfen"
+    },
+    "ihr (её, их)": {
+      "ru": "її; їх",
+      "pos": "займ."
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "klein": {
+      "ru": "маленький",
+      "pos": "прикм."
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: mitgehen «піти разом»"
+    },
+    "nach": {
+      "ru": "в, на, після, по",
+      "pos": "прийм."
+    },
+    "sie": {
+      "ru": "вона; вони; Ви",
+      "pos": "займ."
+    },
+    "und": {
+      "ru": "і, а",
+      "pos": "спол."
+    },
+    "von": {
+      "ru": "від, з, про (vom = von dem)",
+      "pos": "прийм."
+    },
+    "vor": {
+      "ru": "перед, до; від (страху)",
+      "pos": "прийм."
+    },
+    "zurück": {
+      "ru": "назад",
+      "pos": "присл.",
+      "note": "Також відокремлюваний префікс: zurücklaufen «побігти назад»"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "holiday-nikolaus",
+  "kind": "holiday",
+  "rule": {
+    "type": "fixed",
+    "month": 12,
+    "day": 6
+  },
+  "title": "Nikolaustag",
+  "titleRu": "День святого Миколая",
+  "region": "Німеччина · традиція, не вихідний",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 42,
+  "minutes": 1,
+  "source": "Evangelisch.de · Das wissen wir über den Nikolaus",
+  "sourceUrl": "https://www.evangelisch.de/inhalte/193863/05-12-2021/das-wissen-wir-ueber-den-nikolaus",
+  "license": "Авторська навчальна адаптація German Morning.",
+  "checked": "2026-11-18"
+}

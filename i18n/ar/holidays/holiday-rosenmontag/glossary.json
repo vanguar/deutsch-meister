@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "w": {
+    "aachen": "Aachen",
+    "aber": "aber",
+    "bonn": "Bonn",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "durch": "durch",
+    "düsseldorf": "Düsseldorf",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "gehört": "gehören",
+    "gesetzlicher": "gesetzlich",
+    "große": "groß",
+    "höhepunkt": "Höhepunkt",
+    "immateriellen": "immateriell",
+    "in": "in",
+    "ist": "sein",
+    "karneval": "Karneval",
+    "karnevals": "Karneval",
+    "kein": "kein",
+    "kostüme": "Kostüm",
+    "kulturerbe": "Kulturerbe",
+    "köln": "Köln",
+    "menschen": "Mensch",
+    "rheinische": "rheinisch",
+    "rosenmontag": "Rosenmontag",
+    "seit": "seit",
+    "straßen": "Straße",
+    "tragen": "tragen",
+    "umzüge": "Umzug",
+    "und": "und",
+    "ziehen": "ziehen",
+    "zum": "zu",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Aachen": {
+      "ru": "آخن",
+      "pos": "جغرافيا"
+    },
+    "Bonn": {
+      "ru": "بون",
+      "pos": "جغرافيا"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Düsseldorf": {
+      "ru": "دوسلدورف",
+      "pos": "جغرافيا"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Höhepunkt": {
+      "ru": "رماح",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Höhepunkte"
+    },
+    "Karneval": {
+      "ru": "كرنفال",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Karnevale"
+    },
+    "Kostüm": {
+      "ru": "زي تنكري",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kostüme"
+    },
+    "Kulturerbe": {
+      "ru": "تراث ثقافي",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Köln": {
+      "ru": "كولن",
+      "pos": "جغرافيا"
+    },
+    "Mensch": {
+      "ru": "إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Rosenmontag": {
+      "ru": "اثنين الورود (ذروة الكرنفال)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "اسم",
+      "ru": "شارع، طريق"
+    },
+    "Umzug": {
+      "ru": "موكب؛ انتقال السكن",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Umzüge"
+    },
+    "aber": {
+      "ru": "لكن، غير أنّ",
+      "pos": "أداة ربط"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "durch": {
+      "ru": "عبر، من خلال، بسبب",
+      "pos": "حرف جر"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "gehören": {
+      "pos": "فعل",
+      "ru": "ينتمي؛ يكون جزءًا من",
+      "forms": "gehört · gehörte · hat gehört"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "groß": {
+      "ru": "كبير",
+      "pos": "صفة",
+      "forms": "groß · größer · am größten"
+    },
+    "immateriell": {
+      "ru": "غير مادي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "kein": {
+      "ru": "لا أيّ، ولا واحد",
+      "pos": "ضمير"
+    },
+    "rheinisch": {
+      "ru": "راينيّ، من منطقة الراين",
+      "pos": "صفة"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "seit": {
+      "ru": "منذ (وقت ما)",
+      "pos": "حرف جر"
+    },
+    "tragen": {
+      "ru": "يحمل",
+      "pos": "فعل",
+      "forms": "trug · hat getragen"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "ziehen": {
+      "ru": "يتحرّك، يمضي؛ يسحب",
+      "pos": "فعل",
+      "forms": "zog · ist gezogen (يتحرّك) / hat gezogen (يسحب)",
+      "note": "في النص بمعنى «يتحرّك، يمضي». مع سابقة منفصلة: zieh fort — fortziehen «يرحل، يمضي»"
+    },
+    "zu": {
+      "ru": "إلى، في؛ أكثر من اللازم",
+      "pos": "حرف جر",
+      "note": "zur = zu der, zum = zu dem"
+    },
+    "zusammen": {
+      "ru": "معًا",
+      "pos": "ظرف"
+    }
+  }
+}

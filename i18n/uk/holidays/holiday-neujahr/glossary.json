@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "w": {
+    "abbrennen": "abbrennen",
+    "am": "an",
+    "auch": "auch",
+    "danach": "danach",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "dürfen": "dürfen",
+    "ein": "ein/eine",
+    "erwachsene": "Erwachsene",
+    "feiertag": "Feiertag",
+    "feuerwerk": "Feuerwerk",
+    "frohes": "froh",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "in": "in",
+    "ist": "sein",
+    "jahr": "Jahr",
+    "januar": "Januar",
+    "man": "man",
+    "neues": "neu",
+    "noch": "noch",
+    "privates": "privat",
+    "sich": "sich",
+    "verboten": "verbieten",
+    "wieder": "wieder",
+    "wünscht": "wünschen"
+  },
+  "l": {
+    "Deutschland": {
+      "ru": "Німеччина",
+      "pos": "геогр."
+    },
+    "Erwachsene": {
+      "ru": "дорослий",
+      "pos": "ім.",
+      "art": "der/die",
+      "pl": "die Erwachsenen"
+    },
+    "Feiertag": {
+      "ru": "святковий (неробочий) день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feuerwerk": {
+      "ru": "феєрверк",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Feuerwerke"
+    },
+    "Jahr": {
+      "ru": "рік",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "Januar": {
+      "ru": "січень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Januare"
+    },
+    "abbrennen": {
+      "ru": "спалювати; запускати (феєрверк)",
+      "pos": "дієсл.",
+      "forms": "brannte ab · hat abgebrannt"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "теж, також; навіть",
+      "pos": "частка"
+    },
+    "danach": {
+      "ru": "потім, після цього",
+      "pos": "присл."
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "dürfen": {
+      "ru": "сміти, мати право",
+      "pos": "дієсл.",
+      "forms": "durfte · hat gedurft"
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "froh": {
+      "ru": "радісний",
+      "pos": "прикм."
+    },
+    "ganz": {
+      "ru": "весь, цілий; зовсім",
+      "pos": "прикм."
+    },
+    "gesetzlich": {
+      "ru": "законний, офіційний",
+      "pos": "прикм."
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "man": {
+      "ru": "неозначене «хтось, люди, ми»",
+      "pos": "займ."
+    },
+    "neu": {
+      "ru": "новий",
+      "pos": "прикм."
+    },
+    "noch": {
+      "ru": "ще",
+      "pos": "присл."
+    },
+    "privat": {
+      "ru": "приватний, особистий",
+      "pos": "прикм."
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "sich": {
+      "ru": "себе, собі",
+      "pos": "займ.",
+      "note": "Зворотний займенник, частина зворотного дієслова: sich auf den Weg machen, sich setzen, sich legen, sich nähern, sich gefallen lassen, sich getrauen, sich umsehen"
+    },
+    "verbieten": {
+      "ru": "забороняти",
+      "pos": "дієсл.",
+      "forms": "verbot · hat verboten"
+    },
+    "wieder": {
+      "ru": "знову",
+      "pos": "присл."
+    },
+    "wünschen": {
+      "ru": "бажати",
+      "pos": "дієсл.",
+      "forms": "wünschte · hat gewünscht"
+    }
+  }
+}

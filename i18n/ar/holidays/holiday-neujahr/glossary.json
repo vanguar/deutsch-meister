@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "w": {
+    "abbrennen": "abbrennen",
+    "am": "an",
+    "auch": "auch",
+    "danach": "danach",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "dürfen": "dürfen",
+    "ein": "ein/eine",
+    "erwachsene": "Erwachsene",
+    "feiertag": "Feiertag",
+    "feuerwerk": "Feuerwerk",
+    "frohes": "froh",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "in": "in",
+    "ist": "sein",
+    "jahr": "Jahr",
+    "januar": "Januar",
+    "man": "man",
+    "neues": "neu",
+    "noch": "noch",
+    "privates": "privat",
+    "sich": "sich",
+    "verboten": "verbieten",
+    "wieder": "wieder",
+    "wünscht": "wünschen"
+  },
+  "l": {
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Erwachsene": {
+      "ru": "بالغ، راشد",
+      "pos": "اسم",
+      "art": "der/die",
+      "pl": "die Erwachsenen"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feuerwerk": {
+      "ru": "ألعاب نارية",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Feuerwerke"
+    },
+    "Jahr": {
+      "ru": "سنة",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "Januar": {
+      "ru": "يناير",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Januare"
+    },
+    "abbrennen": {
+      "ru": "يُشعل؛ يُطلق (ألعابًا نارية)",
+      "pos": "فعل",
+      "forms": "brannte ab · hat abgebrannt"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "danach": {
+      "ru": "بعد ذلك",
+      "pos": "ظرف"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dürfen": {
+      "ru": "يجوز له، يحقّ له",
+      "pos": "فعل",
+      "forms": "durfte · hat gedurft"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "froh": {
+      "ru": "سعيد، مبهج",
+      "pos": "صفة"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "man": {
+      "ru": "الضمير غير المحدّد «أحدهم، الناس، نحن»",
+      "pos": "ضمير"
+    },
+    "neu": {
+      "ru": "جديد",
+      "pos": "صفة"
+    },
+    "noch": {
+      "ru": "بعدُ / أيضًا",
+      "pos": "ظرف"
+    },
+    "privat": {
+      "ru": "خاص، شخصي",
+      "pos": "صفة"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sich": {
+      "ru": "نفسه، لنفسه",
+      "pos": "ضمير",
+      "note": "ضمير انعكاسي، جزء من الفعل الانعكاسي: sich auf den Weg machen، sich setzen، sich legen، sich nähern، sich gefallen lassen، sich getrauen، sich umsehen"
+    },
+    "verbieten": {
+      "ru": "يمنع",
+      "pos": "فعل",
+      "forms": "verbot · hat verboten"
+    },
+    "wieder": {
+      "ru": "من جديد",
+      "pos": "ظرف"
+    },
+    "wünschen": {
+      "ru": "يتمنّى",
+      "pos": "فعل",
+      "forms": "wünschte · hat gewünscht"
+    }
+  }
+}

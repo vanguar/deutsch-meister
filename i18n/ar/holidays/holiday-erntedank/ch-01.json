@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Erntedankfest",
+  "titleRu": "عيد الشكر على الحصاد",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "ernte"
+      ],
+      "s": [
+        {
+          "de": "Das Erntedankfest feiern die Kirchen am ersten Sonntag im Oktober.",
+          "ru": "تحتفل الكنائس بعيد الشكر على الحصاد في الأحد الأول من أكتوبر."
+        },
+        {
+          "de": "Die Menschen danken Gott für die Ernte.",
+          "ru": "يشكر الناس الله على الحصاد."
+        },
+        {
+          "de": "In den Kirchen liegen dann Obst, Gemüse und Brot vor dem Altar.",
+          "ru": "وتوضع حينها في الكنائس فواكه وخضروات وخبز أمام المذبح."
+        },
+        {
+          "de": "Oft hängt dort auch eine Erntekrone aus Getreide.",
+          "ru": "وغالبًا ما يُعلَّق هناك أيضًا تاج الحصاد المصنوع من سنابل الحبوب."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "ernte",
+      "name": "Sonntagsblatt · Warum feiern wir das Erntedankfest?",
+      "url": "https://www.sonntagsblatt.de/artikel/basiswissen-christentum/glaube/warum-feiern-wir-das-erntedankfest"
+    }
+  ],
+  "checked": "2026-11-18"
+}

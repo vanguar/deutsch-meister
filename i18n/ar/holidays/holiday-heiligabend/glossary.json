@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "an": "an",
+    "bundesbank": "Bundesbank",
+    "danach": "danach",
+    "dem": "der/die/das",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "es": "es",
+    "familien": "Familie",
+    "feiertag": "Feiertag",
+    "für": "für",
+    "gehen": "gehen",
+    "geschenke": "Geschenk",
+    "geschlossen": "schließen",
+    "gesetzlicher": "gesetzlich",
+    "gibt": "geben",
+    "hat": "haben",
+    "in": "in",
+    "ist": "sein",
+    "jahres": "Jahr",
+    "kein": "kein",
+    "kirche": "Kirche",
+    "tag": "Tag",
+    "trotzdem": "trotzdem",
+    "unter": "unter",
+    "viele": "viel",
+    "weihnachtsbaum": "Weihnachtsbaum",
+    "wichtigste": "wichtig"
+  },
+  "l": {
+    "Abend": {
+      "ru": "المساء",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Bundesbank": {
+      "ru": "البنك المركزي الألماني",
+      "pos": "اسم",
+      "art": "die",
+      "pl": null
+    },
+    "Dezember": {
+      "ru": "ديسمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Familie": {
+      "ru": "عائلة؛ فصيلة (في علم الأحياء)",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Geschenk": {
+      "ru": "هدية",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Geschenke"
+    },
+    "Jahr": {
+      "ru": "سنة",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Weihnachtsbaum": {
+      "ru": "شجرة الميلاد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Weihnachtsbäume"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "danach": {
+      "ru": "بعد ذلك",
+      "pos": "ظرف"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "es": {
+      "ru": "هو (للمحايد)؛ هذا",
+      "pos": "ضمير"
+    },
+    "für": {
+      "ru": "لـ، من أجل",
+      "pos": "حرف جر"
+    },
+    "geben": {
+      "ru": "يعطي",
+      "pos": "فعل",
+      "forms": "gab · hat gegeben"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — يذهب إلى النوم. في النص مع سابقة منفصلة: ging das Rollen wieder an — angehen «يبدأ»",
+      "pos": "فعل",
+      "ru": "يذهب، يمشي"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "haben": {
+      "ru": "يملك؛ فعل مساعد",
+      "pos": "فعل",
+      "forms": "hatte · hat gehabt"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "kein": {
+      "ru": "لا أيّ، ولا واحد",
+      "pos": "ضمير"
+    },
+    "schließen": {
+      "ru": "يغلق، يُقفل",
+      "pos": "فعل",
+      "forms": "schloss · hat geschlossen"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "trotzdem": {
+      "ru": "مع ذلك، رغم ذلك",
+      "pos": "ظرف"
+    },
+    "unter": {
+      "ru": "تحت، بين",
+      "pos": "حرف جر"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    },
+    "wichtig": {
+      "ru": "مهم",
+      "pos": "صفة"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ch-01",
+  "title": "Pfingstmontag",
+  "titleRu": "اثنين العنصرة",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der Montag nach Pfingsten ist in ganz Deutschland ein gesetzlicher Feiertag.",
+          "ru": "يوم الاثنين الذي يلي عيد العنصرة عطلة رسمية في جميع أنحاء ألمانيا."
+        },
+        {
+          "de": "Zusammen mit dem Sonntag entsteht so ein langes Wochenende.",
+          "ru": "ومع يوم الأحد تتكوّن بذلك عطلة نهاية أسبوع طويلة."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "In vielen Kirchen gibt es an beiden Tagen Gottesdienste.",
+          "ru": "تُقام في كنائس كثيرة قداديس في اليومين كليهما."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Pfingsten",
+      "url": "https://www.evangelisch.de/themen/pfingsten"
+    }
+  ],
+  "checked": "2026-11-18"
+}

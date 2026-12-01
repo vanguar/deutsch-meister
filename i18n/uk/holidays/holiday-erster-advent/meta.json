@@ -1,0 +1,22 @@
+{
+  "id": "holiday-erster-advent",
+  "kind": "holiday",
+  "rule": {
+    "type": "repentance",
+    "offset": 11
+  },
+  "title": "Erster Advent",
+  "titleRu": "Перша неділя Адвенту",
+  "region": "Німеччина · церковне свято, не вихідний",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 42,
+  "minutes": 1,
+  "source": "Evangelisch.de · Advent",
+  "sourceUrl": "https://www.evangelisch.de/themen/advent",
+  "license": "Авторська навчальна адаптація German Morning.",
+  "checked": "2026-11-18"
+}

@@ -57,6 +57,15 @@ def date_rule(rule):
         return {'type': 'easter', 'offset': rule[1]}
     if rule == ('repentance',):
         return {'type': 'repentance'}
+    if rule[0] == 'repentance':
+        # Days from Buß- und Bettag: Volkstrauertag −3, Totensonntag +4, 1st Advent +11.
+        return {'type': 'repentance', 'offset': rule[1]}
+    if rule[0] == 'weekday':
+        # nth Sunday of a month (Muttertag, Erntedank).
+        month, nth = rule[1:]
+        if not 1 <= month <= 12 or not 1 <= nth <= 4:
+            raise ValueError(f'Invalid weekday rule: {rule}')
+        return {'type': 'sunday', 'month': month, 'nth': nth}
     raise ValueError(f'Unknown holiday date rule: {rule}')
 
 

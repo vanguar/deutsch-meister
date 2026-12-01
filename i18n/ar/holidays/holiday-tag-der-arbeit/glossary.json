@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "arbeit": "Arbeit",
+    "arbeiter": "Arbeiter",
+    "arbeiterbewegung": "Arbeiterbewegung",
+    "auf": "auf",
+    "aus": "aus",
+    "demonstrationen": "Demonstration",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gewerkschaften": "Gewerkschaft",
+    "gingen": "gehen",
+    "heute": "heute",
+    "in": "in",
+    "ist": "sein",
+    "kommt": "kommen",
+    "kundgebungen": "Kundgebung",
+    "mai": "Mai",
+    "organisieren": "organisieren",
+    "schon": "schon",
+    "straße": "Straße",
+    "tag": "Tag",
+    "und": "und",
+    "viele": "viel"
+  },
+  "l": {
+    "Arbeit": {
+      "ru": "عمل",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Arbeiten"
+    },
+    "Arbeiter": {
+      "ru": "عامل",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Arbeiter"
+    },
+    "Arbeiterbewegung": {
+      "ru": "حركة عمالية",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Arbeiterbewegungen"
+    },
+    "Demonstration": {
+      "ru": "مظاهرة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Demonstrationen"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gewerkschaft": {
+      "ru": "نقابة عمالية",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Gewerkschaften"
+    },
+    "Kundgebung": {
+      "ru": "تجمّع احتجاجي",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kundgebungen"
+    },
+    "Mai": {
+      "ru": "مايو",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "اسم",
+      "ru": "شارع، طريق"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auf": {
+      "ru": "على، في",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: aufspringen «يقفز واقفًا»، sich aufmachen"
+    },
+    "aus": {
+      "ru": "من",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: auslöschen «يُطفئ»"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — يذهب إلى النوم. في النص مع سابقة منفصلة: ging das Rollen wieder an — angehen «يبدأ»",
+      "pos": "فعل",
+      "ru": "يذهب، يمشي"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "heute": {
+      "ru": "اليوم",
+      "pos": "ظرف"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "kommen": {
+      "ru": "يأتي",
+      "pos": "فعل",
+      "forms": "kam · ist gekommen"
+    },
+    "organisieren": {
+      "ru": "ينظّم",
+      "pos": "فعل",
+      "forms": "organisierte · hat organisiert"
+    },
+    "schon": {
+      "ru": "بالفعل / سابقًا",
+      "pos": "ظرف"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    }
+  }
+}

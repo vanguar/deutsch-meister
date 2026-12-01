@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "blumen": "Blume",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "etwas": "etwas",
+    "feiert": "feiern",
+    "ihren": "ihr (её, их)",
+    "im": "in",
+    "immer": "immer",
+    "in": "in",
+    "ist": "sein",
+    "karten": "Karte",
+    "kinder": "Kind",
+    "mai": "Mai",
+    "man": "man",
+    "muttertag": "Muttertag",
+    "müttern": "Mutter",
+    "oder": "oder",
+    "schenken": "schenken",
+    "seit": "seit",
+    "selbstgemachtes": "selbstgemacht",
+    "sonntag": "Sonntag",
+    "tag": "Tag",
+    "zweiten": "zweite"
+  },
+  "l": {
+    "Blume": {
+      "ru": "زهرة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Blumen"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Karte": {
+      "ru": "خريطة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Karten"
+    },
+    "Kind": {
+      "ru": "طفل",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Mai": {
+      "ru": "مايو",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Mutter": {
+      "ru": "أم",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Mütter"
+    },
+    "Muttertag": {
+      "ru": "عيد الأم",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "الأحد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "etwas": {
+      "ru": "شيء ما؛ قليلًا",
+      "pos": "ضمير"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ihr (её, их)": {
+      "ru": "لها؛ لهم",
+      "pos": "ضمير"
+    },
+    "immer": {
+      "ru": "دائمًا؛ أكثر فأكثر",
+      "pos": "ظرف",
+      "note": "immer größer — أكبر فأكبر"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "man": {
+      "ru": "الضمير غير المحدّد «أحدهم، الناس، نحن»",
+      "pos": "ضمير"
+    },
+    "oder": {
+      "ru": "أو",
+      "pos": "أداة ربط"
+    },
+    "schenken": {
+      "ru": "يُهدي",
+      "pos": "فعل",
+      "forms": "schenkte · hat geschenkt"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "seit": {
+      "ru": "منذ (وقت ما)",
+      "pos": "حرف جر"
+    },
+    "selbstgemacht": {
+      "ru": "مصنوع يدويًا",
+      "pos": "صفة"
+    },
+    "zweite": {
+      "ru": "الثاني",
+      "pos": "عدد",
+      "note": "zum zweiten Mal — للمرة الثانية"
+    }
+  }
+}

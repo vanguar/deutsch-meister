@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "w": {
+    "aachen": "Aachen",
+    "aber": "aber",
+    "bonn": "Bonn",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "durch": "durch",
+    "düsseldorf": "Düsseldorf",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "gehört": "gehören",
+    "gesetzlicher": "gesetzlich",
+    "große": "groß",
+    "höhepunkt": "Höhepunkt",
+    "immateriellen": "immateriell",
+    "in": "in",
+    "ist": "sein",
+    "karneval": "Karneval",
+    "karnevals": "Karneval",
+    "kein": "kein",
+    "kostüme": "Kostüm",
+    "kulturerbe": "Kulturerbe",
+    "köln": "Köln",
+    "menschen": "Mensch",
+    "rheinische": "rheinisch",
+    "rosenmontag": "Rosenmontag",
+    "seit": "seit",
+    "straßen": "Straße",
+    "tragen": "tragen",
+    "umzüge": "Umzug",
+    "und": "und",
+    "ziehen": "ziehen",
+    "zum": "zu",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Aachen": {
+      "ru": "Ахен",
+      "pos": "геогр."
+    },
+    "Bonn": {
+      "ru": "Бонн",
+      "pos": "геогр."
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Düsseldorf": {
+      "ru": "Дюссельдорф",
+      "pos": "геогр."
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Höhepunkt": {
+      "ru": "пик",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Höhepunkte"
+    },
+    "Karneval": {
+      "ru": "карнавал",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Karnevale"
+    },
+    "Kostüm": {
+      "ru": "костюм (маскарадный)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kostüme"
+    },
+    "Kulturerbe": {
+      "ru": "культурное наследие",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Köln": {
+      "ru": "Кёльн",
+      "pos": "геогр."
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Rosenmontag": {
+      "ru": "Розовый понедельник (кульминация карнавала)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "сущ.",
+      "ru": "улица, дорога"
+    },
+    "Umzug": {
+      "ru": "шествие; переезд",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Umzüge"
+    },
+    "aber": {
+      "ru": "но, однако",
+      "pos": "союз"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "durch": {
+      "ru": "через, сквозь, из-за",
+      "pos": "предл."
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "gehören": {
+      "pos": "гл.",
+      "ru": "принадлежать; входить в состав",
+      "forms": "gehört · gehörte · hat gehört"
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "groß": {
+      "ru": "большой",
+      "pos": "прил.",
+      "forms": "groß · größer · am größten"
+    },
+    "immateriell": {
+      "ru": "нематериальный",
+      "pos": "прил."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "kein": {
+      "ru": "никакой, ни один",
+      "pos": "мест."
+    },
+    "rheinisch": {
+      "ru": "рейнский",
+      "pos": "прил."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "seit": {
+      "ru": "с (какого-то времени)",
+      "pos": "предл."
+    },
+    "tragen": {
+      "ru": "нести, носить",
+      "pos": "гл.",
+      "forms": "trug · hat getragen"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "ziehen": {
+      "ru": "двигаться, отправляться; тянуть",
+      "pos": "гл.",
+      "forms": "zog · ist gezogen (двигаться) / hat gezogen (тянуть)",
+      "note": "В тексте — «двигаться, отправляться». С отделяемой приставкой: zieh fort — fortziehen «уходить, отправляться»"
+    },
+    "zu": {
+      "ru": "к, в; слишком",
+      "pos": "предл.",
+      "note": "zur = zu der, zum = zu dem"
+    },
+    "zusammen": {
+      "ru": "вместе",
+      "pos": "нареч."
+    }
+  }
+}

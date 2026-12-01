@@ -1,0 +1,22 @@
+{
+  "id": "holiday-volkstrauertag",
+  "kind": "holiday",
+  "rule": {
+    "type": "repentance",
+    "offset": -3
+  },
+  "title": "Volkstrauertag",
+  "titleRu": "День народної скорботи",
+  "region": "Німеччина · день памʼяті, не вихідний",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 37,
+  "minutes": 1,
+  "source": "Volksbund Deutsche Kriegsgräberfürsorge · Volkstrauertag",
+  "sourceUrl": "https://www.volksbund.de/erinnern-gedenken/volkstrauertag",
+  "license": "Авторська навчальна адаптація German Morning.",
+  "checked": "2026-11-18"
+}

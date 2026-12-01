@@ -1,0 +1,55 @@
+{
+  "id": "ch-01",
+  "title": "Heiligabend",
+  "titleRu": "Сочельник",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der 24. Dezember ist kein gesetzlicher Feiertag.",
+          "ru": "24 декабря — не официальный выходной."
+        },
+        {
+          "de": "Die Bundesbank hat an diesem Tag trotzdem geschlossen.",
+          "ru": "Тем не менее Бундесбанк в этот день закрыт."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "heiligabend"
+      ],
+      "s": [
+        {
+          "de": "Für viele Familien ist es der wichtigste Abend des Jahres.",
+          "ru": "Для многих семей это самый важный вечер года."
+        },
+        {
+          "de": "Viele gehen am Abend in die Kirche.",
+          "ru": "Многие вечером идут в церковь."
+        },
+        {
+          "de": "Danach gibt es unter dem Weihnachtsbaum die Geschenke.",
+          "ru": "Потом под ёлкой дарят подарки."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Источники и проверка фактов",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "heiligabend",
+      "name": "Evangelisch.de · Heiligabend",
+      "url": "https://www.evangelisch.de/themen/heiligabend"
+    }
+  ],
+  "checked": "2026-11-18"
+}

@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "w": {
+    "als": "als",
+    "an": "an",
+    "auch": "auch",
+    "ausdrücklich": "ausdrücklich",
+    "brandenburg": "Brandenburg",
+    "christen": "Christ",
+    "damit": "damit",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deshalb": "deshalb",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "feiertagsgesetz": "Feiertagsgesetz",
+    "frei": "frei",
+    "geburtstag": "Geburtstag",
+    "geist": "Geist",
+    "gesetzlichen": "gesetzlich",
+    "heiligen": "heilig",
+    "ihn": "er",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "jüngern": "Jünger",
+    "kam": "kommen",
+    "kirche": "Kirche",
+    "man": "man",
+    "nach": "nach",
+    "nennt": "nennen",
+    "ohnehin": "ohnehin",
+    "ostern": "Ostern",
+    "pfingsten": "Pfingsten",
+    "pfingstsonntag": "Pfingstsonntag",
+    "seinem": "sein (его, свой)",
+    "sie": "sie",
+    "sonntag": "Sonntag",
+    "tage": {
+      "l": "Tag",
+      "old": "в обороте in einem Tage — старый дательный с -e; сегодня an einem Tag. В «drei Tage Regenwetter» это обычное мн. ч."
+    },
+    "trotzdem": "trotzdem",
+    "und": "und",
+    "von": "von",
+    "zu": "zu"
+  },
+  "l": {
+    "Brandenburg": {
+      "ru": "Бранденбург",
+      "pos": "геогр."
+    },
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feiertagsgesetz": {
+      "ru": "закон о праздниках",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feiertagsgesetze"
+    },
+    "Geburtstag": {
+      "ru": "день рождения",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Geburtstage"
+    },
+    "Geist": {
+      "ru": "дух",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Geister",
+      "note": "Gegenwart des Geistes — присутствие духа"
+    },
+    "Jesus": {
+      "ru": "Иисус",
+      "pos": "имя"
+    },
+    "Jünger": {
+      "ru": "ученик (Иисуса)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Jünger"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Ostern": {
+      "ru": "Пасха",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Pfingsten": {
+      "ru": "Троица, Пятидесятница",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Pfingstsonntag": {
+      "ru": "воскресенье Троицы",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "воскресенье",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "ausdrücklich": {
+      "ru": "прямо, нарочно оговаривая",
+      "pos": "нареч."
+    },
+    "damit": {
+      "ru": "чтобы; тем самым",
+      "pos": "союз"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "deshalb": {
+      "ru": "поэтому",
+      "pos": "нареч."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "erinnern": {
+      "ru": "напоминать",
+      "pos": "гл.",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "frei": {
+      "ru": "свободный",
+      "pos": "прил."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "heilig": {
+      "ru": "святой",
+      "pos": "прил.",
+      "note": "an heiliger Stätte — в святом месте"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "kommen": {
+      "ru": "приходить",
+      "pos": "гл.",
+      "forms": "kam · ist gekommen"
+    },
+    "man": {
+      "ru": "неопределённое «кто-то, люди, мы»",
+      "pos": "мест."
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "nennen": {
+      "pos": "гл.",
+      "ru": "называть",
+      "forms": "nennt · nannte · hat genannt"
+    },
+    "ohnehin": {
+      "ru": "и так, всё равно",
+      "pos": "нареч."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "trotzdem": {
+      "ru": "тем не менее, всё же",
+      "pos": "нареч."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "zu": {
+      "ru": "к, в; слишком",
+      "pos": "предл.",
+      "note": "zur = zu der, zum = zu dem"
+    }
+  }
+}

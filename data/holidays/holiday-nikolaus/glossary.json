@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "armen": "Arm",
+    "auf": "auf",
+    "bischof": "Bischof",
+    "brauch": "Brauch",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "einer": "ein/eine",
+    "er": "er",
+    "familie": "Familie",
+    "füllt": "füllen",
+    "geht": "gehen",
+    "geschenken": "Geschenk",
+    "half": "helfen",
+    "heimlich": "heimlich",
+    "ihre": "ihr (её, их)",
+    "in": "in",
+    "kinder": "Kind",
+    "kleinen": "klein",
+    "legende": "Legende",
+    "mit": "mit",
+    "myra": "Myra",
+    "nach": "nach",
+    "nacht": "Nacht",
+    "nikolaus": "Nikolaus",
+    "sie": "sie",
+    "stellen": "Stelle",
+    "stiefel": "Stiefel",
+    "süßigkeiten": "Süßigkeit",
+    "tür": "Tür",
+    "und": "und",
+    "von": "von",
+    "vor": "vor",
+    "zurück": "zurück"
+  },
+  "l": {
+    "Abend": {
+      "ru": "вечер",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Arm": {
+      "ru": "рука (от плеча до кисти)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Arme"
+    },
+    "Bischof": {
+      "ru": "епископ",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Bischöfe"
+    },
+    "Brauch": {
+      "ru": "обычай",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Bräuche"
+    },
+    "Dezember": {
+      "ru": "декабрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Familie": {
+      "ru": "семья; семейство (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Geschenk": {
+      "ru": "подарок",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Geschenke"
+    },
+    "Kind": {
+      "ru": "ребёнок",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Legende": {
+      "ru": "легенда",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Legenden"
+    },
+    "Myra": {
+      "ru": "Миры (древний город)",
+      "pos": "геогр."
+    },
+    "Nacht": {
+      "ru": "ночь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Nächte"
+    },
+    "Nikolaus": {
+      "ru": "святой Николай",
+      "pos": "имя"
+    },
+    "Stelle": {
+      "ru": "место",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Stellen",
+      "note": "an Ort und Stelle — на своё место"
+    },
+    "Stiefel": {
+      "ru": "сапог",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Stiefel"
+    },
+    "Süßigkeit": {
+      "ru": "сладость",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Süßigkeiten"
+    },
+    "Tür": {
+      "art": "die",
+      "pl": "die Türen",
+      "pos": "сущ.",
+      "ru": "дверь"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "füllen": {
+      "ru": "наполнять",
+      "pos": "гл.",
+      "forms": "füllte · hat gefüllt"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — ложиться спать. В тексте с отделяемой приставкой: ging das Rollen wieder an — angehen «начаться»",
+      "pos": "гл.",
+      "ru": "идти, ходить"
+    },
+    "heimlich": {
+      "ru": "тайный, украдкой",
+      "pos": "прил."
+    },
+    "helfen": {
+      "ru": "помогать",
+      "pos": "гл.",
+      "forms": "half · hat geholfen"
+    },
+    "ihr (её, их)": {
+      "ru": "её; их",
+      "pos": "мест."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "klein": {
+      "ru": "маленький",
+      "pos": "прил."
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "vor": {
+      "ru": "перед, до; от (страха)",
+      "pos": "предл."
+    },
+    "zurück": {
+      "ru": "назад",
+      "pos": "нареч.",
+      "note": "Тж. отделяемая приставка: zurücklaufen «побежать назад»"
+    }
+  }
+}

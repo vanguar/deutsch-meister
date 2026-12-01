@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "w": {
+    "abbrennen": "abbrennen",
+    "am": "an",
+    "an": "an",
+    "der": "der/die/das",
+    "dezember": "Dezember",
+    "dürfen": "dürfen",
+    "erwachsene": "Erwachsene",
+    "feiertag": "Feiertag",
+    "feuerwerk": "Feuerwerk",
+    "gesetzlicher": "gesetzlich",
+    "gestorben": "sterben",
+    "hat": "haben",
+    "ist": "sein",
+    "kein": "kein",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "mitternacht": "Mitternacht",
+    "namen": "Name",
+    "papst": "Papst",
+    "seinen": "sein (его, свой)",
+    "sekt": "Sekt",
+    "silvester": "Silvester",
+    "stoßen": "anstoßen",
+    "tag": "Tag",
+    "um": "um",
+    "viele": "viel",
+    "von": "von"
+  },
+  "l": {
+    "Dezember": {
+      "ru": "грудень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Erwachsene": {
+      "ru": "дорослий",
+      "pos": "ім.",
+      "art": "der/die",
+      "pl": "die Erwachsenen"
+    },
+    "Feiertag": {
+      "ru": "святковий (неробочий) день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feuerwerk": {
+      "ru": "феєрверк",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Feuerwerke"
+    },
+    "Mensch": {
+      "ru": "людина",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Mitternacht": {
+      "ru": "північ",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Mitternächte"
+    },
+    "Name": {
+      "ru": "ім'я",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (особлива відміна)"
+    },
+    "Papst": {
+      "ru": "папа римський",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Päpste"
+    },
+    "Sekt": {
+      "ru": "ігристе вино",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Sekte"
+    },
+    "Silvester": {
+      "ru": "переддень Нового року; папа Сильвестр",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "abbrennen": {
+      "ru": "спалювати; запускати (феєрверк)",
+      "pos": "дієсл.",
+      "forms": "brannte ab · hat abgebrannt"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "anstoßen": {
+      "ru": "цокатися",
+      "pos": "дієсл.",
+      "forms": "stieß an · hat angestoßen"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "dürfen": {
+      "ru": "сміти, мати право",
+      "pos": "дієсл.",
+      "forms": "durfte · hat gedurft"
+    },
+    "gesetzlich": {
+      "ru": "законний, офіційний",
+      "pos": "прикм."
+    },
+    "haben": {
+      "ru": "мати; допоміжне дієслово",
+      "pos": "дієсл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "kein": {
+      "ru": "жодний, ні один",
+      "pos": "займ."
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: mitgehen «піти разом»"
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "його, свій",
+      "pos": "займ."
+    },
+    "sterben": {
+      "ru": "помирати",
+      "pos": "дієсл.",
+      "forms": "starb · ist gestorben"
+    },
+    "um": {
+      "ru": "навколо, о (про час)",
+      "pos": "прийм.",
+      "note": "um … zu — щоб. Також відокремлюваний префікс: sich umsehen «озирнутися»"
+    },
+    "viel": {
+      "ru": "багато, чимало",
+      "pos": "займ."
+    },
+    "von": {
+      "ru": "від, з, про (vom = von dem)",
+      "pos": "прийм."
+    }
+  }
+}

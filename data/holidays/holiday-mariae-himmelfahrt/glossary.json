@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "aufgenommen": "aufnehmen",
+    "august": "August",
+    "aus": "aus",
+    "bayern": "Bayern",
+    "bevölkerung": "Bevölkerung",
+    "bringen": "bringen",
+    "das": "der/die/das",
+    "dass": "dass",
+    "den": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "einen": "ein/eine",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "gemeinden": "Gemeinde",
+    "gesegnet": "segnen",
+    "gesetzlicher": "gesetzlich",
+    "gilt": "gelten",
+    "gottesdienst": "Gottesdienst",
+    "himmel": "Himmel",
+    "himmelfahrt": "Himmelfahrt",
+    "im": "in",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "katholiken": "Katholik",
+    "katholischer": "katholisch",
+    "kirche": "Kirche",
+    "kräuter": "Kraut",
+    "kräutern": "Kraut",
+    "maria": "Maria",
+    "mariä": "Mariä",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "mutter": "Mutter",
+    "saarland": "Saarland",
+    "strauß": "Strauß",
+    "tag": "Tag",
+    "viele": "viel",
+    "von": "von",
+    "werden": "werden",
+    "wurde": "werden",
+    "überwiegend": "überwiegend"
+  },
+  "l": {
+    "August": {
+      "ru": "август",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Bayern": {
+      "ru": "Бавария",
+      "pos": "геогр."
+    },
+    "Bevölkerung": {
+      "ru": "население",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Bevölkerungen"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gemeinde": {
+      "ru": "община, сельский мир",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gemeinden"
+    },
+    "Gottesdienst": {
+      "ru": "богослужение",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gottesdienste"
+    },
+    "Himmel": {
+      "art": "der",
+      "pl": "die Himmel",
+      "pos": "сущ.",
+      "ru": "небо"
+    },
+    "Himmelfahrt": {
+      "ru": "вознесение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null,
+      "note": "Mariä Himmelfahrt (15 августа) — Успение Богородицы"
+    },
+    "Jesus": {
+      "ru": "Иисус",
+      "pos": "имя"
+    },
+    "Katholik": {
+      "ru": "католик",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Katholiken"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Kraut": {
+      "ru": "трава, зелень",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kräuter",
+      "note": "frische Kräuter — свежая зелень"
+    },
+    "Maria": {
+      "ru": "Мария (мать Иисуса)",
+      "pos": "имя"
+    },
+    "Mariä": {
+      "ru": "Марии (в названиях праздников)",
+      "pos": "имя собств.",
+      "note": "Mariä Himmelfahrt — Успение Богородицы"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Mutter": {
+      "ru": "мать",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Mütter"
+    },
+    "Saarland": {
+      "ru": "Саар (земля)",
+      "pos": "геогр."
+    },
+    "Strauß": {
+      "ru": "букет",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sträuße"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "aufnehmen": {
+      "ru": "снимать (на камеру); принимать",
+      "pos": "гл.",
+      "forms": "nahm auf · hat aufgenommen"
+    },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "bringen": {
+      "ru": "приносить, приводить",
+      "pos": "гл.",
+      "forms": "brachte · hat gebracht"
+    },
+    "dass": {
+      "ru": "что; чтобы",
+      "pos": "союз"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "gelten": {
+      "ru": "считаться; быть действительным",
+      "pos": "гл.",
+      "forms": "galt · hat gegolten",
+      "note": "als … gelten — считаться кем-то"
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "katholisch": {
+      "ru": "католический",
+      "pos": "прил."
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "segnen": {
+      "ru": "благословлять",
+      "pos": "гл.",
+      "forms": "segnete · hat gesegnet"
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "werden": {
+      "ru": "становиться",
+      "pos": "гл.",
+      "forms": "wurde · ist geworden",
+      "note": "Вспомогательный глагол будущего времени и пассива"
+    },
+    "überwiegend": {
+      "ru": "преимущественно",
+      "pos": "нареч."
+    }
+  }
+}

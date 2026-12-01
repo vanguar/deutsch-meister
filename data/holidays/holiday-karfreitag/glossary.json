@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "christen": "Christ",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deshalb": "deshalb",
+    "deutschland": "Deutschland",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "feiertag": "Feiertag",
+    "freitag": "Freitag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "karfreitag": "Karfreitag",
+    "kreuz": "Kreuz",
+    "laute": "Laute",
+    "ostern": "Ostern",
+    "partys": "Party",
+    "sind": "sein",
+    "stiller": "still",
+    "tag": "Tag",
+    "tanzveranstaltungen": "Tanzveranstaltung",
+    "tod": "Tod",
+    "und": "und",
+    "verboten": "verbieten",
+    "von": "von",
+    "vor": "vor"
+  },
+  "l": {
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Freitag": {
+      "ru": "пятница",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Freitage"
+    },
+    "Jesus": {
+      "ru": "Иисус",
+      "pos": "имя"
+    },
+    "Karfreitag": {
+      "ru": "Страстная пятница",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Kreuz": {
+      "ru": "крест",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kreuze",
+      "note": "übers Kreuz — крест-накрест"
+    },
+    "Laute": {
+      "ru": "лютня",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Lauten"
+    },
+    "Ostern": {
+      "ru": "Пасха",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Party": {
+      "ru": "вечеринка",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Partys"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Tanzveranstaltung": {
+      "ru": "танцевальное мероприятие",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Tanzveranstaltungen"
+    },
+    "Tod": {
+      "ru": "смерть",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null,
+      "note": "ein Kind des Todes — не жилец"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "deshalb": {
+      "ru": "поэтому",
+      "pos": "нареч."
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "erinnern": {
+      "ru": "напоминать",
+      "pos": "гл.",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "still": {
+      "ru": "тихий, молчаливый",
+      "pos": "прил."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "verbieten": {
+      "ru": "запрещать",
+      "pos": "гл.",
+      "forms": "verbot · hat verboten"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "vor": {
+      "ru": "перед, до; от (страха)",
+      "pos": "предл."
+    }
+  }
+}

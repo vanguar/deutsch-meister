@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "an": "an",
+    "armen": "Arm",
+    "dabei": "dabei",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "durch": "durch",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
+    "einem": "ein/eine",
+    "er": "er",
+    "essen": "essen",
+    "familien": "Familie",
+    "fror": "frieren",
+    "gehen": "gehen",
+    "kinder": "Kind",
+    "laternen": "Laterne",
+    "legende": "Legende",
+    "mann": "Mann",
+    "mantel": "Mantel",
+    "martin": "Martin (Vorname)",
+    "martinsgans": "Martinsgans",
+    "martinslieder": "Martinslied",
+    "mit": "mit",
+    "nach": "nach",
+    "november": "November",
+    "römischer": "römisch",
+    "seinen": "sein (его, свой)",
+    "sie": "sie",
+    "singen": "singen",
+    "soldat": "Soldat",
+    "straßen": "Straße",
+    "tag": "Tag",
+    "teilte": "mitteilen",
+    "viele": "viel",
+    "war": "sein"
+  },
+  "l": {
+    "Abend": {
+      "ru": "المساء",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Arm": {
+      "ru": "ذراع (من الكتف إلى الكفّ)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Arme"
+    },
+    "Familie": {
+      "ru": "عائلة؛ فصيلة (في علم الأحياء)",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Kind": {
+      "ru": "طفل",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Laterne": {
+      "ru": "فانوس",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Laternen"
+    },
+    "Legende": {
+      "ru": "أسطورة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Legenden"
+    },
+    "Mann": {
+      "ru": "رجل، إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Männer"
+    },
+    "Mantel": {
+      "ru": "عباءة، معطف",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Mäntel"
+    },
+    "Martin (Vorname)": {
+      "ru": "مارتن (اسم شخصي)",
+      "pos": "اسم علم"
+    },
+    "Martinsgans": {
+      "ru": "إوزة القديس مارتن",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Martinsgänse"
+    },
+    "Martinslied": {
+      "ru": "أغنية القديس مارتن",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Martinslieder"
+    },
+    "November": {
+      "ru": "نوفمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Soldat": {
+      "pos": "اسم",
+      "ru": "جندي",
+      "art": "der",
+      "pl": "die Soldaten"
+    },
+    "Straße": {
+      "art": "die",
+      "pl": "die Straßen",
+      "pos": "اسم",
+      "ru": "شارع، طريق"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "dabei": {
+      "ru": "في أثناء ذلك، مع ذلك",
+      "pos": "ظرف"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "durch": {
+      "ru": "عبر، من خلال، بسبب",
+      "pos": "حرف جر"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "er": {
+      "ru": "هو",
+      "pos": "ضمير",
+      "note": "ihn — إيّاه، ihm — له"
+    },
+    "essen": {
+      "ru": "أن يأكل",
+      "pos": "فعل",
+      "forms": "aß · hat gegessen"
+    },
+    "frieren": {
+      "ru": "يبرد، يرتجف بردًا",
+      "pos": "فعل",
+      "forms": "fror · hat gefroren",
+      "note": "es friert mich — أشعر بالبرد"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — يذهب إلى النوم. في النص مع سابقة منفصلة: ging das Rollen wieder an — angehen «يبدأ»",
+      "pos": "فعل",
+      "ru": "يذهب، يمشي"
+    },
+    "mit": {
+      "ru": "ث",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: mitgehen «يذهب معه»"
+    },
+    "mitteilen": {
+      "ru": "يُخبر",
+      "pos": "فعل",
+      "forms": "teilte mit · hat mitgeteilt"
+    },
+    "nach": {
+      "ru": "إلى، بعد، حسب",
+      "pos": "حرف جر"
+    },
+    "römisch": {
+      "pos": "صفة",
+      "ru": "روماني"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "ـه (ضمير الملكية)، خاصّته",
+      "pos": "ضمير"
+    },
+    "sie": {
+      "ru": "هي؛ هم؛ حضرتك",
+      "pos": "ضمير"
+    },
+    "singen": {
+      "ru": "يغنّي",
+      "pos": "فعل",
+      "forms": "sang · hat gesungen"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    }
+  }
+}

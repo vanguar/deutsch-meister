@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "w": {
+    "abbrennen": "abbrennen",
+    "am": "an",
+    "an": "an",
+    "der": "der/die/das",
+    "dezember": "Dezember",
+    "dürfen": "dürfen",
+    "erwachsene": "Erwachsene",
+    "feiertag": "Feiertag",
+    "feuerwerk": "Feuerwerk",
+    "gesetzlicher": "gesetzlich",
+    "gestorben": "sterben",
+    "hat": "haben",
+    "ist": "sein",
+    "kein": "kein",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "mitternacht": "Mitternacht",
+    "namen": "Name",
+    "papst": "Papst",
+    "seinen": "sein (его, свой)",
+    "sekt": "Sekt",
+    "silvester": "Silvester",
+    "stoßen": "anstoßen",
+    "tag": "Tag",
+    "um": "um",
+    "viele": "viel",
+    "von": "von"
+  },
+  "l": {
+    "Dezember": {
+      "ru": "ديسمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Erwachsene": {
+      "ru": "بالغ، راشد",
+      "pos": "اسم",
+      "art": "der/die",
+      "pl": "die Erwachsenen"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feuerwerk": {
+      "ru": "ألعاب نارية",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Feuerwerke"
+    },
+    "Mensch": {
+      "ru": "إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Mitternacht": {
+      "ru": "منتصف الليل",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Mitternächte"
+    },
+    "Name": {
+      "ru": "الاسم",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (تصريف خاص)"
+    },
+    "Papst": {
+      "ru": "البابا",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Päpste"
+    },
+    "Sekt": {
+      "ru": "نبيذ فوّار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sekte"
+    },
+    "Silvester": {
+      "ru": "ليلة رأس السنة؛ البابا سيلفستر",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "abbrennen": {
+      "ru": "يُشعل؛ يُطلق (ألعابًا نارية)",
+      "pos": "فعل",
+      "forms": "brannte ab · hat abgebrannt"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "anstoßen": {
+      "ru": "يقرع الكؤوس",
+      "pos": "فعل",
+      "forms": "stieß an · hat angestoßen"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dürfen": {
+      "ru": "يجوز له، يحقّ له",
+      "pos": "فعل",
+      "forms": "durfte · hat gedurft"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "haben": {
+      "ru": "يملك؛ فعل مساعد",
+      "pos": "فعل",
+      "forms": "hatte · hat gehabt"
+    },
+    "kein": {
+      "ru": "لا أيّ، ولا واحد",
+      "pos": "ضمير"
+    },
+    "mit": {
+      "ru": "ث",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: mitgehen «يذهب معه»"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "ـه (ضمير الملكية)، خاصّته",
+      "pos": "ضمير"
+    },
+    "sterben": {
+      "ru": "يموت",
+      "pos": "فعل",
+      "forms": "starb · ist gestorben"
+    },
+    "um": {
+      "ru": "حول، في (للوقت)",
+      "pos": "حرف جر",
+      "note": "um … zu — لكي. وهي أيضًا سابقة منفصلة: sich umsehen «يتلفّت حوله»"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    }
+  }
+}

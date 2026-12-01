@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "aufgenommen": "aufnehmen",
+    "august": "August",
+    "aus": "aus",
+    "bayern": "Bayern",
+    "bevölkerung": "Bevölkerung",
+    "bringen": "bringen",
+    "das": "der/die/das",
+    "dass": "dass",
+    "den": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "einen": "ein/eine",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "gemeinden": "Gemeinde",
+    "gesegnet": "segnen",
+    "gesetzlicher": "gesetzlich",
+    "gilt": "gelten",
+    "gottesdienst": "Gottesdienst",
+    "himmel": "Himmel",
+    "himmelfahrt": "Himmelfahrt",
+    "im": "in",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "katholiken": "Katholik",
+    "katholischer": "katholisch",
+    "kirche": "Kirche",
+    "kräuter": "Kraut",
+    "kräutern": "Kraut",
+    "maria": "Maria",
+    "mariä": "Mariä",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "mutter": "Mutter",
+    "saarland": "Saarland",
+    "strauß": "Strauß",
+    "tag": "Tag",
+    "viele": "viel",
+    "von": "von",
+    "werden": "werden",
+    "wurde": "werden",
+    "überwiegend": "überwiegend"
+  },
+  "l": {
+    "August": {
+      "ru": "أغسطس",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Bayern": {
+      "ru": "بافاريا",
+      "pos": "جغرافيا"
+    },
+    "Bevölkerung": {
+      "ru": "السكان",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Bevölkerungen"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gemeinde": {
+      "ru": "بلدة، جماعة القرية",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Gemeinden"
+    },
+    "Gottesdienst": {
+      "ru": "قداس، صلاة جماعية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Gottesdienste"
+    },
+    "Himmel": {
+      "art": "der",
+      "pl": "die Himmel",
+      "pos": "اسم",
+      "ru": "سماء"
+    },
+    "Himmelfahrt": {
+      "ru": "صعود، انتقال",
+      "pos": "اسم",
+      "art": "die",
+      "pl": null,
+      "note": "Mariä Himmelfahrt (15 أغسطس) — عيد انتقال العذراء"
+    },
+    "Jesus": {
+      "ru": "يسوع",
+      "pos": "الاسم"
+    },
+    "Katholik": {
+      "ru": "كاثوليكي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Katholiken"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Kraut": {
+      "ru": "عشب، أعشاب",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kräuter",
+      "note": "frische Kräuter — أعشاب طازجة"
+    },
+    "Maria": {
+      "ru": "مريم (أم يسوع)",
+      "pos": "الاسم"
+    },
+    "Mariä": {
+      "ru": "مريم (في أسماء الأعياد)",
+      "pos": "اسم علم",
+      "note": "Mariä Himmelfahrt — عيد انتقال العذراء"
+    },
+    "Mensch": {
+      "ru": "إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Mutter": {
+      "ru": "أم",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Mütter"
+    },
+    "Saarland": {
+      "ru": "زارلاند (ولاية)",
+      "pos": "جغرافيا"
+    },
+    "Strauß": {
+      "ru": "باقة",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sträuße"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "aufnehmen": {
+      "ru": "يصوّر بالكاميرا، يقبل",
+      "pos": "فعل",
+      "forms": "nahm auf · hat aufgenommen"
+    },
+    "aus": {
+      "ru": "من",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: auslöschen «يُطفئ»"
+    },
+    "bringen": {
+      "ru": "يُحضر، يجلب",
+      "pos": "فعل",
+      "forms": "brachte · hat gebracht"
+    },
+    "dass": {
+      "ru": "أنّ؛ لكي",
+      "pos": "أداة ربط"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "gelten": {
+      "ru": "يُعَدّ؛ يكون ساريًا",
+      "pos": "فعل",
+      "forms": "galt · hat gegolten",
+      "note": "als … gelten — يُعَدّ كذا"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "katholisch": {
+      "ru": "كاثوليكي",
+      "pos": "صفة"
+    },
+    "mit": {
+      "ru": "ث",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: mitgehen «يذهب معه»"
+    },
+    "segnen": {
+      "ru": "يبارك",
+      "pos": "فعل",
+      "forms": "segnete · hat gesegnet"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "werden": {
+      "ru": "يصبح",
+      "pos": "فعل",
+      "forms": "wurde · ist geworden",
+      "note": "فعل مساعد للمستقبل والمبني للمجهول"
+    },
+    "überwiegend": {
+      "ru": "في الغالب",
+      "pos": "ظرف"
+    }
+  }
+}

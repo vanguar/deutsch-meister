@@ -1,0 +1,23 @@
+{
+  "id": "holiday-erntedank",
+  "kind": "holiday",
+  "rule": {
+    "type": "sunday",
+    "month": 10,
+    "nth": 1
+  },
+  "title": "Erntedankfest",
+  "titleRu": "Праздник урожая",
+  "region": "Германия · церковный праздник, не выходной",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 37,
+  "minutes": 1,
+  "source": "Sonntagsblatt · Warum feiern wir das Erntedankfest?",
+  "sourceUrl": "https://www.sonntagsblatt.de/artikel/basiswissen-christentum/glaube/warum-feiern-wir-das-erntedankfest",
+  "license": "Авторская учебная адаптация German Morning.",
+  "checked": "2026-11-18"
+}

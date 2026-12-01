@@ -1,0 +1,47 @@
+{
+  "id": "ch-01",
+  "title": "Erster Weihnachtstag",
+  "titleRu": "Різдво, перший день",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der 25. und der 26. Dezember sind in ganz Deutschland gesetzliche Feiertage.",
+          "ru": "25 і 26 грудня — офіційні вихідні в усій Німеччині."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "weihnachten"
+      ],
+      "s": [
+        {
+          "de": "An Weihnachten feiern Christen die Geburt von Jesus.",
+          "ru": "На Різдво християни святкують народження Ісуса."
+        },
+        {
+          "de": "Viele Familien essen am ersten Weihnachtstag zusammen.",
+          "ru": "Багато родин у перший день Різдва збираються за спільним столом."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "weihnachten",
+      "name": "Evangelisch.de · Weihnachten",
+      "url": "https://www.evangelisch.de/themen/weihnachten"
+    }
+  ],
+  "checked": "2026-11-18"
+}

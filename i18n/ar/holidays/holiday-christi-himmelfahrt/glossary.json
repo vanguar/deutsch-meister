@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "w": {
+    "als": "als",
+    "an": "an",
+    "auch": "auch",
+    "bollerwagen": "Bollerwagen",
+    "christen": "Christ",
+    "christi": "Christus",
+    "dann": "dann",
+    "dass": "dass",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "donnerstag": "Donnerstag",
+    "durch": "durch",
+    "ein": "ein/eine",
+    "einem": "ein/eine",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gott": "Gott",
+    "gruppen": "Gruppe",
+    "himmel": "Himmel",
+    "himmelfahrt": "Himmelfahrt",
+    "immer": "immer",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "kennen": "kennen",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "männern": "Mann",
+    "nach": "nach",
+    "natur": "Natur",
+    "oft": "oft",
+    "ostern": "Ostern",
+    "tag": "Tag",
+    "tage": {
+      "l": "Tag",
+      "old": "в обороте in einem Tage — старый дательный с -e; сегодня an einem Tag. В «drei Tage Regenwetter» это обычное мн. ч."
+    },
+    "und": "und",
+    "vatertag": "Vatertag",
+    "viele": "viel",
+    "von": "von",
+    "ziehen": "ziehen",
+    "zu": "zu",
+    "zurückgekehrt": "zurückkehren"
+  },
+  "l": {
+    "Bollerwagen": {
+      "ru": "عربة يد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Bollerwagen"
+    },
+    "Christ": {
+      "ru": "مسيحي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Christus": {
+      "ru": "المسيح",
+      "pos": "الاسم"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Donnerstag": {
+      "ru": "الخميس",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Donnerstage"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gott": {
+      "ru": "الله",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Götter"
+    },
+    "Gruppe": {
+      "pos": "اسم",
+      "ru": "مجموعة",
+      "art": "die",
+      "pl": "die Gruppen"
+    },
+    "Himmel": {
+      "art": "der",
+      "pl": "die Himmel",
+      "pos": "اسم",
+      "ru": "سماء"
+    },
+    "Himmelfahrt": {
+      "ru": "صعود، انتقال",
+      "pos": "اسم",
+      "art": "die",
+      "pl": null,
+      "note": "Mariä Himmelfahrt (15 أغسطس) — عيد انتقال العذراء"
+    },
+    "Jesus": {
+      "ru": "يسوع",
+      "pos": "الاسم"
+    },
+    "Mann": {
+      "ru": "رجل، إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Männer"
+    },
+    "Mensch": {
+      "ru": "إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Natur": {
+      "ru": "طبيعة، طبع",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Naturen"
+    },
+    "Ostern": {
+      "ru": "عيد الفصح",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Vatertag": {
+      "ru": "يوم الأب",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "als": {
+      "ru": "عندما؛ كـ؛ من (في المقارنة)",
+      "pos": "أداة ربط"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "dann": {
+      "ru": "ثم، بعد ذلك",
+      "pos": "ظرف"
+    },
+    "dass": {
+      "ru": "أنّ؛ لكي",
+      "pos": "أداة ربط"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "durch": {
+      "ru": "عبر، من خلال، بسبب",
+      "pos": "حرف جر"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "immer": {
+      "ru": "دائمًا؛ أكثر فأكثر",
+      "pos": "ظرف",
+      "note": "immer größer — أكبر فأكبر"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "kennen": {
+      "ru": "يعرف، على معرفة بـ",
+      "pos": "فعل",
+      "forms": "kannte · hat gekannt"
+    },
+    "mit": {
+      "ru": "ث",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: mitgehen «يذهب معه»"
+    },
+    "nach": {
+      "ru": "إلى، بعد، حسب",
+      "pos": "حرف جر"
+    },
+    "oft": {
+      "ru": "غالبًا",
+      "pos": "ظرف"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "ziehen": {
+      "ru": "يتحرّك، يمضي؛ يسحب",
+      "pos": "فعل",
+      "forms": "zog · ist gezogen (يتحرّك) / hat gezogen (يسحب)",
+      "note": "في النص بمعنى «يتحرّك، يمضي». مع سابقة منفصلة: zieh fort — fortziehen «يرحل، يمضي»"
+    },
+    "zu": {
+      "ru": "إلى، في؛ أكثر من اللازم",
+      "pos": "حرف جر",
+      "note": "zur = zu der, zum = zu dem"
+    },
+    "zurückkehren": {
+      "ru": "يعود",
+      "pos": "فعل",
+      "forms": "kehrte zurück · ist zurückgekehrt"
+    }
+  }
+}

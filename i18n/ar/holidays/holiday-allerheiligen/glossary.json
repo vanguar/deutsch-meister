@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "w": {
+    "alle": "alle/alles",
+    "allerheiligen": "Allerheiligen",
+    "allerseelen": "Allerseelen",
+    "am": "an",
+    "an": "an",
+    "baden-württemberg": "Baden-Württemberg",
+    "bayern": "Bayern",
+    "besuchen": "besuchen",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "dort": "dort",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "familien": "Familie",
+    "feiertag": "Feiertag",
+    "folgt": "folgen",
+    "für": "für",
+    "gedenktag": "Gedenktag",
+    "gesetzlicher": "gesetzlich",
+    "gräber": "Grab",
+    "heiligen": "heilig",
+    "ihrer": "ihr (их, её)",
+    "im": "in",
+    "in": "in",
+    "ist": "sein",
+    "katholiken": "Katholik",
+    "kerzen": "Kerze",
+    "nordrhein-westfalen": "Nordrhein-Westfalen",
+    "november": "November",
+    "rheinland-pfalz": "Rheinland-Pfalz",
+    "saarland": "Saarland",
+    "tag": "Tag",
+    "toten": "Tote",
+    "und": "und",
+    "verstorbenen": "Verstorbene",
+    "viele": "viel",
+    "zünden": "anzünden"
+  },
+  "l": {
+    "Allerheiligen": {
+      "ru": "عيد جميع القديسين (1 نوفمبر)",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Allerseelen": {
+      "ru": "يوم ذكرى جميع الموتى (2 نوفمبر)",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Baden-Württemberg": {
+      "ru": "بادن-فورتمبيرغ",
+      "pos": "جغرافيا"
+    },
+    "Bayern": {
+      "ru": "بافاريا",
+      "pos": "جغرافيا"
+    },
+    "Familie": {
+      "ru": "عائلة؛ فصيلة (في علم الأحياء)",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gedenktag": {
+      "ru": "يوم ذكرى",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Gedenktage"
+    },
+    "Grab": {
+      "art": "das",
+      "pl": "die Gräber",
+      "pos": "اسم",
+      "ru": "قبر"
+    },
+    "Katholik": {
+      "ru": "كاثوليكي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Katholiken"
+    },
+    "Kerze": {
+      "ru": "شمعة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kerzen"
+    },
+    "Nordrhein-Westfalen": {
+      "ru": "شمال الراين-وستفاليا",
+      "pos": "جغرافيا"
+    },
+    "November": {
+      "ru": "نوفمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Rheinland-Pfalz": {
+      "ru": "راينلاند-بفالز",
+      "pos": "جغرافيا"
+    },
+    "Saarland": {
+      "ru": "زارلاند (ولاية)",
+      "pos": "جغرافيا"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Tote": {
+      "ru": "ميت",
+      "pos": "صفة بمعنى الاسم",
+      "decl": "der Tote / ein Toter / die Toten"
+    },
+    "Verstorbene": {
+      "ru": "الفقيد، المتوفّى",
+      "pos": "صفة بمعنى الاسم",
+      "decl": "der Verstorbene / ein Verstorbener / die Verstorbenen"
+    },
+    "alle/alles": {
+      "ru": "الجميع؛ كل شيء",
+      "pos": "ضمير"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "anzünden": {
+      "ru": "يُشعل",
+      "pos": "فعل",
+      "forms": "zündete an · hat angezündet"
+    },
+    "besuchen": {
+      "ru": "يزور",
+      "pos": "فعل",
+      "forms": "besuchte · hat besucht"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "dort": {
+      "ru": "هناك",
+      "pos": "ظرف"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "erinnern": {
+      "ru": "يذكّر",
+      "pos": "فعل",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "folgen": {
+      "ru": "يتبع",
+      "pos": "فعل",
+      "forms": "folgte · ist gefolgt",
+      "note": "nachfolgen — يتبع"
+    },
+    "für": {
+      "ru": "لـ، من أجل",
+      "pos": "حرف جر"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "heilig": {
+      "ru": "مقدّس",
+      "pos": "صفة",
+      "note": "an heiliger Stätte — في المكان المقدّس"
+    },
+    "ihr (их, её)": {
+      "ru": "لهم؛ لها",
+      "pos": "ضمير"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    }
+  }
+}

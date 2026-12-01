@@ -5,6 +5,32 @@
   "paragraphs": [
     {
       "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "Ostern ist das wichtigste Fest der Christen und wird in ganz Deutschland gefeiert.",
+          "ru": "عيد الفصح أهم أعياد المسيحيين، ويُحتفل به في جميع أنحاء ألمانيا."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "brandenburg"
+      ],
+      "s": [
+        {
+          "de": "Der Ostersonntag ist ohnehin ein Sonntag und damit frei.",
+          "ru": "أحد الفصح يوم أحد في كل الأحوال، أي يوم عطلة."
+        },
+        {
+          "de": "Brandenburg nennt ihn in seinem Feiertagsgesetz trotzdem ausdrücklich als gesetzlichen Feiertag.",
+          "ru": "ومع ذلك تنص ولاية براندنبورغ صراحةً في قانون العطلات على أنه عطلة رسمية."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
         "unesco"
       ],
       "s": [
@@ -49,6 +75,16 @@
       "id": "lausitz",
       "name": "Deutsche UNESCO-Kommission · Bräuche der Lausitzer Sorben",
       "url": "https://www.unesco.de/staette/gesellschaftliche-braeuche-und-feste-der-lausitzer-sorben-im-jahreslauf/"
+    },
+    {
+      "id": "brandenburg",
+      "name": "Land Brandenburg · Feiertagsgesetz (FTG) § 2",
+      "url": "https://bravors.brandenburg.de/gesetze/ftg_2015"
+    },
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Ostern",
+      "url": "https://www.evangelisch.de/themen/ostern"
     }
   ],
   "checked": "2026-11-18"

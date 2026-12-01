@@ -1,0 +1,43 @@
+{
+  "id": "ch-01",
+  "title": "Erster Advent",
+  "titleRu": "الأحد الأول من زمن المجيء",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "advent"
+      ],
+      "s": [
+        {
+          "de": "Der erste Advent ist der vierte Sonntag vor Weihnachten.",
+          "ru": "الأحد الأول من زمن المجيء هو الأحد الرابع قبل عيد الميلاد."
+        },
+        {
+          "de": "Mit ihm beginnt das neue Kirchenjahr.",
+          "ru": "ومعه تبدأ السنة الكنسية الجديدة."
+        },
+        {
+          "de": "Viele Familien haben einen Adventskranz mit vier Kerzen.",
+          "ru": "لدى عائلات كثيرة إكليل المجيء بأربع شموع."
+        },
+        {
+          "de": "An jedem Sonntag im Advent zündet man eine Kerze mehr an.",
+          "ru": "وفي كل أحد من زمن المجيء تُضاء شمعة إضافية."
+        },
+        {
+          "de": "Kinder öffnen jeden Tag ein Türchen im Adventskalender.",
+          "ru": "يفتح الأطفال كل يوم نافذة صغيرة في تقويم المجيء."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "advent",
+      "name": "Evangelisch.de · Advent",
+      "url": "https://www.evangelisch.de/themen/advent"
+    }
+  ],
+  "checked": "2026-11-18"
+}

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "blumen": "Blume",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "etwas": "etwas",
+    "feiert": "feiern",
+    "ihren": "ihr (её, их)",
+    "im": "in",
+    "immer": "immer",
+    "in": "in",
+    "ist": "sein",
+    "karten": "Karte",
+    "kinder": "Kind",
+    "mai": "Mai",
+    "man": "man",
+    "muttertag": "Muttertag",
+    "müttern": "Mutter",
+    "oder": "oder",
+    "schenken": "schenken",
+    "seit": "seit",
+    "selbstgemachtes": "selbstgemacht",
+    "sonntag": "Sonntag",
+    "tag": "Tag",
+    "zweiten": "zweite"
+  },
+  "l": {
+    "Blume": {
+      "ru": "квітка",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Blumen"
+    },
+    "Deutschland": {
+      "ru": "Німеччина",
+      "pos": "геогр."
+    },
+    "Karte": {
+      "ru": "мапа",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Karten"
+    },
+    "Kind": {
+      "ru": "дитина",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Mai": {
+      "ru": "травень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Mutter": {
+      "ru": "мати",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Mütter"
+    },
+    "Muttertag": {
+      "ru": "День матері",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "неділя",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "etwas": {
+      "ru": "щось; трохи",
+      "pos": "займ."
+    },
+    "feiern": {
+      "ru": "святкувати",
+      "pos": "дієсл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ihr (её, их)": {
+      "ru": "її; їх",
+      "pos": "займ."
+    },
+    "immer": {
+      "ru": "завжди, дедалі",
+      "pos": "присл.",
+      "note": "immer größer — дедалі більше"
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "man": {
+      "ru": "неозначене «хтось, люди, ми»",
+      "pos": "займ."
+    },
+    "oder": {
+      "ru": "або",
+      "pos": "спол."
+    },
+    "schenken": {
+      "ru": "дарувати",
+      "pos": "дієсл.",
+      "forms": "schenkte · hat geschenkt"
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "seit": {
+      "ru": "з (якогось часу)",
+      "pos": "прийм."
+    },
+    "selbstgemacht": {
+      "ru": "зроблений власноруч",
+      "pos": "прикм."
+    },
+    "zweite": {
+      "ru": "другий",
+      "pos": "числ.",
+      "note": "zum zweiten Mal — удруге"
+    }
+  }
+}

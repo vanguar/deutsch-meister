@@ -1,0 +1,22 @@
+{
+  "id": "holiday-pfingstsonntag",
+  "kind": "holiday",
+  "rule": {
+    "type": "easter",
+    "offset": 49
+  },
+  "title": "Pfingsten",
+  "titleRu": "Трійця (Пʼятидесятниця)",
+  "region": "Німеччина · уся країна",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 48,
+  "minutes": 1,
+  "source": "Evangelisch.de · Was ist Pfingsten?",
+  "sourceUrl": "https://www.evangelisch.de/inhalte/121514/31-05-2020/was-ist-pfingsten",
+  "license": "Авторська навчальна адаптація German Morning.",
+  "checked": "2026-11-18"
+}

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "w": {
+    "altar": "Altar",
+    "am": "an",
+    "auch": "auch",
+    "aus": "aus",
+    "brot": "Brot",
+    "danken": "danken",
+    "dann": "dann",
+    "das": "der/die/das",
+    "dem": "der/die/das",
+    "den": "der/die/das",
+    "die": "der/die/das",
+    "dort": "dort",
+    "eine": "ein/eine",
+    "ernte": "Ernte",
+    "erntedankfest": "Erntedankfest",
+    "erntekrone": "Erntekrone",
+    "ersten": "erste",
+    "feiern": "feiern",
+    "für": "für",
+    "gemüse": "Gemüse",
+    "getreide": "Getreide",
+    "gott": "Gott",
+    "hängt": "hängen",
+    "im": "in",
+    "in": "in",
+    "kirchen": "Kirche",
+    "liegen": "liegen",
+    "menschen": "Mensch",
+    "obst": "Obst",
+    "oft": "oft",
+    "oktober": "Oktober",
+    "sonntag": "Sonntag",
+    "und": "und",
+    "vor": "vor"
+  },
+  "l": {
+    "Altar": {
+      "ru": "алтарь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Altäre"
+    },
+    "Brot": {
+      "ru": "хлеб",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Brote"
+    },
+    "Ernte": {
+      "ru": "урожай; уборка урожая",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Ernten"
+    },
+    "Erntedankfest": {
+      "ru": "праздник урожая",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Erntedankfeste"
+    },
+    "Erntekrone": {
+      "ru": "венок урожая из колосьев",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Erntekronen"
+    },
+    "Gemüse": {
+      "ru": "овощи",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Getreide": {
+      "ru": "зерно, хлеба",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Gott": {
+      "ru": "Бог",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Götter"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Obst": {
+      "ru": "фрукты",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Oktober": {
+      "ru": "октябрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Oktober"
+    },
+    "Sonntag": {
+      "ru": "воскресенье",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "danken": {
+      "ru": "благодарить",
+      "pos": "гл.",
+      "forms": "dankte · hat gedankt",
+      "note": "с дательным: sie dankte ihm — она его поблагодарила"
+    },
+    "dann": {
+      "ru": "потом, затем",
+      "pos": "нареч."
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dort": {
+      "ru": "там",
+      "pos": "нареч."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "erste": {
+      "ru": "первый",
+      "pos": "числ."
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "hängen": {
+      "ru": "висеть",
+      "pos": "гл.",
+      "forms": "hing · hat gehangen"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "liegen": {
+      "ru": "лежать",
+      "pos": "гл.",
+      "forms": "lag · hat gelegen",
+      "note": "an etwas gelegen sein — быть заинтересованным: ihm war viel daran gelegen"
+    },
+    "oft": {
+      "ru": "часто",
+      "pos": "нареч."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "vor": {
+      "ru": "перед, до; от (страха)",
+      "pos": "предл."
+    }
+  }
+}

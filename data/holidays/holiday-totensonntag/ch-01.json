@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Totensonntag",
+  "titleRu": "Воскресенье поминовения усопших",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "Der Totensonntag ist der letzte Sonntag vor dem ersten Advent.",
+          "ru": "Воскресенье поминовения усопших — последнее воскресенье перед первым Адвентом."
+        },
+        {
+          "de": "Evangelische Christen nennen ihn auch Ewigkeitssonntag.",
+          "ru": "Протестанты называют его также Воскресеньем вечности."
+        },
+        {
+          "de": "Sie erinnern an die Verstorbenen und besuchen die Gräber.",
+          "ru": "Они вспоминают умерших и приходят на их могилы."
+        },
+        {
+          "de": "Der preußische König Friedrich Wilhelm III. führte den Gedenktag 1816 ein.",
+          "ru": "Этот день памяти ввёл в 1816 году прусский король Фридрих Вильгельм III."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Источники и проверка фактов",
+  "sources": [
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Der Ewigkeits- oder Totensonntag",
+      "url": "https://www.evangelisch.de/inhalte/128613/20-11-2015/der-ewigkeits-oder-totensonntag"
+    }
+  ],
+  "checked": "2026-11-18"
+}

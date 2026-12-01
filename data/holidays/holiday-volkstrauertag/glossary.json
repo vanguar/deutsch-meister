@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "w": {
+    "advent": "Advent",
+    "an": "an",
+    "auf": "auf",
+    "bundestag": "Bundestag",
+    "dem": "der/die/das",
+    "denkmälern": "Denkmal",
+    "der": "der/die/das",
+    "deutschen": "deutsch",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "erinnert": "erinnern",
+    "ersten": "erste",
+    "es": "es",
+    "findet": "stattfinden",
+    "friedhöfen": "Friedhof",
+    "gedenkfeiern": "Gedenkfeier",
+    "gedenkstunde": "Gedenkstunde",
+    "gewalt": "Gewalt",
+    "gibt": "geben",
+    "im": "in",
+    "ist": "sein",
+    "krieg": "Krieg",
+    "man": "man",
+    "opfer": "Opfer",
+    "sonntage": "Sonntag",
+    "statt": "stattfinden",
+    "tag": "Tag",
+    "und": "und",
+    "volkstrauertag": "Volkstrauertag",
+    "von": "von",
+    "vor": "vor",
+    "zentrale": "zentral",
+    "zwei": "zwei"
+  },
+  "l": {
+    "Advent": {
+      "ru": "Адвент, предрождественское время",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Bundestag": {
+      "ru": "бундестаг (парламент ФРГ)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Denkmal": {
+      "ru": "памятник, мемориал",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Denkmäler"
+    },
+    "Friedhof": {
+      "ru": "кладбище",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Friedhöfe"
+    },
+    "Gedenkfeier": {
+      "ru": "траурная церемония, церемония памяти",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gedenkfeiern"
+    },
+    "Gedenkstunde": {
+      "ru": "час памяти, траурная церемония",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gedenkstunden"
+    },
+    "Gewalt": {
+      "ru": "сила, мощь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gewalten"
+    },
+    "Krieg": {
+      "ru": "война",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kriege"
+    },
+    "Opfer": {
+      "ru": "жертва",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Opfer"
+    },
+    "Sonntag": {
+      "ru": "воскресенье",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Volkstrauertag": {
+      "ru": "День народной скорби",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "deutsch": {
+      "ru": "немецкий",
+      "pos": "прил."
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "erinnern": {
+      "ru": "напоминать",
+      "pos": "гл.",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "erste": {
+      "ru": "первый",
+      "pos": "числ."
+    },
+    "es": {
+      "ru": "оно; это",
+      "pos": "мест."
+    },
+    "geben": {
+      "ru": "давать",
+      "pos": "гл.",
+      "forms": "gab · hat gegeben"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "man": {
+      "ru": "неопределённое «кто-то, люди, мы»",
+      "pos": "мест."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "stattfinden": {
+      "ru": "иметь место, быть",
+      "pos": "гл.",
+      "forms": "fand statt · hat stattgefunden",
+      "note": "ein Zusammenhang findet statt — связь существует"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "vor": {
+      "ru": "перед, до; от (страха)",
+      "pos": "предл."
+    },
+    "zentral": {
+      "ru": "центральный, главный",
+      "pos": "прил."
+    },
+    "zwei": {
+      "ru": "два",
+      "pos": "числ."
+    }
+  }
+}

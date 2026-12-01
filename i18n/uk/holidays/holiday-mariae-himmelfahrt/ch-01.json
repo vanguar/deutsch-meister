@@ -1,0 +1,61 @@
+{
+  "id": "ch-01",
+  "title": "Mariä Himmelfahrt",
+  "titleRu": "Успіння Богородиці",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank",
+        "gesetz"
+      ],
+      "s": [
+        {
+          "de": "Am 15. August ist Mariä Himmelfahrt im Saarland ein gesetzlicher Feiertag.",
+          "ru": "15 серпня Успіння Богородиці — офіційний вихідний у Саарі."
+        },
+        {
+          "de": "In Bayern gilt das in Gemeinden mit überwiegend katholischer Bevölkerung.",
+          "ru": "У Баварії — у громадах, де більшість мешканців католики."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "kraeuter"
+      ],
+      "s": [
+        {
+          "de": "Katholiken feiern, dass Maria, die Mutter von Jesus, in den Himmel aufgenommen wurde.",
+          "ru": "Католики святкують взяття на небо Марії, матері Ісуса."
+        },
+        {
+          "de": "Viele Menschen bringen an diesem Tag einen Strauß aus Kräutern in die Kirche.",
+          "ru": "Багато хто приносить цього дня до церкви букет із трав."
+        },
+        {
+          "de": "Im Gottesdienst werden die Kräuter gesegnet.",
+          "ru": "Під час служби трави освячують."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "gesetz",
+      "name": "Bayerisches Feiertagsgesetz · Art. 1",
+      "url": "https://www.gesetze-bayern.de/Content/Document/BayFTG-1"
+    },
+    {
+      "id": "kraeuter",
+      "name": "Evangelisch.de · Die Weihe von Kräutern an Mariä Himmelfahrt",
+      "url": "https://www.evangelisch.de/inhalte/87521/15-08-2013/die-weihe-von-kraeutern-mariae-himmelfahrt"
+    }
+  ],
+  "checked": "2026-11-18"
+}

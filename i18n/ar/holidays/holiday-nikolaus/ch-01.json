@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Nikolaustag",
+  "titleRu": "عيد القديس نيقولاوس",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "nikolaus"
+      ],
+      "s": [
+        {
+          "de": "Am Abend des 5. Dezember stellen Kinder ihre Stiefel vor die Tür.",
+          "ru": "في مساء الخامس من ديسمبر يضع الأطفال أحذيتهم أمام الباب."
+        },
+        {
+          "de": "In der Nacht füllt der Nikolaus sie mit Süßigkeiten und kleinen Geschenken.",
+          "ru": "وفي الليل يملؤها القديس نيقولاوس بالحلوى والهدايا الصغيرة."
+        },
+        {
+          "de": "Der Brauch geht auf den Bischof Nikolaus von Myra zurück.",
+          "ru": "ويعود هذا التقليد إلى الأسقف نيقولاوس أسقف ميرا."
+        },
+        {
+          "de": "Nach der Legende half er heimlich einer armen Familie.",
+          "ru": "وتقول الأسطورة إنه ساعد سرًا عائلة فقيرة."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "nikolaus",
+      "name": "Evangelisch.de · Das wissen wir über den Nikolaus",
+      "url": "https://www.evangelisch.de/inhalte/193863/05-12-2021/das-wissen-wir-ueber-den-nikolaus"
+    }
+  ],
+  "checked": "2026-11-18"
+}

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "w": {
+    "altar": "Altar",
+    "am": "an",
+    "auch": "auch",
+    "aus": "aus",
+    "brot": "Brot",
+    "danken": "danken",
+    "dann": "dann",
+    "das": "der/die/das",
+    "dem": "der/die/das",
+    "den": "der/die/das",
+    "die": "der/die/das",
+    "dort": "dort",
+    "eine": "ein/eine",
+    "ernte": "Ernte",
+    "erntedankfest": "Erntedankfest",
+    "erntekrone": "Erntekrone",
+    "ersten": "erste",
+    "feiern": "feiern",
+    "für": "für",
+    "gemüse": "Gemüse",
+    "getreide": "Getreide",
+    "gott": "Gott",
+    "hängt": "hängen",
+    "im": "in",
+    "in": "in",
+    "kirchen": "Kirche",
+    "liegen": "liegen",
+    "menschen": "Mensch",
+    "obst": "Obst",
+    "oft": "oft",
+    "oktober": "Oktober",
+    "sonntag": "Sonntag",
+    "und": "und",
+    "vor": "vor"
+  },
+  "l": {
+    "Altar": {
+      "ru": "вівтар",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Altäre"
+    },
+    "Brot": {
+      "ru": "хліб",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Brote"
+    },
+    "Ernte": {
+      "ru": "урожай; збирання врожаю",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Ernten"
+    },
+    "Erntedankfest": {
+      "ru": "свято врожаю",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Erntedankfeste"
+    },
+    "Erntekrone": {
+      "ru": "вінок урожаю з колосся",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Erntekronen"
+    },
+    "Gemüse": {
+      "ru": "овочі",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null
+    },
+    "Getreide": {
+      "ru": "зерно, збіжжя",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null
+    },
+    "Gott": {
+      "ru": "Бог",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Götter"
+    },
+    "Kirche": {
+      "ru": "церква",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Mensch": {
+      "ru": "людина",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Obst": {
+      "ru": "фрукти",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null
+    },
+    "Oktober": {
+      "ru": "жовтень",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Oktober"
+    },
+    "Sonntag": {
+      "ru": "неділя",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "теж, також; навіть",
+      "pos": "частка"
+    },
+    "aus": {
+      "ru": "з",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: auslöschen «погасити»"
+    },
+    "danken": {
+      "ru": "дякувати",
+      "pos": "дієсл.",
+      "forms": "dankte · hat gedankt",
+      "note": "з давальним: sie dankte ihm — вона йому подякувала"
+    },
+    "dann": {
+      "ru": "потім, після того",
+      "pos": "присл."
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "dort": {
+      "ru": "там",
+      "pos": "присл."
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "erste": {
+      "ru": "перший",
+      "pos": "числ."
+    },
+    "feiern": {
+      "ru": "святкувати",
+      "pos": "дієсл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "прийм."
+    },
+    "hängen": {
+      "ru": "висіти",
+      "pos": "дієсл.",
+      "forms": "hing · hat gehangen"
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "liegen": {
+      "ru": "лежати",
+      "pos": "дієсл.",
+      "forms": "lag · hat gelegen",
+      "note": "an etwas gelegen sein — бути зацікавленим: ihm war viel daran gelegen"
+    },
+    "oft": {
+      "ru": "часто",
+      "pos": "присл."
+    },
+    "und": {
+      "ru": "і, а",
+      "pos": "спол."
+    },
+    "vor": {
+      "ru": "перед, до; від (страху)",
+      "pos": "прийм."
+    }
+  }
+}

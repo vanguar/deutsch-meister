@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "beiden": "beide",
+    "dem": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "ein": "ein/eine",
+    "entsteht": "entstehen",
+    "es": "es",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gibt": "geben",
+    "gottesdienste": "Gottesdienst",
+    "in": "in",
+    "ist": "sein",
+    "kirchen": "Kirche",
+    "langes": "lang",
+    "mit": "mit",
+    "montag": "Montag",
+    "nach": "nach",
+    "pfingsten": "Pfingsten",
+    "so": "so",
+    "sonntag": "Sonntag",
+    "tagen": "Tag",
+    "vielen": "viel",
+    "wochenende": "Wochenende",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gottesdienst": {
+      "ru": "богослужение",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gottesdienste"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Montag": {
+      "ru": "понедельник",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Montage"
+    },
+    "Pfingsten": {
+      "ru": "Троица, Пятидесятница",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "воскресенье",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Wochenende": {
+      "ru": "выходные",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Wochenenden",
+      "note": "am Wochenende — в выходные"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "beide": {
+      "ru": "оба",
+      "pos": "мест."
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "entstehen": {
+      "pos": "гл.",
+      "ru": "возникать",
+      "forms": "entsteht · entstand · ist entstanden"
+    },
+    "es": {
+      "ru": "оно; это",
+      "pos": "мест."
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "geben": {
+      "ru": "давать",
+      "pos": "гл.",
+      "forms": "gab · hat gegeben"
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "lang": {
+      "ru": "длинный, долгий",
+      "pos": "прил.",
+      "forms": "lang · länger · am längsten"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "so": {
+      "ru": "так; такой; то (в главном предложении)",
+      "pos": "нареч."
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
+    "zusammen": {
+      "ru": "вместе",
+      "pos": "нареч."
+    }
+  }
+}

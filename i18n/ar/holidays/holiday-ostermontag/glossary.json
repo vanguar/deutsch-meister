@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "w": {
+    "alten": "alt",
+    "an": "an",
+    "auferstehung": "Auferstehung",
+    "bringt": "bringen",
+    "bunte": "bunt",
+    "christen": "Christ",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "eier": "Ei",
+    "ein": "ein/eine",
+    "einer": "ein/eine",
+    "feiern": "feiern",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "garten": "Garten",
+    "gesetzlicher": "gesetzlich",
+    "im": "in",
+    "in": "in",
+    "ist": "sein",
+    "jesus": "Jesus",
+    "kinder": "Kind",
+    "montag": "Montag",
+    "nach": "nach",
+    "osterhase": "Osterhase",
+    "ostern": "Ostern",
+    "schokolade": "Schokolade",
+    "suchen": "suchen",
+    "tradition": "Tradition",
+    "und": "und",
+    "von": "von"
+  },
+  "l": {
+    "Auferstehung": {
+      "ru": "القيامة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": null
+    },
+    "Christ": {
+      "ru": "مسيحي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Ei": {
+      "ru": "بيضة",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Eier"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Garten": {
+      "ru": "حديقة",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Gärten"
+    },
+    "Jesus": {
+      "ru": "يسوع",
+      "pos": "الاسم"
+    },
+    "Kind": {
+      "ru": "طفل",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Montag": {
+      "ru": "الاثنين",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Montage"
+    },
+    "Osterhase": {
+      "ru": "أرنب الفصح",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Osterhasen"
+    },
+    "Ostern": {
+      "ru": "عيد الفصح",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Schokolade": {
+      "ru": "شوكولاتة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Schokoladen"
+    },
+    "Tradition": {
+      "ru": "تقليد",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Traditionen"
+    },
+    "alt": {
+      "ru": "قديم / كبير في السن",
+      "pos": "صفة",
+      "forms": "alt · älter · am ältesten"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "bringen": {
+      "ru": "يُحضر، يجلب",
+      "pos": "فعل",
+      "forms": "brachte · hat gebracht"
+    },
+    "bunt": {
+      "ru": "ملوّن",
+      "pos": "صفة"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "nach": {
+      "ru": "إلى، بعد، حسب",
+      "pos": "حرف جر"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "suchen": {
+      "ru": "يبحث",
+      "pos": "فعل",
+      "forms": "suchte · hat gesucht",
+      "note": "sich etwas suchen — يبحث عن شيء لنفسه"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    }
+  }
+}

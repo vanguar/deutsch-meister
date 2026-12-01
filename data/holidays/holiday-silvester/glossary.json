@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "w": {
+    "abbrennen": "abbrennen",
+    "am": "an",
+    "an": "an",
+    "der": "der/die/das",
+    "dezember": "Dezember",
+    "dürfen": "dürfen",
+    "erwachsene": "Erwachsene",
+    "feiertag": "Feiertag",
+    "feuerwerk": "Feuerwerk",
+    "gesetzlicher": "gesetzlich",
+    "gestorben": "sterben",
+    "hat": "haben",
+    "ist": "sein",
+    "kein": "kein",
+    "menschen": "Mensch",
+    "mit": "mit",
+    "mitternacht": "Mitternacht",
+    "namen": "Name",
+    "papst": "Papst",
+    "seinen": "sein (его, свой)",
+    "sekt": "Sekt",
+    "silvester": "Silvester",
+    "stoßen": "anstoßen",
+    "tag": "Tag",
+    "um": "um",
+    "viele": "viel",
+    "von": "von"
+  },
+  "l": {
+    "Dezember": {
+      "ru": "декабрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Erwachsene": {
+      "ru": "взрослый",
+      "pos": "сущ.",
+      "art": "der/die",
+      "pl": "die Erwachsenen"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Feuerwerk": {
+      "ru": "фейерверк",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feuerwerke"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Mitternacht": {
+      "ru": "полночь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Mitternächte"
+    },
+    "Name": {
+      "ru": "имя",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (особое склонение)"
+    },
+    "Papst": {
+      "ru": "папа римский",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Päpste"
+    },
+    "Sekt": {
+      "ru": "игристое вино",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sekte"
+    },
+    "Silvester": {
+      "ru": "канун Нового года; папа Сильвестр",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "abbrennen": {
+      "ru": "сжигать; запускать (фейерверк)",
+      "pos": "гл.",
+      "forms": "brannte ab · hat abgebrannt"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "anstoßen": {
+      "ru": "чокаться",
+      "pos": "гл.",
+      "forms": "stieß an · hat angestoßen"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dürfen": {
+      "ru": "сметь, иметь право",
+      "pos": "гл.",
+      "forms": "durfte · hat gedurft"
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "haben": {
+      "ru": "иметь; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "kein": {
+      "ru": "никакой, ни один",
+      "pos": "мест."
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
+    "sterben": {
+      "ru": "умирать",
+      "pos": "гл.",
+      "forms": "starb · ist gestorben"
+    },
+    "um": {
+      "ru": "вокруг, в (о времени)",
+      "pos": "предл.",
+      "note": "um … zu — чтобы. Тж. отделяемая приставка: sich umsehen «оглядеться»"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    }
+  }
+}

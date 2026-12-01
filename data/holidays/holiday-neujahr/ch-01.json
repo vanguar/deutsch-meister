@@ -1,0 +1,51 @@
+{
+  "id": "ch-01",
+  "title": "Neujahr",
+  "titleRu": "Новый год",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der 1. Januar ist in ganz Deutschland ein gesetzlicher Feiertag.",
+          "ru": "1 января — официальный выходной во всей Германии."
+        },
+        {
+          "de": "Man wünscht sich ein frohes neues Jahr.",
+          "ru": "Все желают друг другу счастливого Нового года."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "feuerwerk"
+      ],
+      "s": [
+        {
+          "de": "Auch am 1. Januar dürfen Erwachsene noch Feuerwerk abbrennen.",
+          "ru": "1 января взрослым ещё можно запускать фейерверки."
+        },
+        {
+          "de": "Danach ist privates Feuerwerk wieder verboten.",
+          "ru": "После этого частные фейерверки снова запрещены."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Источники и проверка фактов",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "feuerwerk",
+      "name": "Erste Verordnung zum Sprengstoffgesetz · § 23",
+      "url": "https://www.gesetze-im-internet.de/sprengv_1/__23.html"
+    }
+  ],
+  "checked": "2026-11-18"
+}

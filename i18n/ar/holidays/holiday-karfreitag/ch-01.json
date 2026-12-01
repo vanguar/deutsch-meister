@@ -1,0 +1,51 @@
+{
+  "id": "ch-01",
+  "title": "Karfreitag",
+  "titleRu": "الجمعة العظيمة",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der Karfreitag ist der Freitag vor Ostern und in ganz Deutschland ein gesetzlicher Feiertag.",
+          "ru": "الجمعة العظيمة هي الجمعة التي تسبق عيد الفصح، وهي عطلة رسمية في جميع أنحاء ألمانيا."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "tanz"
+      ],
+      "s": [
+        {
+          "de": "Christen erinnern an diesem Tag an den Tod von Jesus am Kreuz.",
+          "ru": "يتذكر المسيحيون في هذا اليوم موت يسوع على الصليب."
+        },
+        {
+          "de": "Der Karfreitag ist ein stiller Feiertag.",
+          "ru": "الجمعة العظيمة يوم عطلة هادئ."
+        },
+        {
+          "de": "Deshalb sind laute Partys und Tanzveranstaltungen an diesem Tag verboten.",
+          "ru": "لذلك تُمنع الحفلات الصاخبة وحفلات الرقص في هذا اليوم."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "tanz",
+      "name": "Evangelisch.de · Stiller Feiertag: Kein Tanz an Karfreitag",
+      "url": "https://www.evangelisch.de/inhalte/99108/25-03-2010"
+    }
+  ],
+  "checked": "2026-11-18"
+}

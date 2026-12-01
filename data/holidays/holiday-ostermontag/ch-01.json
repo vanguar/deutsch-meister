@@ -1,0 +1,51 @@
+{
+  "id": "ch-01",
+  "title": "Ostermontag",
+  "titleRu": "Пасхальный понедельник",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der Montag nach Ostern ist in ganz Deutschland ein gesetzlicher Feiertag.",
+          "ru": "Понедельник после Пасхи — официальный выходной во всей Германии."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "An Ostern feiern Christen die Auferstehung von Jesus.",
+          "ru": "На Пасху христиане празднуют воскресение Иисуса."
+        },
+        {
+          "de": "Kinder suchen im Garten bunte Eier und Schokolade.",
+          "ru": "Дети ищут в саду крашеные яйца и шоколад."
+        },
+        {
+          "de": "Nach einer alten Tradition bringt der Osterhase die Eier.",
+          "ru": "По старой традиции яйца приносит пасхальный заяц."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Источники и проверка фактов",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Ostern",
+      "url": "https://www.evangelisch.de/themen/ostern"
+    }
+  ],
+  "checked": "2026-11-18"
+}

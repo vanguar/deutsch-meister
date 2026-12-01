@@ -1,0 +1,39 @@
+{
+  "id": "ch-01",
+  "title": "Erntedankfest",
+  "titleRu": "Свято врожаю",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "ernte"
+      ],
+      "s": [
+        {
+          "de": "Das Erntedankfest feiern die Kirchen am ersten Sonntag im Oktober.",
+          "ru": "Свято врожаю церкви відзначають у першу неділю жовтня."
+        },
+        {
+          "de": "Die Menschen danken Gott für die Ernte.",
+          "ru": "Люди дякують Богові за врожай."
+        },
+        {
+          "de": "In den Kirchen liegen dann Obst, Gemüse und Brot vor dem Altar.",
+          "ru": "У церквах перед вівтарем тоді лежать фрукти, овочі й хліб."
+        },
+        {
+          "de": "Oft hängt dort auch eine Erntekrone aus Getreide.",
+          "ru": "Часто там висить і вінок урожаю з колосся."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "ernte",
+      "name": "Sonntagsblatt · Warum feiern wir das Erntedankfest?",
+      "url": "https://www.sonntagsblatt.de/artikel/basiswissen-christentum/glaube/warum-feiern-wir-das-erntedankfest"
+    }
+  ],
+  "checked": "2026-11-18"
+}

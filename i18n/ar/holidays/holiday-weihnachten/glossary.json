@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "w": {
+    "am": "an",
+    "an": "an",
+    "christen": "Christ",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "ersten": "erste",
+    "essen": "essen",
+    "familien": "Familie",
+    "feiern": "feiern",
+    "feiertage": "Feiertag",
+    "ganz": "ganz",
+    "geburt": "Geburt",
+    "gesetzliche": "gesetzlich",
+    "in": "in",
+    "jesus": "Jesus",
+    "sind": "sein",
+    "und": "und",
+    "viele": "viel",
+    "von": "von",
+    "weihnachten": "Weihnachten",
+    "weihnachtstag": "Weihnachtstag",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Christ": {
+      "ru": "مسيحي",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Dezember": {
+      "ru": "ديسمبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Familie": {
+      "ru": "عائلة؛ فصيلة (في علم الأحياء)",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Geburt": {
+      "ru": "ولادة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Geburten"
+    },
+    "Jesus": {
+      "ru": "يسوع",
+      "pos": "الاسم"
+    },
+    "Weihnachten": {
+      "ru": "عيد الميلاد",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null,
+      "note": "vor Weihnachten — قبل عيد الميلاد"
+    },
+    "Weihnachtstag": {
+      "ru": "يوم عيد الميلاد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Weihnachtstage"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "erste": {
+      "ru": "الأول",
+      "pos": "عدد"
+    },
+    "essen": {
+      "ru": "أن يأكل",
+      "pos": "فعل",
+      "forms": "aß · hat gegessen"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "zusammen": {
+      "ru": "معًا",
+      "pos": "ظرف"
+    }
+  }
+}

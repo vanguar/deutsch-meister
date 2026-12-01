@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "w": {
+    "advent": "Advent",
+    "adventskalender": "Adventskalender",
+    "adventskranz": "Adventskranz",
+    "an": "an",
+    "beginnt": "beginnen",
+    "das": "der/die/das",
+    "der": "der/die/das",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
+    "einen": "ein/eine",
+    "erste": "erste",
+    "familien": "Familie",
+    "haben": "haben",
+    "ihm": "er",
+    "im": "in",
+    "ist": "sein",
+    "jedem": "jeder",
+    "jeden": "jeder",
+    "kerze": "Kerze",
+    "kerzen": "Kerze",
+    "kinder": "Kind",
+    "kirchenjahr": "Kirchenjahr",
+    "man": "man",
+    "mehr": "mehr",
+    "mit": "mit",
+    "neue": "neu",
+    "sonntag": "Sonntag",
+    "tag": "Tag",
+    "türchen": "Türchen",
+    "viele": "viel",
+    "vier": "vier",
+    "vierte": "viert",
+    "vor": "vor",
+    "weihnachten": "Weihnachten",
+    "zündet": "anzünden",
+    "öffnen": "öffnen"
+  },
+  "l": {
+    "Advent": {
+      "ru": "Адвент, передріздвяний час",
+      "pos": "ім.",
+      "art": "der",
+      "pl": null
+    },
+    "Adventskalender": {
+      "ru": "адвентовий календар",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Adventskalender"
+    },
+    "Adventskranz": {
+      "ru": "адвентовий вінок",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Adventskränze"
+    },
+    "Familie": {
+      "ru": "сім'я; родина (у біології)",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Kerze": {
+      "ru": "свічка",
+      "pos": "ім.",
+      "art": "die",
+      "pl": "die Kerzen"
+    },
+    "Kind": {
+      "ru": "дитина",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Kirchenjahr": {
+      "ru": "церковний рік",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Kirchenjahre"
+    },
+    "Sonntag": {
+      "ru": "неділя",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "ім.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Türchen": {
+      "ru": "дверцята, віконце (у календарі)",
+      "pos": "ім.",
+      "art": "das",
+      "pl": "die Türchen"
+    },
+    "Weihnachten": {
+      "ru": "Різдво",
+      "pos": "ім.",
+      "art": "das",
+      "pl": null,
+      "note": "vor Weihnachten — перед Різдвом"
+    },
+    "an": {
+      "ru": "біля, до, на",
+      "pos": "прийм.",
+      "note": "am = an dem. Також відокремлюваний префікс: anfangen «починати», annehmen, ansehen, anzünden"
+    },
+    "anzünden": {
+      "ru": "запалювати, розпалювати (вогонь)",
+      "pos": "дієсл.",
+      "forms": "zündete an · hat angezündet"
+    },
+    "beginnen": {
+      "ru": "починати, починатися",
+      "pos": "дієсл.",
+      "forms": "begann · hat begonnen"
+    },
+    "der/die/das": {
+      "ru": "означений артикль",
+      "pos": "артикль",
+      "note": "Також відносний займенник «який»"
+    },
+    "ein/eine": {
+      "ru": "неозначений артикль",
+      "pos": "артикль",
+      "note": "einer — «один, хтось»"
+    },
+    "er": {
+      "ru": "він",
+      "pos": "займ.",
+      "note": "ihn — його, ihm — йому"
+    },
+    "erste": {
+      "ru": "перший",
+      "pos": "числ."
+    },
+    "haben": {
+      "ru": "мати; допоміжне дієслово",
+      "pos": "дієсл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "in": {
+      "ru": "у (im = in dem, ins = in das)",
+      "pos": "прийм."
+    },
+    "jeder": {
+      "pos": "займ.",
+      "ru": "кожний"
+    },
+    "man": {
+      "ru": "неозначене «хтось, люди, ми»",
+      "pos": "займ."
+    },
+    "mehr": {
+      "ru": "більше",
+      "pos": "присл.",
+      "note": "У nicht/kein … mehr — більше не. Формально компаратив від viel"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "прийм.",
+      "note": "Також відокремлюваний префікс: mitgehen «піти разом»"
+    },
+    "neu": {
+      "ru": "новий",
+      "pos": "прикм."
+    },
+    "sein": {
+      "ru": "бути",
+      "pos": "дієсл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та сама форма waren — і мн. die Waren «товари»: allerhand Waren"
+    },
+    "viel": {
+      "ru": "багато, чимало",
+      "pos": "займ."
+    },
+    "vier": {
+      "ru": "чотири",
+      "pos": "числ."
+    },
+    "viert": {
+      "ru": "четвертий",
+      "pos": "числ."
+    },
+    "vor": {
+      "ru": "перед, до; від (страху)",
+      "pos": "прийм."
+    },
+    "öffnen": {
+      "ru": "відкривати",
+      "pos": "дієсл.",
+      "forms": "öffnete · hat geöffnet"
+    }
+  }
+}

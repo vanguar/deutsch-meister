@@ -1,0 +1,57 @@
+{
+  "id": "ch-01",
+  "title": "Tag der Arbeit",
+  "titleRu": "День праці (1 Травня)",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "bundesbank"
+      ],
+      "s": [
+        {
+          "de": "Der 1. Mai ist in ganz Deutschland ein gesetzlicher Feiertag.",
+          "ru": "1 травня — офіційний вихідний в усій Німеччині."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "dgb",
+        "bpb"
+      ],
+      "s": [
+        {
+          "de": "Der Tag der Arbeit kommt aus der Arbeiterbewegung.",
+          "ru": "День праці зʼявився завдяки робітничому руху."
+        },
+        {
+          "de": "Schon am 1. Mai 1890 gingen in Deutschland viele Arbeiter auf die Straße.",
+          "ru": "Уже 1 травня 1890 року в Німеччині багато робітників вийшли на вулиці."
+        },
+        {
+          "de": "Heute organisieren die Gewerkschaften an diesem Tag Demonstrationen und Kundgebungen.",
+          "ru": "Сьогодні профспілки проводять цього дня демонстрації та мітинги."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "bundesbank",
+      "name": "Deutsche Bundesbank · Feiertage in Deutschland",
+      "url": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf"
+    },
+    {
+      "id": "dgb",
+      "name": "DGB · Geschichte des 1. Mai",
+      "url": "https://www.dgb.de/mitmachen/erster-mai/geschichte-des-ersten-mai/"
+    },
+    {
+      "id": "bpb",
+      "name": "Bundeszentrale für politische Bildung · Der Tag der Arbeit",
+      "url": "https://www.bpb.de/kurz-knapp/hintergrund-aktuell/205623/der-tag-der-arbeit/"
+    }
+  ],
+  "checked": "2026-11-18"
+}

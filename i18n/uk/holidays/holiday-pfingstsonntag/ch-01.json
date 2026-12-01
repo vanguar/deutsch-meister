@@ -1,0 +1,55 @@
+{
+  "id": "ch-01",
+  "title": "Pfingsten",
+  "titleRu": "Трійця (Пʼятидесятниця)",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "Pfingsten feiern Christen 50 Tage nach Ostern.",
+          "ru": "Трійцю християни святкують через 50 днів після Великодня."
+        },
+        {
+          "de": "Sie erinnern an den Heiligen Geist, der zu den Jüngern von Jesus kam.",
+          "ru": "Вони згадують, як Святий Дух зійшов на учнів Ісуса."
+        },
+        {
+          "de": "Deshalb nennt man Pfingsten auch den Geburtstag der Kirche.",
+          "ru": "Тому Трійцю називають і днем народження Церкви."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "brandenburg"
+      ],
+      "s": [
+        {
+          "de": "Der Pfingstsonntag ist ohnehin ein Sonntag und damit frei.",
+          "ru": "Трійцька неділя — і так неділя, тобто вихідний."
+        },
+        {
+          "de": "Brandenburg nennt ihn in seinem Feiertagsgesetz trotzdem ausdrücklich als gesetzlichen Feiertag.",
+          "ru": "Але Бранденбург прямо називає його офіційним святом у своєму законі про свята."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "Джерела і перевірка фактів",
+  "sources": [
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Was ist Pfingsten?",
+      "url": "https://www.evangelisch.de/inhalte/121514/31-05-2020/was-ist-pfingsten"
+    },
+    {
+      "id": "brandenburg",
+      "name": "Land Brandenburg · Feiertagsgesetz (FTG) § 2",
+      "url": "https://bravors.brandenburg.de/gesetze/ftg_2015"
+    }
+  ],
+  "checked": "2026-11-18"
+}

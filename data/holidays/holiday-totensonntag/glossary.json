@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "w": {
+    "advent": "Advent",
+    "an": "an",
+    "auch": "auch",
+    "besuchen": "besuchen",
+    "christen": "Christ",
+    "dem": "der/die/das",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "ersten": "erste",
+    "evangelische": "evangelisch",
+    "ewigkeitssonntag": "Ewigkeitssonntag",
+    "friedrich": "Friedrich",
+    "führte": "führen",
+    "gedenktag": "Gedenktag",
+    "gräber": "Grab",
+    "ihn": "er",
+    "iii": "III.",
+    "ist": "sein",
+    "könig": "König",
+    "letzte": "letzt",
+    "nennen": "nennen",
+    "preußische": "preußisch",
+    "sie": "sie",
+    "sonntag": "Sonntag",
+    "totensonntag": "Totensonntag",
+    "und": "und",
+    "verstorbenen": "Verstorbene",
+    "vor": "vor",
+    "wilhelm": "Wilhelm"
+  },
+  "l": {
+    "Advent": {
+      "ru": "Адвент, предрождественское время",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Christ": {
+      "ru": "христианин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Christen"
+    },
+    "Ewigkeitssonntag": {
+      "ru": "Воскресенье вечности",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Friedrich": {
+      "ru": "Фридрих (имя, фамилия)",
+      "pos": "имя собств."
+    },
+    "Gedenktag": {
+      "ru": "день памяти",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gedenktage"
+    },
+    "Grab": {
+      "art": "das",
+      "pl": "die Gräber",
+      "pos": "сущ.",
+      "ru": "могила"
+    },
+    "III.": {
+      "ru": "третий (о монархе)",
+      "pos": "числ.",
+      "note": "Friedrich III. — Фридрих Третий"
+    },
+    "König": {
+      "ru": "король",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Könige"
+    },
+    "Sonntag": {
+      "ru": "воскресенье",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Totensonntag": {
+      "ru": "Воскресенье поминовения усопших",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Verstorbene": {
+      "ru": "усопший, покойный",
+      "pos": "субст. прил.",
+      "decl": "der Verstorbene / ein Verstorbener / die Verstorbenen"
+    },
+    "Wilhelm": {
+      "ru": "Вильгельм (имя)",
+      "pos": "имя собств."
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "besuchen": {
+      "ru": "посещать, навещать",
+      "pos": "гл.",
+      "forms": "besuchte · hat besucht"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "erinnern": {
+      "ru": "напоминать",
+      "pos": "гл.",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "erste": {
+      "ru": "первый",
+      "pos": "числ."
+    },
+    "evangelisch": {
+      "ru": "евангелический (протестантский)",
+      "pos": "прил."
+    },
+    "führen": {
+      "ru": "вести",
+      "pos": "гл.",
+      "forms": "führte · hat geführt",
+      "note": "einen Beweis führen — привести доказательство"
+    },
+    "letzt": {
+      "ru": "последний",
+      "pos": "прил."
+    },
+    "nennen": {
+      "pos": "гл.",
+      "ru": "называть",
+      "forms": "nennt · nannte · hat genannt"
+    },
+    "preußisch": {
+      "ru": "прусский",
+      "pos": "прил."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "vor": {
+      "ru": "перед, до; от (страха)",
+      "pos": "предл."
+    }
+  }
+}

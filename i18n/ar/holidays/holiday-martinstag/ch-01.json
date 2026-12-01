@@ -1,0 +1,43 @@
+{
+  "id": "ch-01",
+  "title": "Martinstag",
+  "titleRu": "عيد القديس مارتن",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "martin"
+      ],
+      "s": [
+        {
+          "de": "Martin war ein römischer Soldat.",
+          "ru": "كان مارتن جنديًا رومانيًا."
+        },
+        {
+          "de": "Nach der Legende teilte er seinen Mantel mit einem armen Mann, der fror.",
+          "ru": "وتقول الأسطورة إنه تقاسم معطفه مع رجل فقير كان يرتجف من البرد."
+        },
+        {
+          "de": "Am 11. November gehen Kinder am Abend mit Laternen durch die Straßen.",
+          "ru": "في مساء الحادي عشر من نوفمبر يسير الأطفال في الشوارع حاملين الفوانيس."
+        },
+        {
+          "de": "Dabei singen sie Martinslieder.",
+          "ru": "ويغنّون في أثناء ذلك أغاني القديس مارتن."
+        },
+        {
+          "de": "Viele Familien essen an diesem Tag eine Martinsgans.",
+          "ru": "تأكل عائلات كثيرة في هذا اليوم إوزة القديس مارتن."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "martin",
+      "name": "Evangelisch.de · Sankt Martin: Laternelaufen und knusprige Gänse",
+      "url": "https://www.evangelisch.de/inhalte/102385/10-11-2010/sankt-martin-laternelaufen-und-knusprige-gaense"
+    }
+  ],
+  "checked": "2026-11-18"
+}

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "w": {
+    "altar": "Altar",
+    "am": "an",
+    "auch": "auch",
+    "aus": "aus",
+    "brot": "Brot",
+    "danken": "danken",
+    "dann": "dann",
+    "das": "der/die/das",
+    "dem": "der/die/das",
+    "den": "der/die/das",
+    "die": "der/die/das",
+    "dort": "dort",
+    "eine": "ein/eine",
+    "ernte": "Ernte",
+    "erntedankfest": "Erntedankfest",
+    "erntekrone": "Erntekrone",
+    "ersten": "erste",
+    "feiern": "feiern",
+    "für": "für",
+    "gemüse": "Gemüse",
+    "getreide": "Getreide",
+    "gott": "Gott",
+    "hängt": "hängen",
+    "im": "in",
+    "in": "in",
+    "kirchen": "Kirche",
+    "liegen": "liegen",
+    "menschen": "Mensch",
+    "obst": "Obst",
+    "oft": "oft",
+    "oktober": "Oktober",
+    "sonntag": "Sonntag",
+    "und": "und",
+    "vor": "vor"
+  },
+  "l": {
+    "Altar": {
+      "ru": "مذبح الكنيسة",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Altäre"
+    },
+    "Brot": {
+      "ru": "خبز",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Brote"
+    },
+    "Ernte": {
+      "ru": "محصول؛ حصاد",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Ernten"
+    },
+    "Erntedankfest": {
+      "ru": "عيد الشكر على الحصاد",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Erntedankfeste"
+    },
+    "Erntekrone": {
+      "ru": "تاج الحصاد",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Erntekronen"
+    },
+    "Gemüse": {
+      "ru": "خضروات",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Getreide": {
+      "ru": "حبوب، غلال",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Gott": {
+      "ru": "الله",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Götter"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Mensch": {
+      "ru": "إنسان",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Obst": {
+      "ru": "فواكه",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Oktober": {
+      "ru": "أكتوبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Oktober"
+    },
+    "Sonntag": {
+      "ru": "الأحد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "aus": {
+      "ru": "من",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: auslöschen «يُطفئ»"
+    },
+    "danken": {
+      "ru": "يشكر",
+      "pos": "فعل",
+      "forms": "dankte · hat gedankt",
+      "note": "مع حالة الجرّ: sie dankte ihm — شكرته"
+    },
+    "dann": {
+      "ru": "ثم، بعد ذلك",
+      "pos": "ظرف"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dort": {
+      "ru": "هناك",
+      "pos": "ظرف"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "erste": {
+      "ru": "الأول",
+      "pos": "عدد"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "für": {
+      "ru": "لـ، من أجل",
+      "pos": "حرف جر"
+    },
+    "hängen": {
+      "ru": "معلّق",
+      "pos": "فعل",
+      "forms": "hing · hat gehangen"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "liegen": {
+      "ru": "يرقد / موضوع",
+      "pos": "فعل",
+      "forms": "lag · hat gelegen",
+      "note": "an etwas gelegen sein — يهمّه أمر ما: ihm war viel daran gelegen"
+    },
+    "oft": {
+      "ru": "غالبًا",
+      "pos": "ظرف"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "vor": {
+      "ru": "أمام، قبل؛ من (الخوف)",
+      "pos": "حرف جر"
+    }
+  }
+}

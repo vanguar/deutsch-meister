@@ -1,0 +1,22 @@
+{
+  "id": "holiday-rosenmontag",
+  "kind": "holiday",
+  "rule": {
+    "type": "easter",
+    "offset": -48
+  },
+  "title": "Rosenmontag",
+  "titleRu": "اثنين الورود، الكرنفال",
+  "region": "ألمانيا · منطقة الراين ومناطق أخرى، وليس يوم عطلة",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 43,
+  "minutes": 1,
+  "source": "Deutsche UNESCO-Kommission · Rheinischer Karneval",
+  "sourceUrl": "https://www.unesco.de/staette/rheinischer-karneval-mit-all-seinen-lokalen-varianten/",
+  "license": "نص تعليمي من إعداد German Morning.",
+  "checked": "2026-11-18"
+}

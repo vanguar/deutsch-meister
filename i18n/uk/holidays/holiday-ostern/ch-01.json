@@ -5,6 +5,32 @@
   "paragraphs": [
     {
       "sourceIds": [
+        "kirche"
+      ],
+      "s": [
+        {
+          "de": "Ostern ist das wichtigste Fest der Christen und wird in ganz Deutschland gefeiert.",
+          "ru": "Великдень — головне християнське свято, його відзначають по всій Німеччині."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
+        "brandenburg"
+      ],
+      "s": [
+        {
+          "de": "Der Ostersonntag ist ohnehin ein Sonntag und damit frei.",
+          "ru": "Великодня неділя — і так неділя, тобто вихідний."
+        },
+        {
+          "de": "Brandenburg nennt ihn in seinem Feiertagsgesetz trotzdem ausdrücklich als gesetzlichen Feiertag.",
+          "ru": "Але Бранденбург прямо називає його офіційним святом у своєму законі про свята."
+        }
+      ]
+    },
+    {
+      "sourceIds": [
         "unesco"
       ],
       "s": [
@@ -49,6 +75,16 @@
       "id": "lausitz",
       "name": "Deutsche UNESCO-Kommission · Bräuche der Lausitzer Sorben",
       "url": "https://www.unesco.de/staette/gesellschaftliche-braeuche-und-feste-der-lausitzer-sorben-im-jahreslauf/"
+    },
+    {
+      "id": "brandenburg",
+      "name": "Land Brandenburg · Feiertagsgesetz (FTG) § 2",
+      "url": "https://bravors.brandenburg.de/gesetze/ftg_2015"
+    },
+    {
+      "id": "kirche",
+      "name": "Evangelisch.de · Ostern",
+      "url": "https://www.evangelisch.de/themen/ostern"
     }
   ],
   "checked": "2026-11-18"

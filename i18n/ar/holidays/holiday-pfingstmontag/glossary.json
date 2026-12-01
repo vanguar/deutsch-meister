@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "beiden": "beide",
+    "dem": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "ein": "ein/eine",
+    "entsteht": "entstehen",
+    "es": "es",
+    "feiertag": "Feiertag",
+    "ganz": "ganz",
+    "gesetzlicher": "gesetzlich",
+    "gibt": "geben",
+    "gottesdienste": "Gottesdienst",
+    "in": "in",
+    "ist": "sein",
+    "kirchen": "Kirche",
+    "langes": "lang",
+    "mit": "mit",
+    "montag": "Montag",
+    "nach": "nach",
+    "pfingsten": "Pfingsten",
+    "so": "so",
+    "sonntag": "Sonntag",
+    "tagen": "Tag",
+    "vielen": "viel",
+    "wochenende": "Wochenende",
+    "zusammen": "zusammen"
+  },
+  "l": {
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gottesdienst": {
+      "ru": "قداس، صلاة جماعية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Gottesdienste"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Montag": {
+      "ru": "الاثنين",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Montage"
+    },
+    "Pfingsten": {
+      "ru": "عيد العنصرة",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Sonntag": {
+      "ru": "الأحد",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Sonntage"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Wochenende": {
+      "ru": "عطلة نهاية الأسبوع",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Wochenenden",
+      "note": "am Wochenende — في عطلة نهاية الأسبوع"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "beide": {
+      "ru": "كلاهما",
+      "pos": "ضمير"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "entstehen": {
+      "pos": "فعل",
+      "ru": "ينشأ",
+      "forms": "entsteht · entstand · ist entstanden"
+    },
+    "es": {
+      "ru": "هو (للمحايد)؛ هذا",
+      "pos": "ضمير"
+    },
+    "ganz": {
+      "ru": "كلّ، كامل؛ تمامًا",
+      "pos": "صفة"
+    },
+    "geben": {
+      "ru": "يعطي",
+      "pos": "فعل",
+      "forms": "gab · hat gegeben"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "lang": {
+      "ru": "طويل",
+      "pos": "صفة",
+      "forms": "lang · länger · am längsten"
+    },
+    "mit": {
+      "ru": "ث",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: mitgehen «يذهب معه»"
+    },
+    "nach": {
+      "ru": "إلى، بعد، حسب",
+      "pos": "حرف جر"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "so": {
+      "ru": "هكذا؛ كهذا؛ فـ (في الجملة الرئيسية)",
+      "pos": "ظرف"
+    },
+    "viel": {
+      "ru": "كثير، الكثير",
+      "pos": "ضمير"
+    },
+    "zusammen": {
+      "ru": "معًا",
+      "pos": "ظرف"
+    }
+  }
+}

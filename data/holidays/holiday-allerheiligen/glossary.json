@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "w": {
+    "alle": "alle/alles",
+    "allerheiligen": "Allerheiligen",
+    "allerseelen": "Allerseelen",
+    "am": "an",
+    "an": "an",
+    "baden-württemberg": "Baden-Württemberg",
+    "bayern": "Bayern",
+    "besuchen": "besuchen",
+    "der": "der/die/das",
+    "die": "der/die/das",
+    "diesem": "dieser",
+    "dort": "dort",
+    "ein": "ein/eine",
+    "erinnern": "erinnern",
+    "familien": "Familie",
+    "feiertag": "Feiertag",
+    "folgt": "folgen",
+    "für": "für",
+    "gedenktag": "Gedenktag",
+    "gesetzlicher": "gesetzlich",
+    "gräber": "Grab",
+    "heiligen": "heilig",
+    "ihrer": "ihr (их, её)",
+    "im": "in",
+    "in": "in",
+    "ist": "sein",
+    "katholiken": "Katholik",
+    "kerzen": "Kerze",
+    "nordrhein-westfalen": "Nordrhein-Westfalen",
+    "november": "November",
+    "rheinland-pfalz": "Rheinland-Pfalz",
+    "saarland": "Saarland",
+    "tag": "Tag",
+    "toten": "Tote",
+    "und": "und",
+    "verstorbenen": "Verstorbene",
+    "viele": "viel",
+    "zünden": "anzünden"
+  },
+  "l": {
+    "Allerheiligen": {
+      "ru": "День всех святых (1 ноября)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Allerseelen": {
+      "ru": "День поминовения усопших (2 ноября)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Baden-Württemberg": {
+      "ru": "Баден-Вюртемберг",
+      "pos": "геогр."
+    },
+    "Bayern": {
+      "ru": "Бавария",
+      "pos": "геогр."
+    },
+    "Familie": {
+      "ru": "семья; семейство (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Gedenktag": {
+      "ru": "день памяти",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gedenktage"
+    },
+    "Grab": {
+      "art": "das",
+      "pl": "die Gräber",
+      "pos": "сущ.",
+      "ru": "могила"
+    },
+    "Katholik": {
+      "ru": "католик",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Katholiken"
+    },
+    "Kerze": {
+      "ru": "свеча",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kerzen"
+    },
+    "Nordrhein-Westfalen": {
+      "ru": "Северный Рейн — Вестфалия",
+      "pos": "геогр."
+    },
+    "November": {
+      "ru": "ноябрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Rheinland-Pfalz": {
+      "ru": "Рейнланд-Пфальц",
+      "pos": "геогр."
+    },
+    "Saarland": {
+      "ru": "Саар (земля)",
+      "pos": "геогр."
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Tote": {
+      "ru": "покойник, мёртвый",
+      "pos": "субст. прил.",
+      "decl": "der Tote / ein Toter / die Toten"
+    },
+    "Verstorbene": {
+      "ru": "усопший, покойный",
+      "pos": "субст. прил.",
+      "decl": "der Verstorbene / ein Verstorbener / die Verstorbenen"
+    },
+    "alle/alles": {
+      "ru": "все; всё",
+      "pos": "мест."
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "anzünden": {
+      "ru": "зажигать, разводить (огонь)",
+      "pos": "гл.",
+      "forms": "zündete an · hat angezündet"
+    },
+    "besuchen": {
+      "ru": "посещать, навещать",
+      "pos": "гл.",
+      "forms": "besuchte · hat besucht"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "dort": {
+      "ru": "там",
+      "pos": "нареч."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "erinnern": {
+      "ru": "напоминать",
+      "pos": "гл.",
+      "forms": "erinnerte · hat erinnert"
+    },
+    "folgen": {
+      "ru": "следовать",
+      "pos": "гл.",
+      "forms": "folgte · ist gefolgt",
+      "note": "nachfolgen — последовать за"
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "heilig": {
+      "ru": "святой",
+      "pos": "прил.",
+      "note": "an heiliger Stätte — в святом месте"
+    },
+    "ihr (их, её)": {
+      "ru": "их; её",
+      "pos": "мест."
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    }
+  }
+}

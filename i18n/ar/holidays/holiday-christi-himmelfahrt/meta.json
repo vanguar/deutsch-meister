@@ -1,0 +1,22 @@
+{
+  "id": "holiday-christi-himmelfahrt",
+  "kind": "holiday",
+  "rule": {
+    "type": "easter",
+    "offset": 39
+  },
+  "title": "Christi Himmelfahrt",
+  "titleRu": "عيد الصعود",
+  "region": "ألمانيا · جميع أنحاء البلاد",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 51,
+  "minutes": 1,
+  "source": "Deutsche Bundesbank · Feiertage in Deutschland",
+  "sourceUrl": "https://www.bundesbank.de/resource/blob/749314/d727f4a4d67d280c9d80b52c0f275e9c/472B63F073F071307366337C94F8C870/feiertage-in-deutschland-1-data.pdf",
+  "license": "نص تعليمي من إعداد German Morning.",
+  "checked": "2026-11-18"
+}
