@@ -1540,14 +1540,15 @@ body.rd-open { overflow: hidden; }
 
 .rd-cards .card-actions { max-width: 560px; width: 100%; margin: 0 auto; }
 .rd-cards .card-btn.again {
-  border-color: var(--rd-muted);
   color: var(--rd-text);
-  background: color-mix(in srgb, var(--rd-muted) 10%, transparent);
+  background: color-mix(in srgb, var(--rd-muted) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rd-muted) 35%, transparent);
 }
+.rd-cards .card-btn.again:hover { background: color-mix(in srgb, var(--rd-muted) 18%, transparent); }
 .rd-cards .card-btn.good {
-  border-color: var(--rd-accent);
-  color: var(--rd-strong);
-  background: var(--rd-accent-soft);
+  color: var(--rd-bg);
+  background: var(--rd-accent);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--rd-accent) 70%, transparent);
 }
 
 /* Итог сессии */
