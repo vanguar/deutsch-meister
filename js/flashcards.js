@@ -188,7 +188,8 @@ const Flashcards = (() => {
     showCard(current);
 
     // Flip on click
-    onCardTap = () => flip();
+    // Кнопки внутри карточки («Послушать») карточку не переворачивают
+    onCardTap = e => { if (!e.target.closest('button')) flip(); };
     elCard.addEventListener('click', onCardTap);
     elCard.tabIndex = 0; elCard.setAttribute('role', 'button');
     elCard.setAttribute('aria-label', 'Перевернуть карточку');
@@ -242,7 +243,28 @@ const Flashcards = (() => {
     // «← Не знал | Знаю →» уходят вместе со своей обёрткой.
     // Сами кнопки — те же узлы с теми же onclick, их не пересоздаём.
     elActions.innerHTML = '';
-    btns.forEach(b => elActions.appendChild(b));
+    btns.forEach(b => { decorate(b); elActions.appendChild(b); });
+  }
+
+  // Эмодзи в подписях («😕 Ещё раз», «✓ Знаю!») цветные и спорят с
+  // палитрой — меняем их на линейную иконку, текст остаётся (и его
+  // по-прежнему переводит i18n). Повторный вызов ничего не ломает.
+  const ACTION_ICONS = {
+    again: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+    good:  '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  };
+  function decorate(btn) {
+    if (btn.querySelector('.card-btn-ico')) return;
+    const kind = btn.classList.contains('good') ? 'good' : 'again';
+    const label = btn.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+    btn.textContent = '';
+    btn.insertAdjacentHTML('beforeend',
+      '<span class="card-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" ' +
+      'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+      ACTION_ICONS[kind] + '</svg></span>');
+    const span = document.createElement('span');
+    span.textContent = label;
+    btn.appendChild(span);
   }
 
   // Подсказка над карточкой ссылалась на кнопку, которой больше нет
@@ -270,6 +292,8 @@ const Flashcards = (() => {
     elCardDE.textContent  = card.de;
     elCardRU.textContent  = card.ru;
     elCardIPA.textContent = card.ipa || '';
+    const say = elCard.querySelector('.lesson-speak');
+    if (say) say.dataset.speech = card.de;
     if (mode === 'lesson') {
       let note = elCard.querySelector('.card-note');
       if (!note && card.note) {
