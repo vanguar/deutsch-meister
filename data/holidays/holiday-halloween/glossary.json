@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "auch": "auch",
+    "bekommen": "bekommen",
+    "churchnight": "Churchnight",
+    "dekoration": "Dekoration",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "deshalb": "deshalb",
+    "deutschland": "Deutschland",
+    "eine": "ein/eine",
+    "feiern": "feiern",
+    "fest": "Fest",
+    "gehen": "gehen",
+    "gehören": "gehören",
+    "gemeinden": "Gemeinde",
+    "gesichtern": "Gesicht",
+    "halloween": "Halloween",
+    "hat": "haben",
+    "im": "in",
+    "in": "in",
+    "irland": "Irland",
+    "ist": "sein",
+    "kelten": "Kelte",
+    "kinder": "Kind",
+    "kirche": "Kirche",
+    "kürbisse": "Kürbis",
+    "manche": "manch",
+    "mit": "mit",
+    "oder": "oder",
+    "oktober": "Oktober",
+    "reformationstag": "Reformationstag",
+    "rufen": "rufen",
+    "samhain": "Samhain",
+    "saures": "Saure",
+    "seinen": "sein (его, свой)",
+    "selben": "derselbe",
+    "sie": "sie",
+    "süßes": "süß",
+    "süßigkeiten": "Süßigkeit",
+    "tag": "Tag",
+    "tür": "Tür",
+    "und": "und",
+    "ursprung": "Ursprung",
+    "verkleidet": "verkleiden",
+    "von": "von",
+    "zu": "zu",
+    "zur": "zu"
+  },
+  "l": {
+    "Abend": {
+      "ru": "вечер",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Churchnight": {
+      "ru": "«Ночь в церкви», вечернее молодёжное мероприятие 31 октября",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Dekoration": {
+      "ru": "украшение, декор",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Dekorationen"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Fest": {
+      "ru": "праздник",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feste"
+    },
+    "Gemeinde": {
+      "ru": "община, сельский мир",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gemeinden"
+    },
+    "Gesicht": {
+      "ru": "лицо",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gesichter",
+      "note": "ein Gesicht machen — состроить мину"
+    },
+    "Halloween": {
+      "ru": "Хэллоуин",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Irland": {
+      "ru": "Ирландия",
+      "pos": "геогр."
+    },
+    "Kelte": {
+      "ru": "кельт",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kelten"
+    },
+    "Kind": {
+      "ru": "ребёнок",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Kürbis": {
+      "ru": "тыква",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kürbisse"
+    },
+    "Oktober": {
+      "ru": "октябрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Oktober"
+    },
+    "Reformationstag": {
+      "ru": "День Реформации (31 октября)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Samhain": {
+      "ru": "Самайн, кельтский праздник",
+      "pos": "имя"
+    },
+    "Saure": {
+      "ru": "«гадость» (в фразе Süßes oder Saures)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Süßigkeit": {
+      "ru": "сладость",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Süßigkeiten"
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Tür": {
+      "art": "die",
+      "pl": "die Türen",
+      "pos": "сущ.",
+      "ru": "дверь"
+    },
+    "Ursprung": {
+      "ru": "происхождение, начало",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Ursprünge"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "bekommen": {
+      "ru": "получать",
+      "pos": "гл.",
+      "forms": "bekam · hat bekommen"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "derselbe": {
+      "note": "склоняется по частям: desselben, derselben, dasselbe",
+      "pos": "мест.",
+      "ru": "тот же самый"
+    },
+    "deshalb": {
+      "ru": "поэтому",
+      "pos": "нареч."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — ложиться спать. В тексте с отделяемой приставкой: ging das Rollen wieder an — angehen «начаться»",
+      "pos": "гл.",
+      "ru": "идти, ходить"
+    },
+    "gehören": {
+      "pos": "гл.",
+      "ru": "принадлежать; входить в состав",
+      "forms": "gehört · gehörte · hat gehört"
+    },
+    "haben": {
+      "ru": "иметь; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "manch": {
+      "ru": "иной, некоторый",
+      "pos": "мест."
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "oder": {
+      "ru": "или",
+      "pos": "союз"
+    },
+    "rufen": {
+      "ru": "звать, кричать",
+      "pos": "гл.",
+      "forms": "rief · hat gerufen"
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "süß": {
+      "ru": "сладкий",
+      "pos": "прил."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "verkleiden": {
+      "ru": "переодевать(ся)",
+      "pos": "гл.",
+      "forms": "verkleidete · hat verkleidet"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "zu": {
+      "ru": "к, в; слишком",
+      "pos": "предл.",
+      "note": "zur = zu der, zum = zu dem"
+    }
+  }
+}

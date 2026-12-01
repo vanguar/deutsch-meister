@@ -31,7 +31,7 @@ expectDates('volkstrauertag', ['2026-11-15', '2027-11-14']);
 expectDates('totensonntag', ['2026-11-22', '2027-11-21']);
 expectDates('erster-advent', ['2026-11-29', '2027-11-28']);
 for (const slug of ['neujahr', 'tag-der-arbeit', 'mariae-himmelfahrt', 'weltkindertag', 'allerheiligen',
-  'martinstag', 'nikolaus', 'heiligabend', 'weihnachten', 'zweiter-weihnachtstag', 'silvester']) assert.ok(byId.has('holiday-' + slug), slug);
+  'martinstag', 'nikolaus', 'valentinstag', 'halloween', 'heiligabend', 'weihnachten', 'zweiter-weihnachtstag', 'silvester']) assert.ok(byId.has('holiday-' + slug), slug);
 assert.equal(key(today(new Date('2026-07-31T22:01:00Z'))), '2026-08-01');
 assert.equal(key(today(new Date('2026-07-31T21:59:00Z'))), '2026-07-31');
 assert.equal(key(today(new Date('2026-11-17T23:01:00Z'))), '2026-11-18');

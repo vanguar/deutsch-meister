@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "bieten": "anbieten",
+    "bischof": "Bischof",
+    "blumen": "Blume",
+    "der": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "einen": "ein/eine",
+    "februar": "Februar",
+    "feiertag": "Feiertag",
+    "für": "für",
+    "gesetzlicher": "gesetzlich",
+    "heiligen": "heilig",
+    "ist": "sein",
+    "kirchen": "Kirche",
+    "kommt": "kommen",
+    "manche": "manch",
+    "name": "Name",
+    "nicht": "nicht",
+    "oder": "oder",
+    "paare": "Paar",
+    "parfüm": "Parfüm",
+    "schenken": "schenken",
+    "schokolade": "Schokolade",
+    "segen": "Segen",
+    "sich": "sich",
+    "tag": "Tag",
+    "valentin": "Valentin",
+    "valentinstag": "Valentinstag",
+    "verliebten": "Verliebte",
+    "vom": "von"
+  },
+  "l": {
+    "Bischof": {
+      "ru": "епископ",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Bischöfe"
+    },
+    "Blume": {
+      "ru": "цветок",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Blumen"
+    },
+    "Februar": {
+      "ru": "февраль",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null,
+      "note": "am 28. Februar — 28 февраля"
+    },
+    "Feiertag": {
+      "ru": "праздничный (нерабочий) день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Name": {
+      "ru": "имя",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (особое склонение)"
+    },
+    "Paar": {
+      "ru": "пара (двое)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Paare"
+    },
+    "Parfüm": {
+      "ru": "духи",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Parfüms"
+    },
+    "Schokolade": {
+      "ru": "шоколад",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Schokoladen"
+    },
+    "Segen": {
+      "ru": "благодать, благословение",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Valentin": {
+      "ru": "святой Валентин",
+      "pos": "имя"
+    },
+    "Valentinstag": {
+      "ru": "День святого Валентина",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Verliebte": {
+      "ru": "влюблённый",
+      "pos": "сущ.",
+      "art": "der/die",
+      "pl": "die Verliebten"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "anbieten": {
+      "ru": "предлагать",
+      "pos": "гл.",
+      "forms": "bot an · hat angeboten",
+      "note": "Handel anbieten — предлагать торговлю"
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "gesetzlich": {
+      "ru": "законный, официальный",
+      "pos": "прил."
+    },
+    "heilig": {
+      "ru": "святой",
+      "pos": "прил.",
+      "note": "an heiliger Stätte — в святом месте"
+    },
+    "kommen": {
+      "ru": "приходить",
+      "pos": "гл.",
+      "forms": "kam · ist gekommen"
+    },
+    "manch": {
+      "ru": "иной, некоторый",
+      "pos": "мест."
+    },
+    "nicht": {
+      "ru": "не",
+      "pos": "частица"
+    },
+    "oder": {
+      "ru": "или",
+      "pos": "союз"
+    },
+    "schenken": {
+      "ru": "дарить",
+      "pos": "гл.",
+      "forms": "schenkte · hat geschenkt"
+    },
+    "sein": {
+      "ru": "быть",
+      "pos": "гл.",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei, du seiest. Та же форма waren — и мн. ч. die Waren «товары»: allerhand Waren"
+    },
+    "sich": {
+      "ru": "себя, себе",
+      "pos": "мест.",
+      "note": "Возвратное местоимение, часть возвратного глагола: sich auf den Weg machen, sich setzen, sich legen, sich nähern, sich gefallen lassen, sich getrauen, sich umsehen"
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    }
+  }
+}

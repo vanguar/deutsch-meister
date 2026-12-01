@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "w": {
+    "abend": "Abend",
+    "am": "an",
+    "auch": "auch",
+    "bekommen": "bekommen",
+    "churchnight": "Churchnight",
+    "dekoration": "Dekoration",
+    "der": "der/die/das",
+    "des": "der/die/das",
+    "deshalb": "deshalb",
+    "deutschland": "Deutschland",
+    "eine": "ein/eine",
+    "feiern": "feiern",
+    "fest": "Fest",
+    "gehen": "gehen",
+    "gehören": "gehören",
+    "gemeinden": "Gemeinde",
+    "gesichtern": "Gesicht",
+    "halloween": "Halloween",
+    "hat": "haben",
+    "im": "in",
+    "in": "in",
+    "irland": "Irland",
+    "ist": "sein",
+    "kelten": "Kelte",
+    "kinder": "Kind",
+    "kirche": "Kirche",
+    "kürbisse": "Kürbis",
+    "manche": "manch",
+    "mit": "mit",
+    "oder": "oder",
+    "oktober": "Oktober",
+    "reformationstag": "Reformationstag",
+    "rufen": "rufen",
+    "samhain": "Samhain",
+    "saures": "Saure",
+    "seinen": "sein (его, свой)",
+    "selben": "derselbe",
+    "sie": "sie",
+    "süßes": "süß",
+    "süßigkeiten": "Süßigkeit",
+    "tag": "Tag",
+    "tür": "Tür",
+    "und": "und",
+    "ursprung": "Ursprung",
+    "verkleidet": "verkleiden",
+    "von": "von",
+    "zu": "zu",
+    "zur": "zu"
+  },
+  "l": {
+    "Abend": {
+      "ru": "المساء",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Abende"
+    },
+    "Churchnight": {
+      "ru": "«ليلة الكنيسة»، فعالية شبابية مسائية في 31 أكتوبر",
+      "pos": "اسم",
+      "art": "die",
+      "pl": null
+    },
+    "Dekoration": {
+      "ru": "زينة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Dekorationen"
+    },
+    "Deutschland": {
+      "ru": "ألمانيا",
+      "pos": "جغرافيا"
+    },
+    "Fest": {
+      "ru": "عيد",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Feste"
+    },
+    "Gemeinde": {
+      "ru": "بلدة، جماعة القرية",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Gemeinden"
+    },
+    "Gesicht": {
+      "ru": "وجه",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Gesichter",
+      "note": "ein Gesicht machen — يعبس، يصنع تعبيرًا بوجهه"
+    },
+    "Halloween": {
+      "ru": "الهالوين",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Irland": {
+      "ru": "أيرلندا",
+      "pos": "جغرافيا"
+    },
+    "Kelte": {
+      "ru": "كلتي (من الكلت)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Kelten"
+    },
+    "Kind": {
+      "ru": "طفل",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Kürbis": {
+      "ru": "يقطين",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Kürbisse"
+    },
+    "Oktober": {
+      "ru": "أكتوبر",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Oktober"
+    },
+    "Reformationstag": {
+      "ru": "يوم الإصلاح الديني (31 أكتوبر)",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Samhain": {
+      "ru": "سَوين، عيد كلتي",
+      "pos": "الاسم"
+    },
+    "Saure": {
+      "ru": "«خدعة» (في عبارة Süßes oder Saures)",
+      "pos": "اسم",
+      "art": "das",
+      "pl": null
+    },
+    "Süßigkeit": {
+      "ru": "حلوى",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Süßigkeiten"
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Tür": {
+      "art": "die",
+      "pl": "die Türen",
+      "pos": "اسم",
+      "ru": "باب"
+    },
+    "Ursprung": {
+      "ru": "أصل، منشأ",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Ursprünge"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "auch": {
+      "ru": "أيضًا؛ حتى",
+      "pos": "أداة"
+    },
+    "bekommen": {
+      "ru": "يتلقّى",
+      "pos": "فعل",
+      "forms": "bekam · hat bekommen"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "derselbe": {
+      "note": "تتصرّف بأجزائها: desselben، derselben، dasselbe",
+      "pos": "ضمير",
+      "ru": "هو نفسه"
+    },
+    "deshalb": {
+      "ru": "لذلك",
+      "pos": "ظرف"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "feiern": {
+      "ru": "يحتفل",
+      "pos": "فعل",
+      "forms": "feierte · hat gefeiert"
+    },
+    "gehen": {
+      "forms": "ging · ist gegangen",
+      "note": "zu Bett gehen — يذهب إلى النوم. في النص مع سابقة منفصلة: ging das Rollen wieder an — angehen «يبدأ»",
+      "pos": "فعل",
+      "ru": "يذهب، يمشي"
+    },
+    "gehören": {
+      "pos": "فعل",
+      "ru": "ينتمي؛ يكون جزءًا من",
+      "forms": "gehört · gehörte · hat gehört"
+    },
+    "haben": {
+      "ru": "يملك؛ فعل مساعد",
+      "pos": "فعل",
+      "forms": "hatte · hat gehabt"
+    },
+    "in": {
+      "ru": "في (im = in dem، ins = in das)",
+      "pos": "حرف جر"
+    },
+    "manch": {
+      "ru": "بعض، كثير من",
+      "pos": "ضمير"
+    },
+    "mit": {
+      "ru": "ث",
+      "pos": "حرف جر",
+      "note": "وهي أيضًا سابقة منفصلة: mitgehen «يذهب معه»"
+    },
+    "oder": {
+      "ru": "أو",
+      "pos": "أداة ربط"
+    },
+    "rufen": {
+      "ru": "ينادي، يصيح",
+      "pos": "فعل",
+      "forms": "rief · hat gerufen"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sein (его, свой)": {
+      "ru": "ـه (ضمير الملكية)، خاصّته",
+      "pos": "ضمير"
+    },
+    "sie": {
+      "ru": "هي؛ هم؛ حضرتك",
+      "pos": "ضمير"
+    },
+    "süß": {
+      "ru": "حلو",
+      "pos": "صفة"
+    },
+    "und": {
+      "ru": "و",
+      "pos": "أداة ربط"
+    },
+    "verkleiden": {
+      "ru": "يتنكّر",
+      "pos": "فعل",
+      "forms": "verkleidete · hat verkleidet"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    },
+    "zu": {
+      "ru": "إلى، في؛ أكثر من اللازم",
+      "pos": "حرف جر",
+      "note": "zur = zu der, zum = zu dem"
+    }
+  }
+}

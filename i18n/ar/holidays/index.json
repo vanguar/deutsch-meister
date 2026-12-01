@@ -723,6 +723,52 @@
       "sourceUrl": "https://www.evangelisch.de/inhalte/193863/05-12-2021/das-wissen-wir-ueber-den-nikolaus",
       "license": "نص تعليمي من إعداد German Morning.",
       "checked": "2026-11-18"
+    },
+    {
+      "id": "holiday-valentinstag",
+      "kind": "holiday",
+      "rule": {
+        "type": "fixed",
+        "month": 2,
+        "day": 14
+      },
+      "title": "Valentinstag",
+      "titleRu": "عيد الحب",
+      "region": "ألمانيا · تقليد، وليس يوم عطلة",
+      "cover": "✦",
+      "author": "German Morning",
+      "level": "B1",
+      "year": "2026",
+      "chapters": 1,
+      "words": 39,
+      "minutes": 1,
+      "source": "Evangelisch.de · Valentinstag",
+      "sourceUrl": "https://www.evangelisch.de/themen/valentinstag",
+      "license": "نص تعليمي من إعداد German Morning.",
+      "checked": "2026-11-18"
+    },
+    {
+      "id": "holiday-halloween",
+      "kind": "holiday",
+      "rule": {
+        "type": "fixed",
+        "month": 10,
+        "day": 31
+      },
+      "title": "Halloween",
+      "titleRu": "الهالوين",
+      "region": "ألمانيا · تقليد، وليس يوم عطلة",
+      "cover": "✦",
+      "author": "German Morning",
+      "level": "B1",
+      "year": "2026",
+      "chapters": 1,
+      "words": 56,
+      "minutes": 1,
+      "source": "Evangelisch.de · Halloween",
+      "sourceUrl": "https://www.evangelisch.de/themen/halloween",
+      "license": "نص تعليمي من إعداد German Morning.",
+      "checked": "2026-11-18"
     }
   ]
 }

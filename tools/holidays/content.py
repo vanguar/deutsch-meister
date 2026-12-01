@@ -356,3 +356,27 @@ Der Brauch geht auf den Bischof Nikolaus von Myra zurück.|Обычай восх
 Nach der Legende half er heimlich einer armen Familie.|По легенде он тайно помог бедной семье.|За легендою він таємно допоміг бідній родині.|وتقول الأسطورة إنه ساعد سرًا عائلة فقيرة.'''),
      ]),
 ]
+
+EVENTS += [
+    ('valentinstag', (2, 14),
+     'Valentinstag|День святого Валентина|День святого Валентина|عيد الحب',
+     CUSTOM,
+     [('valentin', 'Evangelisch.de · Valentinstag', 'https://www.evangelisch.de/themen/valentinstag')], [
+         ('valentin', '''Der 14. Februar ist der Tag der Verliebten.|14 февраля — день влюблённых.|14 лютого — день закоханих.|الرابع عشر من فبراير هو يوم العشاق.
+Der Name kommt vom heiligen Bischof Valentin.|Название происходит от святого епископа Валентина.|Назва походить від святого єпископа Валентина.|يأتي الاسم من القديس الأسقف فالنتين.
+Paare schenken sich Blumen, Schokolade oder Parfüm.|Пары дарят друг другу цветы, шоколад или духи.|Пари дарують одне одному квіти, шоколад або парфуми.|يتبادل الأزواج الزهور أو الشوكولاتة أو العطور.
+Manche Kirchen bieten an diesem Tag einen Segen für Paare an.|Некоторые церкви в этот день предлагают парам благословение.|Деякі церкви цього дня пропонують парам благословення.|تقدّم بعض الكنائس في هذا اليوم مباركة للأزواج.
+Ein gesetzlicher Feiertag ist der Valentinstag nicht.|Официальным выходным День святого Валентина не является.|Офіційним вихідним День святого Валентина не є.|عيد الحب ليس عطلة رسمية.'''),
+     ]),
+    ('halloween', (10, 31),
+     'Halloween|Хэллоуин|Гелловін|الهالوين',
+     CUSTOM,
+     [('halloween', 'Evangelisch.de · Halloween', 'https://www.evangelisch.de/themen/halloween')], [
+         ('halloween', '''Halloween hat seinen Ursprung im Fest Samhain der Kelten in Irland.|Хэллоуин происходит от кельтского праздника Самайн в Ирландии.|Гелловін походить від кельтського свята Самайн в Ірландії.|يعود أصل الهالوين إلى عيد سَوين لدى الكلت في أيرلندا.
+Am Abend des 31. Oktober gehen Kinder verkleidet von Tür zu Tür.|Вечером 31 октября дети в костюмах ходят от двери к двери.|Увечері 31 жовтня діти в костюмах ходять від дверей до дверей.|في مساء الحادي والثلاثين من أكتوبر يطوف الأطفال متنكرين من باب إلى باب.
+Sie rufen „Süßes oder Saures!“ und bekommen Süßigkeiten.|Они кричат «Сладость или гадость!» и получают сладости.|Вони вигукують «Солодощі або капость!» і отримують солодощі.|يهتفون «حلوى أو خدعة!» ويحصلون على الحلوى.
+Zur Dekoration gehören Kürbisse mit Gesichtern.|Украшения — тыквы с вырезанными лицами.|Прикраси — гарбузи з вирізаними обличчями.|ومن الزينة اليقطين المحفور على شكل وجوه.
+Am selben Tag ist in Deutschland auch der Reformationstag.|В тот же день в Германии отмечают и День Реформации.|Того ж дня в Німеччині відзначають і День Реформації.|وفي اليوم نفسه يحل في ألمانيا أيضًا يوم الإصلاح الديني.
+Manche Gemeinden feiern deshalb am Abend eine Churchnight in der Kirche.|Поэтому некоторые общины вечером устраивают в церкви «Ночь в церкви».|Тому деякі громади ввечері влаштовують у церкві «Ніч у церкві».|لذلك تقيم بعض الأبرشيات مساءً «ليلة الكنيسة» في كنائسها.'''),
+     ]),
+]

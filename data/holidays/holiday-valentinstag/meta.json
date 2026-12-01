@@ -1,0 +1,23 @@
+{
+  "id": "holiday-valentinstag",
+  "kind": "holiday",
+  "rule": {
+    "type": "fixed",
+    "month": 2,
+    "day": 14
+  },
+  "title": "Valentinstag",
+  "titleRu": "День святого Валентина",
+  "region": "Германия · традиция, не выходной",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 39,
+  "minutes": 1,
+  "source": "Evangelisch.de · Valentinstag",
+  "sourceUrl": "https://www.evangelisch.de/themen/valentinstag",
+  "license": "Авторская учебная адаптация German Morning.",
+  "checked": "2026-11-18"
+}

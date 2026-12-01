@@ -1,0 +1,23 @@
+{
+  "id": "holiday-halloween",
+  "kind": "holiday",
+  "rule": {
+    "type": "fixed",
+    "month": 10,
+    "day": 31
+  },
+  "title": "Halloween",
+  "titleRu": "الهالوين",
+  "region": "ألمانيا · تقليد، وليس يوم عطلة",
+  "cover": "✦",
+  "author": "German Morning",
+  "level": "B1",
+  "year": "2026",
+  "chapters": 1,
+  "words": 56,
+  "minutes": 1,
+  "source": "Evangelisch.de · Halloween",
+  "sourceUrl": "https://www.evangelisch.de/themen/halloween",
+  "license": "نص تعليمي من إعداد German Morning.",
+  "checked": "2026-11-18"
+}

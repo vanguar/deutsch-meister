@@ -1,0 +1,47 @@
+{
+  "id": "ch-01",
+  "title": "Halloween",
+  "titleRu": "الهالوين",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "halloween"
+      ],
+      "s": [
+        {
+          "de": "Halloween hat seinen Ursprung im Fest Samhain der Kelten in Irland.",
+          "ru": "يعود أصل الهالوين إلى عيد سَوين لدى الكلت في أيرلندا."
+        },
+        {
+          "de": "Am Abend des 31. Oktober gehen Kinder verkleidet von Tür zu Tür.",
+          "ru": "في مساء الحادي والثلاثين من أكتوبر يطوف الأطفال متنكرين من باب إلى باب."
+        },
+        {
+          "de": "Sie rufen „Süßes oder Saures!“ und bekommen Süßigkeiten.",
+          "ru": "يهتفون «حلوى أو خدعة!» ويحصلون على الحلوى."
+        },
+        {
+          "de": "Zur Dekoration gehören Kürbisse mit Gesichtern.",
+          "ru": "ومن الزينة اليقطين المحفور على شكل وجوه."
+        },
+        {
+          "de": "Am selben Tag ist in Deutschland auch der Reformationstag.",
+          "ru": "وفي اليوم نفسه يحل في ألمانيا أيضًا يوم الإصلاح الديني."
+        },
+        {
+          "de": "Manche Gemeinden feiern deshalb am Abend eine Churchnight in der Kirche.",
+          "ru": "لذلك تقيم بعض الأبرشيات مساءً «ليلة الكنيسة» في كنائسها."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "halloween",
+      "name": "Evangelisch.de · Halloween",
+      "url": "https://www.evangelisch.de/themen/halloween"
+    }
+  ],
+  "checked": "2026-11-18"
+}

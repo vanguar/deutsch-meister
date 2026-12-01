@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "w": {
+    "an": "an",
+    "bieten": "anbieten",
+    "bischof": "Bischof",
+    "blumen": "Blume",
+    "der": "der/die/das",
+    "diesem": "dieser",
+    "ein": "ein/eine",
+    "einen": "ein/eine",
+    "februar": "Februar",
+    "feiertag": "Feiertag",
+    "für": "für",
+    "gesetzlicher": "gesetzlich",
+    "heiligen": "heilig",
+    "ist": "sein",
+    "kirchen": "Kirche",
+    "kommt": "kommen",
+    "manche": "manch",
+    "name": "Name",
+    "nicht": "nicht",
+    "oder": "oder",
+    "paare": "Paar",
+    "parfüm": "Parfüm",
+    "schenken": "schenken",
+    "schokolade": "Schokolade",
+    "segen": "Segen",
+    "sich": "sich",
+    "tag": "Tag",
+    "valentin": "Valentin",
+    "valentinstag": "Valentinstag",
+    "verliebten": "Verliebte",
+    "vom": "von"
+  },
+  "l": {
+    "Bischof": {
+      "ru": "أسقف",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Bischöfe"
+    },
+    "Blume": {
+      "ru": "زهرة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Blumen"
+    },
+    "Februar": {
+      "ru": "فبراير",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null,
+      "note": "am 28. Februar — في 28 فبراير"
+    },
+    "Feiertag": {
+      "ru": "يوم عطلة رسمية",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Feiertage"
+    },
+    "Kirche": {
+      "ru": "كنيسة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Name": {
+      "ru": "الاسم",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (تصريف خاص)"
+    },
+    "Paar": {
+      "ru": "زوجان، ثنائي",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Paare"
+    },
+    "Parfüm": {
+      "ru": "عطر",
+      "pos": "اسم",
+      "art": "das",
+      "pl": "die Parfüms"
+    },
+    "Schokolade": {
+      "ru": "شوكولاتة",
+      "pos": "اسم",
+      "art": "die",
+      "pl": "die Schokoladen"
+    },
+    "Segen": {
+      "ru": "بركة، نعمة",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "اليوم / النهار",
+      "pos": "اسم",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "Valentin": {
+      "ru": "القديس فالنتين",
+      "pos": "الاسم"
+    },
+    "Valentinstag": {
+      "ru": "عيد الحب",
+      "pos": "اسم",
+      "art": "der",
+      "pl": null
+    },
+    "Verliebte": {
+      "ru": "عاشق",
+      "pos": "اسم",
+      "art": "der/die",
+      "pl": "die Verliebten"
+    },
+    "an": {
+      "ru": "عند، إلى، على",
+      "pos": "حرف جر",
+      "note": "am = an dem. وهي أيضًا سابقة منفصلة: anfangen «يبدأ»، annehmen، ansehen، anzünden"
+    },
+    "anbieten": {
+      "ru": "يعرض / يقدّم",
+      "pos": "فعل",
+      "forms": "bot an · hat angeboten",
+      "note": "Handel anbieten — يعرض التداول"
+    },
+    "der/die/das": {
+      "ru": "أداة التعريف",
+      "pos": "أداة تعريف",
+      "note": "وهي أيضًا اسم موصول بمعنى «الذي»"
+    },
+    "dieser": {
+      "ru": "هذا، هذه",
+      "pos": "ضمير"
+    },
+    "ein/eine": {
+      "ru": "أداة النكرة",
+      "pos": "أداة تعريف",
+      "note": "einer — «واحد، شخص ما»"
+    },
+    "für": {
+      "ru": "لـ، من أجل",
+      "pos": "حرف جر"
+    },
+    "gesetzlich": {
+      "ru": "قانوني، رسمي",
+      "pos": "صفة"
+    },
+    "heilig": {
+      "ru": "مقدّس",
+      "pos": "صفة",
+      "note": "an heiliger Stätte — في المكان المقدّس"
+    },
+    "kommen": {
+      "ru": "يأتي",
+      "pos": "فعل",
+      "forms": "kam · ist gekommen"
+    },
+    "manch": {
+      "ru": "بعض، كثير من",
+      "pos": "ضمير"
+    },
+    "nicht": {
+      "ru": "لا / ليس",
+      "pos": "أداة"
+    },
+    "oder": {
+      "ru": "أو",
+      "pos": "أداة ربط"
+    },
+    "schenken": {
+      "ru": "يُهدي",
+      "pos": "فعل",
+      "forms": "schenkte · hat geschenkt"
+    },
+    "sein": {
+      "ru": "يكون",
+      "pos": "فعل",
+      "forms": "war · ist gewesen",
+      "note": "Konjunktiv I: er sei، du seiest. والصيغة نفسها waren هي أيضًا جمع die Waren «بضائع»: allerhand Waren"
+    },
+    "sich": {
+      "ru": "نفسه، لنفسه",
+      "pos": "ضمير",
+      "note": "ضمير انعكاسي، جزء من الفعل الانعكاسي: sich auf den Weg machen، sich setzen، sich legen، sich nähern، sich gefallen lassen، sich getrauen، sich umsehen"
+    },
+    "von": {
+      "ru": "من، عن (vom = von dem)",
+      "pos": "حرف جر"
+    }
+  }
+}

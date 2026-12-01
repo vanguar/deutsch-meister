@@ -1,0 +1,43 @@
+{
+  "id": "ch-01",
+  "title": "Valentinstag",
+  "titleRu": "عيد الحب",
+  "paragraphs": [
+    {
+      "sourceIds": [
+        "valentin"
+      ],
+      "s": [
+        {
+          "de": "Der 14. Februar ist der Tag der Verliebten.",
+          "ru": "الرابع عشر من فبراير هو يوم العشاق."
+        },
+        {
+          "de": "Der Name kommt vom heiligen Bischof Valentin.",
+          "ru": "يأتي الاسم من القديس الأسقف فالنتين."
+        },
+        {
+          "de": "Paare schenken sich Blumen, Schokolade oder Parfüm.",
+          "ru": "يتبادل الأزواج الزهور أو الشوكولاتة أو العطور."
+        },
+        {
+          "de": "Manche Kirchen bieten an diesem Tag einen Segen für Paare an.",
+          "ru": "تقدّم بعض الكنائس في هذا اليوم مباركة للأزواج."
+        },
+        {
+          "de": "Ein gesetzlicher Feiertag ist der Valentinstag nicht.",
+          "ru": "عيد الحب ليس عطلة رسمية."
+        }
+      ]
+    }
+  ],
+  "sourceTitle": "المصادر والتحقق من المعلومات",
+  "sources": [
+    {
+      "id": "valentin",
+      "name": "Evangelisch.de · Valentinstag",
+      "url": "https://www.evangelisch.de/themen/valentinstag"
+    }
+  ],
+  "checked": "2026-11-18"
+}
