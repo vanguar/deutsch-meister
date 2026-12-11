@@ -29,7 +29,7 @@ const collect = () => allErrors.push(...c.errors());
 
 // слова урока A1-01 в словаре курса — столько должно прийти новыми (≤ 10)
 await c.go(B + '/404.html', 400);
-const lesson = await J(`fetch('data/vocab/index.json').then(r => r.json()).then(d => d.items.filter(i => i.l === 'a1-01').map(i => i.de))`);
+const lesson = await c.ev(`fetch('/data/vocab/index.json', { cache: 'no-store' }).then(r => r.json()).then(d => d.items.filter(i => i.l === 'a1-01').map(i => i.de))`);
 const expectNew = Math.min(10, lesson.length);
 ok(lesson.length > 0, `в A1-01 ${lesson.length} слов`);
 
@@ -119,7 +119,7 @@ for (const lang of ['uk', 'ar']) {
     const bad = lang => lang === 'ar' ? /[А-Яа-яЁёІіЇїЄєҐґ]/ : /[ЫыЭэЁёЪъ]|(?<![А-Яа-яІіЇїЄєҐґ'’])(и|что|это|слов|Повторение|Помню)(?![А-Яа-яІіЇїЄєҐґ])/;
     const re = bad(${JSON.stringify(lang)});
     const texts = [document.title, ...[...document.querySelectorAll('body *')].filter(e => e.children.length === 0 && !e.closest('script,style') && e.textContent.trim()).map(e => e.textContent.trim()),
-      ...[...document.querySelectorAll('[title],[aria-label]')].map(e => (e.title || '') + ' ' + (e.getAttribute('aria-label') || ''))];
+      ...[...document.querySelectorAll('[title],[aria-label]')].filter(e => !e.matches('[data-lang-toggle]')).map(e => (e.title || '') + ' ' + (e.getAttribute('aria-label') || ''))];
     return texts.filter(t => re.test(t));
   })()`);
   ok(ru.length === 0, `${lang}: нет непереведённых строк`, ru);

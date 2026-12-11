@@ -221,6 +221,7 @@
   }
 
   function init() {
+    document.title = t(document.title);
     $('rvAgain').addEventListener('click', () => Flashcards.handleAgain());
     $('rvGood').addEventListener('click', () => Flashcards.handleGood());
     $('rvMore').addEventListener('click', start);

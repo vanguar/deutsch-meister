@@ -37,7 +37,9 @@ const Vocab = (() => {
   let query = '';
   let known = readKnown();
   let renderedState = null;
-  window.addEventListener('dm:progress-import', () => { known = readKnown(); if (items) { render(); renderHead(); } });
+  // Словарь могла загрузить плашка повторения (js/review.js), пока вкладку
+  // не открывали: тогда уровня ещё нет и рисовать нечего — нарисует show()
+  window.addEventListener('dm:progress-import', () => { known = readKnown(); if (items && level) { render(); renderHead(); } });
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
