@@ -283,6 +283,39 @@ const Home = (() => {
     setText($('statStreak'), streak);
     setText($('statXp'), xp);
     setText($('statDone'), doneCount);
+    renderReview();
+  }
+
+  /* Плашка «Повторение слов» (review.html, план — js/review.js).
+     Пока ни в одном уроке не пройдены карточки — плашки нет и словарь
+     не грузится. Первый раз словарь (~140 КБ) берём, когда страница
+     уже отрисована, дальше план считается из памяти за доли мс.     */
+  let reviewItems = null, reviewWait = false;
+  function renderReview() {
+    const el = $('reviewCard');
+    if (!el || typeof Review === 'undefined') return;
+    if (!reviewItems) {
+      if (reviewWait || !Review.hasAnything()) return;
+      reviewWait = true;
+      const run = () => Review.load()
+        .then(items => { reviewItems = items; renderReview(); })
+        .catch(() => { /* без сети плашка просто не появится */ })
+        .finally(() => { reviewWait = false; });
+      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2000 }); else setTimeout(run, 600);
+      return;
+    }
+    const p = Review.plan(reviewItems);
+    if (!p.total && !p.tracked) { el.hidden = true; return; }
+    const count = $('reviewCount');
+    if (p.total) {
+      setText($('reviewSub'), `${p.total} ${plural(p.total, 'слово', 'слова', 'слов')} · около ${Review.minutes(p.total)} мин`);
+      setText(count, p.total);
+    } else {
+      setText($('reviewSub'), p.tomorrow ? `На сегодня всё · завтра ${p.tomorrow} ${plural(p.tomorrow, 'слово', 'слова', 'слов')}` : 'На сегодня всё');
+    }
+    count.hidden = !p.total;
+    el.classList.toggle('is-clear', !p.total);
+    el.hidden = false;
   }
 
   /* Водяной знак — слово урока целиком: уменьшаем кегль, пока оно не

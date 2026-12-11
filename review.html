@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" content="#16202a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <title>Повторение слов | German Morning</title>
+  <meta name="description" content="Повторение слов из пройденных уроков немецкого по интервалам: несколько минут в день, чтобы слова не забывались.">
+  <link rel="canonical" href="https://vanguar.github.io/deutsch-meister/review.html">
+  <script src="js/i18n.js?v=257"></script>
+  <script src="js/tg-theme.js?v=257"></script>
+  <link rel="stylesheet" href="css/base.css?v=257">
+  <link rel="stylesheet" href="css/lesson.css?v=257">
+  <link rel="stylesheet" href="css/exercises.css?v=257">
+  <link rel="stylesheet" href="css/news.css?v=257">
+  <link rel="stylesheet" href="css/review.css?v=257">
+  <script src="js/theme.js?v=257"></script>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<main class="news-page rv-page">
+  <header class="news-head">
+    <a class="news-back" href="index.html">← Главная</a>
+    <div class="news-titles rv-titles">
+      <div class="rv-eyebrow" lang="de" dir="ltr">Wiederholung</div>
+      <h1 class="news-h1">Повторение слов</h1>
+    </div>
+    <button class="news-btn" data-lang-toggle onclick="I18N.toggle()" title="Язык · Мова" aria-label="Язык · Мова">RU</button>
+    <button class="news-btn" id="themeToggle" onclick="toggleTheme()" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <p class="rv-status" id="rvStatus" role="status">Загружаем слова…</p>
+  <button class="news-btn rv-retry" type="button" id="rvRetry" hidden>Повторить</button>
+
+  <!-- сессия: движок js/flashcards.js в произвольном режиме -->
+  <section class="rv-session" id="rvSession" aria-label="Карточки" hidden>
+    <div class="flashcard-meta">
+      <span id="rvCounter" aria-live="polite"></span>
+      <div class="flashcard-dots" id="rvDots"></div>
+    </div>
+    <div class="flashcard-viewport">
+      <div class="flashcard" id="rvCard">
+        <div class="card-face front">
+          <div class="card-badge" id="rvKind">Повторение</div>
+          <div class="card-de" id="rvCardDE" lang="de" dir="ltr">…</div>
+          <button type="button" class="lesson-speak fc-listen" data-speech="" data-speech-action="Послушать" title="Послушать"><span class="lesson-speak-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg><span class="speech-wave lesson-speak-wave" aria-hidden="true"><span></span><span></span><span></span></span></span><span class="fc-listen-label">Послушать</span></button>
+          <div class="card-hint">Вспомните перевод и нажмите на карточку</div>
+        </div>
+        <div class="card-face back">
+          <div class="card-badge">Перевод</div>
+          <div class="card-ru" id="rvCardRU">…</div>
+          <div class="card-ipa" id="rvCardIPA" dir="ltr"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions" id="rvActions" style="display:none">
+      <button type="button" class="card-btn again" id="rvAgain"><span class="card-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><span>Не помню</span></button>
+      <button type="button" class="card-btn good" id="rvGood"><span class="card-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Помню</span></button>
+    </div>
+  </section>
+
+  <!-- итог сессии и состояния «пусто» / «на сегодня всё» -->
+  <section class="rv-result" id="rvResult" hidden>
+    <div class="rv-result-ico" id="rvResultIco" aria-hidden="true"></div>
+    <h2 class="rv-result-title" id="rvResultTitle"></h2>
+    <p class="rv-result-text" id="rvResultText"></p>
+    <ul class="rv-result-stats" id="rvResultStats"></ul>
+    <div class="rv-result-actions">
+      <button type="button" class="btn btn-primary" id="rvMore" hidden></button>
+      <a class="btn btn-primary" id="rvCourse" href="index.html#course" hidden>К урокам</a>
+      <a class="btn btn-ghost" id="rvHome" href="index.html">На главную</a>
+    </div>
+  </section>
+
+  <details class="rv-how">
+    <summary>Как это работает</summary>
+    <p>Сюда попадают слова уроков, в которых вы прошли карточки. Каждый день — повторение и до 10 новых слов.</p>
+    <p>«Помню» — слово вернётся позже: через 1, 3, 7, 16, 35 и 90 дней. «Не помню» — ещё раз в конце этой сессии и снова завтра.</p>
+    <p>Слова, отмеченные «Знаю» в словаре, новыми не предлагаются.</p>
+  </details>
+</main>
+
+<script src="js/progress-model.js?v=257"></script>
+<script src="js/progress.js?v=257"></script>
+<script src="js/cloud-sync.js?v=257"></script>
+<script src="js/sw-register.js?v=257"></script>
+<script src="js/tts.js?v=257"></script>
+<script src="js/flashcards.js?v=257"></script>
+<script src="js/review.js?v=257"></script>
+<script src="js/review-page.js?v=257"></script>
+<script src="js/telegram.js?v=257"></script>
+<script>initTheme();</script>
+</body>
+</html>

@@ -64,6 +64,32 @@ const ProgressModel = (() => {
     const last = [...values, legacy.last].filter(Boolean).sort((x,y) => number(y.ts) - number(x.ts))[0] || null;
     return { base: legacy, records, tries: legacy.tries + values.length, passed: legacy.passed + values.filter(v => v.passed).length, best: legacy.best, last };
   }
-  return { global, status, vocab, driving, exam };
+  // Повторение слов (dm_review, js/review.js): { слово: { b, d, t, n, s? } }.
+  // Побеждает более поздний ответ (t), при равенстве — запись с большим n;
+  // n — максимум, s (день первого ответа) — самый ранний. Битые записи
+  // отбрасываются, чтобы мусор из одного устройства не ушёл на другие.
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  function reviewRec(r) {
+    r = object(r);
+    const b = Math.trunc(number(r.b));
+    if (b > 6 || !DAY.test(r.d || '')) return null;
+    const rec = { b, d: r.d, t: Math.trunc(number(r.t)), n: Math.trunc(number(r.n)) };
+    if (DAY.test(r.s || '')) rec.s = r.s;
+    return rec;
+  }
+  function review(a = {}, b = {}) {
+    a = object(a); b = object(b);
+    const out = {};
+    union(Object.keys(a), Object.keys(b)).sort().forEach(k => {
+      const x = reviewRec(a[k]), y = reviewRec(b[k]);
+      if (!x || !y) { if (x || y) out[k] = x || y; return; }
+      const rec = { ...(y.t > x.t || (y.t === x.t && y.n > x.n) ? y : x), n: Math.max(x.n, y.n) };
+      const s = [x.s, y.s].filter(Boolean).sort()[0];
+      if (s) rec.s = s; else delete rec.s;
+      out[k] = rec;
+    });
+    return out;
+  }
+  return { global, status, vocab, driving, exam, review };
 })();
 if (typeof module !== 'undefined') module.exports = ProgressModel;

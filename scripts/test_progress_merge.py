@@ -78,4 +78,16 @@ ok(isinstance(json.dumps(d), str), "снимок сериализуется")
 W.write_progress(2, {"progress": {"xp": 5}, "sections": {}})
 ok(W.read_progress(2)["progress"]["xp"] == 5 and W.read_progress(2)["sections"] == {}, "первая запись сохраняет значения при миграции формата")
 
+# повторение слов: два устройства отвечают на разные слова, старый клиент
+# (без поля review) не стирает расписание
+W.write_progress(3, {"review": {"der Tag": {"b": 2, "d": "2026-12-14", "t": 100, "n": 2, "s": "2026-12-10"}}})
+W.write_progress(3, {"review": {"der Tag": {"b": 0, "d": "2026-12-12", "t": 50, "n": 1, "s": "2026-12-09"},
+                                "die Nacht": {"b": 1, "d": "2026-12-12", "t": 60, "n": 1, "s": "2026-12-11"}}})
+W.write_progress(3, {"progress": {"xp": 10}})
+rv = W.read_progress(3)["review"]
+ok(rv["der Tag"]["b"] == 2 and rv["der Tag"]["t"] == 100, "повторение: поздний ответ побеждает")
+ok(rv["der Tag"]["s"] == "2026-12-09" and rv["der Tag"]["n"] == 2, "повторение: первый день — самый ранний, n — максимум")
+ok("die Nacht" in rv, "повторение: слова с разных устройств объединены")
+ok(len(rv) == 2, "повторение: снимок без review ничего не стёр")
+
 sys.exit(1 if fail else 0)

@@ -1,0 +1,192 @@
+/* ═══════════════════════════════════════════════
+   js/review.js — повторение слов по интервалам (модель, без DOM)
+
+   Колода «на сегодня» из слов курса (data/vocab/index.json — тот же
+   файл, что у вкладки «Словарь»; js/i18n.js подменяет его переведённой
+   копией). В колоду идут слова уроков, где пройдены карточки или урок
+   засчитан целиком: человек их уже видел, повторение их закрепляет.
+
+   Хранилище — localStorage dm_review, облако — поле review снимка
+   (js/progress.js, правило слияния ProgressModel.review):
+     { «der Montag»: { b, d, t, n, s } }
+       b — ступень 0…6 (0 — после ошибки);
+       d — день следующего показа, YYYY-MM-DD по местному времени;
+       t — время последнего ответа, мс (для слияния устройств);
+       n — сколько раз отвечали;
+       s — день первого ответа (по нему считаем «новых сегодня»).
+
+   Ответ «Знаю» поднимает ступень, интервал растёт: 1 → 3 → 7 → 16 →
+   35 → 90 дней. «Не знаю» — ступень 0, слово вернётся завтра (а в этой
+   же сессии ещё раз — это делает js/flashcards.js).
+
+   Новых слов — не больше NEW_PER_DAY в день, сессия — не больше
+   SESSION_MAX карточек: после недели перерыва человек не получает
+   стену из сотни слов, а проходит её порциями.
+   Слова, отмеченные «Знаю» во вкладке «Словарь», новыми не предлагаются.
+   ═══════════════════════════════════════════════ */
+
+const Review = (() => {
+  const KEY = 'dm_review';
+  const NEW_PER_DAY = 10;
+  const SESSION_MAX = 20;
+  const MAX_BOX = 6;
+  // интервал в днях после ответа «Знаю» — по новой ступени
+  const INTERVALS = [1, 1, 3, 7, 16, 35, 90];
+  const SECONDS_PER_CARD = 10;
+
+  /* ── даты: местный день, арифметика через UTC (без сдвигов на DST) ── */
+  function today(now) {
+    const d = now instanceof Date ? now : new Date(now == null ? Date.now() : now);
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  }
+  function addDays(day, n) {
+    const [y, m, d] = day.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+  }
+  function daysBetween(a, b) {
+    const t = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+    return Math.round((t(b) - t(a)) / 86400000);
+  }
+
+  /* ── хранилище ── */
+  function readJson(key) {
+    try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v && typeof v === 'object' ? v : null; }
+    catch (e) { return null; }
+  }
+  function read() {
+    const raw = readJson(KEY) || {};
+    // та же чистка, что при слиянии с облаком: битые записи не доживают до расписания
+    return typeof ProgressModel !== 'undefined' ? ProgressModel.review(raw) : raw;
+  }
+  function write(map) {
+    try { localStorage.setItem(KEY, JSON.stringify(map)); } catch (e) {}
+    if (typeof Progress !== 'undefined') { try { Progress.notify(); } catch (e) {} }
+  }
+
+  /* ── ответ ── */
+  function schedule(prev, good, day, now) {
+    const box = prev ? prev.b : 0;
+    const b = good ? Math.min(box + 1, MAX_BOX) : 0;
+    const rec = { b, d: addDays(day, good ? INTERVALS[b] : 1), t: now, n: (prev ? prev.n : 0) + 1 };
+    rec.s = prev && prev.s ? prev.s : day;
+    return rec;
+  }
+  function answer(de, good, now) {
+    const t = now == null ? Date.now() : now;
+    const map = read();
+    const rec = schedule(map[de], !!good, today(t), t);
+    map[de] = rec;
+    write(map);
+    return rec;
+  }
+
+  /* ── какие уроки «открыли» свои слова ── */
+  function openedLessons() {
+    const ids = new Set();
+    const progress = readJson('dm_progress');
+    (progress && Array.isArray(progress.completedLessons) ? progress.completedLessons : []).forEach(id => ids.add(id));
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (!k.startsWith('dm_sections:')) return;
+        const sec = readJson(k);
+        if (sec && Array.isArray(sec.done) && sec.done.includes('flashcards')) ids.add(k.slice('dm_sections:'.length));
+      });
+    } catch (e) {}
+    return ids;
+  }
+  function knownWords() {
+    return readJson('dm_vocab_known') || {};
+  }
+  // Есть ли смысл вообще грузить словарь: без пройденных карточек и без
+  // истории повторений колода заведомо пуста
+  function hasAnything() {
+    if (openedLessons().size) return true;
+    return Object.keys(read()).length > 0;
+  }
+
+  /* ── план на день ──
+     items — слова словаря в порядке курса ({ de, l, … }).
+     Повторы: все слова с записью и днём показа ≤ сегодня (сначала самые
+     просроченные, потом с меньшей ступенью). Новые: слова открытых уроков
+     без записи, не отмеченные «Знаю», в порядке курса, сколько осталось
+     от дневного лимита.                                                  */
+  function plan(items, opts) {
+    opts = opts || {};
+    const day = opts.day || today();
+    const map = opts.map || read();
+    const lessons = opts.lessons || openedLessons();
+    const known = opts.known || knownWords();
+    const list = Array.isArray(items) ? items : [];
+
+    const due = [];
+    const fresh = [];
+    let tomorrow = 0;
+    let next = null;
+    const nextDay = addDays(day, 1);
+    let introduced = 0;
+    Object.values(map).forEach(r => { if (r.s === day) introduced++; });
+    const newLeft = Math.max(0, NEW_PER_DAY - introduced);
+    let freshTotal = 0;
+
+    list.forEach(it => {
+      if (!it || !it.de) return;
+      const rec = map[it.de];
+      if (rec) {
+        if (rec.d <= day) due.push(it);
+        else {
+          if (rec.d === nextDay) tomorrow++;
+          if (!next || rec.d < next) next = rec.d;
+        }
+        return;
+      }
+      if (it.news || !lessons.has(it.l) || known[it.de]) return;
+      freshTotal++;
+      if (fresh.length < newLeft) fresh.push(it);
+    });
+    due.sort((a, b) => (map[a.de].d < map[b.de].d ? -1 : map[a.de].d > map[b.de].d ? 1 : map[a.de].b - map[b.de].b));
+
+    // завтра придут и новые слова, если они ещё остались в открытых уроках
+    const freshLeft = freshTotal - fresh.length;
+    if (freshLeft > 0) next = nextDay;      // раньше завтрашнего дня ничего не бывает
+    return {
+      day,
+      due,
+      fresh,
+      total: due.length + fresh.length,
+      tomorrow: tomorrow + Math.min(NEW_PER_DAY, freshLeft),
+      next,
+      tracked: Object.keys(map).length,
+      opened: lessons.size
+    };
+  }
+
+  // Колода одной сессии: сначала повторы, потом новые
+  function session(p) {
+    return p.due.concat(p.fresh).slice(0, SESSION_MAX);
+  }
+
+  function minutes(n) {
+    return Math.max(1, Math.round(n * SECONDS_PER_CARD / 60));
+  }
+
+  /* ── словарь ── */
+  let loading = null;
+  function load() {
+    // на главной словарь уже может быть загружен вкладкой «Словарь»
+    if (typeof Vocab !== 'undefined' && Vocab.load) return Vocab.load();
+    if (loading) return loading;
+    loading = fetch('data/vocab/index.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(d => d.items || [])
+      .catch(e => { loading = null; throw e; });
+    return loading;
+  }
+
+  return {
+    KEY, NEW_PER_DAY, SESSION_MAX, INTERVALS,
+    today, addDays, daysBetween,
+    read, write, schedule, answer,
+    openedLessons, hasAnything, plan, session, minutes, load
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Review;

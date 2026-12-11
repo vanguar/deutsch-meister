@@ -269,6 +269,20 @@ html[dir="rtl"] .ico.flip { transform: scaleX(-1); }
 .read-holidays { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding-block: 13px; text-decoration: none; }
 .read-holidays .ico { flex: none; }
 .read-holidays .read-title { margin-top: 0; }
+/* «Повторение слов» — над плитками, во всю ширину; счётчик на сегодня справа */
+.review-card { display: flex; flex-direction: row; align-items: center; gap: 12px; margin-bottom: 12px; padding-block: 14px; text-decoration: none; }
+.review-card[hidden] { display: none; }
+.review-card > .ico { flex: none; }
+.rc-txt { flex: 1 1 auto; min-width: 0; }
+.review-card .read-title { margin-top: 0; }
+.rc-count {
+  flex: none; min-width: 34px; padding: 4px 10px; border-radius: 12px;
+  background: var(--h-btn); color: var(--h-btn-text);
+  font-size: 15px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
+}
+.rc-count[hidden] { display: none; }
+.rc-chev { flex: none; color: var(--h-hint); }
+.review-card.is-clear .ico:not(.rc-chev) { color: var(--h-hint); }
 .fresh {
   position: absolute; top: 12px; inset-inline-end: 12px;
   padding: 3px 9px; border-radius: 8px;

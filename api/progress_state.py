@@ -3,6 +3,7 @@ See js/progress-model.js for the corresponding client rules.
 """
 import json
 import math
+import re
 from datetime import date, timedelta
 
 class ProgressUnavailable(RuntimeError):
@@ -216,12 +217,53 @@ def merge_exam(a, b):
     return {"base": legacy, "records": records, "tries": legacy["tries"] + len(values), "passed": legacy["passed"] + sum(bool(v.get("passed")) for v in values), "best": legacy["best"], "last": last[0] if last else None}
 
 
+def _review_rec(r):
+    if not isinstance(r, dict):
+        return None
+    b = int(_num(r.get("b")))
+    d = r.get("d")
+    if b > 6 or not _is_day(d):
+        return None
+    rec = {"b": b, "d": d, "t": int(_num(r.get("t"))), "n": int(_num(r.get("n")))}
+    if _is_day(r.get("s")):
+        rec["s"] = r["s"]
+    return rec
+
+
+def _is_day(v):
+    # та же проверка, что DAY в js/progress-model.js (иначе клиент и сервер
+    # по-разному отбросят одну и ту же запись)
+    return isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) is not None
+
+
+def merge_review(a, b):
+    """Повторение слов (dm_review): поздний ответ побеждает, n — максимум,
+    s — самый ранний день. Как ProgressModel.review в js/progress-model.js."""
+    a = a if isinstance(a, dict) else {}
+    b = b if isinstance(b, dict) else {}
+    out = {}
+    for k in sorted(set(a) | set(b)):
+        x, y = _review_rec(a.get(k)), _review_rec(b.get(k))
+        if not x or not y:
+            if x or y:
+                out[k] = x or y
+            continue
+        win = y if y["t"] > x["t"] or (y["t"] == x["t"] and y["n"] > x["n"]) else x
+        rec = dict(win, n=max(x["n"], y["n"]))
+        rec.pop("s", None)
+        days = sorted(s for s in (x.get("s"), y.get("s")) if s)
+        if days:
+            rec["s"] = days[0]
+        out[k] = rec
+    return out
+
+
 def merge_snapshot(stored, incoming):
     stored = stored or {}
     data = dict(stored)
     data.update(incoming)
     data["schema"] = 2
-    for field, merge in (("progress", _merge_global), ("sections", _merge_sections), ("lessonPos", _merge_lesson_pos), ("books", _merge_books), ("vocab", merge_vocab), ("driving", merge_driving), ("exam", merge_exam)):
+    for field, merge in (("progress", _merge_global), ("sections", _merge_sections), ("lessonPos", _merge_lesson_pos), ("books", _merge_books), ("vocab", merge_vocab), ("driving", merge_driving), ("exam", merge_exam), ("review", merge_review)):
         data[field] = merge(stored.get(field), incoming.get(field))
     data["drivingLast"] = _merge_book_pos(stored.get("drivingLast"), incoming.get("drivingLast"))
     if not data.get("lastLesson") and stored.get("lastLesson"):

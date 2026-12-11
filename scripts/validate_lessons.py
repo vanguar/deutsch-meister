@@ -293,7 +293,8 @@ def check_versions():
                   os.path.join(BASE, 'fahrschule.html'),
                   os.path.join(BASE, 'laender.html'),
                   os.path.join(BASE, 'history.html'),
-                  os.path.join(BASE, 'holidays.html')]
+                  os.path.join(BASE, 'holidays.html'),
+                  os.path.join(BASE, 'review.html')]
     html_files += glob.glob(os.path.join(BASE, 'lessons', '*', '*', 'index.html'))
 
     versions = {}
