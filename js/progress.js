@@ -557,6 +557,7 @@ const Progress = (() => {
     out.exam = ProgressModel.exam(_readJson('dm_fs_exam') || {});
     out.drivingLast = _readJson('dm_fs_last_pos');
     out.review = ProgressModel.review(_readJson('dm_review') || {});
+    out.lid = ProgressModel.lid(_readJson('dm_lid') || {});
     return out;
   }
 
@@ -731,12 +732,14 @@ const Progress = (() => {
     const exam = ProgressModel.exam(_readJson('dm_fs_exam') || {}, cloud.exam || {});
     // Повторение слов: снимок без review (старый клиент) ничего не меняет
     const review = ProgressModel.review(_readJson('dm_review') || {}, cloud.review || {});
+    const lid = ProgressModel.lid(_readJson('dm_lid') || {}, cloud.lid || {});
     try {
       localStorage.setItem('dm_vocab_status', JSON.stringify(vocab));
       localStorage.setItem('dm_vocab_known', JSON.stringify(Object.fromEntries(Object.entries(vocab).filter(([,v]) => v.status === 'known').map(([k]) => [k, 1]))));
       localStorage.setItem('dm_fs_progress', JSON.stringify(driving));
       localStorage.setItem('dm_fs_exam', JSON.stringify(exam));
       localStorage.setItem('dm_review', JSON.stringify(review));
+      localStorage.setItem('dm_lid', JSON.stringify(lid));
       const last = _mergePos(_readJson('dm_fs_last_pos'), cloud.drivingLast);
       if (last) { localStorage.setItem('dm_fs_last_pos', JSON.stringify(last)); localStorage.setItem('dm_fs_last', last.id); }
     } catch {}

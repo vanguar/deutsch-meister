@@ -17,7 +17,8 @@ const ok = (cond, msg, x) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg 
 const waitFor = async (expr, ms = 6000) => { for (let t = 0; t < ms; t += 100) { if (await c.ev(expr)) return true; await c.wait(100); } return false; };
 const J = async expr => JSON.parse(await c.ev(`JSON.stringify(${expr})`));
 const phone = (w = 390, h = 844) => c.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
-const today = new Date().toISOString().slice(0, 10);
+// местная дата, как в js/progress.js (по UTC тест падал с 00:00 до 01:00 по Берлину)
+const today = (d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'))(new Date());
 
 // общий снимок экрана
 const SNAP = `(() => {

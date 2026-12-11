@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" content="#16202a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <title>Тест «Жизнь в Германии» | German Morning</title>
+  <meta name="description" content="Подготовка к тесту Leben in Deutschland и Einbürgerungstest: все 460 официальных вопросов BAMF с переводом, тренировка и пробный экзамен.">
+  <link rel="canonical" href="https://vanguar.github.io/deutsch-meister/lid.html">
+  <script src="js/i18n.js?v=264"></script>
+  <script src="js/tg-theme.js?v=264"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=swap">
+  <link rel="stylesheet" href="css/base.css?v=264">
+  <link rel="stylesheet" href="css/news.css?v=264">
+  <link rel="stylesheet" href="css/lid.css?v=264">
+  <script src="js/theme.js?v=264"></script>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<main class="news-page ld-page">
+  <header class="news-head">
+    <a class="news-back" href="index.html" id="ldBack">← Главная</a>
+    <div class="news-titles ld-titles">
+      <div class="ld-eyebrow" lang="de" dir="ltr">Leben in Deutschland · Einbürgerungstest</div>
+      <h1 class="news-h1">Тест «Жизнь в Германии»</h1>
+    </div>
+    <button class="news-btn" data-lang-toggle onclick="I18N.toggle()" title="Язык · Мова" aria-label="Язык · Мова">RU</button>
+    <button class="news-btn" id="themeToggle" onclick="toggleTheme()" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <p class="ld-status" id="ldStatus" role="status">Загружаем вопросы…</p>
+  <button class="news-btn ld-retry" type="button" id="ldRetry" hidden>Повторить</button>
+
+  <!-- ══ Раздел: земля, прогресс, режимы ══ -->
+  <section class="ld-hub" id="ldHub" hidden>
+    <!-- главное о тесте — тремя цифрами -->
+    <div class="ld-facts" aria-label="Как устроен тест">
+      <div class="ld-fact"><b>33</b><span>вопроса: 30 общих и 3 о вашей земле</span></div>
+      <div class="ld-fact"><b>60</b><span>минут на весь тест</span></div>
+      <div class="ld-fact is-goal"><b>17</b><span>верных — для гражданства, 15 — для курса интеграции</span></div>
+    </div>
+    <p class="ld-lead">Вопросы — из официального каталога BAMF, немецкий текст без изменений. Перевод — наш, для понимания.</p>
+
+    <div class="ld-card ld-land">
+      <img class="ld-land-coat" id="ldLandCoat" alt="" hidden>
+      <label class="ld-land-field">
+        <span class="ld-land-label">Ваша федеральная земля</span>
+        <select id="ldLand"></select>
+      </label>
+    </div>
+
+    <div class="ld-card ld-progress">
+      <svg class="ld-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="ld-ring-bg" cx="22" cy="22" r="18"/>
+        <circle class="ld-ring-fg" id="ldRing" cx="22" cy="22" r="18" pathLength="100"/>
+      </svg>
+      <div class="ld-progress-txt">
+        <span class="ld-progress-pct" id="ldPct">0%</span>
+        <span class="ld-progress-lbl">Отвечено верно</span>
+        <b class="ld-progress-num" id="ldDone">0 из 310</b>
+      </div>
+    </div>
+    <p class="ld-note" id="ldReadyNote" hidden></p>
+
+    <h2 class="ld-h2">Тренировка</h2>
+    <div class="ld-modes" id="ldModes"></div>
+
+    <h2 class="ld-h2">Пробный экзамен</h2>
+    <div class="ld-card ld-exam-card" id="ldExamCard"></div>
+
+    <details class="ld-card ld-sources">
+      <summary>Источники</summary>
+      <p>Вопросы:</p>
+      <p lang="de" dir="ltr">Bundesamt für Migration und Flüchtlinge (BAMF), <a id="ldSourceLink" href="https://www.bamf.de/SharedDocs/Anlagen/DE/Integration/Einbuergerung/gesamtfragenkatalog-lebenindeutschland.html" target="_blank" rel="noopener">Gesamtfragenkatalog zum Test „Leben in Deutschland“ und zum „Einbürgerungstest“, Stand: 07.05.2025</a></p>
+      <p>Правильные ответы сверены с двумя независимыми источниками.</p>
+      <p>Картинки к вопросам — наши: гербы и флаги из Wikimedia Commons (общественное достояние), карты нарисованы по данным Natural Earth, образцы бюллетеней — по мотивам Bundeswahlordnung.</p>
+      <ul class="ld-credits" id="ldCredits"></ul>
+    </details>
+  </section>
+
+  <!-- ══ Вопрос: тренировка и экзамен ══ -->
+  <section class="ld-quiz" id="ldQuiz" hidden>
+    <div class="ld-quiz-top">
+      <button type="button" class="news-btn ld-exit" id="ldExit">‹ Назад</button>
+      <span class="ld-counter" id="ldCounter" aria-live="polite"></span>
+      <span class="ld-timer" id="ldTimer" hidden></span>
+      <button type="button" class="news-btn ld-tr-btn" id="ldTrBtn" aria-pressed="true">Перевод</button>
+    </div>
+    <div class="ld-bar ld-bar-thin"><i id="ldQuizBar"></i></div>
+    <article class="ld-card ld-question" id="ldQuestion"></article>
+    <div class="ld-next-row">
+      <button type="button" class="btn btn-ghost" id="ldPrev" hidden>‹ Назад</button>
+      <button type="button" class="btn btn-primary" id="ldNext" hidden>Дальше</button>
+    </div>
+  </section>
+
+  <!-- ══ Итог ══ -->
+  <section class="ld-card ld-result" id="ldResult" hidden></section>
+</main>
+
+<script src="js/progress-model.js?v=264"></script>
+<script src="js/progress.js?v=264"></script>
+<script src="js/cloud-sync.js?v=264"></script>
+<script src="js/sw-register.js?v=264"></script>
+<script src="js/tts.js?v=264"></script>
+<script src="js/lid.js?v=264"></script>
+<script src="js/telegram.js?v=264"></script>
+<script>initTheme();</script>
+</body>
+</html>

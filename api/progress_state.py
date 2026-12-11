@@ -258,12 +258,47 @@ def merge_review(a, b):
     return out
 
 
+LID_ID = re.compile(r"[a-z]{1,2}-\d{2,3}")
+
+
+def merge_lid(a, b):
+    """Тест Leben in Deutschland (dm_lid): как ProgressModel.lid."""
+    a = a if isinstance(a, dict) else {}
+    b = b if isinstance(b, dict) else {}
+    qa = a.get("q") if isinstance(a.get("q"), dict) else {}
+    qb = b.get("q") if isinstance(b.get("q"), dict) else {}
+
+    def rec(r):
+        return {"c": int(_num(r.get("c"))), "w": int(_num(r.get("w"))), "l": 1 if _num(r.get("l")) else 0, "t": int(_num(r.get("t")))}
+    q = {}
+    for k in sorted(set(qa) | set(qb)):
+        if not LID_ID.fullmatch(k):
+            continue
+        x = rec(qa[k]) if isinstance(qa.get(k), dict) else None
+        y = rec(qb[k]) if isinstance(qb.get(k), dict) else None
+        if not x or not y:
+            if x or y:
+                q[k] = x or y
+            continue
+        q[k] = {"c": max(x["c"], y["c"]), "w": max(x["w"], y["w"]), "l": y["l"] if y["t"] > x["t"] else x["l"], "t": max(x["t"], y["t"])}
+    allx = {}
+    for src in (a.get("x"), b.get("x")):
+        if not isinstance(src, dict):
+            continue
+        for k, r in src.items():
+            if not isinstance(r, dict) or not re.fullmatch(r"\d+", k) or not re.fullmatch(r"[a-z]{2}", str(r.get("land") or "")):
+                continue
+            allx[k] = {"s": int(_num(r.get("s"))), "n": int(_num(r.get("n"))), "land": r["land"]}
+    keep = sorted(sorted(allx, key=int, reverse=True)[:50])
+    return {"q": q, "x": {k: allx[k] for k in keep}}
+
+
 def merge_snapshot(stored, incoming):
     stored = stored or {}
     data = dict(stored)
     data.update(incoming)
     data["schema"] = 2
-    for field, merge in (("progress", _merge_global), ("sections", _merge_sections), ("lessonPos", _merge_lesson_pos), ("books", _merge_books), ("vocab", merge_vocab), ("driving", merge_driving), ("exam", merge_exam), ("review", merge_review)):
+    for field, merge in (("progress", _merge_global), ("sections", _merge_sections), ("lessonPos", _merge_lesson_pos), ("books", _merge_books), ("vocab", merge_vocab), ("driving", merge_driving), ("exam", merge_exam), ("review", merge_review), ("lid", merge_lid)):
         data[field] = merge(stored.get(field), incoming.get(field))
     data["drivingLast"] = _merge_book_pos(stored.get("drivingLast"), incoming.get("drivingLast"))
     if not data.get("lastLesson") and stored.get("lastLesson"):

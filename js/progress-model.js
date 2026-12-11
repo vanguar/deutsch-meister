@@ -90,6 +90,34 @@ const ProgressModel = (() => {
     });
     return out;
   }
-  return { global, status, vocab, driving, exam, review };
+  // Тест Leben in Deutschland (dm_lid, js/lid.js):
+  //   q: { id: { c, w, l, t } } — верно/неверно всего, последний ответ (1/0), время;
+  //   x: { <время>: { s, n, land } } — пробные экзамены.
+  // Вопрос: последний ответ — по t, счётчики — максимум. Экзамены — объединение
+  // (хранятся последние 50). Битые записи отбрасываются.
+  const ID = /^[a-z]{1,2}-\d{2,3}$/;
+  function lid(a = {}, b = {}) {
+    a = object(a); b = object(b);
+    const qa = object(a.q), qb = object(b.q), q = {};
+    union(Object.keys(qa), Object.keys(qb)).sort().forEach(k => {
+      if (!ID.test(k)) return;
+      const rec = r => { r = object(r); return { c: Math.trunc(number(r.c)), w: Math.trunc(number(r.w)), l: number(r.l) ? 1 : 0, t: Math.trunc(number(r.t)) }; };
+      const has = r => r && typeof r === 'object' && !Array.isArray(r);
+      if (!has(qa[k]) && !has(qb[k])) return;
+      const x = has(qa[k]) ? rec(qa[k]) : null, y = has(qb[k]) ? rec(qb[k]) : null;
+      if (!x || !y) { q[k] = x || y; return; }
+      q[k] = { c: Math.max(x.c, y.c), w: Math.max(x.w, y.w), l: y.t > x.t ? y.l : x.l, t: Math.max(x.t, y.t) };
+    });
+    const xa = object(a.x), xb = object(b.x), all = {};
+    [xa, xb].forEach(src => Object.keys(src).forEach(k => {
+      const r = object(src[k]);
+      if (!/^\d+$/.test(k) || !/^[a-z]{2}$/.test(r.land || '')) return;
+      all[k] = { s: Math.trunc(number(r.s)), n: Math.trunc(number(r.n)), land: r.land };
+    }));
+    const x = {};
+    Object.keys(all).sort((i, j) => Number(j) - Number(i)).slice(0, 50).sort().forEach(k => { x[k] = all[k]; });
+    return { q, x };
+  }
+  return { global, status, vocab, driving, exam, review, lid };
 })();
 if (typeof module !== 'undefined') module.exports = ProgressModel;
