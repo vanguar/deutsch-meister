@@ -111,7 +111,7 @@ html[dir="rtl"] .ld-mode-bar i { transform-origin: right; }
 .ld-credits li { margin: 2px 0; }
 
 /* ── вопрос ── */
-.ld-quiz-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ld-quiz-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .ld-counter { flex: 1 1 auto; min-width: 0; color: var(--text-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .ld-timer { padding: 6px 10px; border-radius: var(--r-md); background: var(--surface2); color: var(--text-strong); font-weight: 700; font-variant-numeric: tabular-nums; }
 .ld-timer[hidden] { display: none; }
