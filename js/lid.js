@@ -118,7 +118,10 @@
     $('ldRing').classList.toggle('is-zero', !pct);   // иначе круглый конец линии виден точкой
     const coat = $('ldLandCoat');
     coat.hidden = !land;
-    if (land) coat.src = `data/lid/img/coat-${land}.png`;
+    if (land && coat.getAttribute('src') !== `data/lid/img/coat-${land}.png`) {
+      coat.src = `data/lid/img/coat-${land}.png`;
+      if (typeof ImageReveal !== 'undefined') ImageReveal.show(coat.parentNode);
+    }
     const readyCount = set.length;
     const note = $('ldReadyNote');
     note.hidden = readyCount >= totalSet;
@@ -150,6 +153,7 @@
       `<span class="ld-mode-t">Мои ошибки</span>` +
       `<span class="ld-mode-s">${m ? m : 'пока нет'}</span></button>`);
     $('ldModes').innerHTML = html.join('');
+    if (typeof ImageReveal !== 'undefined') ImageReveal.show($('ldModes'));
 
     // экзамен
     const open = !!(land && index.exam && index.exam[land]);
@@ -202,14 +206,30 @@
   /* ── вопрос ── */
   const SPEAK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
 
+  // размеры картинок вопросов: место резервируется заранее, вёрстка не прыгает
+  const IMG_SIZE = { map: [400, 536], 'zones.svg': [400, 536], 'reichstag.jpg': [960, 363] };
+  function sizeAttr(name) {
+    const wh = IMG_SIZE[name] || (/^map-/.test(name) ? IMG_SIZE.map : null);
+    return wh ? ` width="${wh[0]}" height="${wh[1]}"` : '';
+  }
+  const imgsOf = q => [q.img, ...(q.pics || [])].filter(Boolean);
+  const preloaded = new Set();
+  function preload(q) {
+    if (!q) return;
+    imgsOf(q).forEach(f => {
+      if (preloaded.has(f)) return;
+      preloaded.add(f);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = 'data/lid/img/' + f;
+    });
+  }
+
+  /* Вопрос рисуется один раз; ответ только перекрашивает (paintState),
+     иначе картинки пересоздавались и заново грузились на каждом нажатии. */
   let shownPos = -1;
-  function renderQuestion(answeredNow) {
+  function renderQuestion() {
     const q = byId[list[pos]];
-    const answered = picked[pos] !== null;
-    const reveal = mode === 'practice' && answered;
-    // отдельными узлами: каждую часть переводит i18n.js по своему ключу
-    $('ldCounter').innerHTML = `<span>${label}</span> · <span>${pos + 1} из ${list.length}</span>`;
-    $('ldQuizBar').style.width = Math.round((pos + (answered ? 1 : 0)) / list.length * 100) + '%';
     const tr = q.t || {};
     let h = `<div class="ld-qnum">${q.land ? `<span lang="de" dir="ltr">${esc((index.lands.find(x => x.id === q.land) || {}).name || '')}</span> · ` : ''}<span>Вопрос ${num(q)}</span></div>`;
     h += `<div class="ld-qrow"><p class="ld-q" lang="de" dir="ltr">${esc(q.q)}</p>` +
@@ -217,41 +237,56 @@
     if (showTr && tr.q) h += `<p class="ld-q-tr" dir="auto">${esc(tr.q)}</p>`;
     if (q.img) {
       const credit = q.img === 'reichstag.jpg' ? creditOf('reichstag') : '';
-      h += `<figure class="ld-fig${/^map-/.test(q.img) ? ' is-map' : ''}"><img src="data/lid/img/${esc(q.img)}" alt="" loading="lazy">` +
+      h += `<figure class="ld-fig${/^map-|zones/.test(q.img) ? ' is-map' : ''}"><img src="data/lid/img/${esc(q.img)}" alt=""${sizeAttr(q.img)} decoding="async">` +
         (credit ? `<figcaption>${credit}</figcaption>` : '') + '</figure>';
     }
     h += `<div class="ld-opts${q.pics ? ' is-pics' : ''}" role="group">`;
-    const opts = q.pics || q.o;
-    opts.forEach((o, i) => {
-      let cls = 'ld-opt';
-      if (picked[pos] === i) cls += ' is-picked';
-      if (reveal) {
-        if (i === q.a) cls += ' is-right';
-        else if (picked[pos] === i) cls += ' is-wrong';
-      }
-      const dis = reveal ? ' disabled' : '';
+    (q.pics || q.o).forEach((o, i) => {
       if (q.pics) {
-        h += `<button type="button" class="${cls}" data-opt="${i}"${dis}><img src="data/lid/img/${esc(o)}" alt="Bild ${i + 1}" loading="lazy">` +
+        h += `<button type="button" class="ld-opt" data-opt="${i}"><span class="ld-pic"><img src="data/lid/img/${esc(o)}" alt="Bild ${i + 1}" decoding="async"></span>` +
           `<span class="ld-opt-de" lang="de" dir="ltr">Bild ${i + 1}</span></button>`;
       } else {
         const otr = showTr && tr.o ? `<span class="ld-opt-tr" dir="auto">${esc(tr.o[i])}</span>` : '';
-        h += `<button type="button" class="${cls}" data-opt="${i}"${dis}><span class="ld-opt-mark" aria-hidden="true">${'ABCD'[i]}</span>` +
+        h += `<button type="button" class="ld-opt" data-opt="${i}"><span class="ld-opt-mark" aria-hidden="true">${'ABCD'[i]}</span>` +
           `<span class="ld-opt-txt"><span class="ld-opt-de" lang="de" dir="ltr">${esc(o)}</span>${otr}</span></button>`;
       }
     });
-    h += '</div>';
-    if (reveal) {
-      const ok = picked[pos] === q.a;
-      h += `<p class="ld-verdict ${ok ? 'is-ok' : 'is-bad'}" role="status">${ok ? 'Верно!' : 'Неверно. Правильный ответ отмечен.'}</p>`;
-    }
+    h += '</div><p class="ld-verdict" role="status" hidden></p>';
     const card = $('ldQuestion');
     card.innerHTML = h;
+    if (typeof ImageReveal !== 'undefined') ImageReveal.show(card);   // плавно, как в других разделах
     if (shownPos !== pos && !calm()) {
       card.classList.remove('is-enter');
       void card.offsetWidth;            // перезапуск анимации
       card.classList.add('is-enter');
     }
     shownPos = pos;
+    paintState(false);
+    preload(byId[list[pos + 1]]);
+  }
+
+  function paintState(answeredNow) {
+    const q = byId[list[pos]];
+    const answered = picked[pos] !== null;
+    const reveal = mode === 'practice' && answered;
+    // отдельными узлами: каждую часть переводит i18n.js по своему ключу
+    $('ldCounter').innerHTML = `<span>${label}</span> · <span>${pos + 1} из ${list.length}</span>`;
+    $('ldQuizBar').style.width = Math.round((pos + (answered ? 1 : 0)) / list.length * 100) + '%';
+    const card = $('ldQuestion');
+    card.querySelectorAll('.ld-opt').forEach((b, i) => {
+      b.classList.toggle('is-picked', picked[pos] === i);
+      b.classList.toggle('is-right', reveal && i === q.a);
+      b.classList.toggle('is-wrong', reveal && i !== q.a && picked[pos] === i);
+      b.disabled = reveal;
+      b.setAttribute('aria-pressed', picked[pos] === i ? 'true' : 'false');
+    });
+    const verdict = card.querySelector('.ld-verdict');
+    verdict.hidden = !reveal;
+    if (reveal) {
+      const ok = picked[pos] === q.a;
+      verdict.className = `ld-verdict ${ok ? 'is-ok' : 'is-bad'}`;
+      verdict.textContent = ok ? 'Верно!' : 'Неверно. Правильный ответ отмечен.';
+    }
     if (answeredNow && reveal) {
       const hit = card.querySelector(picked[pos] === q.a ? '.ld-opt.is-right' : '.ld-opt.is-wrong');
       if (hit) hit.classList.add('is-anim');
@@ -288,7 +323,7 @@
       picked[pos] = i;
       haptic();
     }
-    renderQuestion(true);
+    paintState(true);
     if (mode === 'practice') { try { $('ldNext').focus({ preventScroll: true }); } catch (e) {} }
   }
 

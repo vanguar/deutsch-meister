@@ -305,17 +305,28 @@ const Home = (() => {
       return;
     }
     const p = Review.plan(reviewItems);
-    if (!p.total && !p.tracked) { el.hidden = true; return; }
+    if (!p.total && !p.tracked) { if (!el.hidden) { el.hidden = true; layoutGrid(); } return; }
     const count = $('reviewCount');
     if (p.total) {
-      setText($('reviewSub'), `${p.total} ${plural(p.total, 'слово', 'слова', 'слов')} · около ${Review.minutes(p.total)} мин`);
+      setText($('reviewSub'), `около ${Review.minutes(p.total)} мин на сегодня`);
       setText(count, p.total);
     } else {
       setText($('reviewSub'), p.tomorrow ? `На сегодня всё · завтра ${p.tomorrow} ${plural(p.tomorrow, 'слово', 'слова', 'слов')}` : 'На сегодня всё');
     }
     count.hidden = !p.total;
     el.classList.toggle('is-clear', !p.total);
-    el.hidden = false;
+    if (el.hidden) { el.hidden = false; layoutGrid(); }
+  }
+
+  /* Плитки идут парами. Число видимых меняется (история приходит из
+     сети, «Повторение» — после первых карточек): при нечётном последняя
+     плитка встаёт на всю ширину, чтобы в сетке не было дыры. */
+  function layoutGrid() {
+    const grid = $('readGrid');
+    if (!grid) return;
+    const tiles = Array.from(grid.children).filter(t => !t.hidden);
+    tiles.forEach(t => t.classList.remove('is-wide'));
+    if (tiles.length % 2) tiles[tiles.length - 1].classList.add('is-wide');
   }
 
   /* Водяной знак — слово урока целиком: уменьшаем кегль, пока оно не
@@ -459,13 +470,14 @@ const Home = (() => {
       tile.querySelector('.read-title').textContent = data.titleRu;
       tile.querySelector('.read-sub').textContent = data.teaserRu;
       anchor.after(tile);
-      $('readFahrschule')?.classList.remove('is-wide');
+      layoutGrid();
     }).catch(err => console.warn('[History]', err));
   }
 
   function init() {
     initShare();
     initHistory();
+    layoutGrid();
     document.querySelectorAll('[data-tab-btn]').forEach(b => b.addEventListener('click', () => go(b.dataset.tabBtn)));
     document.querySelectorAll('[data-level-btn]').forEach(b => b.addEventListener('click', () => pickLevel(b.dataset.levelBtn)));
     buildLevelNext();

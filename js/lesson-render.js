@@ -2687,12 +2687,16 @@ function toggleLevel(id) { document.getElementById(id)?.classList.toggle('collap
   function anchor() {
     if (window.scrollY < 40) return null;   // в самом начале — без якоря
     const els = document.querySelectorAll(ANCHORS);
-    let idx = -1, box = null;
+    let idx = -1, box = null, below = -1;
     for (let i = 0; i < els.length; i++) {
       const r = els[i].getBoundingClientRect();
       if (r.height > 0 && r.top <= 0 && r.bottom > 0) { idx = i; box = r; }
+      else if (below < 0 && r.height > 0 && r.top > 0) below = i;
     }
-    return idx < 0 ? null : { i: idx, f: Math.round(-box.top / box.height * 1e4) / 1e4 };
+    // верх экрана в шапке урока (над первым блоком): якорь — начало ближайшего
+    // блока ниже, иначе место терялось и урок открывался с самого верха
+    if (idx < 0) return below < 0 ? null : { i: below, f: 0 };
+    return { i: idx, f: Math.round(-box.top / box.height * 1e4) / 1e4 };
   }
 
   let restoring = false;   // пока возвращаем на место — не записываем

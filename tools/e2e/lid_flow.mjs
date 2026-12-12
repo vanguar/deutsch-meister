@@ -113,7 +113,7 @@ let hints = 0;
 for (let i = 0; i < 33; i++) {
   const a = await answer(true);
   seen.push(a.q.id);
-  if (await c.ev(`!!document.querySelector('.ld-opt.is-right, .ld-verdict')`)) hints++;   // на экзамене подсказок нет
+  if (await c.ev(`!!document.querySelector('.ld-opt.is-right, .ld-verdict:not([hidden])')`)) hints++;   // на экзамене подсказок нет
   await c.ev(`ldNext.click()`); await c.wait(60);
 }
 ok(hints === 0, 'на экзамене ответ не подсвечивается', hints);
