@@ -52,8 +52,9 @@ await fresh('/index.html', opened);
 ok(await waitFor(`!document.getElementById('reviewCard').hidden`), 'плашка появилась');
 s = await J(`({ count: reviewCount.textContent, sub: reviewSub.textContent, href: reviewCard.getAttribute('href'),
   first: document.getElementById('readGrid').firstElementChild === reviewCard,
-  pair: reviewCard.getBoundingClientRect().top === readLid.getBoundingClientRect().top })`);
-ok(s.count === String(expectNew) && s.href === 'review.html' && s.first && s.pair, 'плитка: число слов, первая в сетке, в паре с «Тестом»', s);
+  pair: reviewCard.getBoundingClientRect().top === readDialogs.getBoundingClientRect().top,
+  lidLast: document.getElementById('readGrid').lastElementChild === readLid })`);
+ok(s.count === String(expectNew) && s.href === 'review.html' && s.first && s.pair && s.lidLast, 'плитка: число слов, первая в сетке, тест — последним', s);
 ok(/^около \d+ мин на сегодня$/.test(s.sub), `подпись: «${s.sub}»`);
 await c.ev(`reviewCard.scrollIntoView({ block: 'center', behavior: 'instant' })`); await c.wait(200);
 await c.shot('review-home.png');

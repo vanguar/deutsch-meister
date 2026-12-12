@@ -105,6 +105,7 @@
 
   function renderHub() {
     stopTimer();
+    stopSpeech();
     mode = null;
     const s = readState();
     const set = mySet();
@@ -204,7 +205,39 @@
   }
 
   /* ── вопрос ── */
-  const SPEAK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+  // Кнопка озвучки ведёт себя как в уроках (.lesson-speak): нажал — динамик
+  // сменяется «стопом», пошёл звук — волны, повторное нажатие — тишина
+  const SPEAK = '<span class="ld-say-icon">' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>' +
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>' +
+    '<span class="speech-wave" aria-hidden="true"><span></span><span></span><span></span></span></span>';
+  let speaking = null;
+  function paintSay(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle('is-active', on);
+    if (!on) btn.classList.remove('is-speaking');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const label = t(on ? 'Остановить озвучку' : 'Послушать');
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+  }
+  function stopSpeech() {
+    if (speaking) { const b = speaking.btn; speaking = null; paintSay(b, false); }
+    if (typeof TTS !== 'undefined') { try { TTS.stop(); } catch (e) {} }
+  }
+  function say(btn, text) {
+    if (typeof TTS === 'undefined' || !text) return;
+    if (speaking && speaking.btn === btn) { stopSpeech(); return; }
+    stopSpeech();
+    const mine = { btn };
+    speaking = mine;
+    paintSay(btn, true);
+    TTS.speak(text, {
+      noticeHost: btn.closest('.ld-question'),
+      onStart() { if (speaking === mine) btn.classList.add('is-speaking'); },
+      onEnd() { if (speaking === mine) { speaking = null; paintSay(btn, false); } }
+    });
+  }
 
   // размеры картинок вопросов: место резервируется заранее, вёрстка не прыгает
   const IMG_SIZE = { map: [400, 536], 'zones.svg': [400, 536], 'reichstag.jpg': [960, 363] };
@@ -229,6 +262,7 @@
      иначе картинки пересоздавались и заново грузились на каждом нажатии. */
   let shownPos = -1;
   function renderQuestion() {
+    stopSpeech();
     const q = byId[list[pos]];
     const tr = q.t || {};
     let h = `<div class="ld-qnum">${q.land ? `<span lang="de" dir="ltr">${esc((index.lands.find(x => x.id === q.land) || {}).name || '')}</span> · ` : ''}<span>Вопрос ${num(q)}</span></div>`;
@@ -338,6 +372,7 @@
 
   function finish() {
     stopTimer();
+    stopSpeech();
     const right = list.filter((id, i) => picked[i] === byId[id].a).length;
     let h = '';
     if (mode === 'exam') {
@@ -477,8 +512,8 @@
       if (m && !m.disabled) { start(m.dataset.mode); return; }
       const o = e.target.closest('[data-opt]');
       if (o && !o.disabled) { choose(Number(o.dataset.opt)); return; }
-      const say = e.target.closest('[data-say]');
-      if (say && typeof TTS !== 'undefined') { TTS.speak(byId[list[pos]].q); return; }
+      const sayBtn = e.target.closest('[data-say]');
+      if (sayBtn) { say(sayBtn, byId[list[pos]].q); return; }
       if (e.target.closest('[data-act="hub"]')) renderHub();
     });
     $('ldNext').addEventListener('click', next);

@@ -104,7 +104,8 @@
       "PowerShell(python \"C:\\\\Users\\\\tzvan\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-tzvan-Desktop-deutsch-meister\\\\fb6b4c73-c95a-460e-8e37-be629f946041\\\\scratchpad\\\\test_dispatch.py\")",
       "PowerShell(git *)",
       "Bash(npx --no-install playwright --version)",
-      "Bash(command -v node)"
+      "Bash(command -v node)",
+      "Bash(python -m http.server 8765)"
     ]
   }
 }

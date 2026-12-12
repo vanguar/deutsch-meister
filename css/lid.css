@@ -134,6 +134,28 @@ html[dir="rtl"] .ld-mode-bar i { transform-origin: right; }
   color: var(--accent2-text);
   cursor: pointer;
 }
+/* озвучка — те же состояния, что у .lesson-speak в уроках */
+.ld-say { transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast); }
+.ld-say-icon { display: grid; place-items: center; }
+.ld-say-icon > * { grid-area: 1 / 1; }
+.ld-say-icon svg:nth-child(2),
+.ld-say-icon .speech-wave,
+.ld-say.is-active .ld-say-icon svg:first-child { display: none; }
+.ld-say.is-active:not(.is-speaking) .ld-say-icon svg:nth-child(2) { display: block; }
+.ld-say.is-speaking .ld-say-icon .speech-wave { display: inline-flex; }
+.ld-say.is-active {
+  border-color: color-mix(in srgb, var(--accent2) 45%, var(--border));
+  background: var(--accent2);
+  color: var(--text-on-btn);
+}
+.ld-say.is-speaking { animation: ld-say-halo 1.4s ease-out infinite; }
+@keyframes ld-say-halo {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent2) 40%, transparent); }
+  100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent2) 0%, transparent); }
+}
+@media (hover: hover) { .ld-say:not(.is-active):hover { border-color: color-mix(in srgb, var(--accent2) 40%, var(--border)); } }
+.ld-say:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .ld-say.is-speaking { animation: none; } .ld-say:active { transform: none; } }
 .ld-fig { margin: 14px 0 0; text-align: center; }
 .ld-fig img { display: block; width: auto; max-width: 100%; height: auto; max-height: 320px; margin: 0 auto; border-radius: var(--r-md); background: #f4f6f9; }
 .ld-fig.is-map img { max-height: 380px; aspect-ratio: 400 / 536; }

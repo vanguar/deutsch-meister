@@ -65,6 +65,12 @@ console.log('3. Тренировка');
 await c.ev(`document.querySelector('[data-mode="b0"]').click()`); await c.wait(300);
 s = await J(`({ counter: ldCounter.textContent, focus: document.body.classList.contains('ld-focus'), titles: getComputedStyle(document.querySelector('.news-titles')).display, next: ldNext.hidden })`);
 ok(s.counter === 'Тренировка · 1 из 30' && s.focus && s.titles === 'none' && s.next, 'вопрос 1 из 30, шапка спрятана, «Дальше» ждёт ответа', s);
+// озвучка: кнопка меняется, как в уроках (стоп / волны), второе нажатие — тишина
+await c.ev(`document.querySelector('.ld-say').click()`); await c.wait(150);
+s = await J(`({ on: document.querySelector('.ld-say').classList.contains('is-active'), label: document.querySelector('.ld-say').getAttribute('aria-label') })`);
+ok(s.on && s.label === 'Остановить озвучку', 'динамик: нажатие включает «стоп»', s);
+await c.ev(`document.querySelector('.ld-say').click()`); await c.wait(150);
+ok(!(await c.ev(`document.querySelector('.ld-say').classList.contains('is-active')`)), 'динамик: повторное нажатие останавливает');
 let r = await answer(true);
 s = await J(`({ right: document.querySelectorAll('.ld-opt.is-right').length, wrong: document.querySelectorAll('.ld-opt.is-wrong').length, verdict: document.querySelector('.ld-verdict')?.textContent, next: !ldNext.hidden, dis: [...document.querySelectorAll('.ld-opt')].every(b => b.disabled) })`);
 ok(s.right === 1 && !s.wrong && s.verdict === 'Верно!' && s.next && s.dis, 'верный ответ: зелёный, «Верно!», варианты заблокированы', s);
