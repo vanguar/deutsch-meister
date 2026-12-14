@@ -259,6 +259,15 @@ T = {
             "Проблема с покупкой или нужен возврат? Напишите @ObiVan1978 — "
             "укажите дату покупки и ваш ID: <code>{uid}</code>. Ответим как можно скорее."
         ),
+        "bcast_legacy": (
+            "🎁 <b>{name}, спасибо, что ты с German Morning с самого начала!</b>\n\n"
+            "Курс становится платным для новых пользователей. Для тебя всё, что есть "
+            "в курсе сейчас, остаётся бесплатным — навсегда. Ничего делать не нужно.\n\n"
+            "Если курс тебе помогает, расскажи о нём друзьям, которые учат немецкий, — "
+            "это лучшая поддержка 🙏"
+        ),
+        "bcast_share_btn": "📤 Рассказать друзьям",
+        "bcast_share_text": "German Morning — немецкий для жизни в Германии, прямо в Telegram",
     },
     "uk": {
         "welcome": (
@@ -336,6 +345,15 @@ T = {
             "Проблема з покупкою або потрібне повернення? Напишіть @ObiVan1978 — "
             "вкажіть дату покупки й ваш ID: <code>{uid}</code>. Відповімо якнайшвидше."
         ),
+        "bcast_legacy": (
+            "🎁 <b>{name}, дякуємо, що ти з German Morning від самого початку!</b>\n\n"
+            "Курс стає платним для нових користувачів. Для тебе все, що є "
+            "в курсі зараз, залишається безкоштовним — назавжди. Нічого робити не потрібно.\n\n"
+            "Якщо курс тобі допомагає, розкажи про нього друзям, які вчать німецьку, — "
+            "це найкраща підтримка 🙏"
+        ),
+        "bcast_share_btn": "📤 Розповісти друзям",
+        "bcast_share_text": "German Morning — німецька для життя в Німеччині, просто в Telegram",
     },
     # Пробная версия: недостающие ключи (донат, крипта) берутся из ru.
     "ar": {
@@ -390,6 +408,15 @@ T = {
             "مشكلة في الشراء أو تحتاج إلى استرداد؟ اكتب إلى @ObiVan1978 — "
             "واذكر تاريخ الشراء ومعرّفك: <code>{uid}</code>. سنردّ في أقرب وقت."
         ),
+        "bcast_legacy": (
+            "🎁 <b>{name}، شكرًا لأنك مع German Morning منذ البداية!</b>\n\n"
+            "تصبح الدورة مدفوعة للمستخدمين الجدد. أما أنت، فكل ما في الدورة الآن "
+            "يبقى متاحًا لك بلا مقابل — مدى الحياة. لا تحتاج إلى فعل أي شيء.\n\n"
+            "إذا كانت الدورة تساعدك، فأخبر عنها أصدقاءك الذين يتعلّمون الألمانية — "
+            "فهذا أفضل دعم 🙏"
+        ),
+        "bcast_share_btn": "📤 أخبر أصدقاءك",
+        "bcast_share_text": "German Morning — الألمانية للحياة في ألمانيا، مباشرة في Telegram",
     },
 }
 
@@ -792,6 +819,7 @@ STATS_HELP = (
     "🧪 — проверить покупку на себе: временно убрать себя из legacy и вернуть\n"
     "/refund ID — вернуть звёзды за покупку и снять доступ\n"
     "🚫 — кто заблокировал бота\n"
+    "📣 — письмо-благодарность legacy-пользователям (каждому один раз, сначала предпросмотр)\n"
     "🛠 — панель владельца (/admin)"
 )
 
@@ -859,6 +887,7 @@ def admin_menu_kb(muted):
         [{"text": "🚫 Заблокировали бота", "callback_data": "adm:blocked"}],
         [{"text": "📄 Все пользователи (CSV)", "callback_data": "adm:export"}],
         [{"text": "💳 Платный доступ", "callback_data": "adm:pay"}],
+        [{"text": "📣 Письмо legacy-пользователям", "callback_data": "adm:bcast"}],
         [{"text": "🔔 Включить уведомления" if muted else "🔕 Выключить уведомления",
           "callback_data": "adm:notify:on:menu" if muted else "adm:notify:off:menu"}],
         [{"text": "📥 Перенести старых пользователей", "callback_data": "adm:import"}],
@@ -901,6 +930,129 @@ def send_pay_menu(chat_id, user, message_id=None):
     text = "\n".join([l for l in lines if l] + [
         "", "↩️ Возврат покупки: <code>/refund ID</code> (ID — в списках и CSV)"])
     _show(chat_id, text, {"inline_keyboard": rows}, message_id)
+
+
+# ── Письмо legacy-пользователям ───────────────────────
+#  dm:bcast:legacy1:sent  SET — кому уже отправлено (или занято отправкой):
+#                               ID заносится ДО отправки — повтор вебхука или
+#                               второе нажатие не пришлют письмо дважды
+#  dm:bcast:legacy1:fail  SET — не доставлено (заблокировал бота, удалил аккаунт)
+
+BCAST = "dm:bcast:legacy1"
+BCAST_BUDGET = 45          # секунд на пачку: меньше лимитов вебхука и блокировки апдейта
+BCAST_PAUSE = 0.04         # ~25 сообщений в секунду — ниже лимита Telegram (30/с)
+
+
+def bcast_payload(chat_id, lang, name):
+    share = "https://t.me/share/url?" + urllib.parse.urlencode({
+        "url": "https://t.me/GermanMorningBot?start=share", "text": tr(lang, "bcast_share_text")})
+    return {"chat_id": chat_id, "parse_mode": "HTML",
+            "text": tr(lang, "bcast_legacy", name=_html(name or tr(lang, "friend"))),
+            "reply_markup": {"inline_keyboard": [
+                [{"text": tr(lang, "open"), "web_app": {"url": app_url(lang, 0)}}],
+                [{"text": tr(lang, "bcast_share_btn"), "url": share}]]}}
+
+
+def _bcast_state():
+    legacy, blocked, sent, failed, launch = _results(_upstash_pipe([
+        ["SMEMBERS", "dm:legacy"], ["SMEMBERS", "dm:users:blocked"],
+        ["SMEMBERS", BCAST + ":sent"], ["SMEMBERS", BCAST + ":fail"], ["GET", "dm:launch_ts"]]), 5)
+    if legacy is None:
+        return None
+    legacy, blocked, sent, failed = (set(str(i) for i in (x or [])) for x in (legacy, blocked, sent, failed))
+    todo = sorted(legacy - blocked - sent)
+    return {"legacy": len(legacy), "blocked": len(legacy & blocked), "sent": len(sent - failed),
+            "failed": len(failed), "todo": todo, "launch": launch}
+
+
+def send_bcast_prompt(chat_id, user, message_id=None):
+    st = _bcast_state()
+    if st is None:
+        _show(chat_id, "⚠️ База недоступна.", MENU_KB, message_id)
+        return
+    if not st["launch"]:
+        _show(chat_id, "📣 Письмо legacy-пользователям\n\nСначала запуск: «💳 Платный доступ» → "
+                       "«📸 Запуск: снимок legacy». До снимка список legacy пуст.", MENU_KB, message_id)
+        return
+    lang = user_lang(user)[0]
+    lines = ["📣 <b>Письмо legacy-пользователям</b>", "",
+             "Каждому — на его языке (ru/uk/ar), с кнопками «Открыть курс» и «Рассказать друзьям»; "
+             "друзья приходят в бот с меткой <code>share</code> (видно в /stats).", "",
+             "<b>Текст (пример):</b>", tr(lang, "bcast_legacy", name=_html(user.get("first_name") or "Иван")), "",
+             f"Legacy: <b>{st['legacy']}</b> · заблокировали бота: {st['blocked']}",
+             f"Уже получили: {st['sent']}" + (f" · не доставлено: {st['failed']}" if st["failed"] else ""),
+             f"<b>Осталось отправить: {len(st['todo'])}</b>"]
+    rows = [[{"text": "👀 Прислать мне пример (ru/uk/ar)", "callback_data": "adm:bcast:test"}]]
+    if st["todo"]:
+        rows.append([{"text": f"✅ Отправить {len(st['todo'])}", "callback_data": "adm:bcast:go"}])
+    rows.append([{"text": "⬅️ Меню", "callback_data": "adm:menu"}])
+    _show(chat_id, "\n".join(lines), {"inline_keyboard": rows}, message_id)
+
+
+def send_bcast_test(chat_id, user):
+    for lang in LANGS:
+        tg("sendMessage", bcast_payload(chat_id, lang, user.get("first_name")))
+
+
+def _bcast_send(payload):
+    """(доставлено, заблокирован) — с одним повтором при 429 (retry_after)."""
+    for _ in range(2):
+        res = _tg_http("sendMessage", payload)
+        if res.get("ok"):
+            return True, False
+        code = res.get("error_code", 0)
+        if code == 429:
+            wait = int((res.get("parameters") or {}).get("retry_after") or 1)
+            time.sleep(min(wait, 10))
+            continue
+        return False, code == 403
+    return False, False
+
+
+def run_bcast(chat_id, budget=BCAST_BUDGET):
+    started = time.time()
+    st = _bcast_state()
+    if st is None or not st["launch"]:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ Рассылка не началась: база недоступна или запуска ещё не было."})
+        return
+    todo, sent_now, failed_now = st["todo"], 0, 0
+    i = 0
+    while i < len(todo) and time.time() - started < budget:
+        part = todo[i:i + 50]
+        i += len(part)
+        users = {str(u.get("id")): u for u in _users_by_ids(part)}
+        langs = _app_langs(part)
+        for uid in part:
+            if time.time() - started >= budget:
+                break
+            claim = _results(_upstash_pipe([["SADD", BCAST + ":sent", uid]]), 1)[0]
+            if claim != 1:
+                continue          # уже отправлено (или отправляется параллельно)
+            u = users.get(uid, {})
+            lang = langs.get(uid) or default_lang({"language_code": u.get("tg_lang")})
+            ok, blocked = _bcast_send(bcast_payload(int(uid), lang, u.get("first_name")))
+            if ok:
+                sent_now += 1
+            else:
+                failed_now += 1
+                cmds = [["SADD", BCAST + ":fail", uid]]
+                if blocked:
+                    cmds += [["SADD", "dm:users:blocked", uid],
+                             ["HSET", f"dm:user:{uid}", "status", "blocked", "blocked_at", str(_now_ms())]]
+                _upstash_pipe(cmds)
+            time.sleep(BCAST_PAUSE)
+    after = _bcast_state() or {"sent": "?", "failed": "?", "todo": []}
+    left = len(after["todo"])
+    text = "\n".join([
+        "📣 <b>Рассылка: " + ("пачка отправлена</b>" if left else "готово</b>"),
+        f"Сейчас: доставлено <b>{sent_now}</b>" + (f", не доставлено {failed_now}" if failed_now else ""),
+        f"Всего получили: <b>{after['sent']}</b>" + (f" · не доставлено: {after['failed']}" if after["failed"] else ""),
+        f"Осталось: <b>{left}</b>" + (" — нажмите «▶️ Продолжить»" if left else ""),
+    ])
+    rows = ([[{"text": f"▶️ Продолжить ({left})", "callback_data": "adm:bcast:go"}]] if left else []) + \
+        [[{"text": "⬅️ Меню", "callback_data": "adm:menu"}]]
+    tg("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+                       "reply_markup": {"inline_keyboard": rows}})
 
 
 def send_blocked(chat_id, limit=500):
@@ -1158,7 +1310,8 @@ def handle_admin_callback(cq, user):
     action = parts[1] if len(parts) > 1 else ""
     hint = {"users": "Собираю список…", "export": "Готовлю файл…",
             "import": "Переношу старых пользователей…",
-            "refund": "Возвращаю звёзды…", "blocked": "Собираю список…"}.get(action, "")
+            "refund": "Возвращаю звёзды…", "blocked": "Собираю список…",
+            "bcast": "Отправляю…" if data == "adm:bcast:go" else ""}.get(action, "")
     tg("answerCallbackQuery", {"callback_query_id": cq["id"], "text": hint})
     if action == "stats":
         send_stats(chat_id, user, message_id)
@@ -1170,6 +1323,14 @@ def handle_admin_callback(cq, user):
         _show(chat_id, ADMIN_HELP + STATS_HELP, MENU_KB, message_id)
     elif action == "blocked":
         send_blocked(chat_id)
+    elif action == "bcast":
+        sub = parts[2] if len(parts) > 2 else ""
+        if sub == "test":
+            send_bcast_test(chat_id, user)
+        elif sub == "go":
+            run_bcast(chat_id)
+        else:
+            send_bcast_prompt(chat_id, user, message_id)
     elif action == "users":
         try:
             n = int(parts[2])

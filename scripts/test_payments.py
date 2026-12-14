@@ -399,6 +399,88 @@ check("пустое тело → 401, не 500", code == 401, out)
 code, out = http("GET", "/api/webhook")
 check("health: access_config", code == 200 and out["env"]["access_config"] is True, out)
 
+print("16. 📣 Письмо legacy-пользователям: каждому один раз, на его языке")
+HTTP = []
+HTTP_PLAN = {}
+
+
+def fake_http(method, payload):
+    HTTP.append((method, payload))
+    plan = HTTP_PLAN.get(payload.get("chat_id"))
+    if plan:
+        return plan.pop(0)
+    return {"ok": True, "result": {}}
+
+
+W._tg_http = fake_http
+W.time.sleep = lambda s: None
+W.BCAST_PAUSE = 0
+
+
+def admin_press(data):
+    W.handle_update({"callback_query": {"id": "c", "data": data, "from": {"id": ADMIN, "username": "ObiVan1978",
+                                                                       "first_name": "Иван"},
+                                        "message": {"chat": {"id": ADMIN}, "message_id": 9}}})
+
+
+launch = R.kv.pop("dm:launch_ts")
+CALLS.clear()
+admin_press("adm:bcast")
+check("до запуска — подсказка про «📸 Запуск», отправки нет",
+      "Сначала запуск" in [p for m, p in CALLS if m == "editMessageText"][-1]["text"] and not HTTP)
+R.kv["dm:launch_ts"] = launch
+R.sets["dm:legacy"] = {"61", "62", "63", "64", "65"}
+R.sets["dm:users:blocked"] = {"63"}
+R.kv["dm:lang:61"] = json.dumps({"lang": "uk", "ts": 1})
+R.kv["dm:lang:65"] = json.dumps({"lang": "ar", "ts": 1})
+for uid, name, code in (("61", "Оля", "uk"), ("62", "Петя", "ru"), ("64", "", "de"), ("65", "Ali", "ar")):
+    R.hashes[f"dm:user:{uid}"] = {"id": uid, "first_name": name, "tg_lang": code}
+CALLS.clear()
+admin_press("adm:bcast")
+pr = [p for m, p in CALLS if m == "editMessageText"][-1]
+btn = [b["callback_data"] for row in pr["reply_markup"]["inline_keyboard"] for b in row]
+check("предпросмотр: текст, числа, «отправить 4»", "Осталось отправить: 4" in pr["text"] and "навсегда" in pr["text"]
+      and "adm:bcast:go" in btn and "adm:bcast:test" in btn, (pr["text"][-200:], btn))
+check("предпросмотр ничего не отправил", not HTTP)
+CALLS.clear()
+admin_press("adm:bcast:test")
+samples = [p for m, p in CALLS if m == "sendMessage" and p["chat_id"] == ADMIN]
+check("пример мне — на ru, uk, ar", len(samples) == 3 and "спасибо" in samples[0]["text"]
+      and "дякуємо" in samples[1]["text"] and "شكرًا" in samples[2]["text"], [x["text"][:30] for x in samples])
+kb = samples[0]["reply_markup"]["inline_keyboard"]
+check("кнопки: курс (web_app) и «рассказать друзьям» с меткой share",
+      kb[0][0].get("web_app") and "start%3Dshare" in kb[1][0]["url"], kb)
+check("пример не считается отправленным", not R.sets.get(W.BCAST + ":sent"))
+
+HTTP_PLAN[62] = [{"ok": False, "error_code": 403, "description": "Forbidden: bot was blocked by the user"}]
+HTTP_PLAN[61] = [{"ok": False, "error_code": 429, "parameters": {"retry_after": 1}}]
+CALLS.clear()
+admin_press("adm:bcast:go")
+got = {}
+for m, p in HTTP:
+    got.setdefault(p["chat_id"], []).append(p["text"])
+check("получатели: legacy минус заблокировавшие", set(got) == {61, 62, 64, 65}, set(got))
+check("429 — подождать и повторить", len(got[61]) == 2)
+check("каждому на его языке", "дякуємо" in got[61][-1] and "شكرًا" in got[65][0] and "спасибо" in got[64][0], got)
+check("без имени — «друг»", got[64][0].startswith("🎁 <b>друг,"), got[64][0][:40])
+check("403 — помечен заблокировавшим и недоставленным", "62" in R.sets["dm:users:blocked"]
+      and "62" in R.sets[W.BCAST + ":fail"] and R.hashes["dm:user:62"]["status"] == "blocked")
+rep = [p for m, p in CALLS if m == "sendMessage" and p["chat_id"] == ADMIN][-1]
+check("отчёт: доставлено 3, не доставлено 1, готово", "доставлено <b>3</b>" in rep["text"]
+      and "не доставлено 1" in rep["text"] and "готово" in rep["text"], rep["text"])
+n = len(HTTP)
+admin_press("adm:bcast:go")
+check("повторное нажатие — никому второй раз", len(HTTP) == n)
+R.sets["dm:legacy"].update({"66", "67"})
+CALLS.clear()
+W.run_bcast(ADMIN, budget=0)
+rep = [p for m, p in CALLS if m == "sendMessage" and p["chat_id"] == ADMIN][-1]
+btn = [b["callback_data"] for row in rep["reply_markup"]["inline_keyboard"] for b in row]
+check("время вышло — «▶️ Продолжить», никто не пропущен", "adm:bcast:go" in btn and "Осталось: <b>2</b>" in rep["text"]
+      and not {"66", "67"} & R.sets[W.BCAST + ":sent"], rep["text"])
+W.run_bcast(ADMIN)
+check("«Продолжить» дослал оставшимся", {"66", "67"} <= R.sets[W.BCAST + ":sent"])
+
 print()
 print("ПРОВАЛЕНО: " + ", ".join(FAILS) if FAILS else "ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ")
 sys.exit(1 if FAILS else 0)
