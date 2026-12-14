@@ -24,8 +24,9 @@ ENV (Vercel → Project → Settings → Environment Variables):
   ADMIN_USERNAMES           — их @username через запятую (по умолчанию ObiVan1978)
 
 База пользователей бота (Upstash): см. раздел «База пользователей» ниже.
-Команда владельца: /stats — сводка и кнопки (список, CSV, уведомления, перенос,
-снимок legacy = запуск платного доступа); /refund <ID> — возврат покупки.
+Команды владельца: /admin — панель с кнопками (статистика, новые, кто заблокировал
+бота, CSV, платный доступ, уведомления, перенос, список команд); /stats — сводка;
+/refund <ID> — возврат покупки.
 """
 
 import os
@@ -493,7 +494,7 @@ def set_menu_button(chat_id, lang, ts):
 
 
 def set_commands(chat_id, lang, admin=False):
-    """Меню команд «/» этого чата — на выбранном языке; владельцу — ещё /stats и /refund."""
+    """Меню команд «/» этого чата — на выбранном языке; владельцу — ещё /admin, /stats и /refund."""
     commands = [
         {"command": "start", "description": tr(lang, "cmd_start")},
         {"command": "language", "description": tr(lang, "cmd_language")},
@@ -502,6 +503,7 @@ def set_commands(chat_id, lang, admin=False):
         {"command": "paysupport", "description": tr(lang, "cmd_paysupport")},
     ]
     if admin:
+        commands.append({"command": "admin", "description": "Панель владельца (только для вас)"})
         commands.append({"command": "stats", "description": "Пользователи бота (только для вас)"})
         commands.append({"command": "refund", "description": "Возврат покупки: /refund <ID>"})
     return tg("setMyCommands", {
@@ -788,7 +790,9 @@ STATS_HELP = (
     "📸 — запуск платного доступа: фиксирует момент запуска; все, кто пришёл раньше, "
     "получают бесплатный доступ навсегда (legacy). До нажатия пейвол выключен\n"
     "🧪 — проверить покупку на себе: временно убрать себя из legacy и вернуть\n"
-    "/refund ID — вернуть звёзды за покупку и снять доступ"
+    "/refund ID — вернуть звёзды за покупку и снять доступ\n"
+    "🚫 — кто заблокировал бота\n"
+    "🛠 — панель владельца (/admin)"
 )
 
 
@@ -806,11 +810,124 @@ def stats_kb(muted, launched=False, me_legacy=True):
         [{"text": "🔔 Включить уведомления" if muted else "🔕 Выключить уведомления",
           "callback_data": "adm:notify:on" if muted else "adm:notify:off"}],
         [{"text": "📥 Перенести старых пользователей", "callback_data": "adm:import"}],
-        [{"text": "🔄 Обновить", "callback_data": "adm:stats"}],
+        [{"text": "🚫 Заблокировали бота", "callback_data": "adm:blocked"}],
+        [{"text": "🔄 Обновить", "callback_data": "adm:stats"},
+         {"text": "🛠 Меню", "callback_data": "adm:menu"}],
     ]}
 
 
-BACK_KB = {"inline_keyboard": [[{"text": "⬅️ К статистике", "callback_data": "adm:stats"}]]}
+BACK_KB = {"inline_keyboard": [[{"text": "⬅️ К статистике", "callback_data": "adm:stats"},
+                                {"text": "🛠 Меню", "callback_data": "adm:menu"}]]}
+MENU_KB = {"inline_keyboard": [[{"text": "⬅️ Меню", "callback_data": "adm:menu"}]]}
+
+
+def _show(chat_id, text, kb, message_id=None):
+    """Обновить сообщение с кнопками на месте или прислать новое."""
+    if message_id:
+        res = tg("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text,
+                                     "parse_mode": "HTML", "disable_web_page_preview": True,
+                                     "reply_markup": kb})
+        # «message is not modified» — данные не изменились, это не ошибка
+        if res.get("ok") or "not modified" in str(res.get("description", "")):
+            return
+    tg("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+                       "disable_web_page_preview": True, "reply_markup": kb})
+
+
+# ── Панель владельца (/admin) ─────────────────────────
+
+ADMIN_HELP = (
+    "📋 <b>Все команды</b>\n\n"
+    "<b>Владельцу</b> (у других пользователей их нет):\n"
+    "/admin — панель владельца с кнопками\n"
+    "/stats — сводка: пользователи и платный доступ\n"
+    "/refund ID — вернуть звёзды за покупку и снять доступ\n\n"
+    "<b>Всем пользователям</b>:\n"
+    "/start — открыть курс\n"
+    "/language — сменить язык\n"
+    "/donate — поддержать проект\n"
+    "/terms — условия оплаты\n"
+    "/paysupport — помощь с оплатой\n\n"
+)
+
+
+def admin_menu_kb(muted):
+    return {"inline_keyboard": [
+        [{"text": "📊 Статистика", "callback_data": "adm:stats"}],
+        [{"text": "👥 Новые: 20", "callback_data": "adm:users:20"},
+         {"text": "👥 Новые: 100", "callback_data": "adm:users:100"}],
+        [{"text": "🚫 Заблокировали бота", "callback_data": "adm:blocked"}],
+        [{"text": "📄 Все пользователи (CSV)", "callback_data": "adm:export"}],
+        [{"text": "💳 Платный доступ", "callback_data": "adm:pay"}],
+        [{"text": "🔔 Включить уведомления" if muted else "🔕 Выключить уведомления",
+          "callback_data": "adm:notify:on:menu" if muted else "adm:notify:off:menu"}],
+        [{"text": "📥 Перенести старых пользователей", "callback_data": "adm:import"}],
+        [{"text": "📋 Все команды", "callback_data": "adm:help"}],
+    ]}
+
+
+def send_admin_menu(chat_id, user, message_id=None):
+    _, total, blocked, launch, muted = _results(_upstash_pipe([
+        ["SADD", "dm:admins", str(chat_id)],   # кто открыл панель — получает уведомления
+        ["SCARD", "dm:users"],
+        ["SCARD", "dm:users:blocked"],
+        ["GET", "dm:launch_ts"],
+        ["SISMEMBER", "dm:admin:mute", str(chat_id)],
+    ]), 5)
+    if total is None:
+        _show(chat_id, "⚠️ База недоступна: в Vercel не подключён Upstash Redis.", None, message_id)
+        return
+    paid = (f"✅ запущен {_fmt_ts(launch, True)}" if launch
+            else "⏸ ещё не запущен — включает «📸 Запуск» в разделе «💳 Платный доступ»")
+    text = "\n".join([
+        "🛠 <b>Панель владельца</b>",
+        f"Пользователей: <b>{total}</b> · заблокировали бота: <b>{blocked or 0}</b>",
+        f"Платный доступ: {paid}",
+        "Уведомления о новых: " + ("🔕 выключены" if muted else "🔔 включены"),
+        "",
+        "Выберите раздел 👇",
+    ])
+    _show(chat_id, text, admin_menu_kb(bool(muted)), message_id)
+
+
+def send_pay_menu(chat_id, user, message_id=None):
+    lines, launched, me_legacy = pay_lines(user.get("id"))
+    rows = [[{"text": "📸 Снимок legacy" if launched else "📸 Запуск: снимок legacy",
+              "callback_data": "adm:legacy"}]]
+    if launched:
+        rows.append([{"text": "🧪 Тест: убрать меня из legacy" if me_legacy else "↩️ Вернуть меня в legacy",
+                      "callback_data": "adm:me:off:pay" if me_legacy else "adm:me:on:pay"}])
+    rows.append([{"text": "⬅️ Меню", "callback_data": "adm:menu"}])
+    text = "\n".join([l for l in lines if l] + [
+        "", "↩️ Возврат покупки: <code>/refund ID</code> (ID — в списках и CSV)"])
+    _show(chat_id, text, {"inline_keyboard": rows}, message_id)
+
+
+def send_blocked(chat_id, limit=500):
+    """Кто заблокировал бота: свежие сверху (время блокировки — Германия)."""
+    # о блокировке бот узнаёт из апдейта my_chat_member — включаем, если вебхук без него
+    tracking = enable_member_updates()
+    ids = [str(i) for i in (_results(_upstash_pipe([["SMEMBERS", "dm:users:blocked"]]), 1)[0] or [])]
+    note = ("<i>Блокировки бот видит с момента, когда включено отслеживание (my_chat_member); "
+            "кто заблокировал раньше, здесь не виден.</i>" if tracking else
+            "<i>⚠️ Не удалось включить отслеживание блокировок (my_chat_member) — "
+            "проверьте вебхук: /api/webhook?probe=1.</i>")
+    if not ids:
+        _send_long(chat_id, "🚫 Никто не заблокировал бота 🎉\n\n" + note, MENU_KB)
+        return
+    users = []
+    for k in range(0, len(ids), 200):
+        users += _users_by_ids(ids[k:k + 200])
+    users.sort(key=lambda u: -int(_num(u.get("blocked_at"))))
+    langs = _app_langs([str(u.get("id")) for u in users[:limit]])
+    lines = [f"🚫 <b>Заблокировали бота: {len(users)}</b> (время блокировки — Германия)"]
+    for u in users[:limit]:
+        when = _fmt_ts(u["blocked_at"], True) if u.get("blocked_at") else "дата неизвестна"
+        lines.append(when + " — " + user_line(u, langs.get(str(u.get("id")))))
+    if len(users) > limit:
+        lines.append(f"…и ещё {len(users) - limit} — полный список в CSV (📄)")
+    lines += ["", note]
+    _send_long(chat_id, "\n".join(lines), MENU_KB)
 
 
 def send_stats(chat_id, user, message_id=None, limit=10):
@@ -851,16 +968,7 @@ def send_stats(chat_id, user, message_id=None, limit=10):
     lines += [user_line(u, langs.get(str(u.get("id"))), full=True) for u in users]
     lines += ["", STATS_HELP, "", f"Ваш ID: <code>{_html(user.get('id'))}</code>"]
     text = "\n".join(lines)[:4000]
-    kb = stats_kb(bool(muted), launched, me_legacy)
-    if message_id:
-        res = tg("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text,
-                                     "parse_mode": "HTML", "disable_web_page_preview": True,
-                                     "reply_markup": kb})
-        # «message is not modified» — данные не изменились, это не ошибка
-        if res.get("ok") or "not modified" in str(res.get("description", "")):
-            return
-    tg("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
-                       "disable_web_page_preview": True, "reply_markup": kb})
+    _show(chat_id, text, stats_kb(bool(muted), launched, me_legacy), message_id)
 
 
 def _send_long(chat_id, text, reply_markup=None):
@@ -1022,7 +1130,11 @@ def enable_member_updates():
 
 
 def handle_admin(cmd, text, chat_id, user):
-    """Команды владельца: /stats (остальное — кнопками под ней) и /refund <ID>."""
+    """Команды владельца: /admin (панель), /stats (сводка) и /refund <ID>."""
+    if cmd == "/admin":
+        set_commands(chat_id, user_lang(user)[0], admin=True)
+        send_admin_menu(chat_id, user)
+        return True
     if cmd == "/refund":
         send_refund_prompt(chat_id, text.split(maxsplit=1)[1].strip() if len(text.split()) > 1 else "")
         return True
@@ -1034,7 +1146,7 @@ def handle_admin(cmd, text, chat_id, user):
 
 
 def handle_admin_callback(cq, user):
-    """Кнопки под /stats (callback_data «adm:…»)."""
+    """Кнопки панели /admin и сводки /stats (callback_data «adm:…»)."""
     data = cq.get("data", "")
     chat_id = cq["message"]["chat"]["id"]
     message_id = cq["message"].get("message_id")
@@ -1046,10 +1158,18 @@ def handle_admin_callback(cq, user):
     action = parts[1] if len(parts) > 1 else ""
     hint = {"users": "Собираю список…", "export": "Готовлю файл…",
             "import": "Переношу старых пользователей…",
-            "refund": "Возвращаю звёзды…"}.get(action, "")
+            "refund": "Возвращаю звёзды…", "blocked": "Собираю список…"}.get(action, "")
     tg("answerCallbackQuery", {"callback_query_id": cq["id"], "text": hint})
     if action == "stats":
         send_stats(chat_id, user, message_id)
+    elif action == "menu":
+        send_admin_menu(chat_id, user, message_id)
+    elif action == "pay":
+        send_pay_menu(chat_id, user, message_id)
+    elif action == "help":
+        _show(chat_id, ADMIN_HELP + STATS_HELP, MENU_KB, message_id)
+    elif action == "blocked":
+        send_blocked(chat_id)
     elif action == "users":
         try:
             n = int(parts[2])
@@ -1062,7 +1182,11 @@ def handle_admin_callback(cq, user):
         off = len(parts) > 2 and parts[2] == "off"
         _upstash_pipe([["SADD", "dm:admins", str(chat_id)],
                        ["SADD" if off else "SREM", "dm:admin:mute", str(chat_id)]])
-        send_stats(chat_id, user, message_id)   # кнопка сама покажет новое состояние
+        # кнопка сама покажет новое состояние — там, где её нажали
+        if len(parts) > 3 and parts[3] == "menu":
+            send_admin_menu(chat_id, user, message_id)
+        else:
+            send_stats(chat_id, user, message_id)
     elif action == "import":
         import_old_users(chat_id)
     elif action == "legacy":
@@ -1076,7 +1200,10 @@ def handle_admin_callback(cq, user):
         except PAY.PaymentsUnavailable:
             tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ База недоступна."})
             return
-        send_stats(chat_id, user, message_id)
+        if len(parts) > 3 and parts[3] == "pay":
+            send_pay_menu(chat_id, user, message_id)
+        else:
+            send_stats(chat_id, user, message_id)
     elif action == "refund" and len(parts) > 2 and parts[2].isdigit():
         run_refund(chat_id, parts[2])
 
@@ -1693,6 +1820,7 @@ class handler(BaseHTTPRequestHandler):
                     "url": r.get("url", ""),
                     "pending": r.get("pending_update_count", 0),
                     "last_error": r.get("last_error_message", ""),
+                    "allowed_updates": r.get("allowed_updates") or [],
                 }
             else:
                 info["webhook"] = {"error": str(

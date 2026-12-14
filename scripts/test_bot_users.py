@@ -197,7 +197,7 @@ CALLS.clear()
 press("adm:users:20")
 lst = sent(ADMIN)[-1]
 check("список: все пользователи (их меньше 20)", lst["text"].count("<code>") == len(SETS["dm:users"]), lst["text"])
-check("под списком — «К статистике»", buttons(lst) == ["adm:stats"])
+check("под списком — «К статистике» и «Меню»", buttons(lst) == ["adm:stats", "adm:menu"])
 press("adm:export")
 check("CSV отправлен", len(UPLOADS) == 1)
 csv_text = UPLOADS[0][3].decode("utf-8")
@@ -219,6 +219,68 @@ st = [p for m, p in CALLS if m == "editMessageText"][-1]["text"]
 total = len(SETS["dm:users"])
 check(f"всего {total}", f"Всего: <b>{total}</b>" in st, st)
 check("в списке есть username", "@olya_new" in st)
+
+print("13. /admin — панель владельца")
+CALLS.clear()
+W.handle_update(msg("/admin", ADMIN, "ObiVan1978", "Иван"))
+menu = sent(ADMIN)[-1]
+check("панель: заголовок и сводка", "Панель владельца" in menu["text"]
+      and f"Пользователей: <b>{len(SETS['dm:users'])}</b>" in menu["text"], menu["text"])
+check("панель: все разделы кнопками", set(buttons(menu)) >= {
+    "adm:stats", "adm:users:20", "adm:users:100", "adm:blocked", "adm:export", "adm:pay",
+    "adm:notify:off:menu", "adm:import", "adm:help"}, buttons(menu))
+cmds = [p for m, p in CALLS if m == "setMyCommands"][-1]["commands"]
+check("в меню «/» владельца — /admin, /stats, /refund",
+      [c["command"] for c in cmds][-3:] == ["admin", "stats", "refund"], cmds)
+CALLS.clear()
+W.handle_update(msg("/admin", 43, "hacker", "Хакер"))
+check("чужому /admin — ничего", not [p for p in sent(43) if "Панель" in p["text"]])
+
+print("14. 🚫 Кто заблокировал бота — свежие сверху, с датой")
+for uid, name, ts in (("501", "Раньше", "1700000000000"), ("502", "Позже", "1800000000000")):
+    SETS.setdefault("dm:users", set()).add(uid)
+    SETS.setdefault("dm:users:blocked", set()).add(uid)
+    HASHES[f"dm:user:{uid}"] = {"id": uid, "first_name": name, "status": "blocked", "blocked_at": ts}
+CALLS.clear()
+press("adm:blocked")
+bl = sent(ADMIN)[-1]
+check("заголовок с числом", f"Заблокировали бота: {len(SETS['dm:users:blocked'])}" in bl["text"], bl["text"])
+check("свежие сверху", bl["text"].index("Позже") < bl["text"].index("Раньше"))
+check("дата блокировки по Германии", "15.01.2027" in bl["text"], bl["text"])
+check("отслеживание блокировок включено в вебхуке",
+      any(m == "setWebhook" and "my_chat_member" in p["allowed_updates"] for m, p in CALLS))
+check("под списком — «Меню»", buttons(bl) == ["adm:menu"])
+saved = set(SETS["dm:users:blocked"])
+SETS["dm:users:blocked"].clear()
+CALLS.clear()
+press("adm:blocked")
+check("никого — «Никто не заблокировал»", "Никто не заблокировал" in sent(ADMIN)[-1]["text"])
+SETS["dm:users:blocked"].update(saved)
+
+print("15. Разделы панели: команды, оплата, уведомления, назад")
+CALLS.clear()
+press("adm:help")
+hp = [p for m, p in CALLS if m == "editMessageText"][-1]
+check("«Все команды»: команды владельца и пользователей",
+      all(c in hp["text"] for c in ("/admin", "/stats", "/refund", "/start", "/language", "/donate", "/terms", "/paysupport")))
+CALLS.clear()
+press("adm:pay")
+pm = [p for m, p in CALLS if m == "editMessageText"][-1]
+check("«Платный доступ»: состояние, запуск, возврат, назад", "Платный доступ" in pm["text"] and "/refund" in pm["text"]
+      and "adm:legacy" in buttons(pm) and "adm:menu" in buttons(pm), (pm["text"], buttons(pm)))
+CALLS.clear()
+press("adm:notify:off:menu")
+nm = [p for m, p in CALLS if m == "editMessageText"][-1]
+check("уведомления из меню — меню обновилось на месте", "Панель владельца" in nm["text"]
+      and "adm:notify:on:menu" in buttons(nm), buttons(nm))
+press("adm:notify:on:menu")
+CALLS.clear()
+press("adm:menu")
+check("«⬅️ Меню» возвращает панель", "Панель владельца" in [p for m, p in CALLS if m == "editMessageText"][-1]["text"])
+CALLS.clear()
+press("adm:menu", uid=43, username="hacker")
+ans = [p for m, p in CALLS if m == "answerCallbackQuery"]
+check("чужое нажатие кнопки панели — отказ", ans and ans[-1].get("show_alert") and not sent(43))
 
 print()
 print("ПРОВАЛЕНО: " + ", ".join(FAILS) if FAILS else "ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ")
