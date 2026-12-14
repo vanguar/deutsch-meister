@@ -10,7 +10,8 @@
   /api/progress  — облачный прогресс (Upstash Redis, авторизация по initData)
   /api/lang      — язык интерфейса (ru/uk) <-> бот (Upstash Redis, initData)
   /api/access    — платный доступ: запущен ли пейвол, цена; с initData — ещё
-                   legacy и покупки (логика и ключи Redis — api/payments.py)
+                   legacy и покупки (логика и ключи Redis — api/payments.py);
+                   вне Telegram (PWA с иконки) — по токену прав из access_token
   /api/invoice   — ссылка на счёт Telegram Stars за полный доступ (initData)
   /api/event     — счётчики пейвола: показ, клик, счёт (initData, без ПДн)
 
@@ -1810,6 +1811,33 @@ def access_state(uid=None):
         return None
 
 
+def _access_sig(uid):
+    key = hashlib.sha256(b"dm-access-token:" + BOT_TOKEN.encode()).digest()
+    return hmac.new(key, str(uid).encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def access_token(uid):
+    """Токен прав для браузера и PWA с иконки: там нет initData Telegram,
+    и без него legacy и покупатели видели замки. Даёт только чтение прав
+    (/api/access) — ни прогресса, ни счетов, ни событий."""
+    return f"{int(uid)}.{_access_sig(uid)}" if BOT_TOKEN else None
+
+
+def verify_access_token(token):
+    """ID пользователя из токена access_token или None."""
+    if not isinstance(token, str) or not BOT_TOKEN:
+        return None
+    uid, _, sig = token.partition(".")
+    if not uid.isdigit() or int(uid) <= 0 or not hmac.compare_digest(sig, _access_sig(int(uid))):
+        return None
+    return int(uid)
+
+
+def with_token(state, uid):
+    tok = access_token(uid)
+    return {**state, "token": tok} if tok else state
+
+
 def create_invoice(user, lang):
     """(ответ, HTTP-код) для POST /api/invoice."""
     uid = user["id"]
@@ -2024,7 +2052,7 @@ class handler(BaseHTTPRequestHandler):
                     out = {"ok": True, "data": data}
                     access = access_state(uid)
                     if access is not None:
-                        out["access"] = access
+                        out["access"] = with_token(access, uid)
                     self._json(out)
             except PS.ProgressUnavailable:
                 self._json({"ok": False, "saved": False, "error": "storage_unavailable"}, 503)
@@ -2075,6 +2103,16 @@ class handler(BaseHTTPRequestHandler):
             if body is None:
                 return
             user = verify_init_data(body.get("initData", ""), BOT_TOKEN)
+            if route == "access" and not user:
+                # браузер / PWA с иконки: права по токену, выданному в Telegram
+                tuid = verify_access_token(body.get("token"))
+                if tuid:
+                    state = access_state(tuid)
+                    if state is None:
+                        self._json({"ok": False, "error": "storage_unavailable"}, 503)
+                    else:
+                        self._json({"ok": True, **state})
+                    return
             if not user or not user.get("id"):
                 self._json({"ok": False, "error": "unauthorized"}, 401)
                 return
@@ -2083,7 +2121,7 @@ class handler(BaseHTTPRequestHandler):
                 if state is None:
                     self._json({"ok": False, "error": "storage_unavailable"}, 503)
                 else:
-                    self._json({"ok": True, **state})
+                    self._json({"ok": True, **with_token(state, user["id"])})
             elif route == "invoice":
                 out, code = create_invoice(user, body.get("lang"))
                 self._json(out, code)

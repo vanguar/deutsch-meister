@@ -98,6 +98,9 @@
         url.searchParams.set('lang', I18N.lang);
         url.searchParams.set('lts', String(Date.now()));
       }
+      // права платного доступа: в браузере нет initData Telegram (js/access.js)
+      const tok = window.Access && Access.token && Access.token();
+      if (tok) url.hash = 'dmt=' + tok;
       if (wa && typeof wa.openLink === 'function') wa.openLink(url.href);
       else window.open(url.href, '_blank');
     });

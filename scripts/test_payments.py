@@ -396,6 +396,23 @@ code, out = http("POST", "/api/progress", {"initData": ID_NEW})
 check("POST /api/progress (чтение) отдаёт access", code == 200 and out.get("access", {}).get("launched") is True, out)
 code, out = http("POST", "/api/access", None)
 check("пустое тело → 401, не 500", code == 401, out)
+
+# PWA с иконки: initData нет, права — по токену, выданному в Telegram
+code, out = http("POST", "/api/access", {"initData": init_data({"id": OLD, "first_name": "O"})})
+TOK = out.get("token") or ""
+check("в Telegram /api/access выдаёт токен прав", TOK.startswith(f"{OLD}."), out)
+code, out = http("POST", "/api/progress", {"initData": ID_NEW})
+check("/api/progress тоже несёт токен", out["access"].get("token", "").startswith(f"{NEW}."), out)
+code, out = http("POST", "/api/access", {"token": TOK})
+check("браузер по токену: legacy, без замков", code == 200 and out["legacy"] is True and "token" not in out, out)
+code, out = http("POST", "/api/access", {"token": f"{NEW}." + TOK.split(".")[1]})
+check("чужая подпись к другому ID → 401", code == 401, out)
+code, out = http("POST", "/api/access", {"token": "x.y"})
+check("мусорный токен → 401", code == 401, out)
+code, out = http("POST", "/api/invoice", {"token": TOK})
+check("по токену счёт не выписать → 401", code == 401, out)
+code, out = http("POST", "/api/event", {"token": TOK, "event": "invoice_open"})
+check("по токену события не пишутся → 401", code == 401, out)
 code, out = http("GET", "/api/webhook")
 check("health: access_config", code == 200 and out["env"]["access_config"] is True, out)
 

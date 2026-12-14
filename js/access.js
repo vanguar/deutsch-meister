@@ -12,6 +12,10 @@
      • права приходят из /api/access (или поля access ответа /api/progress,
        см. js/cloud-sync.js) и кэшируются в localStorage только для офлайна;
        при каждом запуске в Telegram сверяемся с сервером заново;
+     • вне Telegram (браузер, PWA с иконки) initData нет — там права
+       спрашиваем по токену из Telegram (dm_access_token): «Открыть в
+       браузере» передаёт его в #dmt=…; без токена сервер видит анонима,
+       и legacy с покупателями получали замки;
      • пока платный доступ не запущен (сервер: launched=false) — всё открыто;
      • прав ещё нет ни в кэше, ни от сервера — открыто (fail-open): старый
        пользователь (legacy) не должен увидеть замок «на всякий случай»;
@@ -33,6 +37,7 @@
   var API = 'https://deutsch-meister-puce.vercel.app/api/';
   var STORE = 'dm_access';            // {uid, s: состояние} — последнее, что сказал сервер
   var CFG_STORE = 'dm_access_cfg';    // {cfg, orders: {раздел: порядок id}}
+  var TOKEN = 'dm_access_token';      // {uid, t}: токен прав для браузера и PWA
   var CHECKED = 'dm_access_checked';  // sessionStorage: сверено с сервером в этом запуске
   var FRESH = 'dm_access_fresh';      // sessionStorage: конфиг и порядки обновлены
   var POLL_MS = 1500, POLL_MAX = 30000;
@@ -71,8 +76,23 @@
       return u && u.id ? String(u.id) : '0';
     } catch (e) { return '0'; }
   }
-  var uid = userId();               // '0' — браузер вне Telegram
-  function inTelegram() { return uid !== '0'; }
+  var tgUid = userId();             // '0' — браузер вне Telegram
+  function inTelegram() { return tgUid !== '0'; }
+
+  // токен прав, пришедший из Telegram в адресе (#dmt=…), — в хранилище,
+  // а из адреса убираем, чтобы не попал в закладку или скриншот
+  (function () {
+    try {
+      var h = new URLSearchParams(location.hash.slice(1)), tok = h.get('dmt');
+      if (!tok) return;
+      if (/^\d+\.[0-9a-f]{32}$/.test(tok)) lsSet(TOKEN, { uid: tok.split('.')[0], t: tok });
+      h.delete('dmt');
+      var rest = h.toString();
+      history.replaceState(history.state, '', location.pathname + location.search + (rest ? '#' + rest : ''));
+    } catch (e) { /* старый браузер */ }
+  })();
+  var token = inTelegram() ? null : lsGet(TOKEN);
+  var uid = inTelegram() ? tgUid : (token && token.uid) || '0';
 
   /* ── состояние ── */
   var saved = lsGet(STORE);
@@ -84,6 +104,7 @@
 
   function setState(res) {
     if (!res || typeof res.launched !== 'boolean') return;
+    if (res.token && inTelegram()) lsSet(TOKEN, { uid: uid, t: res.token });
     var prev = JSON.stringify(state);
     state = {
       launched: res.launched, legacy: !!res.legacy, products: res.products || [],
@@ -199,8 +220,18 @@
 
   function refresh(force) {
     if (!force && ssGet(CHECKED) === uid) return Promise.resolve(state);
+    var anon = function () {
+      return fetch(API + 'access', { cache: 'no-store' }).then(function (r) { return r.json(); });
+    };
     var req = inTelegram() ? post('access')
-      : fetch(API + 'access', { cache: 'no-store' }).then(function (r) { return r.json(); });
+      : token ? post('access', { token: token.t }).then(function (res) {
+        if (res.status !== 401) return res;
+        // токен не принят (сменился ключ) — забываем и спрашиваем как аноним
+        try { localStorage.removeItem(TOKEN); } catch (e) { /* нет storage */ }
+        token = null;
+        return anon();
+      })
+      : anon();
     return req.then(function (res) {
       if (res && res.ok) { setState(res); ssSet(CHECKED, uid); }
       return state;
@@ -597,6 +628,8 @@
     readerKey: readerKey,
     ingest: ingest,
     refresh: function () { return refresh(true); },
+    // для «Открыть в браузере» (js/install-app.js)
+    token: function () { var v = lsGet(TOKEN); return v && v.uid === uid ? v.t : null; },
     state: function () { return state; },
     _verdict: verdict
   };
