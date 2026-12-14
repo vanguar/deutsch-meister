@@ -201,6 +201,15 @@ const Dialogs = (() => {
       v = lv && inLevel(lv).length ? { name: 'level', level: lv } : { name: 'hub' };
       setUrl(v, 'replace');
     }
+    // платный диалог (js/access.js): пейвол, а под ним — уровень этого диалога
+    if (loaded && v.name === 'dialog' && window.Access) {
+      const want = v;
+      if (!Access.allow('dialog:' + v.id, () => { setUrl(want, 'push'); show(want); })) {
+        const lv = levelOfId(v.id);
+        v = lv && inLevel(lv).length ? { name: 'level', level: lv } : { name: 'hub' };
+        setUrl(v, 'replace');
+      }
+    }
     view = v;
     el.hub.hidden   = v.name !== 'hub';
     el.level.hidden = v.name !== 'level';

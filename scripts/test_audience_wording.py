@@ -16,6 +16,11 @@ test_audience_wording.py — регресс: пользовательский к
 рубли и ₽ в примерах, российские телефоны +7, флаг 🇷🇺.
 Упоминание России как ПРЕДМЕТА материала (например, «российский космонавт»
 в новости) не запрещено. Осознанное исключение — в ALLOW.
+
+Второе правило — про интерфейс и бота (ru/uk/ar): курс больше не «бесплатный
+проект». Бесплатна часть (A1, словарь, повторение), остальное — полный доступ
+за Telegram Stars (js/access.js), поэтому «бесплатный курс/проект» вводит
+в заблуждение. «A1 — бесплатно» писать можно.
 """
 
 import os
@@ -65,12 +70,38 @@ MUST_PASS = ['⚠️ der erste Stock в Германии = 2-й этаж по у
              'Почему вы хотите работать у нас?', 'у нас есть']
 
 
+# Интерфейс и бот: где курс мог бы назваться бесплатным целиком
+UI_FILES = ('js/', 'api/', 'i18n/uk/ui.js', 'i18n/ar/ui.js', 'i18n/uk/src/ui.json',
+            'i18n/ar/src/ui.json', 'scripts/set_bot_description.py', 'gen_template.html',
+            'index.html', '404.html')
+UI_EXCLUDE = ('js/vendor/',)
+FREE_CLAIMS = [
+    (r'(бесплатн|безкоштовн)[%s]*\s+(проект|проєкт|курс)' % L, 'бесплатный проект/курс'),
+    (r'(проект|проєкт|курс)[%s]*\s+(—\s+)?(бесплатн|безкоштовн)' % L, 'проект бесплатный'),
+    (r'(مشروع|دورة)\s+(\S+\s+)?مجاني', 'مشروع/دورة مجانية'),
+    (r'(Немецкий|Німецька|الألمانية)\s+A1–B2\s+(бесплатно|безкоштовно|مجانًا)', 'весь A1–B2 бесплатно'),
+]
+FREE_CLAIMS = [(re.compile(p, re.IGNORECASE), why) for p, why in FREE_CLAIMS]
+FREE_MUST_FAIL = ['German Morning — бесплатный проект.', 'Проект бесплатный и развивается',
+                  'German Morning — безкоштовний курс німецької', 'Проєкт безкоштовний',
+                  'German Morning مشروع مجاني.', 'دورة مجانية لتعلّم اللغة',
+                  'Немецкий A1–B2 бесплатно: 68 уроков']
+FREE_MUST_PASS = ['Уровень A1, словарь и повторение — бесплатно; остальное — полный доступ',
+                  'Рівень A1, словник і повторення — безкоштовно',
+                  'German Morning — немецкий для жизни в Германии']
+
+
 def hits(text):
     return [(m, why) for rx, why in FORBIDDEN for m in rx.finditer(text)]
 
 
+def free_hits(text):
+    return [(m, why) for rx, why in FREE_CLAIMS for m in rx.finditer(text)]
+
+
 def main():
     bad = [s for s in MUST_FAIL if not hits(s)] + [s for s in MUST_PASS if hits(s)]
+    bad += [s for s in FREE_MUST_FAIL if not free_hits(s)] + [s for s in FREE_MUST_PASS if free_hits(s)]
     if bad:
         for s in bad:
             print(f'САМОПРОВЕРКА: правило ошибается на строке: {s!r}')
@@ -84,7 +115,10 @@ def main():
     for f in files:
         with open(os.path.join(BASE, f), encoding='utf-8', errors='replace') as fh:
             for no, line in enumerate(fh, 1):
-                for m, why in hits(line):
+                found = hits(line)
+                if f.startswith(UI_FILES) and not f.startswith(UI_EXCLUDE):
+                    found += free_hits(line)
+                for m, why in found:
                     ctx = line[max(0, m.start() - 50):m.end() + 50].strip()
                     if any(f == p and sub in line for p, sub in ALLOW):
                         continue
@@ -95,7 +129,8 @@ def main():
     print(f'Проверено файлов: {len(files)}. Нарушений: {len(problems)}.')
     if problems:
         print('Русский язык интерфейса ≠ Россия: сравнивайте с Украиной '
-              'или пишите нейтрально.')
+              'или пишите нейтрально. Курс — не «бесплатный проект»: бесплатна '
+              'только часть (A1, словарь, повторение).')
     return 1 if problems else 0
 
 

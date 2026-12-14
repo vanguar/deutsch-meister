@@ -126,6 +126,7 @@ const Laender = (() => {
     const land = byId[id];
     if (!land) return;
     if (!land.ready) { soon(); return; }
+    if (window.Access && !Access.allow('land:' + id, () => openLand(id))) return;
     try { history.pushState({ view: 'land', land: id }, '', '#l=' + id); } catch (e) { /* старый WebView */ }
     show({ name: 'land', id });
     window.scrollTo(0, 0);
@@ -165,6 +166,14 @@ const Laender = (() => {
     if (v.name === 'land' && loaded && !(byId[v.id] && byId[v.id].ready)) {
       v = { name: 'hub' };
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* старый WebView */ }
+    }
+    // земля по ссылке или кнопке «назад» — та же проверка, что в openLand
+    if (v.name === 'land' && loaded && window.Access) {
+      const id = v.id;
+      if (!Access.allow('land:' + id, () => openLand(id))) {
+        v = { name: 'hub' };
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* старый WebView */ }
+      }
     }
     if (v.name === 'read') v = { name: 'hub' };
     view = v;

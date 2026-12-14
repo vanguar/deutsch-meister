@@ -47,7 +47,10 @@
     if (running || !id()) return;
     running = true; paint('syncing');
     try {
-      merge((await call({})).data);
+      const first = await call({});
+      // права платного доступа приходят тем же ответом (js/access.js)
+      if (first.access && window.Access) Access.ingest(first.access);
+      merge(first.data);
       const rev = revision;
       const result = await call({ data: Progress.exportAll() });
       merge(result.data);

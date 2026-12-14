@@ -293,6 +293,14 @@ const Fahrschule = (() => {
       v = { name: 'hub' };      // старая ссылка на убранный урок
       setUrl(v, 'replace');
     }
+    // платный урок или экзамен (js/access.js): пейвол поверх списка тем
+    if (loaded && v.name === 'unit' && window.Access) {
+      const want = v;
+      if (!Access.allow('fs:' + v.id, () => { setUrl(want, 'push'); show(want); })) {
+        v = { name: 'hub' };
+        setUrl(v, 'replace');
+      }
+    }
     view = v;
     stopSeen();
     el.hub.hidden  = v.name !== 'hub';

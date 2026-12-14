@@ -756,6 +756,73 @@ h1, h2, h3 {
   line-height: 1.5; margin-top: 14px;
 }
 
+/* ── Платный доступ (js/access.js) ──
+   Замок на карточке — значок в углу; пейвол — та же модалка, что у доната
+   (.dm-modal / .dm-card). До запуска платного доступа на странице нет
+   ни одного из этих классов. */
+.acc-rel { position: relative; }
+.acc-lock {
+  position: absolute; top: 8px; inset-inline-end: 8px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 999px;
+  background: var(--surface3); border: 1px solid var(--border);
+  font-size: 12px; line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+/* вместо стрелки «›» или статуса строки — тот же значок, в потоке */
+.acc-slot { font-size: 0 !important; }
+.acc-slot > :not(.acc-lock) { display: none !important; }
+.acc-lock-inline { position: static; flex-shrink: 0; width: 22px; height: 22px; font-size: 11px; box-shadow: none; }
+.acc-lock-after {
+  display: inline-flex; vertical-align: middle; margin-inline-start: 6px;
+  background: none; border: 0; width: auto; height: auto; font-size: .9em;
+}
+/* на фото новости — свободный нижний левый угол (плашки сверху, уровень внизу справа) */
+.acc-lock-media { top: auto; bottom: 8px; inset-inline-end: auto; inset-inline-start: 8px; }
+/* плитки LiD узкие: место под значок — только у заголовка, полоска прогресса прежней длины */
+.ld-mode.acc-locked .ld-mode-t { padding-inline-end: 26px; }
+/* урок по прямой ссылке закрыт — прячем его до первой отрисовки */
+html.acc-page-locked .app { visibility: hidden; }
+.acc-list {
+  list-style: none; margin: -8px 0 18px; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+  text-align: start;
+}
+.acc-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; line-height: 1.45; color: var(--text);
+}
+.acc-list li > span:first-child { flex-shrink: 0; width: 20px; text-align: center; }
+.acc-price {
+  display: flex; align-items: baseline; justify-content: center; gap: 10px;
+  margin-bottom: 4px;
+}
+.acc-now { font-size: 28px; font-weight: 900; color: var(--text-strong); }
+.acc-old { font-size: 16px; color: var(--text-muted); }
+.acc-until { font-size: 13px; line-height: 1.5; color: var(--text-muted); margin: 0 0 16px; }
+.acc-outside { font-size: 14px; line-height: 1.5; color: var(--text); margin: 0 0 14px; }
+.acc-tg { display: block; text-align: center; text-decoration: none; box-sizing: border-box; }
+.acc-buy.is-busy { opacity: .6; cursor: progress; }
+.acc-status:empty { display: none; }
+/* невысокий экран (Telegram на небольшом телефоне): цена и «Купить» — без прокрутки */
+@media (max-height: 760px) {
+  .acc-card { padding-top: 22px; }
+  .acc-card .dm-emoji { display: none; }
+  .acc-card .dm-title { font-size: 21px; line-height: 1.25; margin-inline: 24px; }
+  .acc-card .acc-lead { font-size: 13px; margin-bottom: 14px; }
+  .acc-list { margin-top: 0; margin-bottom: 12px; gap: 4px; }
+  .acc-list li { font-size: 13px; line-height: 1.35; }
+  .acc-now { font-size: 24px; }
+  .acc-until { margin-bottom: 12px; }
+  .acc-card .dm-btn-ghost { padding: 10px 20px; }
+}
+.acc-retry {
+  background: none; border: 0; padding: 0;
+  font: inherit; font-weight: 700; color: var(--accent2-text);
+  text-decoration: underline; cursor: pointer;
+}
+
 /* Toast */
 :is(.dm-toast, .home-share-status) {
   position: fixed; left: 50%; bottom: 32px;

@@ -1735,6 +1735,9 @@ const Reader = (() => {
 
   function open(id, options = {}) {
     if (!elView || !id) return;
+    // книга, новость, глава истории, праздник или текст земли (js/access.js)
+    const key = window.Access && Access.readerKey(id);
+    if (key && !Access.allow(key, () => open(id, options))) return;
 
     // readPos() ниже строит ключ через st.bookId. Раньше id ставился только
     // внутри loadBook(), и при холодном открытии читалась позиция "null".

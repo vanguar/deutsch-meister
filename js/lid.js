@@ -174,6 +174,8 @@
   }
 
   function start(kind) {
+    // первый блок и «Мои ошибки» — бесплатно, остальное — полный доступ (js/access.js)
+    if (window.Access && !Access.allow('lid:' + kind, () => start(kind))) return;
     let qs = [];
     if (kind === 'exam') {
       const g = shuffle(general().slice()).slice(0, EXAM_GENERAL);

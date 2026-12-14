@@ -104,7 +104,7 @@ const dmSupportReminder = (() => {
     card.id = 'lessonSupport';
     card.setAttribute('aria-labelledby', 'lessonSupportTitle');
     card.innerHTML = `
-      <h3 id="lessonSupportTitle">German Morning — бесплатный курс немецкого</h3>
+      <h3 id="lessonSupportTitle">German Morning — немецкий для жизни в Германии</h3>
       <p>Если уроки вам помогают, вы можете поддержать проект. Ваша поддержка помогает выпускать новые уроки и озвучку.</p>
       <button type="button" class="btn btn-ghost" data-support-open><span aria-hidden="true">♡</span> <span>Поддержать проект</span></button>
       <div class="lesson-support-actions">
@@ -137,7 +137,7 @@ function openDonateModal() {
     <div class="dm-emoji">❤️</div>
     <h2 class="dm-title">Поддержать проект</h2>
     <p class="dm-text">
-      German Morning — бесплатный проект. Ваша поддержка помогает
+      German Morning — немецкий для жизни в Германии. Ваша поддержка помогает
       добавлять новые уроки, озвучку и книги. Спасибо! 🙏
     </p>
     <button class="dm-choice" onclick="donateStars()">

@@ -366,6 +366,9 @@
     toggle: function () { return setLang(LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]); },
     has: function (s) { return lookup(s) !== undefined; },
     isValue: function (s) { return values[s] === 1; },
+    // подписанный initData Telegram (до загрузки SDK — из адреса или sessionStorage);
+    // им же пользуется js/access.js
+    initData: tgInitData,
     _resolve: resolve
   };
 
