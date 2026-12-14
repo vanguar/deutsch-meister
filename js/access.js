@@ -286,6 +286,7 @@
   var SLOT = '.lesson-status, .dlg-item-go, .hi-status, .ld-go, .fs-row-state';
   var MEDIA = '.nc-media';
   var AFTER = '.lib-card [data-book-id]';   // книга: «Читать →» 🔒
+  var SELF_AFTER = '.v-lesson, #vsLesson';
 
   function lock(el) {
     if (el.classList.contains('acc-locked')) return;
@@ -295,8 +296,9 @@
     var b = document.createElement('span');
     b.className = 'acc-lock';
     b.innerHTML = '<span aria-hidden="true">🔒</span><span class="sr-only">Полный доступ</span>';
-    // кнопка («Начать экзамен») — значок в строку после надписи
-    var after = el.tagName === 'BUTTON' && !el.children.length ? el : el.querySelector(AFTER);
+    // кнопка («Начать экзамен») и маленькие ссылки на урок в словаре (чип «A2·01»,
+    // «Открыть урок» в карточке слова) — значок в строку после надписи
+    var after = (el.tagName === 'BUTTON' && !el.children.length) || el.matches(SELF_AFTER) ? el : el.querySelector(AFTER);
     if (after) {
       b.classList.add('acc-lock-inline', 'acc-lock-after');
       after.appendChild(b);

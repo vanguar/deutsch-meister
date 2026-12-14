@@ -166,6 +166,29 @@ await click('.lesson-card:not(.acc-locked)');
 await c.wait(1200);
 ok(/a1\/lesson-01/.test(await c.ev('location.pathname')), 'урок A1 открывается как обычно');
 
+console.log('   словарь: ссылки на платные уроки (чип «A2·01», карточка слова)');
+// ar первым: следующие шаги теста идут по-русски
+for (const lang of ['ar', 'ru']) {
+  await open('index.html', { clear: true, lang });
+  await c.ev(`window.closeTgWelcome && closeTgWelcome(); document.querySelector('[data-tab-btn="dict"]')?.click()`);
+  await waitFor(`document.querySelectorAll('.v-item').length > 0`, 8000);
+  await c.ev(`document.querySelector('[data-vlevel="a2"]').click()`);
+  await waitFor(`document.querySelectorAll('.v-lesson.acc-locked').length > 0`, 6000);
+  ok(await c.ev(`[...document.querySelectorAll('.v-lesson')].every(a => a.classList.contains('acc-locked') === !/\\/a1\\//.test(a.href))`),
+    `[${lang}] словарь A2: замок у ссылок на платные уроки`);
+  ok(await badgesInside(), `[${lang}] словарь: значок не закрывает «A2·01»`);
+  ok(await noHScroll(), `[${lang}] словарь: нет горизонтальной прокрутки`);
+  await c.shot(`paywall-vocab-${lang}.png`);
+  await c.ev(`document.querySelector('.v-item .v-main').click()`);
+  await waitFor(`!document.getElementById('vsLesson')?.closest('[hidden]')`, 3000);
+  ok(await c.ev(`document.getElementById('vsLesson').classList.contains('acc-locked')`) && await badgesInside(),
+    `[${lang}] карточка слова: «Открыть урок» с замком, текст не закрыт`);
+  await c.shot(`paywall-vocab-sheet-${lang}.png`);
+  await c.ev(`document.getElementById('vsLesson').click()`);
+  await c.wait(500);
+  ok(!!(await paywall()) && !/lesson-/.test(await c.ev('location.pathname')), `[${lang}] «Открыть урок» A2 → пейвол, без перехода`);
+}
+
 console.log('   прямая ссылка на платный урок');
 await open('lessons/b1/lesson-03/index.html');
 pw = await paywall();
