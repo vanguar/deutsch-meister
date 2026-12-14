@@ -35,6 +35,8 @@ class FakeRedis:
         op, args = cmd[0].upper(), [str(a) for a in cmd[1:]]
         if op == "GET":
             return self.kv.get(args[0])
+        if op == "GETDEL":
+            return self.kv.pop(args[0], None)
         if op == "SET":
             if "NX" in args[2:] and args[0] in self.kv:
                 return None

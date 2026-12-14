@@ -10,7 +10,9 @@
 //    платный урок/диалог/юнит/книгу — пейвол до показа контента;
 //  * покупка: счёт → «paid» → опрос /api/access → замки снимаются без
 //    перезагрузки; события пейвола уходят на сервер;
-//  * legacy — ни одного замка; браузер вне Telegram — «Откройте в Telegram»;
+//  * legacy — ни одного замка; браузер вне Telegram — «Войти через Telegram»:
+//    код входа → бот → права по коду; токен из #dmt= и повторный запуск
+//    с иконки (PWA) — права по токену, без замков у legacy;
 //  * ru/uk/ar (RTL), светлая и тёмная тема, 360/390/1280 px: пейвол целиком
 //    в экране, значок замка внутри карточки, нет горизонтальной прокрутки.
 // Скриншоты — в $SP (по умолчанию временная папка).
@@ -30,7 +32,8 @@ const UNTIL = Date.UTC(2027, 0, 13, 22, 59, 59, 999);
 let srv;
 const reset = over => { srv = Object.assign({ launched: true, legacy: false, products: [], grantOnPay: true }, over); };
 reset();
-const events = [], invoices = [];
+const events = [], invoices = [], accessBodies = [];
+const TOKEN = '4242.' + 'f'.repeat(32);
 const accessJson = () => ({
   ok: true, launched: srv.launched, launchTs: srv.launched ? 1 : null, product: 'full_forever', bot: 'GermanMorningBot',
   legacy: srv.legacy, products: srv.products, price: 150, earlyBird: true, earlyBirdUntil: UNTIL,
@@ -45,16 +48,26 @@ setInterval(async () => {
     if (!/vercel\.app\/api\//.test(url)) { await c.send('Fetch.failRequest', { requestId: ev.requestId, errorReason: 'Failed' }).catch(() => {}); continue; }
     let body = {};
     try { body = JSON.parse(ev.request.postData || '{}'); } catch { /* GET */ }
-    let out = { ok: true };
+    let out = { ok: true }, code = 200;
     if (ev.request.method === 'OPTIONS') out = null;
-    else if (/\/api\/access/.test(url)) out = accessJson();
+    else if (/\/api\/access/.test(url) && body.login) {
+      accessBodies.push(body);
+      if (srv.loginOk) out = { ...accessJson(), token: TOKEN };
+      else { out = { ok: false, error: 'login_pending' }; code = 202; }
+    } else if (/\/api\/access/.test(url)) {
+      if (ev.request.method === 'POST') accessBodies.push(body);
+      out = body.token && body.token !== TOKEN ? { ok: false, error: 'unauthorized' } : accessJson();
+      // аноним (браузер без initData и токена): сервер не знает, кто это
+      if (ev.request.method === 'GET') out = { ...out, legacy: false, products: [] };
+      if (body.token && body.token !== TOKEN) code = 401;
+    }
     else if (/\/api\/event/.test(url)) events.push(body.event + ':' + body.section);
     else if (/\/api\/invoice/.test(url)) {
       invoices.push(body);
       out = srv.products.length ? { ok: false, error: 'already_owned' } : { ok: true, link: 'https://t.me/$test-invoice', price: 150 };
     } else if (/\/api\/progress/.test(url)) out = { ok: true, saved: !!body.data, data: null, access: accessJson() };
     else if (/\/api\/lang/.test(url)) out = { ok: true, lang: null, ts: 0 };
-    await c.send('Fetch.fulfillRequest', { requestId: ev.requestId, responseCode: ev.request.method === 'OPTIONS' ? 204 : 200,
+    await c.send('Fetch.fulfillRequest', { requestId: ev.requestId, responseCode: ev.request.method === 'OPTIONS' ? 204 : code,
       responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Access-Control-Allow-Origin', value: '*' },
         { name: 'Access-Control-Allow-Headers', value: 'Content-Type' }],
       body: Buffer.from(out ? JSON.stringify(out) : '').toString('base64') }).catch(() => {});
@@ -78,13 +91,13 @@ const TG = (lang = 'ru', id = 4242) => '#tgWebAppData=' + encodeURIComponent('us
   '&auth_date=1&hash=x') + '&tgWebAppVersion=7.0';
 let nav = 0;
 // страница «в Telegram»: hash страницы (#d=…) ставим после initData-загрузки
-async function open(path, { tg = true, lang = 'ru', theme = 'dark', clear = false, hash = '' } = {}) {
+async function open(path, { tg = true, lang = 'ru', theme = 'dark', clear = false, hash = '', urlHash = '' } = {}) {
   if (clear) {
     await c.go(`${B}/404.html`, 300);
     await c.ev(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem('dm_theme', '${theme}');` +
       `localStorage.setItem('dm_lang', JSON.stringify({lang:'${lang}', ts: Date.now()}));`);
   }
-  const url = `${B}/${path}?n=${++nav}${tg ? TG(lang) : ''}`;
+  const url = `${B}/${path}?n=${++nav}${tg ? TG(lang) : urlHash}`;
   await c.go(url, 900);
   await waitFor(`document.readyState === 'complete' && !!window.Access`, 20000);
   if (hash) { await c.ev(`location.hash = ${JSON.stringify(hash)}`); await c.wait(600); }
@@ -346,16 +359,49 @@ for (const p of ['index.html', 'books.html', 'fahrschule.html', 'lid.html', 'les
 }
 
 /* ════════ 5. Браузер вне Telegram ════════ */
-console.log('5. Браузер вне Telegram: «Откройте курс в Telegram»');
-reset();
+console.log('5. Браузер / ярлык вне Telegram: вход через бота, токен');
+reset({ legacy: true });
 await open('index.html', { clear: true, tg: false });
 await waitFor(`document.querySelectorAll('.lesson-card.acc-locked').length > 0`, 6000);
+ok((await locks()).length > 0, 'без входа сервер видит анонима — замки (так было у legacy на ярлыке)');
+await c.ev(`window.open = function (u) { window.__opened = u; return {}; }`);
 await click('.lesson-card.acc-locked');
 await c.wait(500);
 pw = await paywall();
-ok(pw && pw.tg && !pw.buy && /Откройте курс в Telegram/.test(pw.text), 'вместо покупки — ссылка на бота', pw && pw.text);
-ok(await c.ev(`document.querySelector('.acc-tg').href === 'https://t.me/GermanMorningBot'`), 'ссылка ведёт на @GermanMorningBot');
+ok(pw && pw.tg && !pw.buy && /Войти через Telegram/.test(pw.text) && /Купить в Telegram/.test(pw.text), 'вне Telegram — «Войти через Telegram» и «Купить в Telegram»', pw && pw.text);
+ok(await c.ev(`document.querySelector('.acc-tg').href === 'https://t.me/GermanMorningBot'`), '«Купить» ведёт на @GermanMorningBot');
 await c.shot('paywall-browser.png');
+await click('.acc-login');
+await c.wait(400);
+const opened = await c.ev(`window.__opened || ''`);
+ok(/^https:\/\/t\.me\/GermanMorningBot\?start=web_[A-Za-z0-9_-]{24}$/.test(opened), 'открыт бот с кодом входа', opened);
+ok(/Подтвердите вход в боте/.test((await paywall() || {}).text || ''), 'подсказка «подтвердите в боте»');
+await c.wait(3000);
+ok(accessBodies.filter(b => b.login).length >= 1 && (await locks()).length > 0, 'до подтверждения — ждём, замки на месте');
+srv.loginOk = true;
+ok(await waitFor(`!document.querySelector('.acc-modal') && document.querySelectorAll('.acc-locked').length === 0`, 6000), 'подтвердил в боте — пейвол закрылся, замков нет');
+ok(await c.ev(`JSON.parse(localStorage.getItem('dm_access_token')).t === '${TOKEN}' && !localStorage.getItem('dm_access_login')`), 'токен сохранён, код входа забыт');
+await c.shot('browser-after-login.png');
+srv.loginOk = false;
+accessBodies.length = 0;
+await c.ev(`sessionStorage.clear()`);   // новый запуск с иконки — новая сессия
+await open('index.html', { tg: false });
+await c.wait(3000);   // на главной права сверяются через 2,5 с (ждут облачную синхронизацию)
+ok(accessBodies.some(b => b.token === TOKEN) && (await locks()).length === 0, 'повторный запуск с иконки: права по токену, замков нет', accessBodies);
+await open('index.html', { clear: true, tg: false, urlHash: '#dmt=' + TOKEN });
+ok((await locks()).length === 0 && !(await c.ev(`location.hash.includes('dmt')`)), '«Открыть в браузере» (#dmt=…): замков нет, токен убран из адреса');
+await open('index.html', { clear: true, tg: false, urlHash: '#dmt=4242.' + '0'.repeat(32) });
+await waitFor(`document.querySelectorAll('.lesson-card.acc-locked').length > 0`, 6000);
+ok((await locks()).length > 0 && !(await c.ev(`localStorage.getItem('dm_access_token')`)), 'чужой токен отвергнут и забыт — как аноним');
+for (const [lang, w] of [['uk', 360], ['ar', 390]]) {
+  await view(w, 740);
+  await open('lessons/b1/lesson-05/index.html', { clear: true, lang, tg: false });
+  pw = await paywall();
+  const RU = ['Войти через', 'Купить в', 'Уже занимаетесь'];
+  ok(pw && !RU.some(r => pw.text.includes(r)) && pw.card.r <= pw.vw + 0.5, `[${lang} ${w}px] пейвол вне Telegram переведён и влезает`, pw && pw.text.slice(0, 200));
+  await c.shot(`paywall-browser-${lang}-${w}.png`);
+}
+await view(390, 844);
 
 /* ════════ 6. Языки, темы, ширины ════════ */
 console.log('6. uk / ar, светлая тема, 360 и 1280 px');

@@ -31,6 +31,7 @@ ENV (Vercel → Project → Settings → Environment Variables):
 """
 
 import os
+import re
 import json
 import hmac
 import hashlib
@@ -227,6 +228,15 @@ T = {
             "Это очень помогает развитию German Morning! ❤️"
         ),
         "lang_set": "✅ Язык: Русский",
+        "wl_ask": (
+            "🔑 <b>Вход в German Morning вне Telegram</b>\n\n"
+            "Приложение на телефоне (с иконки) или в браузере просит ваш доступ: "
+            "покупки и «старый пользователь». Нажмите кнопку, если это вы, — "
+            "потом вернитесь в приложение."
+        ),
+        "wl_btn": "✅ Да, это я — войти",
+        "wl_ok": "✅ Готово! Вернитесь в приложение — замки снимутся через пару секунд.",
+        "wl_old": "Эта ссылка для входа устарела. Нажмите «Войти через Telegram» в приложении ещё раз.",
         "cmd_start": "Открыть курс",
         "cmd_language": "Сменить язык",
         "cmd_donate": "Поддержать проект",
@@ -313,6 +323,15 @@ T = {
             "Це дуже допомагає розвитку German Morning! ❤️"
         ),
         "lang_set": "✅ Мова: Українська",
+        "wl_ask": (
+            "🔑 <b>Вхід у German Morning поза Telegram</b>\n\n"
+            "Застосунок на телефоні (з іконки) або в браузері просить ваш доступ: "
+            "покупки й «давній користувач». Натисніть кнопку, якщо це ви, — "
+            "потім поверніться в застосунок."
+        ),
+        "wl_btn": "✅ Так, це я — увійти",
+        "wl_ok": "✅ Готово! Поверніться в застосунок — замки зникнуть за кілька секунд.",
+        "wl_old": "Це посилання для входу застаріло. Натисніть «Увійти через Telegram» у застосунку ще раз.",
         "cmd_start": "Відкрити курс",
         "cmd_language": "Змінити мову",
         "cmd_donate": "Підтримати проєкт",
@@ -376,6 +395,15 @@ T = {
         "donate_btn": "❤️ ادعم المشروع",
         "lang_btn": "🌐 اللغة",
         "lang_set": "✅ اللغة: العربية (نسخة تجريبية)",
+        "wl_ask": (
+            "🔑 <b>الدخول إلى German Morning خارج Telegram</b>\n\n"
+            "التطبيق على الهاتف (من الأيقونة) أو في المتصفح يطلب وصولك: "
+            "المشتريات وصفة «مستخدم قديم». اضغط الزر إن كنت أنت، "
+            "ثم عُد إلى التطبيق."
+        ),
+        "wl_btn": "✅ نعم، هذا أنا — دخول",
+        "wl_ok": "✅ تم! عُد إلى التطبيق — ستختفي الأقفال خلال ثوانٍ.",
+        "wl_old": "انتهت صلاحية رابط الدخول هذا. اضغط «الدخول عبر Telegram» في التطبيق مرة أخرى.",
         "cmd_start": "افتح الدورة",
         "cmd_language": "تغيير اللغة",
         "cmd_donate": "ادعم المشروع",
@@ -1597,6 +1625,8 @@ def handle_update(update):
         if (msg.get("chat") or {}).get("type") == "private":
             # source — откуда пришёл: параметр /start (t.me/бот?start=…) или просто «start»
             src = (text[len("/start"):].strip() or "start") if text.startswith("/start") else ""
+            if src.startswith("web_"):
+                src = "web"   # вход из браузера: код входа — не источник
             track_user(user, "bot", src)
         if is_admin(user) and handle_admin(cmd, text, chat_id, user):
             return
@@ -1605,6 +1635,8 @@ def handle_update(update):
             rec = read_lang(user.get("id")) if user.get("id") else None
             if arg == "donate":
                 send_donate(chat_id, rec["lang"] if rec else default_lang(user))
+            elif WEBLOGIN_RE.match(arg):
+                send_weblogin(chat_id, arg[4:], rec["lang"] if rec else default_lang(user))
             elif rec:
                 send_welcome(chat_id, first_name, rec["lang"], rec["ts"])
             else:
@@ -1631,6 +1663,10 @@ def handle_update(update):
 
         if data.startswith("adm:"):
             handle_admin_callback(cq, user)
+            return
+
+        if data.startswith("wl:"):
+            confirm_weblogin(cq, user, data[3:])
             return
 
         if data.startswith("lang:") and data[5:] in LANG_SOON:
@@ -1836,6 +1872,42 @@ def verify_access_token(token):
 def with_token(state, uid):
     tok = access_token(uid)
     return {**state, "token": tok} if tok else state
+
+
+# ── вход вне Telegram (PWA с иконки на iPhone живёт отдельно от Safari) ──
+# Приложение придумывает код и открывает t.me/бот?start=web_<код>; человек
+# подтверждает кнопкой; приложение забирает токен прав по коду (POST
+# /api/access {login}) — один раз, код живёт 10 минут.
+WEBLOGIN_RE = re.compile(r"^web_[A-Za-z0-9_-]{20,40}$")
+WEBLOGIN_TTL = 600
+
+
+def send_weblogin(chat_id, code, lang):
+    return tg("sendMessage", {
+        "chat_id": chat_id, "parse_mode": "HTML", "text": tr(lang, "wl_ask"),
+        "reply_markup": {"inline_keyboard": [[{"text": tr(lang, "wl_btn"), "callback_data": "wl:" + code}]]},
+    })
+
+
+def confirm_weblogin(cq, user, code):
+    lang = user_lang(user)[0]
+    ok = bool(user.get("id")) and bool(WEBLOGIN_RE.match("web_" + code))
+    if ok:
+        res = _upstash(["SET", f"dm:weblogin:{code}", str(user["id"]), "EX", str(WEBLOGIN_TTL), "NX"])
+        ok = bool(res) and res.get("result") == "OK"
+    tg("answerCallbackQuery", {"callback_query_id": cq["id"]})
+    msg = cq.get("message") or {}
+    tg("editMessageText", {"chat_id": msg.get("chat", {}).get("id"), "message_id": msg.get("message_id"),
+                           "text": tr(lang, "wl_ok" if ok else "wl_old")})
+
+
+def take_weblogin(code):
+    """ID, подтвердивший код в боте, или None. Код одноразовый."""
+    if not isinstance(code, str) or not WEBLOGIN_RE.match("web_" + code):
+        return None
+    res = _upstash(["GETDEL", f"dm:weblogin:{code}"])
+    v = res.get("result") if res else None
+    return int(v) if v and str(v).isdigit() else None
 
 
 def create_invoice(user, lang):
@@ -2104,12 +2176,19 @@ class handler(BaseHTTPRequestHandler):
                 return
             user = verify_init_data(body.get("initData", ""), BOT_TOKEN)
             if route == "access" and not user:
-                # браузер / PWA с иконки: права по токену, выданному в Telegram
+                # браузер / PWA с иконки: права по токену, выданному в Telegram,
+                # или по коду входа, подтверждённому в боте (тогда — и токен)
                 tuid = verify_access_token(body.get("token"))
-                if tuid:
-                    state = access_state(tuid)
+                luid = None if tuid else take_weblogin(body.get("login"))
+                if body.get("login") and not tuid and not luid:
+                    self._json({"ok": False, "error": "login_pending"}, 202)
+                    return
+                if tuid or luid:
+                    state = access_state(tuid or luid)
                     if state is None:
                         self._json({"ok": False, "error": "storage_unavailable"}, 503)
+                    elif luid:
+                        self._json({"ok": True, **with_token(state, luid)})
                     else:
                         self._json({"ok": True, **state})
                     return

@@ -16,6 +16,9 @@
        спрашиваем по токену из Telegram (dm_access_token): «Открыть в
        браузере» передаёт его в #dmt=…; без токена сервер видит анонима,
        и legacy с покупателями получали замки;
+     • iPhone-ярлык живёт отдельно от Safari, токен из адреса туда не
+       доходит — там «Войти через Telegram»: код входа → бот → кнопка
+       подтверждения → токен по коду (POST /api/access {login});
      • пока платный доступ не запущен (сервер: launched=false) — всё открыто;
      • прав ещё нет ни в кэше, ни от сервера — открыто (fail-open): старый
        пользователь (legacy) не должен увидеть замок «на всякий случай»;
@@ -38,6 +41,8 @@
   var STORE = 'dm_access';            // {uid, s: состояние} — последнее, что сказал сервер
   var CFG_STORE = 'dm_access_cfg';    // {cfg, orders: {раздел: порядок id}}
   var TOKEN = 'dm_access_token';      // {uid, t}: токен прав для браузера и PWA
+  var LOGIN = 'dm_access_login';      // {c, ts}: код входа через бота, ждём подтверждения
+  var LOGIN_TTL = 600000, LOGIN_POLL = 2500;
   var CHECKED = 'dm_access_checked';  // sessionStorage: сверено с сервером в этом запуске
   var FRESH = 'dm_access_fresh';      // sessionStorage: конфиг и порядки обновлены
   var POLL_MS = 1500, POLL_MAX = 30000;
@@ -416,8 +421,13 @@
     var buy = inTelegram()
       ? '<button type="button" class="dm-btn stars acc-buy"><span>Купить</span> · <b dir="ltr">' +
         esc(state.price) + ' ⭐</b></button>'
-      : '<p class="acc-outside">Откройте курс в Telegram, чтобы получить полный доступ.</p>' +
-        '<a class="dm-btn stars acc-tg" href="' + esc(botUrl()) + '" target="_blank" rel="noopener">Открыть в Telegram</a>';
+      : token
+        // уже вошли — этого материала в правах нет, купить можно только в Telegram
+        ? '<p class="acc-outside">Откройте курс в Telegram, чтобы получить полный доступ.</p>' +
+          '<a class="dm-btn stars acc-tg" href="' + esc(botUrl()) + '" target="_blank" rel="noopener">Открыть в Telegram</a>'
+        : '<p class="acc-outside">Уже занимаетесь в Telegram или купили доступ? Войдите — и здесь откроется всё, что доступно вам там.</p>' +
+          '<button type="button" class="dm-btn stars acc-login">Войти через Telegram</button>' +
+          '<a class="dm-btn-ghost acc-tg" href="' + esc(botUrl()) + '" target="_blank" rel="noopener">Купить в Telegram</a>';
     return '<div class="dm-card acc-card">' +
       '<button type="button" class="dm-close acc-close" aria-label="Закрыть">✕</button>' +
       '<div class="dm-emoji" aria-hidden="true">🔓</div>' +
@@ -454,6 +464,7 @@
     box.addEventListener('click', function (e) {
       if (e.target === box && !isPage) { closeModal(); return; }
       if (e.target.closest('.acc-buy')) { buy(); return; }
+      if (e.target.closest('.acc-login')) { login(); return; }
       if (e.target.closest('.acc-retry')) { pollPaid(Date.now()); return; }
       if (e.target.closest('.acc-tg')) { track('paywall_click', key); return; }
       if (e.target.closest('.acc-close, .acc-later')) {
@@ -463,7 +474,7 @@
     });
     requestAnimationFrame(function () {
       box.classList.add('show');
-      var f = box.querySelector('.acc-buy, .acc-tg, .acc-later');
+      var f = box.querySelector('.acc-buy, .acc-login, .acc-tg, .acc-later');
       if (f) try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
     });
     track('paywall_view', key);
@@ -533,6 +544,58 @@
       else if (st === 'cancelled') { track('invoice_cancelled', key); status(''); }
     });
   }
+
+  /* ── вход вне Telegram через бота ── */
+  var loginTimer = null;
+
+  // 24 случайных символа [A-Za-z0-9_-] — то, что пропускает параметр /start
+  function newCode() {
+    var a = new Uint8Array(24), abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', out = '';
+    crypto.getRandomValues(a);
+    for (var i = 0; i < a.length; i++) out += abc[a[i] & 63];
+    return out;
+  }
+
+  function login() {
+    var code = newCode();
+    lsSet(LOGIN, { c: code, ts: Date.now() });
+    var url = botUrl() + '?start=web_' + code;
+    if (!window.open(url, '_blank')) location.href = url;
+    status('Подтвердите вход в боте и вернитесь сюда.');
+    pollLogin();
+  }
+
+  function pendingLogin() {
+    var v = lsGet(LOGIN);
+    return v && v.c && Date.now() - v.ts < LOGIN_TTL ? v : null;
+  }
+
+  function pollLogin() {
+    clearTimeout(loginTimer);
+    var p = pendingLogin();
+    if (!p || inTelegram()) return;
+    // в фоне (человек в Telegram) не спрашиваем — проверим при возвращении
+    if (document.visibilityState === 'hidden') return;
+    post('access', { login: p.c }).then(function (res) {
+      if (res.status === 202) { loginTimer = setTimeout(pollLogin, LOGIN_POLL); return; }
+      try { localStorage.removeItem(LOGIN); } catch (e) { /* нет storage */ }
+      if (!res.ok || !res.token) { status('Не получилось войти. Попробуйте ещё раз.'); return; }
+      var tuid = res.token.split('.')[0];
+      lsSet(TOKEN, { uid: tuid, t: res.token });
+      token = { uid: tuid, t: res.token };
+      uid = tuid;
+      setState(res);
+      ssSet(CHECKED, uid);
+      apply();
+      if (modal && !modal.page && verdict(modal.key) === 'open') closeModal();
+      else status('Вход выполнен, но этот материал входит в полный доступ.');
+      toast(t('✅ Вы вошли через Telegram'));
+    }).catch(function () { loginTimer = setTimeout(pollLogin, LOGIN_POLL * 2); });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && pendingLogin()) pollLogin();
+  });
 
   // 'paid' от клиента — только сигнал «пора спросить сервер»: права выдаёт
   // successful_payment на сервере, и только он
@@ -610,6 +673,8 @@
     // Без кэша не ждём: новому пользователю замок нужен сразу.
     var viaSync = !!document.querySelector('script[src*="cloud-sync.js"]');
     setTimeout(function () { refresh(false); }, viaSync && state ? 2500 : 0);
+    // вернулись из бота, а iOS успел перезапустить приложение
+    if (pendingLogin()) pollLogin();
     new MutationObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
         if (list[i].addedNodes.length) { scheduleMarks(); return; }

@@ -413,6 +413,29 @@ code, out = http("POST", "/api/invoice", {"token": TOK})
 check("по токену счёт не выписать → 401", code == 401, out)
 code, out = http("POST", "/api/event", {"token": TOK, "event": "invoice_open"})
 check("по токену события не пишутся → 401", code == 401, out)
+
+# iPhone-ярлык: вход через бота по коду
+CODE = "AbcdEfgh_1234-xyzQWERTY0"
+CALLS.clear()
+W.handle_update({"message": {"text": f"/start web_{CODE}", "chat": {"id": OLD, "type": "private"},
+                             "from": {"id": OLD, "first_name": "O", "language_code": "uk"}}})
+ask = [p for m, p in CALLS if m == "sendMessage"]
+btn = ask[-1]["reply_markup"]["inline_keyboard"][0][0] if ask else {}
+check("бот спрашивает подтверждение входа кнопкой", btn.get("callback_data") == "wl:" + CODE, ask)
+check("код входа не записан источником", R.hashes[f"dm:user:{OLD}"].get("source") != f"web_{CODE}",
+      R.hashes[f"dm:user:{OLD}"].get("source"))
+code, out = http("POST", "/api/access", {"login": CODE})
+check("до подтверждения — 202, ждём", code == 202 and out["error"] == "login_pending", out)
+CALLS.clear()
+W.handle_update({"callback_query": {"id": "q1", "data": "wl:" + CODE, "from": {"id": OLD, "first_name": "O"},
+                                    "message": {"chat": {"id": OLD}, "message_id": 7}}})
+check("после кнопки — «вернитесь в приложение»", any(m == "editMessageText" and "✅" in p["text"] for m, p in CALLS), CALLS)
+code, out = http("POST", "/api/access", {"login": CODE})
+check("по коду — права legacy и токен", code == 200 and out["legacy"] is True and out["token"] == TOK, out)
+code, out = http("POST", "/api/access", {"login": CODE})
+check("код одноразовый", code == 202, out)
+code, out = http("POST", "/api/access", {"login": "../../x"})
+check("мусорный код → ждём, без ошибки сервера", code == 202, out)
 code, out = http("GET", "/api/webhook")
 check("health: access_config", code == 200 and out["env"]["access_config"] is True, out)
 
