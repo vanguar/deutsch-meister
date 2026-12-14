@@ -37,8 +37,11 @@ await c.ev(`localStorage.clear(); localStorage.setItem('dm_theme', 'dark')`);
 // ── Главная: плитка и порядок ──
 await c.go(B + '/index.html', 800);
 ok(await waitFor(`!!document.getElementById('readLaender') && typeof openLaenderPage === 'function'`, 20000), 'главная: плитка «Земли Германии»');
-const order = await c.ev(`[...document.querySelectorAll('.read-grid .read')].map(b => b.id).join()`);
-ok(order === 'readDialogs,readLaender,readBooks,readNews,readFahrschule', `главная: порядок плиток ${order}`);
+// «История» вставляется после загрузки своего каталога (js/home.js initHistory) — ждём её,
+// иначе порядок зависит от скорости сети; «Повторение» скрыто, пока нечего повторять
+ok(await waitFor(`!!document.getElementById('readHistory')`, 8000), 'главная: плитка «История» появилась');
+const order = await c.ev(`[...document.querySelectorAll('.read-grid .read')].filter(b => !b.hidden).map(b => b.id).join()`);
+ok(order === 'readDialogs,readLaender,readHistory,readBooks,readNews,readFahrschule,readLid', `главная: порядок плиток ${order}`);
 await c.ev(`document.getElementById('readLaender').click()`);
 ok(await waitFor(`/laender\\.html/.test(location.pathname)`, 8000), 'главная → laender.html');
 collect();
@@ -55,14 +58,18 @@ ok(await c.ev(`[...document.querySelectorAll('.ld-flag')].every(i => i.complete 
 ok(await c.ev(NO_HSCROLL), 'витрина: без горизонтальной прокрутки');
 await c.shot('ld_hub.png');
 
-// тап по серой земле на карте: карточка «в разработке»
-const soonId = LANDS.find(l => !l.ready).id;
-await c.ev(`document.querySelector('.ld-shape[data-land="${soonId}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
-ok(await waitFor(`/в разработке/.test(document.getElementById('ldPick').textContent) && document.querySelector('.ld-shape[data-land="${soonId}"]').classList.contains('is-sel')`, 3000),
-  'карта: серая земля выбрана, «в разработке»');
-// карточка серой земли — тост, страница не открывается
-await c.ev(`document.querySelector('.ld-card.is-soon').click()`);
-ok(await waitFor(`document.getElementById('newsToast').classList.contains('show')`, 2000) && await c.ev(`!location.hash`), 'серая карточка: тост, без перехода');
+// тап по серой земле на карте: карточка «в разработке» (сейчас готовы все 16 —
+// проверка вернётся сама, когда появится земля в разработке)
+const soon = LANDS.find(l => !l.ready);
+if (soon) {
+  const soonId = soon.id;
+  await c.ev(`document.querySelector('.ld-shape[data-land="${soonId}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  ok(await waitFor(`/в разработке/.test(document.getElementById('ldPick').textContent) && document.querySelector('.ld-shape[data-land="${soonId}"]').classList.contains('is-sel')`, 3000),
+    'карта: серая земля выбрана, «в разработке»');
+  // карточка серой земли — тост, страница не открывается
+  await c.ev(`document.querySelector('.ld-card.is-soon').click()`);
+  ok(await waitFor(`document.getElementById('newsToast').classList.contains('show')`, 2000) && await c.ev(`!location.hash`), 'серая карточка: тост, без перехода');
+} else console.log('  --   серых земель нет: все 16 готовы');
 
 // уровень B2 запоминается
 await c.ev(`document.querySelector('[data-level="b2"]').click()`);

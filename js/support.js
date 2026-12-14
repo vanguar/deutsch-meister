@@ -343,7 +343,7 @@ function dmAddNewsItem() {
       btn.innerHTML =
         '<span class="sa-ico">📰</span>' +
         '<span class="sa-txt">' +
-          '<span class="sa-title">Новости на немецком <span class="sa-new"><span>Есть статьи</span></span></span>' +
+          '<span class="sa-title">Новости <span class="sa-new"><span>Есть статьи</span></span></span>' +
           '<span class="sa-sub">Свежие статьи с переводом и озвучкой</span>' +
         '</span>';
       books.insertAdjacentElement('afterend', btn);

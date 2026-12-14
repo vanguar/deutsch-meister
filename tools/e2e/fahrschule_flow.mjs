@@ -66,12 +66,19 @@ await c.go(B + '/index.html', 800);
 // плитка зовёт openFahrschulePage из js/support.js (подключён в конце страницы)
 ok(await waitFor(`!!document.getElementById('readFahrschule') && typeof openFahrschulePage === 'function'`, 20000), 'главная: плитка «Автошкола» есть');
 ok(await c.ev(`/Автошкола/.test(document.getElementById('readFahrschule').textContent)`), 'главная: подпись плитки');
-// «Читать и слушать»: Диалоги | Земли, Книги | Новости, Автошкола — на всю ширину
-const grid = JSON.parse(await c.ev(`JSON.stringify(['readDialogs', 'readLaender', 'readBooks', 'readNews', 'readFahrschule'].map(id => {
-  const r = document.getElementById(id).getBoundingClientRect(); return { t: Math.round(r.top), l: Math.round(r.left), w: Math.round(r.width) }; }))`));
-ok(grid[0].t === grid[1].t && grid[2].t === grid[3].t && grid[0].t < grid[2].t && grid[2].t < grid[4].t
-  && grid[0].l < grid[1].l && grid[2].l < grid[3].l && new Set(grid.slice(0, 4).map(g => g.w)).size === 1
-  && grid[4].w > grid[0].w * 1.8, `главная: плитки по порядку, «Автошкола» на всю ширину ${JSON.stringify(grid)}`);
+// «Читать и слушать» (js/home.js layoutGrid): видимые плитки идут парами, при
+// нечётном числе последняя — на всю ширину. «История» появляется после загрузки
+// своего каталога — ждём её, чтобы сетка была окончательной.
+await waitFor(`!!document.getElementById('readHistory')`, 8000);
+const grid = JSON.parse(await c.ev(`JSON.stringify([...document.querySelectorAll('#readGrid > .read')].filter(t => !t.hidden).map(t => {
+  const r = t.getBoundingClientRect(); return { id: t.id, t: Math.round(r.top), l: Math.round(r.left), w: Math.round(r.width) }; }))`));
+const pairs = [];
+for (let i = 0; i + 1 < grid.length; i += 2) pairs.push([grid[i], grid[i + 1]]);
+const odd = grid.length % 2 ? grid[grid.length - 1] : null;
+ok(grid.some(g => g.id === 'readFahrschule')
+  && pairs.every(([a, b]) => a.t === b.t && a.l < b.l && a.w === b.w)
+  && pairs.every((p, i) => !i || pairs[i - 1][0].t < p[0].t)
+  && (!odd || odd.w > pairs[0][0].w * 1.8), `главная: плитки парами, «Автошкола» в сетке, нечётная — на всю ширину ${JSON.stringify(grid)}`);
 await c.shot('fs_home_grid.png');
 await c.ev(`document.getElementById('readFahrschule').click()`);
 ok(await waitFor(`/fahrschule\\.html/.test(location.pathname)`, 8000), 'главная → fahrschule.html');

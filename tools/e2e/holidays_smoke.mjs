@@ -62,6 +62,7 @@ try {
   const opened = slug => until(`typeof Reader !== 'undefined' && Reader.state.bookId === '${slug}' && !document.querySelector('#rdView').hidden && document.querySelector('#rdState').hidden && !!document.querySelector('#rdContent .bw')`);
   const setPrefs = (language, theme) => ev(`localStorage.setItem('dm_lang', JSON.stringify({lang:'${language}',ts:Date.now()})); localStorage.setItem('dm_theme', '${theme}');`);
   const gridDate = slug => `.hd-days [data-holiday="${slug}"]`;
+  const listDate = slug => `#holidayList [data-holiday="${slug}"]`;
   const fallDate = 'holiday-buss-und-bettag';
   const reformDate = 'holiday-reformationstag';
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `{
@@ -96,31 +97,52 @@ try {
   assert.equal(await ev(`getComputedStyle(document.querySelector('#holidayRetry')).display`), 'none');
   assert.match(await ev('location.search'), /month=2026-10/);
   const dayIds = selector => ev(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}), link => link.dataset.holiday)`);
-  const assertSameDates = async () => assert.deepEqual(await dayIds('.hd-days [data-holiday]'), await dayIds('#holidayList [data-holiday]'));
+  // каждая дата списка есть в календаре; день с несколькими событиями ведёт к их группе в списке
+  const assertSameDates = async () => {
+    const cells = JSON.parse(await ev(`JSON.stringify(Array.from(document.querySelectorAll('.hd-days a.hd-day'), a => a.dataset.date))`));
+    const listed = JSON.parse(await ev(`JSON.stringify([...new Set(Array.from(document.querySelectorAll('#holidayList [data-holiday]'), a => a.dataset.date))])`));
+    assert.deepEqual(cells, listed);
+    assert.equal(await ev(`Array.from(document.querySelectorAll('.hd-days [data-agenda-day]')).every(a => !!document.getElementById('holiday-list-' + a.dataset.agendaDay))`), true);
+  };
   await assertSameDates();
 
   await click('[data-month-step="-1"]');
   assert.match(await ev('location.search'), /month=2026-09/);
+  assert.deepEqual(await dayIds('#holidayList [data-holiday]'), ['holiday-weltkindertag']);
+  await assertSameDates();
+  assert.equal(await ev(`document.querySelector('#holidayNextDate').hidden`), true);
+  // пустой месяц — июль 2026: «Следующая дата» ведёт в август
+  await click('[data-month-step="-1"]');
+  await click('[data-month-step="-1"]');
+  assert.match(await ev('location.search'), /month=2026-07/);
   assert.deepEqual(await dayIds('#holidayList [data-holiday]'), []);
   await assertSameDates();
   assert.equal(await ev(`document.querySelector('#holidayNextDate').hidden`), false);
   await click('#holidayNextDate');
-  assert.match(await ev('location.search'), /month=2026-10/);
+  assert.match(await ev('location.search'), /month=2026-08/);
   await assertSameDates();
   assert.equal(await ev(`document.querySelector('#holidayNextDate').hidden`), true);
+  await click('[data-month-step="1"]');
+  await click('[data-month-step="1"]');
+  assert.match(await ev('location.search'), /month=2026-10/);
+  await assertSameDates();
 
   await click('[data-month-step="1"]');
   await click('[data-month-step="1"]');
   assert.match(await ev('location.search'), /month=2026-12/);
-  assert.deepEqual(await dayIds('#holidayList [data-holiday]'), []);
-  await click('#holidayNextDate');
+  assert.deepEqual(await dayIds('#holidayList [data-holiday]'),
+    ['holiday-nikolaus', 'holiday-heiligabend', 'holiday-weihnachten', 'holiday-zweiter-weihnachtstag', 'holiday-silvester']);
+  await assertSameDates();
+  assert.equal(await ev(`document.querySelector('#holidayNextDate').hidden`), true);
+  await click('[data-month-step="1"]');
   assert.match(await ev('location.search'), /month=2027-01/);
-  assert.deepEqual(await dayIds('.hd-days [data-holiday]'), ['holiday-dreikoenige']);
+  assert.deepEqual(await dayIds('.hd-days [data-holiday]'), ['holiday-neujahr', 'holiday-dreikoenige']);
   await assertSameDates();
   for (let i = 0; i < 3; i++) await click('[data-month-step="-1"]');
   await browser.shot('dm-calendar-desktop.png');
 
-  await click(gridDate(reformDate));
+  assert.equal(await ev(`document.querySelector('.hd-days [data-date="2026-10-31"]').dataset.agendaDay`), '2026-10-31');
+  await click(listDate(reformDate));
   await opened(reformDate);
   assert.equal(await ev(`getComputedStyle(document.querySelector('#rdView')).backgroundColor`), await ev(`getComputedStyle(document.body).backgroundColor`));
   assert.equal(await ev(`document.querySelectorAll('#rdContent [data-reader-external]').length`), 3);
@@ -206,7 +228,7 @@ try {
   assert.equal(await ev(`document.querySelector('#holidayDays a, #holidayList a')`), null);
   catalogFixture = null;
   await click('#holidayRetry');
-  await until(calendar + ` && document.querySelectorAll('#holidayList a').length === 2`);
+  await until(calendar + ` && document.querySelectorAll('#holidayList a').length === 3`);
   assert.match(await ev('location.search'), /month=2026-08/);
   assert.deepEqual(browser.errors(), []);
 
@@ -234,21 +256,36 @@ try {
   assert.match(await ev('location.search'), /month=2026-08/);
   await send('Page.reload');
   await until(calendar);
-  assert.deepEqual(await dayIds('#holidayList [data-holiday]'), ['holiday-bundesfeier', 'holiday-augsburger-friedensfest']);
+  assert.deepEqual(await dayIds('#holidayList [data-holiday]'), ['holiday-bundesfeier', 'holiday-augsburger-friedensfest', 'holiday-mariae-himmelfahrt']);
 
   await click('[data-lang-toggle]');
   await until(calendar + ` && I18N.lang === 'uk' && document.querySelector('#holidayList a')?.textContent.includes('Швейцарії')`);
   assert.match(await ev('location.search'), /month=2026-08/);
 
-  const fixed = [
-    ['01-06', 'dreikoenige'], ['03-08', 'frauentag'], ['08-01', 'bundesfeier'], ['08-08', 'augsburger-friedensfest'],
-    ['10-03', 'deutsche-einheit-tag'], ['10-26', 'nationalfeiertag-oesterreich'], ['10-31', 'reformationstag']
-  ];
+  // Фиксированные даты — из правил каталога. Подвижные — посчитаны независимо
+  // (Пасха 05.04.2026, 28.03.2027, 16.04.2028; Buß- und Bettag — среда перед 23.11;
+  // Volkstrauertag, Totensonntag, 1. Advent — воскресенья от него) и сверены по календарю.
+  const fixed = catalog.items.filter(item => item.rule.type === 'fixed')
+    .map(item => [`${String(item.rule.month).padStart(2, '0')}-${String(item.rule.day).padStart(2, '0')}`, item.id.replace(/^holiday-/, '')]);
   const movable = {
-    2026: [['04-05', 'ostern'], ['06-04', 'fronleichnam'], ['11-18', 'buss-und-bettag']],
-    2027: [['03-28', 'ostern'], ['05-27', 'fronleichnam'], ['11-17', 'buss-und-bettag']],
-    2028: [['04-16', 'ostern'], ['06-15', 'fronleichnam'], ['11-22', 'buss-und-bettag']]
+    2026: [['02-16', 'rosenmontag'], ['04-03', 'karfreitag'], ['04-05', 'ostern'], ['04-06', 'ostermontag'],
+      ['05-10', 'muttertag'], ['05-14', 'christi-himmelfahrt'], ['05-24', 'pfingstsonntag'], ['05-25', 'pfingstmontag'],
+      ['06-04', 'fronleichnam'], ['10-04', 'erntedank'], ['11-15', 'volkstrauertag'], ['11-18', 'buss-und-bettag'],
+      ['11-22', 'totensonntag'], ['11-29', 'erster-advent']],
+    2027: [['02-08', 'rosenmontag'], ['03-26', 'karfreitag'], ['03-28', 'ostern'], ['03-29', 'ostermontag'],
+      ['05-06', 'christi-himmelfahrt'], ['05-09', 'muttertag'], ['05-16', 'pfingstsonntag'], ['05-17', 'pfingstmontag'],
+      ['05-27', 'fronleichnam'], ['10-03', 'erntedank'], ['11-14', 'volkstrauertag'], ['11-17', 'buss-und-bettag'],
+      ['11-21', 'totensonntag'], ['11-28', 'erster-advent']],
+    2028: [['02-28', 'rosenmontag'], ['04-14', 'karfreitag'], ['04-16', 'ostern'], ['04-17', 'ostermontag'],
+      ['05-14', 'muttertag'], ['05-25', 'christi-himmelfahrt'], ['06-04', 'pfingstsonntag'], ['06-05', 'pfingstmontag'],
+      ['06-15', 'fronleichnam'], ['10-01', 'erntedank'], ['11-19', 'volkstrauertag'], ['11-22', 'buss-und-bettag'],
+      ['11-26', 'totensonntag'], ['12-03', 'erster-advent']]
   };
+  // каждый праздник каталога есть в эталоне: новый праздник без даты здесь тест не пропустит
+  for (const year of [2026, 2027, 2028]) {
+    const known = new Set(fixed.concat(movable[year]).map(([, slug]) => 'holiday-' + slug));
+    assert.deepEqual(catalog.items.map(item => item.id).filter(id => !known.has(id)), [], `эталон ${year}`);
+  }
   for (const [language, theme, width] of [['ru', 'dark', 1000], ['uk', 'light', 390], ['ar', 'dark', 320]]) {
     await setPrefs(language, theme);
     await send('Emulation.setDeviceMetricsOverride', { width, height: 820, deviceScaleFactor: 1, mobile: width < 600 });
@@ -257,14 +294,21 @@ try {
     for (const year of [2026, 2027, 2028]) {
       for (let month = 1; month <= 12; month++) {
         const query = `${year}-${String(month).padStart(2, '0')}`;
+        // список — по дате, в один день — по id (как js/holidays.js); клетка дня с
+        // несколькими событиями ведёт к их группе в списке, а не к одной статье
         const expected = fixed.concat(movable[year]).filter(([day]) => day.startsWith(query.slice(-2)))
-          .sort(([left], [right]) => left.localeCompare(right)).map(([day, slug]) => [`${year}-${day}`, `holiday-${slug}`]);
+          .map(([day, slug]) => [`${year}-${day}`, `holiday-${slug}`])
+          .sort(([leftDay, left], [rightDay, right]) => leftDay.localeCompare(rightDay) || left.localeCompare(right));
+        const grid = [...new Set(expected.map(([day]) => day))].map(day => {
+          const same = expected.filter(([d]) => d === day);
+          return [day, same.length === 1 ? same[0][1] : null];
+        });
         const view = await ev(`(() => {
           const cells = [...document.querySelector('#holidayDays').children];
           return { month: new URLSearchParams(location.search).get('month'),
             days: cells.flatMap(cell => cell.firstElementChild ? [cell.firstElementChild.dataset.date] : []),
             firstColumn: cells.findIndex(cell => cell.firstElementChild),
-            grid: [...document.querySelectorAll('#holidayDays a')].map(link => [link.dataset.date, link.dataset.holiday]),
+            grid: [...document.querySelectorAll('#holidayDays a')].map(link => [link.dataset.date, link.dataset.holiday || null]),
             list: [...document.querySelectorAll('#holidayList a')].map(link => [link.querySelector('time').dateTime, link.dataset.holiday]),
             jump: !document.querySelector('#holidayNextDate').hidden,
             fit: document.documentElement.scrollWidth <= innerWidth };
@@ -274,7 +318,7 @@ try {
         const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
         assert.deepEqual(view.days, Array.from({ length: count }, (_, index) => `${query}-${String(index + 1).padStart(2, '0')}`), context);
         assert.equal(view.firstColumn, (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7, context);
-        assert.deepEqual(view.grid, expected, context);
+        assert.deepEqual(view.grid, grid, context);
         assert.deepEqual(view.list, expected, context);
         assert.equal(view.jump, expected.length === 0, context);
         assert.equal(view.fit, true, context);
@@ -294,13 +338,15 @@ try {
       assert.equal(await ev(`document.querySelector('.rd-chapter-heading').textContent`), titleRu);
       assert.deepEqual(browser.errors(), []);
     }
-    console.log(`PASS Chromium ${language}: 36 months (2026–2028) and all 10 texts`);
+    console.log(`PASS Chromium ${language}: 36 months (2026–2028) and all ${localized.items.length} texts`);
   }
 
   await until(`!!navigator.serviceWorker.controller`);
   const cachedId = catalog.items.at(-1).id;
   const filenames = ['meta.json', 'ch-01.json', 'glossary.json'];
-  await until(`Promise.all(${JSON.stringify(filenames)}.map(name => caches.match('i18n/ar/holidays/${cachedId}/' + name))).then(files => files.every(Boolean))`);
+  const inCache = `Promise.all(${JSON.stringify(filenames)}.map(name => caches.match('i18n/ar/holidays/${cachedId}/' + name))).then(files => files.every(Boolean))`;
+  for (let attempt = 0; attempt < 600 && !(await ev(inCache)); attempt++) await wait(100);
+  assert.equal(await ev(inCache), true, 'статья в кэше Service Worker');
   const network = { latency: 0, downloadThroughput: -1, uploadThroughput: -1 };
   await send('Network.enable');
   await send('Network.emulateNetworkConditions', { ...network, offline: true });
