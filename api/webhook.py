@@ -9,6 +9,10 @@
   /api/tts       — прокси Google Translate TTS (mp3 + CORS) для звука
   /api/progress  — облачный прогресс (Upstash Redis, авторизация по initData)
   /api/lang      — язык интерфейса (ru/uk) <-> бот (Upstash Redis, initData)
+  /api/access    — платный доступ: запущен ли пейвол, цена; с initData — ещё
+                   legacy и покупки (логика и ключи Redis — api/payments.py)
+  /api/invoice   — ссылка на счёт Telegram Stars за полный доступ (initData)
+  /api/event     — счётчики пейвола: показ, клик, счёт (initData, без ПДн)
 
 ENV (Vercel → Project → Settings → Environment Variables):
   BOT_TOKEN                 — токен бота от @BotFather
@@ -20,7 +24,8 @@ ENV (Vercel → Project → Settings → Environment Variables):
   ADMIN_USERNAMES           — их @username через запятую (по умолчанию ObiVan1978)
 
 База пользователей бота (Upstash): см. раздел «База пользователей» ниже.
-Команда владельца: /stats — сводка и кнопки (список, CSV, уведомления, перенос).
+Команда владельца: /stats — сводка и кнопки (список, CSV, уведомления, перенос,
+снимок legacy = запуск платного доступа); /refund <ID> — возврат покупки.
 """
 
 import os
@@ -200,7 +205,7 @@ T = {
         "lang_btn": "🌐 Язык",
         "donate": (
             "❤️ <b>Поддержать German Morning</b>\n\n"
-            "Проект бесплатный и развивается на энтузиазме. Ваша поддержка "
+            "Проект развивается на энтузиазме. Ваша поддержка "
             "звёздами помогает добавлять новые уроки, озвучку и книги. Спасибо! 🙏\n\n"
             "Выберите количество звёзд:"
         ),
@@ -223,6 +228,36 @@ T = {
         "cmd_start": "Открыть курс",
         "cmd_language": "Сменить язык",
         "cmd_donate": "Поддержать проект",
+        "cmd_terms": "Условия оплаты",
+        "cmd_paysupport": "Помощь с оплатой",
+        "buy_title": "German Morning — полный доступ",
+        "buy_desc": "Все уроки A1–B2, диалоги, книги, новости, история, земли, автошкола и тест LiD — навсегда.",
+        "buy_label": "Полный доступ навсегда",
+        "buy_thanks": (
+            "🎉 <b>Спасибо за покупку!</b>\n\n"
+            "Полный доступ к German Morning открыт навсегда: все уроки, диалоги, "
+            "книги и разделы курса. Если приложение уже открыто, замки снимутся "
+            "сами через несколько секунд.\n\n"
+            "Приятной учёбы! 🇩🇪"
+        ),
+        "pc_owned": "У вас уже есть полный доступ — платить ещё раз не нужно.",
+        "pc_bad": "Этот счёт устарел. Откройте покупку в приложении заново.",
+        "terms": (
+            "📄 <b>Условия оплаты German Morning</b>\n\n"
+            "• «Полный доступ навсегда» — разовая покупка за Telegram Stars. Открывает "
+            "все уроки A1–B2, диалоги, книги, новости, историю, праздники, земли, "
+            "автошколу и тест Leben in Deutschland — включая то, что появится позже.\n"
+            "• Доступ привязан к вашему аккаунту Telegram и работает в мини-приложении курса.\n"
+            "• Пожертвования (донаты) — добровольная поддержка, доступа они не дают.\n"
+            "• Если оплата прошла, а доступ не открылся, или что-то не работает — "
+            "напишите /paysupport: разберёмся и при необходимости вернём звёзды.\n\n"
+            "Оплачивая, вы соглашаетесь с этими условиями."
+        ),
+        "paysupport": (
+            "🛟 <b>Помощь с оплатой</b>\n\n"
+            "Проблема с покупкой или нужен возврат? Напишите @ObiVan1978 — "
+            "укажите дату покупки и ваш ID: <code>{uid}</code>. Ответим как можно скорее."
+        ),
     },
     "uk": {
         "welcome": (
@@ -247,7 +282,7 @@ T = {
         "lang_btn": "🌐 Мова",
         "donate": (
             "❤️ <b>Підтримати German Morning</b>\n\n"
-            "Проєкт безкоштовний і розвивається на ентузіазмі. Ваша підтримка "
+            "Проєкт розвивається на ентузіазмі. Ваша підтримка "
             "зірками допомагає додавати нові уроки, озвучення та книжки. Дякуємо! 🙏\n\n"
             "Оберіть кількість зірок:"
         ),
@@ -270,6 +305,36 @@ T = {
         "cmd_start": "Відкрити курс",
         "cmd_language": "Змінити мову",
         "cmd_donate": "Підтримати проєкт",
+        "cmd_terms": "Умови оплати",
+        "cmd_paysupport": "Допомога з оплатою",
+        "buy_title": "German Morning — повний доступ",
+        "buy_desc": "Усі уроки A1–B2, діалоги, книжки, новини, історія, землі, автошкола й тест LiD — назавжди.",
+        "buy_label": "Повний доступ назавжди",
+        "buy_thanks": (
+            "🎉 <b>Дякуємо за покупку!</b>\n\n"
+            "Повний доступ до German Morning відкрито назавжди: усі уроки, діалоги, "
+            "книжки й розділи курсу. Якщо застосунок уже відкритий, замки зникнуть "
+            "самі за кілька секунд.\n\n"
+            "Приємного навчання! 🇩🇪"
+        ),
+        "pc_owned": "У вас уже є повний доступ — платити ще раз не потрібно.",
+        "pc_bad": "Цей рахунок застарів. Відкрийте покупку в застосунку заново.",
+        "terms": (
+            "📄 <b>Умови оплати German Morning</b>\n\n"
+            "• «Повний доступ назавжди» — разова покупка за Telegram Stars. Відкриває "
+            "усі уроки A1–B2, діалоги, книжки, новини, історію, свята, землі, "
+            "автошколу й тест Leben in Deutschland — зокрема те, що з’явиться пізніше.\n"
+            "• Доступ прив’язаний до вашого акаунта Telegram і працює в міні-застосунку курсу.\n"
+            "• Пожертви (донати) — добровільна підтримка, доступу вони не дають.\n"
+            "• Якщо оплата пройшла, а доступ не відкрився, або щось не працює — "
+            "напишіть /paysupport: розберемося й за потреби повернемо зірки.\n\n"
+            "Оплачуючи, ви погоджуєтеся з цими умовами."
+        ),
+        "paysupport": (
+            "🛟 <b>Допомога з оплатою</b>\n\n"
+            "Проблема з покупкою або потрібне повернення? Напишіть @ObiVan1978 — "
+            "вкажіть дату покупки й ваш ID: <code>{uid}</code>. Відповімо якнайшвидше."
+        ),
     },
     # Пробная версия: недостающие ключи (донат, крипта) берутся из ru.
     "ar": {
@@ -294,6 +359,36 @@ T = {
         "cmd_start": "افتح الدورة",
         "cmd_language": "تغيير اللغة",
         "cmd_donate": "ادعم المشروع",
+        "cmd_terms": "شروط الدفع",
+        "cmd_paysupport": "مساعدة في الدفع",
+        "buy_title": "German Morning — وصول كامل",
+        "buy_desc": "جميع دروس A1–B2 والحوارات والكتب والأخبار والتاريخ والولايات ومدرسة القيادة واختبار LiD — مدى الحياة.",
+        "buy_label": "وصول كامل مدى الحياة",
+        "buy_thanks": (
+            "🎉 <b>شكرًا على الشراء!</b>\n\n"
+            "فُتح لك الوصول الكامل إلى German Morning مدى الحياة: جميع الدروس والحوارات "
+            "والكتب وأقسام الدورة. إذا كان التطبيق مفتوحًا، ستختفي الأقفال تلقائيًا "
+            "خلال ثوانٍ.\n\n"
+            "تعلّمًا ممتعًا! 🇩🇪"
+        ),
+        "pc_owned": "لديك وصول كامل بالفعل — لا حاجة إلى الدفع مرة أخرى.",
+        "pc_bad": "انتهت صلاحية هذه الفاتورة. افتح الشراء من التطبيق من جديد.",
+        "terms": (
+            "📄 <b>شروط الدفع في German Morning</b>\n\n"
+            "• «وصول كامل مدى الحياة» — شراء لمرة واحدة بنجوم Telegram. يفتح جميع دروس "
+            "A1–B2 والحوارات والكتب والأخبار والتاريخ والأعياد والولايات ومدرسة القيادة "
+            "واختبار Leben in Deutschland، بما في ذلك ما سيُضاف لاحقًا.\n"
+            "• الوصول مرتبط بحسابك في Telegram ويعمل داخل التطبيق المصغّر للدورة.\n"
+            "• التبرعات دعم طوعي ولا تمنح وصولًا.\n"
+            "• إذا تمّ الدفع ولم يُفتح الوصول، أو واجهت أي مشكلة — اكتب /paysupport "
+            "وسنحلّ الأمر، ونعيد النجوم عند الحاجة.\n\n"
+            "بإتمام الدفع فإنك توافق على هذه الشروط."
+        ),
+        "paysupport": (
+            "🛟 <b>مساعدة في الدفع</b>\n\n"
+            "مشكلة في الشراء أو تحتاج إلى استرداد؟ اكتب إلى @ObiVan1978 — "
+            "واذكر تاريخ الشراء ومعرّفك: <code>{uid}</code>. سنردّ في أقرب وقت."
+        ),
     },
 }
 
@@ -398,14 +493,17 @@ def set_menu_button(chat_id, lang, ts):
 
 
 def set_commands(chat_id, lang, admin=False):
-    """Меню команд «/» этого чата — на выбранном языке; владельцу — ещё /stats."""
+    """Меню команд «/» этого чата — на выбранном языке; владельцу — ещё /stats и /refund."""
     commands = [
         {"command": "start", "description": tr(lang, "cmd_start")},
         {"command": "language", "description": tr(lang, "cmd_language")},
         {"command": "donate", "description": tr(lang, "cmd_donate")},
+        {"command": "terms", "description": tr(lang, "cmd_terms")},
+        {"command": "paysupport", "description": tr(lang, "cmd_paysupport")},
     ]
     if admin:
         commands.append({"command": "stats", "description": "Пользователи бота (только для вас)"})
+        commands.append({"command": "refund", "description": "Возврат покупки: /refund <ID>"})
     return tg("setMyCommands", {
         "commands": commands,
         "scope": {"type": "chat", "chat_id": chat_id},
@@ -686,13 +784,22 @@ STATS_HELP = (
     "👥 — новые пользователи по дате прихода: имя, @username, язык, откуда пришёл\n"
     "📄 — все пользователи одним файлом для Excel\n"
     "🔔/🔕 — присылать ли мне сообщение о каждом новом пользователе\n"
-    "📥 — один раз: добавить тех, кто пользовался ботом до появления базы"
+    "📥 — один раз: добавить тех, кто пользовался ботом до появления базы\n"
+    "📸 — запуск платного доступа: фиксирует момент запуска; все, кто пришёл раньше, "
+    "получают бесплатный доступ навсегда (legacy). До нажатия пейвол выключен\n"
+    "🧪 — проверить покупку на себе: временно убрать себя из legacy и вернуть\n"
+    "/refund ID — вернуть звёзды за покупку и снять доступ"
 )
 
 
-def stats_kb(muted):
+def stats_kb(muted, launched=False, me_legacy=True):
     """Инлайн-кнопки под /stats: вместо отдельных команд."""
-    return {"inline_keyboard": [
+    pay = [[{"text": "📸 Снимок legacy" if launched else "📸 Запуск: снимок legacy",
+             "callback_data": "adm:legacy"}]]
+    if launched:
+        pay.append([{"text": "🧪 Тест: убрать меня из legacy" if me_legacy else "↩️ Вернуть меня в legacy",
+                     "callback_data": "adm:me:off" if me_legacy else "adm:me:on"}])
+    return {"inline_keyboard": pay + [
         [{"text": "👥 Последние 20", "callback_data": "adm:users:20"},
          {"text": "👥 Последние 100", "callback_data": "adm:users:100"}],
         [{"text": "📄 Скачать всех (CSV)", "callback_data": "adm:export"}],
@@ -735,13 +842,16 @@ def send_stats(chat_id, user, message_id=None, limit=10):
         f"Новых: за сутки <b>{d1}</b> · за 7 дней <b>{d7}</b> · за 30 дней <b>{d30}</b>",
         f"Заходили: за сутки <b>{act1}</b> · за 7 дней <b>{act7}</b>",
         "Уведомления о новых: " + ("🔕 выключены" if muted else "🔔 включены"),
+    ]
+    pay, launched, me_legacy = pay_lines(user.get("id"))
+    lines += pay + [
         "",
         f"<b>Последние {len(users)} новых</b> (время — Германия):" if users else "Пока никого нет.",
     ]
     lines += [user_line(u, langs.get(str(u.get("id"))), full=True) for u in users]
     lines += ["", STATS_HELP, "", f"Ваш ID: <code>{_html(user.get('id'))}</code>"]
     text = "\n".join(lines)[:4000]
-    kb = stats_kb(bool(muted))
+    kb = stats_kb(bool(muted), launched, me_legacy)
     if message_id:
         res = tg("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text,
                                      "parse_mode": "HTML", "disable_web_page_preview": True,
@@ -912,7 +1022,10 @@ def enable_member_updates():
 
 
 def handle_admin(cmd, text, chat_id, user):
-    """Команда владельца — одна: /stats. Остальное — кнопками под ней."""
+    """Команды владельца: /stats (остальное — кнопками под ней) и /refund <ID>."""
+    if cmd == "/refund":
+        send_refund_prompt(chat_id, text.split(maxsplit=1)[1].strip() if len(text.split()) > 1 else "")
+        return True
     if cmd != "/stats":
         return False
     set_commands(chat_id, user_lang(user)[0], admin=True)
@@ -932,7 +1045,8 @@ def handle_admin_callback(cq, user):
     parts = data.split(":")
     action = parts[1] if len(parts) > 1 else ""
     hint = {"users": "Собираю список…", "export": "Готовлю файл…",
-            "import": "Переношу старых пользователей…"}.get(action, "")
+            "import": "Переношу старых пользователей…",
+            "refund": "Возвращаю звёзды…"}.get(action, "")
     tg("answerCallbackQuery", {"callback_query_id": cq["id"], "text": hint})
     if action == "stats":
         send_stats(chat_id, user, message_id)
@@ -951,25 +1065,229 @@ def handle_admin_callback(cq, user):
         send_stats(chat_id, user, message_id)   # кнопка сама покажет новое состояние
     elif action == "import":
         import_old_users(chat_id)
+    elif action == "legacy":
+        if len(parts) > 2 and parts[2] == "yes":
+            run_legacy_snapshot(chat_id)
+        else:
+            send_legacy_prompt(chat_id)
+    elif action == "me":
+        try:
+            PAY.set_legacy(_upstash_pipe, user.get("id"), len(parts) > 2 and parts[2] == "on")
+        except PAY.PaymentsUnavailable:
+            tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ База недоступна."})
+            return
+        send_stats(chat_id, user, message_id)
+    elif action == "refund" and len(parts) > 2 and parts[2].isdigit():
+        run_refund(chat_id, parts[2])
+
+
+# ══════════════════════════════════════════════════════
+#  Платный доступ (Telegram Stars) — логика и ключи Redis в api/payments.py
+# ══════════════════════════════════════════════════════
+
+def answer_pre_checkout(pcq):
+    """Донаты подтверждаем как раньше. Покупку (payload buy:…) — после
+    проверок без хранилища и ОДНОГО быстрого запроса «уже куплено?».
+    Хранилище не ответило — подтверждаем: лучше выдать доступ, чем потерять платёж."""
+    answer = {"pre_checkout_query_id": pcq["id"], "ok": True}
+    payload = str(pcq.get("invoice_payload") or "")
+    if payload.startswith("buy:"):
+        err = None
+        try:
+            err = PAY.check_buy(pcq)
+            if not err:
+                p = PAY.parse_payload(payload)
+                res = _upstash(PAY.owns_query(p["uid"], p["product"]), timeout=2)
+                if not res or "result" not in res or "error" in res:
+                    print("pre_checkout: storage unavailable, accepting")
+                elif res["result"] == "forever":
+                    err = "owned"
+        except Exception as exc:  # noqa: BLE001 — конфиг/хранилище: не теряем платёж
+            print("pre_checkout: check failed, accepting:", type(exc).__name__)
+            err = None
+        if err:
+            print("pre_checkout rejected:", err)
+            lang = default_lang(pcq.get("from"))
+            answer = {"pre_checkout_query_id": pcq["id"], "ok": False,
+                      "error_message": tr(lang, "pc_owned" if err == "owned" else "pc_bad")}
+    tg("answerPreCheckoutQuery", answer)
+
+
+def handle_payment(msg):
+    """successful_payment: покупка — записать и выдать права (идемпотентно по
+    charge_id), донат — сохранить для /stats. Хранилище недоступно —
+    TelegramRetry: Telegram пришлёт апдейт ещё раз, платёж не потеряется."""
+    sp = msg["successful_payment"]
+    user = msg.get("from") or {}
+    payload = str(sp.get("invoice_payload") or "")
+    charge = sp.get("telegram_payment_charge_id")
+    amount = sp.get("total_amount")
+    ts = int(msg.get("date") or time.time()) * 1000
+    buy = PAY.parse_payload(payload) if payload.startswith("buy:") else None
+    if buy and user.get("id"):
+        try:
+            PAY.record_purchase(_upstash_pipe, charge, user["id"], buy["product"], amount, ts, payload)
+        except PAY.PaymentsUnavailable:
+            raise TelegramRetry("Purchase not saved")
+        except ValueError:
+            print("successful_payment without charge id: access NOT granted, uid", user.get("id"))
+        lang, lts = user_lang(user)
+        tg("sendMessage", {"chat_id": msg["chat"]["id"], "parse_mode": "HTML",
+                           "text": tr(lang, "buy_thanks"),
+                           "reply_markup": {"inline_keyboard": [[
+                               {"text": tr(lang, "open"), "web_app": {"url": app_url(lang, lts)}}]]}})
+        return
+    if charge and user.get("id"):
+        # донат: раньше хранилище здесь не требовалось — сбой не блокирует «спасибо»
+        try:
+            PAY.record_purchase(_upstash_pipe, charge, user["id"], PAY.DONATE, amount, ts, payload)
+        except (PAY.PaymentsUnavailable, ValueError):
+            print("donation not saved to stats")
+    lang, _ = user_lang(user)
+    tg("sendMessage", {
+        "chat_id": msg["chat"]["id"],
+        "parse_mode": "HTML",
+        "text": tr(lang, "thanks", amount=amount),
+    })
+
+
+def _pct(x):
+    return "—" if x is None else f"{x * 100:.1f}%".replace(".0%", "%")
+
+
+def pay_lines(admin_id):
+    """Блок «Платный доступ» в /stats: (строки, запущен ли, админ в legacy)."""
+    try:
+        s = PAY.stats(_upstash_pipe)
+        me = _results(_upstash_pipe([["SISMEMBER", "dm:legacy", str(admin_id)]]), 1)[0]
+        info = PAY.price_info(s["launch"], _now_ms())
+    except (PAY.PaymentsUnavailable, OSError, ValueError, KeyError):
+        return ["", "💳 <b>Платный доступ</b>: нет данных (хранилище или data/access.json)"], False, False
+    lines = ["", "💳 <b>Платный доступ</b>"]
+    if not s["launch"]:
+        lines.append("Пейвол выключен: запуск не зафиксирован. Включает кнопка «📸 Запуск».")
+        return lines, False, False
+    c, u = s["counts"], s["uniq"]
+    lines += [
+        f"Запуск: {_fmt_ts(s['launch'], True)} · сейчас цена <b>{info['price']} ⭐</b>"
+        + (f" (скидка до {_fmt_ts(info['earlyBirdUntil'], True)})" if info["earlyBird"] else ""),
+        f"Legacy (бесплатно навсегда): <b>{s['legacy']}</b> · новых после запуска: <b>{s['new']}</b>",
+        f"Пейвол видели: <b>{u['paywall_view']}</b> чел. ({c['paywall_view']} показов) · "
+        f"нажали «Купить»: {u['paywall_click']} чел. · открыли счёт: {u['invoice_open']} чел.",
+        f"Покупки: <b>{s['buys']}</b> на <b>{s['stars_buy']} ⭐</b>"
+        + (f" · возвраты: {s['refunds']} ({s['stars_refunded']} ⭐)" if s["refunds"] else ""),
+        f"Донаты: {s['donates']} на {s['stars_donate']} ⭐",
+        f"Конверсия (купили / видели пейвол): <b>{_pct(s['conversion'])}</b>",
+    ]
+    if s["views_by_section"]:
+        lines.append("Где упёрлись в замок: " + ", ".join(
+            f"{k} {v}" for k, v in sorted(s["views_by_section"].items(), key=lambda kv: -kv[1])))
+    if not me:
+        lines.append("🧪 Вы сейчас НЕ в legacy — видите пейвол как новый пользователь.")
+    return lines, True, bool(me)
+
+
+def send_legacy_prompt(chat_id):
+    launch = _results(_upstash_pipe([["GET", "dm:launch_ts"], ["SCARD", "dm:users"]]), 2)
+    if launch[1] is None:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ База недоступна."})
+        return
+    if launch[0]:
+        text = (f"📸 Запуск уже зафиксирован: <b>{_fmt_ts(launch[0], True)}</b> (Германия).\n\n"
+                "Повторный снимок берёт ту же дату и никого нового в legacy не добавит "
+                "(только догонит, если первый снимок прервался).")
+        yes = "🔁 Пересчитать по той же дате"
+    else:
+        text = ("📸 <b>Запуск платного доступа</b>\n\n"
+                "Сейчас будет зафиксирован момент запуска. Все, кто пришёл в бот или "
+                f"мини-апп ДО этой секунды (сейчас их <b>{launch[1]}</b>), навсегда получат "
+                "бесплатный доступ ко всему текущему контенту. Для остальных включится пейвол, "
+                "скидка 150 ⭐ — 30 дней.\n\nОтменить запуск нельзя. Запускаем?")
+        yes = "✅ Да, запустить"
+    tg("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+                       "reply_markup": {"inline_keyboard": [
+                           [{"text": yes, "callback_data": "adm:legacy:yes"}],
+                           [{"text": "⬅️ Отмена", "callback_data": "adm:stats"}]]}})
+
+
+def run_legacy_snapshot(chat_id):
+    try:
+        r = PAY.snapshot_legacy(_upstash_pipe, _now_ms())
+    except PAY.PaymentsUnavailable:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ База недоступна — снимок не сделан, нажмите ещё раз."})
+        return
+    info = PAY.price_info(r["launch"], _now_ms())
+    head = "✅ <b>Платный доступ запущен</b>" if r["first"] else "🔁 <b>Снимок пересчитан</b> (дата запуска прежняя)"
+    text = "\n".join([
+        head,
+        f"Момент запуска: <b>{_fmt_ts(r['launch'], True)}</b> (Германия)",
+        f"В legacy: <b>{r['legacy']}</b>" + (f" (добавлено сейчас: {r['added']})" if r["added"] else " (никого нового)"),
+        f"Отсечено по дате (пришли после запуска): <b>{r['cut']}</b>",
+        f"Всего пользователей: {r['total']}" + (f" · исключены вручную: {r['optout']}" if r["optout"] else ""),
+        f"Скидка {info['prices']['earlyBird']} ⭐ до {_fmt_ts(info['earlyBirdUntil'], True)}, "
+        f"потом {info['prices']['regular']} ⭐",
+    ])
+    tg("sendMessage", {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "reply_markup": BACK_KB})
+
+
+def send_refund_prompt(chat_id, arg):
+    if not arg.isdigit():
+        tg("sendMessage", {"chat_id": chat_id, "text": "Формат: /refund <ID пользователя> — ID есть в /stats и CSV."})
+        return
+    product = PAY.load_config()["product"]
+    try:
+        t = PAY.refund_target(_upstash_pipe, arg, product)
+    except PAY.PaymentsUnavailable:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ База недоступна."})
+        return
+    if not t:
+        tg("sendMessage", {"chat_id": chat_id, "text": f"У {arg} нет действующей покупки «{product}»."})
+        return
+    tg("sendMessage", {"chat_id": chat_id, "parse_mode": "HTML",
+                       "text": (f"↩️ Возврат для <code>{arg}</code>: покупка {_fmt_ts(t['ts'], True)} "
+                                f"на <b>{t['stars']} ⭐</b>.\nЗвёзды вернутся покупателю, доступ снимется."),
+                       "reply_markup": {"inline_keyboard": [
+                           [{"text": f"↩️ Вернуть {t['stars']} ⭐ и снять доступ", "callback_data": f"adm:refund:{arg}"}],
+                           [{"text": "⬅️ Отмена", "callback_data": "adm:stats"}]]}})
+
+
+def run_refund(chat_id, uid):
+    product = PAY.load_config()["product"]
+    try:
+        t = PAY.refund_target(_upstash_pipe, uid, product)
+    except PAY.PaymentsUnavailable:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ База недоступна — возврат не сделан."})
+        return
+    if not t:
+        tg("sendMessage", {"chat_id": chat_id, "text": f"У {uid} нет действующей покупки — возвращать нечего."})
+        return
+    res = tg("refundStarPayment", {"user_id": int(uid), "telegram_payment_charge_id": t["charge"]})
+    already = "CHARGE_ALREADY_REFUNDED" in str(res.get("description", ""))
+    if not res.get("ok") and not already:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ Telegram отказал в возврате: "
+                           + str(res.get("description") or res.get("error") or "?")})
+        return
+    try:
+        PAY.revoke(_upstash_pipe, uid, product, t["charge"], _now_ms())
+    except PAY.PaymentsUnavailable:
+        tg("sendMessage", {"chat_id": chat_id, "text": "⚠️ Звёзды возвращены, но доступ снять не удалось — "
+                           f"повторите /refund {uid}."})
+        return
+    tg("sendMessage", {"chat_id": chat_id, "parse_mode": "HTML", "reply_markup": BACK_KB,
+                       "text": (f"✅ Возврат сделан: <b>{t['stars']} ⭐</b> → <code>{uid}</code>"
+                                + (" (Telegram: уже был возвращён)" if already else "")
+                                + ". Доступ снят.")})
 
 
 def handle_update(update):
     # Платёжный путь — строго первым: Telegram даёт на pre_checkout_query
     # 10 секунд, иначе платёж отменяется. Никакой код не должен стоять раньше.
     if "pre_checkout_query" in update:
-        pcq = update["pre_checkout_query"]
-        tg("answerPreCheckoutQuery", {"pre_checkout_query_id": pcq["id"], "ok": True})
+        answer_pre_checkout(update["pre_checkout_query"])
         return
 
     if "message" in update and "successful_payment" in update["message"]:
-        msg = update["message"]
-        amount = msg["successful_payment"]["total_amount"]
-        lang, _ = user_lang(msg.get("from") or {})
-        tg("sendMessage", {
-            "chat_id": msg["chat"]["id"],
-            "parse_mode": "HTML",
-            "text": tr(lang, "thanks", amount=amount),
-        })
+        handle_payment(update["message"])
         return
 
     # Заблокировал бота или вернулся (нужен my_chat_member в allowed_updates)
@@ -1005,6 +1323,12 @@ def handle_update(update):
                 send_lang_choice(chat_id)
         elif text.startswith("/donate"):
             send_donate(chat_id, user_lang(user)[0])
+        elif cmd == "/terms":
+            tg("sendMessage", {"chat_id": chat_id, "parse_mode": "HTML",
+                               "text": tr(user_lang(user)[0], "terms")})
+        elif cmd == "/paysupport":
+            tg("sendMessage", {"chat_id": chat_id, "parse_mode": "HTML",
+                               "text": tr(user_lang(user)[0], "paysupport", uid=user.get("id"))})
         elif cmd in ("/language", "/lang", "/mova", "/yazyk"):
             send_lang_choice(chat_id)
         return
@@ -1131,7 +1455,7 @@ def verify_init_data(init_data, bot_token, max_age=MAX_AUTH_AGE):
         return None
 
 
-def _upstash(command):
+def _upstash(command, timeout=8):
     if not UPSTASH_URL or not UPSTASH_TOK:
         return None
     req = urllib.request.Request(
@@ -1141,7 +1465,7 @@ def _upstash(command):
                  "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=8) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8"))
     except Exception:  # noqa: BLE001
         return None
@@ -1149,8 +1473,10 @@ def _upstash(command):
 
 try:
     from . import progress_state as PS
+    from . import payments as PAY
 except ImportError:
     import progress_state as PS
+    import payments as PAY
 
 _num = PS._num
 _merge_global = PS._merge_global
@@ -1182,7 +1508,45 @@ def _route(path):
         return "progress"
     if p.endswith("/lang"):
         return "lang"
+    for name in ("access", "invoice", "event"):
+        if p.endswith("/" + name):
+            return name
     return "webhook"
+
+
+def access_state(uid=None):
+    """Состояние платного доступа для приложения (или None, если хранилище молчит)."""
+    try:
+        return PAY.read_state(_upstash_pipe, uid, _now_ms())
+    except (PAY.PaymentsUnavailable, OSError, ValueError, KeyError):
+        return None
+
+
+def create_invoice(user, lang):
+    """(ответ, HTTP-код) для POST /api/invoice."""
+    uid = user["id"]
+    state = access_state(uid)
+    if state is None:
+        return {"ok": False, "error": "storage_unavailable"}, 503
+    if not state["launched"]:
+        return {"ok": False, "error": "not_launched"}, 409
+    product = state["product"]
+    if product in state["products"]:
+        return {"ok": False, "error": "already_owned", "access": state}, 409
+    if lang not in LANGS:
+        lang = user_lang(user)[0]
+    price = state["price"]
+    res = tg("createInvoiceLink", {
+        "title": tr(lang, "buy_title"),
+        "description": tr(lang, "buy_desc"),
+        "payload": PAY.make_payload(product, uid, price, secrets.token_hex(4)),
+        "currency": "XTR",
+        "prices": [{"label": tr(lang, "buy_label"), "amount": price}],
+    })
+    if not res.get("ok") or not res.get("result"):
+        print("createInvoiceLink failed:", res.get("error_code"), res.get("description"))
+        return {"ok": False, "error": "telegram_error"}, 502
+    return {"ok": True, "link": res["result"], "price": price}, 200
 
 
 class handler(BaseHTTPRequestHandler):
@@ -1209,6 +1573,21 @@ class handler(BaseHTTPRequestHandler):
 
     def _query(self):
         return urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+
+    def _body(self, limit=64_000):
+        """JSON-объект тела запроса; при ошибке сам отвечает 4xx и возвращает None."""
+        try:
+            length = int(self.headers.get("content-length", 0) or 0)
+            if length < 0 or length > limit:
+                self._json({"ok": False, "error": "payload_too_large"}, 413)
+                return None
+            body = json.loads((self.rfile.read(length) if length else b"{}").decode("utf-8"))
+            if not isinstance(body, dict):
+                raise ValueError("Expected object")
+            return body
+        except Exception:  # noqa: BLE001
+            self._json({"ok": False, "error": "bad_request"}, 400)
+            return None
 
     # ── OPTIONS (CORS preflight для tts/progress) ──
     def do_OPTIONS(self):
@@ -1255,6 +1634,19 @@ class handler(BaseHTTPRequestHandler):
             self._json({"ok": True, "service": "lang", "langs": list(LANGS)})
             return
 
+        if route == "access":
+            # Без initData: запущен ли пейвол и цена — для браузера вне Telegram
+            state = access_state()
+            if state is None:
+                self._json({"ok": False, "error": "storage_unavailable"}, 503)
+            else:
+                self._json({"ok": True, **state})
+            return
+
+        if route in ("invoice", "event"):
+            self._json({"ok": True, "service": route})
+            return
+
         # webhook health-check (+ диагностика маршрутизации и конфигурации)
         #
         # Зачем env: снаружи мёртвый BOT_TOKEN неотличим от рабочего. Health
@@ -1273,6 +1665,7 @@ class handler(BaseHTTPRequestHandler):
                 "bot_token": bool(BOT_TOKEN),
                 "webhook_secret": bool(WEBHOOK_SECRET),
                 "app_url": bool(os.environ.get("APP_URL")),
+                "access_config": PAY.config_ok(),
             },
         }
 
@@ -1339,7 +1732,11 @@ class handler(BaseHTTPRequestHandler):
                 else:
                     data = read_progress(uid)
                     track_user(user, "app", "app")
-                    self._json({"ok": True, "data": data})
+                    out = {"ok": True, "data": data}
+                    access = access_state(uid)
+                    if access is not None:
+                        out["access"] = access
+                    self._json(out)
             except PS.ProgressUnavailable:
                 self._json({"ok": False, "saved": False, "error": "storage_unavailable"}, 503)
             except (ValueError, TypeError, AttributeError):
@@ -1382,6 +1779,35 @@ class handler(BaseHTTPRequestHandler):
                 set_menu_button(uid, rec["lang"], rec["ts"])
             self._json({"ok": bool(rec), "lang": rec and rec["lang"],
                         "ts": rec["ts"] if rec else 0})
+            return
+
+        if route in ("access", "invoice", "event"):
+            body = self._body()
+            if body is None:
+                return
+            user = verify_init_data(body.get("initData", ""), BOT_TOKEN)
+            if not user or not user.get("id"):
+                self._json({"ok": False, "error": "unauthorized"}, 401)
+                return
+            if route == "access":
+                state = access_state(user["id"])
+                if state is None:
+                    self._json({"ok": False, "error": "storage_unavailable"}, 503)
+                else:
+                    self._json({"ok": True, **state})
+            elif route == "invoice":
+                out, code = create_invoice(user, body.get("lang"))
+                self._json(out, code)
+            else:
+                event, section = body.get("event"), body.get("section") or ""
+                if event not in PAY.EVENTS or (section and section not in PAY.SECTIONS):
+                    self._json({"ok": False, "error": "bad_event"}, 400)
+                    return
+                try:
+                    PAY.record_event(_upstash_pipe, user["id"], event, section)
+                    self._json({"ok": True})
+                except PAY.PaymentsUnavailable:
+                    self._json({"ok": False, "error": "storage_unavailable"}, 503)
             return
 
         # webhook (Telegram update)

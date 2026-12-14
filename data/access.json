@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "_doc": "Платный доступ (этап 1). Общий конфиг для js/access.js и api/payments.py. Момент запуска здесь НЕ хранится: он фиксируется в Redis (dm:launch_ts) первым нажатием «📸 Снимок legacy» в /stats; до этого пейвол выключен. Ключ контента — <раздел>:<id>. free: список шаблонов id («*» — любая часть) или {\"first\": N} — первые N по порядку в index.json раздела. premium_for_all: ключи (шаблоны), платные и для legacy.",
+ "product": "full_forever",
+ "products": {
+  "full_forever": {
+   "stars": 250,
+   "earlyBird": {
+    "stars": 150,
+    "days": 30
+   }
+  }
+ },
+ "bot": "GermanMorningBot",
+ "free": {
+  "lesson": ["a1-*"],
+  "dialog": ["a1-*"],
+  "vocab": ["*"],
+  "review": ["*"],
+  "book": {"first": 2},
+  "news": {"first": 2},
+  "history": {"first": 2},
+  "holiday": {"first": 2},
+  "land": {"first": 2},
+  "fs": {"first": 1},
+  "lid": ["b0", "miss"]
+ },
+ "premium_for_all": []
+}

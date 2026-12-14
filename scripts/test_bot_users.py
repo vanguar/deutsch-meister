@@ -4,7 +4,6 @@
 
 Запуск:  python scripts/test_bot_users.py
 """
-import fnmatch
 import hashlib
 import hmac
 import json
@@ -20,82 +19,17 @@ os.environ["ADMIN_USERNAMES"] = "ObiVan1978"
 os.environ.pop("ADMIN_IDS", None)
 os.environ.pop("WEBHOOK_SECRET", None)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "api"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import webhook as W  # noqa: E402
 
+from fake_redis import FakeRedis  # noqa: E402
+
 CALLS, UPLOADS = [], []
-KV, SETS, ZSETS, HASHES = {}, {}, {}, {}
-
-
-def redis(cmd):
-    op, args = cmd[0].upper(), cmd[1:]
-    if op == "GET":
-        return KV.get(args[0])
-    if op == "SET":
-        KV[args[0]] = args[1]
-        return "OK"
-    if op == "SADD":
-        s = SETS.setdefault(args[0], set())
-        n = len([m for m in args[1:] if m not in s])
-        s.update(args[1:])
-        return n
-    if op == "SREM":
-        s = SETS.setdefault(args[0], set())
-        n = len([m for m in args[1:] if m in s])
-        s.difference_update(args[1:])
-        return n
-    if op == "SMEMBERS":
-        return sorted(SETS.get(args[0], set()))
-    if op == "SISMEMBER":
-        return int(args[1] in SETS.get(args[0], set()))
-    if op == "SCARD":
-        return len(SETS.get(args[0], set()))
-    if op == "HSET":
-        h = HASHES.setdefault(args[0], {})
-        for i in range(1, len(args), 2):
-            h[args[i]] = args[i + 1]
-        return 1
-    if op == "HSETNX":
-        h = HASHES.setdefault(args[0], {})
-        if args[1] in h:
-            return 0
-        h[args[1]] = args[2]
-        return 1
-    if op == "HGETALL":
-        out = []
-        for k, v in HASHES.get(args[0], {}).items():
-            out += [k, v]
-        return out
-    if op == "ZADD":
-        z = ZSETS.setdefault(args[0], {})
-        nx = args[1] == "NX"
-        score, member = (args[2], args[3]) if nx else (args[1], args[2])
-        if nx and member in z:
-            return 0
-        new = member not in z
-        z[member] = float(score)
-        return int(new)
-    if op == "ZCOUNT":
-        lo = float(args[1])
-        return len([1 for s in ZSETS.get(args[0], {}).values() if s >= lo])
-    if op in ("ZREVRANGE", "ZRANGE"):
-        z = ZSETS.get(args[0], {})
-        items = sorted(z, key=lambda m: z[m], reverse=(op == "ZREVRANGE"))
-        a, b = int(args[1]), int(args[2])
-        return items[a:(None if b == -1 else b + 1)]
-    if op == "SCAN":
-        pattern = args[args.index("MATCH") + 1]
-        keys = [k for k in KV if fnmatch.fnmatch(k, pattern)]
-        return ["0", keys]
-    raise AssertionError(cmd)
-
-
-def fake_upstash(cmd):
-    return {"result": redis(cmd)}
-
-
-def fake_pipe(cmds):
-    return [{"result": redis(c)} for c in cmds]
+R = FakeRedis()
+KV, SETS, ZSETS, HASHES = R.kv, R.sets, R.zsets, R.hashes
+fake_upstash = R.call
+fake_pipe = R.pipe
 
 
 def fake_tg(method, payload):
