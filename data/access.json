@@ -14,7 +14,7 @@
  "bot": "GermanMorningBot",
  "free": {
   "lesson": ["a1-*"],
-  "dialog": ["a1-*"],
+  "dialog": ["a1-*", "sz-01"],
   "vocab": ["*"],
   "review": ["*"],
   "book": {"first": 2},

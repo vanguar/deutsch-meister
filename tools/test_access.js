@@ -117,7 +117,8 @@ const { A: fresh } = client(STATES['новый'], CFG);
 const open = keys.filter(k => fresh.can(k));
 assert.deepEqual(open.filter(k => k.startsWith('lesson:')).length, 20, 'новый: открыт ровно A1 (20 уроков)');
 assert.ok(fresh.can('lesson:a1-20') && !fresh.can('lesson:a2-01'));
-assert.equal(open.filter(k => k.startsWith('dialog:')).length, 10, 'новый: 10 диалогов A1');
+assert.equal(open.filter(k => k.startsWith('dialog:')).length, 11, 'новый: 10 диалогов A1 и первая сцена');
+assert.ok(fresh.can('dialog:sz-01') && !fresh.can('dialog:sz-02'), 'сцены: первая — для пробы, остальные платные');
 for (const s of ['book', 'news', 'history', 'holiday', 'land']) {
   assert.equal(open.filter(k => k.startsWith(s + ':')).length, 2, `новый: первые 2 в разделе ${s}`);
 }
