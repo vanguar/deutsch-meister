@@ -16,7 +16,11 @@ validate_dialogs.py — проверка раздела «Диалоги» (dial
     без кириллицы);
   * фото: файлы есть, 800×450 и превью 320×180, автор, лицензия (только
     свободные) и ссылка на источник указаны;
-  * dialogs.html подключает tts.js, reader-speak.js и dialogs.js.
+  * сцены (уровень sz): 3–5 персонажей A…E с полом, уровнем речи (разные)
+    и ролью, 16–30 реплик, никто не говорит дважды подряд, каждый — хотя
+    бы 3 раза; 3–6 вопросов, у каждого три разных немецких варианта и
+    перевод вопроса; у переводов i18n — роль и вопрос на своём языке;
+  * dialogs.html подключает tts.js, reader-speak.js, scenes.js и dialogs.js.
 """
 
 import json
@@ -28,7 +32,9 @@ import sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED_LEVELS = ['a1', 'a2', 'b1', 'b2']
 PER_LEVEL = 10
-LINES = {'a1': (8, 12), 'a2': (12, 16), 'b1': (16, 20), 'b2': (20, 25)}
+LINES = {'a1': (8, 12), 'a2': (12, 16), 'b1': (16, 20), 'b2': (20, 25), 'sz': (16, 30)}
+SCENES = 'sz'
+SPEAKER_KEYS = ['A', 'B', 'C', 'D', 'E']
 FREE = re.compile(r'^(CC0|Public domain|CC BY(-SA)? \d(\.\d)?)$')
 CYR = re.compile(r'[А-Яа-яЁёІіЇїЄєҐґ]')
 RU_ONLY = re.compile(r'[ЫыЭэЪъЁё]')
@@ -79,6 +85,33 @@ def check_tr_lang(where, lang, text):
         err(f'{where}: перевод не на арабском: {text}')
 
 
+def check_scene(did, d, it):
+    sp = d.get('speakers', {})
+    keys = list(sp)
+    if keys != SPEAKER_KEYS[:len(keys)] or not 3 <= len(keys) <= 5:
+        err(f'{did}: персонажи сцены — 3–5 подряд из A…E, а не {keys}')
+    for k, s in sp.items():
+        if s.get('g') not in ('f', 'm') or s.get('lv') not in EXPECTED_LEVELS or not s.get('name'):
+            err(f'{did}: у персонажа {k} нужны name, g и lv')
+        check_tr_lang(f'{did} роль {k}', 'ru', s.get('role'))
+        if sum(1 for ln in d.get('lines', []) if ln.get('s') == k) < 3:
+            err(f'{did}: персонаж {k} говорит меньше 3 раз')
+    if len({s.get('lv') for s in sp.values()}) < 2:
+        err(f'{did}: персонажи одного уровня')
+    if it.get('cast') != len(sp) or it.get('levels') != d.get('levels'):
+        err(f'{did}: оглавление (cast/levels) не совпадает с файлом')
+    quiz = d.get('quiz') or []
+    if not 3 <= len(quiz) <= 6:
+        err(f'{did}: вопросов {len(quiz)}, нужно 3–6')
+    for i, q in enumerate(quiz, 1):
+        opts = q.get('options') or []
+        if len(opts) != 3 or len(set(opts)) != 3 or any(not o or CYR.search(o) for o in opts):
+            err(f'{did} вопрос {i}: три разных немецких варианта')
+        if not q.get('q') or CYR.search(q['q']):
+            err(f'{did} вопрос {i}: вопрос по-немецки')
+        check_tr_lang(f'{did} вопрос {i}', 'ru', q.get('qTr'))
+
+
 def main():
     index = load('data/dialogs/index.json')
     if not index:
@@ -90,6 +123,12 @@ def main():
             err(f'{lv}: диалогов {len(mine)}, нужно {PER_LEVEL}')
         if [it['n'] for it in mine] != list(range(1, len(mine) + 1)):
             err(f'{lv}: номера диалогов не по порядку')
+    scenes = sorted((it for it in items if it.get('level') == SCENES), key=lambda it: it['n'])
+    if [it['n'] for it in scenes] != list(range(1, len(scenes) + 1)):
+        err('сцены: номера не по порядку')
+    for it in items:
+        if it.get('level') not in EXPECTED_LEVELS + [SCENES]:
+            err(f'{it.get("id")}: неизвестный уровень {it.get("level")!r}')
 
     tr_index = {lang: load(f'i18n/{lang}/dialogs/index.json') for lang in ('uk', 'ar')}
     for lang, idx in tr_index.items():
@@ -109,17 +148,22 @@ def main():
             err(f'{did}: реплик {len(lines)}, для {lv.upper()} нужно {lo}–{hi}')
         if it.get('lines') != len(lines):
             err(f'{did}: в оглавлении {it.get("lines")} реплик, в файле {len(lines)}')
+        scene = lv == SCENES
+        sp = d.get('speakers', {})
+        keys = ('A', 'B') if not scene else tuple(sp)
         prev = None
         for i, ln in enumerate(lines, 1):
-            if ln.get('s') not in ('A', 'B') or ln.get('s') == prev:
-                err(f'{did} реплика {i}: персонажи должны чередоваться (A/B)')
+            if ln.get('s') not in keys or ln.get('s') == prev:
+                err(f'{did} реплика {i}: персонажи должны чередоваться ({"/".join(keys)})')
             prev = ln.get('s')
             if not ln.get('de') or CYR.search(ln['de']):
                 err(f'{did} реплика {i}: немецкий текст')
             check_tr_lang(f'{did} реплика {i}', 'ru', ln.get('tr'))
-        sp = d.get('speakers', {})
-        if set(sp) != {'A', 'B'} or any(s.get('g') not in ('f', 'm') for s in sp.values()):
-            err(f'{did}: персонажи A и B с полом f/m')
+        if not scene:
+            if set(sp) != {'A', 'B'} or any(s.get('g') not in ('f', 'm') for s in sp.values()):
+                err(f'{did}: персонажи A и B с полом f/m')
+        else:
+            check_scene(did, d, it)
 
         for lang in ('uk', 'ar'):
             t = load(f'i18n/{lang}/dialogs/{did}.json')
@@ -132,8 +176,18 @@ def main():
                 check_tr_lang(f'{lang} {did} реплика {i}', lang, ln.get('tr'))
             check_tr_lang(f'{lang} {did} название', lang, t.get('titleTr'))
             check_tr_lang(f'{lang} {did} ситуация', lang, t.get('situation'))
+            if scene:
+                for k, s in (t.get('speakers') or {}).items():
+                    check_tr_lang(f'{lang} {did} роль {k}', lang, s.get('role'))
+                tq = t.get('quiz') or []
+                if [q.get('options') for q in tq] != [q.get('options') for q in d.get('quiz', [])]:
+                    err(f'i18n/{lang}/dialogs/{did}.json: варианты ответов отличаются от data/ (пересоберите)')
+                for i, q in enumerate(tq, 1):
+                    check_tr_lang(f'{lang} {did} вопрос {i}', lang, q.get('qTr'))
 
         img = d.get('img')
+        if not img and scene:
+            continue   # у сцены фото необязательно: заглушка с эмодзи
         if not img:
             err(f'{did}: нет картинки')
             continue
@@ -154,7 +208,7 @@ def main():
 
     with open(os.path.join(BASE, 'dialogs.html'), encoding='utf-8') as f:
         page = f.read()
-    for js in ('js/i18n.js', 'js/tts.js', 'js/reader-speak.js', 'js/dialogs.js', 'js/telegram.js'):
+    for js in ('js/i18n.js', 'js/tts.js', 'js/reader-speak.js', 'js/scenes.js', 'js/dialogs.js', 'js/telegram.js'):
         if js not in page:
             err(f'dialogs.html: не подключён {js}')
     return report(len(items))

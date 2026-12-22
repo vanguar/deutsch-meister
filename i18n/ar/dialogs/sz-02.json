@@ -1,0 +1,195 @@
+{
+ "id": "sz-02",
+ "level": "sz",
+ "n": 2,
+ "emoji": "🩺",
+ "title": "Beim Kinderarzt",
+ "titleTr": "عند طبيبة الأطفال",
+ "situation": "جاءت إيرينا إلى طبيبة الأطفال مع ابنتها الصغيرة صوفيا. إيرينا نفسها لا تتكلم الألمانية إلا قليلًا، لذلك يساعدها ابنها المراهق مكسيم: يجيب الطبيبة ويشرح لأمه الأهم.",
+ "levels": [
+  "a1",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Dr. Hoffmann",
+   "g": "f",
+   "lv": "b2",
+   "role": "طبيبة أطفال"
+  },
+  "B": {
+   "name": "Iryna",
+   "g": "f",
+   "lv": "a1",
+   "role": "الأم، بدأت تتعلّم الألمانية"
+  },
+  "C": {
+   "name": "Maksym",
+   "g": "m",
+   "lv": "b1",
+   "role": "الابن، 14 عامًا"
+  },
+  "D": {
+   "name": "Sofia",
+   "g": "f",
+   "lv": "a1",
+   "role": "الابنة، 6 أعوام"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Hallo, kommt herein! Wer von euch ist denn heute der Patient?",
+   "tr": "مرحبًا، تفضّلوا بالدخول! من منكم المريض اليوم؟"
+  },
+  {
+   "s": "D",
+   "de": "Ich! Mein Hals tut weh.",
+   "tr": "أنا! حلقي يؤلمني."
+  },
+  {
+   "s": "B",
+   "de": "Guten Tag. Das ist Sofia. Sie ist krank. Seit zwei Tagen.",
+   "tr": "نهارك سعيد. هذه صوفيا. إنها مريضة. منذ يومين."
+  },
+  {
+   "s": "A",
+   "de": "Verstehe. Hatte Sofia Fieber, und wenn ja, wie hoch war es ungefähr?",
+   "tr": "فهمت. هل كانت لدى صوفيا حرارة، وإن كانت، فكم كانت تقريبًا؟"
+  },
+  {
+   "s": "C",
+   "de": "Gestern Abend hatte sie 38,5 Grad. Meine Mutter hat ihr dann einen Fiebersaft gegeben.",
+   "tr": "مساء أمس كانت حرارتها 38٫5 درجة. فأعطتها أمي شرابًا خافضًا للحرارة."
+  },
+  {
+   "s": "B",
+   "de": "Ja. Paracetamol. Für Kinder.",
+   "tr": "نعم. باراسيتامول. للأطفال."
+  },
+  {
+   "s": "A",
+   "de": "Das war richtig so. Sofia, machst du bitte einmal den Mund ganz weit auf und sagst „Aaah“?",
+   "tr": "كان هذا صحيحًا. صوفيا، افتحي فمكِ واسعًا من فضلكِ وقولي «آآآ»."
+  },
+  {
+   "s": "D",
+   "de": "Aaah! … Ist das schlimm?",
+   "tr": "آآآ! … هل الأمر خطير؟"
+  },
+  {
+   "s": "A",
+   "de": "Nein, keine Sorge. Der Hals ist gerötet, aber die Mandeln sehen unauffällig aus. Vermutlich handelt es sich um einen viralen Infekt.",
+   "tr": "لا، لا تقلقي. الحلق محمرّ، لكن اللوزتين تبدوان طبيعيتين. على الأرجح هي عدوى فيروسية."
+  },
+  {
+   "s": "B",
+   "de": "Maksym, was sagt sie?",
+   "tr": "مكسيم، ماذا تقول؟"
+  },
+  {
+   "s": "C",
+   "de": "Es ist nicht schlimm, Mama. Es ist ein Virus. Sofia braucht kein Antibiotikum, oder?",
+   "tr": "الأمر ليس خطيرًا يا أمي. إنه فيروس. صوفيا لا تحتاج إلى مضاد حيوي، أليس كذلك؟"
+  },
+  {
+   "s": "A",
+   "de": "Genau. Antibiotika würden bei einem Virus nicht helfen. Wichtig sind viel Flüssigkeit, Ruhe und bei Bedarf etwas gegen die Schmerzen.",
+   "tr": "بالضبط. المضادات الحيوية لن تفيد مع الفيروس. المهم شرب الكثير من السوائل والراحة، وعند الحاجة دواء للألم."
+  },
+  {
+   "s": "D",
+   "de": "Darf ich Eis essen?",
+   "tr": "هل يمكنني أن آكل البوظة؟"
+  },
+  {
+   "s": "A",
+   "de": "Ein bisschen Eis ist sogar erlaubt, das kühlt den Hals angenehm.",
+   "tr": "قليل من البوظة مسموح أيضًا، فهي تبرّد الحلق بشكل لطيف."
+  },
+  {
+   "s": "D",
+   "de": "Juhu! Mama, ich darf Eis essen!",
+   "tr": "يا سلام! ماما، يُسمح لي بأكل البوظة!"
+  },
+  {
+   "s": "B",
+   "de": "Okay. Und die Kita? Wann kann Sofia in die Kita gehen?",
+   "tr": "حسنًا. وماذا عن الروضة؟ متى يمكن لصوفيا أن تذهب إلى الروضة؟"
+  },
+  {
+   "s": "A",
+   "de": "Sobald sie einen Tag lang fieberfrei ist. Außerdem bekommen Sie eine Bescheinigung für Ihren Arbeitgeber, falls Sie zu Hause bleiben müssen.",
+   "tr": "عندما تبقى يومًا كاملًا بلا حرارة. وستحصلين أيضًا على شهادة لصاحب العمل إن اضطررتِ إلى البقاء في البيت."
+  },
+  {
+   "s": "C",
+   "de": "Mama, du bekommst ein Papier für deine Arbeit. Dann kannst du bei Sofia bleiben.",
+   "tr": "يا أمي، ستحصلين على ورقة لعملكِ. وعندها يمكنكِ البقاء مع صوفيا."
+  },
+  {
+   "s": "B",
+   "de": "Sehr gut. Vielen Dank, Frau Doktor!",
+   "tr": "جيد جدًا. شكرًا جزيلًا يا دكتورة!"
+  },
+  {
+   "s": "A",
+   "de": "Gern. Und Maksym, du hast hervorragend gedolmetscht. Gute Besserung, Sofia!",
+   "tr": "على الرحب. وأنت يا مكسيم، ترجمت بشكل ممتاز. سلامتكِ يا صوفيا!"
+  },
+  {
+   "s": "D",
+   "de": "Tschüss! Danke!",
+   "tr": "مع السلامة! شكرًا!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wer ist krank?",
+   "qTr": "من المريض؟",
+   "options": [
+    "Sofia.",
+    "Maksym.",
+    "Iryna."
+   ]
+  },
+  {
+   "q": "Was hat Sofia vermutlich?",
+   "qTr": "ما الذي لدى صوفيا على الأرجح؟",
+   "options": [
+    "Einen viralen Infekt.",
+    "Eine Mandelentzündung.",
+    "Eine Allergie."
+   ]
+  },
+  {
+   "q": "Warum bekommt Sofia kein Antibiotikum?",
+   "qTr": "لماذا لا تحصل صوفيا على مضاد حيوي؟",
+   "options": [
+    "Weil Antibiotika bei einem Virus nicht helfen.",
+    "Weil sie kein Fieber mehr hat.",
+    "Weil sie noch zu klein ist."
+   ]
+  },
+  {
+   "q": "Wann darf Sofia wieder in die Kita?",
+   "qTr": "متى يمكن لصوفيا أن تعود إلى الروضة؟",
+   "options": [
+    "Wenn sie einen Tag lang fieberfrei ist.",
+    "Gleich morgen früh.",
+    "Erst nach zwei Wochen."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-02.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "SurfaceWarriors",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://www.flickr.com/photos/55244200@N05/9253857183",
+  "site": "Flickr"
+ }
+}

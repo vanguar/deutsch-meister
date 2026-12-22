@@ -236,3 +236,172 @@ html[dir="rtl"] .dlg-pager { direction: rtl; }
 @media (prefers-reduced-motion: reduce) {
   .dlg-item, .dlg-bubble, .dlg-view .dlg-say, .dlg-controls :is(.dlg-play, .dlg-tr-toggle) { transition: none; }
 }
+
+/* ══ Сцены (dialogs.html#l=sz, js/scenes.js) ══
+   Цвет персонажа — по порядку A–E (who-0…who-4), значок уровня — scn-lv */
+:root {
+  --scn-c0: #4f8fd8; --scn-c1: #20b2a6; --scn-c2: #d9822b; --scn-c3: #b06ad9; --scn-c4: #d65a7a;
+  --scn-ok: #2e9e5b; --scn-bad: #e05a5a;
+}
+[data-theme="light"] {
+  --scn-c0: #2366ad; --scn-c1: #0d7d74; --scn-c2: #a35a10; --scn-c3: #7d3fb0; --scn-c4: #b03658;
+  --scn-ok: #1b7a43; --scn-bad: #c23434;
+}
+.who-0 { --who: var(--scn-c0); }
+.who-1 { --who: var(--scn-c1); }
+.who-2 { --who: var(--scn-c2); }
+.who-3 { --who: var(--scn-c3); }
+.who-4 { --who: var(--scn-c4); }
+.dlg-view [hidden], .dlg-level [hidden] { display: none !important; }
+
+.dlg-lv-badge.lv-sz, .dlg-level-chip.lv-sz { background: #6d3fc0; }
+.dlg-lv-badge.lv-sz { font-size: 22px !important; }
+
+/* плитка «Сцены» в списке уровней: на всю ширину, с объяснением */
+.scn-tile { grid-column: 1 / -1; }
+.scn-tile .news-tile-top { padding-inline-end: 70px; }
+.scn-tile-about { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+.scn-tile-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.4; }
+.scn-tile-feats b { color: var(--text-strong); font-weight: 700; }
+.scn-tile-feats span { color: var(--text-muted); }
+.scn-intro p { margin: 0 0 8px; }
+.scn-intro p:last-child { margin-bottom: 14px; }
+
+/* значок уровня у имени */
+.scn-lv {
+  display: inline-block; margin-inline-start: 6px; padding: 1px 6px; border-radius: 6px;
+  font-family: "DM Sans", system-ui, sans-serif; font-size: 10px; font-weight: 800; line-height: 1.5;
+  letter-spacing: .3px; color: var(--text-on-btn); vertical-align: 1px;
+}
+.scn-lv.lv-a1 { background: #1b8547; }
+.scn-lv.lv-a2 { background: #0e7490; }
+.scn-lv.lv-b1 { background: #2a62a6; }
+.scn-lv.lv-b2 { background: #c2410c; }
+.scn-item-levels { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
+.scn-item-levels .scn-lv { margin-inline-start: 0; }
+.scn-item .dlg-item-meta, .scn-item-marks { grid-column: 1 / -1; }
+.scn-item-marks { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--scn-ok); font-weight: 700; }
+
+/* аватар: первая буква имени в цвете персонажа */
+.scn-ava {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--who); color: #fff;
+  font-family: "DM Sans", system-ui, sans-serif; font-size: 14px; font-weight: 800; line-height: 1;
+}
+
+/* состав сцены */
+.scn-cast { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.scn-cast-item { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: var(--r-md); background: var(--surface2); border: 1px solid var(--border); min-width: 0; }
+.scn-cast-body, .scn-role-body { min-width: 0; display: grid; gap: 1px; text-align: start; }
+.scn-cast-name { font-size: 13px; font-weight: 800; color: var(--text-strong); }
+.scn-cast-role { font-size: 12px; line-height: 1.3; color: var(--text-muted); }
+
+/* вкладки режимов */
+.scn-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; padding: 4px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); }
+.scn-tab {
+  min-height: 42px; border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--text-muted); -webkit-tap-highlight-color: transparent;
+}
+.scn-tab.is-on { background: var(--accent2); color: var(--text-on-btn); }
+.scn-tab:focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }
+
+/* реплики сцены: все слева, цвет — персонажа; в роли свои — справа */
+.dlg-view .scn-line {
+  align-self: flex-start; align-items: flex-end;
+  --dlg-voice: var(--who); --dlg-voice-soft: color-mix(in srgb, var(--who) 14%, transparent);
+}
+.scn-line .dlg-bubble { background: color-mix(in srgb, var(--who) 11%, var(--surface)); border-end-start-radius: 4px; }
+.scn-line .dlg-who { color: var(--who); display: flex; align-items: center; flex-wrap: wrap; }
+.scn-line .scn-ava { margin-bottom: 6px; }
+.dlg-view .scn-line.is-mine { align-self: flex-end; flex-direction: row-reverse; }
+.scn-line.is-mine .dlg-bubble { border-end-start-radius: 16px; border-end-end-radius: 4px; border-color: var(--who); }
+.scn-line.is-fresh .dlg-bubble { animation: scn-pop .35s ease; }
+@keyframes scn-pop { from { transform: scale(.94); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* панель роли и вопросов */
+.scn-card { padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+.scn-h { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: var(--text-strong); }
+.scn-p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.scn-roles { display: grid; gap: 8px; margin-top: 12px; }
+.scn-role {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; cursor: pointer;
+  border-radius: var(--r-md); background: var(--surface2); border: 1px solid var(--border);
+  color: inherit; font: inherit; -webkit-tap-highlight-color: transparent;
+}
+.scn-role:focus-visible { outline: 2px solid var(--who); outline-offset: 2px; }
+.scn-role .scn-ava { width: 38px; height: 38px; font-size: 17px; }
+.scn-role-n { font-size: 12px; color: var(--text-dim); }
+@media (hover: hover) {
+  .scn-role:hover { border-color: var(--who); }
+  .scn-option:hover:not(:disabled) { border-color: var(--accent2); }
+}
+
+.scn-role-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface2); border: 1px solid var(--border); }
+.scn-you { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); min-width: 0; }
+.scn-you b { color: var(--text-strong); }
+.scn-progress { margin-inline-start: auto; font-weight: 800; color: var(--text-muted); direction: ltr; unicode-bidi: isolate; }
+.scn-chat { margin-top: 12px; }
+.scn-task { margin-top: 14px; }
+.scn-task:empty { display: none; }
+.scn-task-card { border-color: var(--accent2); box-shadow: 0 4px 18px rgba(0, 0, 0, .12); }
+.scn-task-head { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+.scn-task-tr { margin-top: 4px; font-size: 17px; line-height: 1.45; font-weight: 700; color: var(--text-strong); }
+.scn-hint { margin: 10px 0 6px; font-size: 12px; color: var(--text-dim); }
+
+.scn-answer {
+  min-height: 52px; padding: 6px; border-radius: 12px; border: 2px dashed var(--border);
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; transition: border-color .2s ease;
+}
+.scn-answer.is-bad { border-color: var(--scn-bad); animation: scn-shake .35s ease; }
+.scn-answer-ph { color: var(--text-dim); padding-inline-start: 6px; }
+@keyframes scn-shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.scn-words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.scn-word {
+  min-height: 40px; padding: 6px 11px; border-radius: 10px; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text-strong);
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; -webkit-tap-highlight-color: transparent;
+}
+.scn-word.is-placed { background: color-mix(in srgb, var(--accent2) 16%, var(--surface)); border-color: var(--accent2); }
+.scn-word.is-used { visibility: hidden; cursor: default; }
+.scn-word:focus-visible, .scn-option:focus-visible, .scn-check:focus-visible, .scn-q-tr-btn:focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }
+
+.scn-task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.scn-task-actions .news-chip:disabled { opacity: .45; cursor: default; }
+.scn-check {
+  margin-inline-start: auto; min-height: 42px; padding: 8px 16px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--accent2); color: var(--text-on-btn); font: inherit; font-size: 14px; font-weight: 800;
+}
+.scn-check:disabled { opacity: .45; cursor: default; }
+
+.scn-options { display: grid; gap: 8px; margin-top: 8px; }
+.scn-option {
+  width: 100%; padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: start;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text-strong);
+  font: inherit; font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent;
+}
+.scn-option.is-right { border-color: var(--scn-ok); background: color-mix(in srgb, var(--scn-ok) 16%, var(--surface)); }
+.scn-option.is-wrong { border-color: var(--scn-bad); background: color-mix(in srgb, var(--scn-bad) 14%, var(--surface)); }
+.scn-option.is-off { opacity: .55; }
+.scn-option:disabled { cursor: default; }
+
+.scn-quiz { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.scn-q { padding: 12px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
+.scn-q.is-right { border-color: var(--scn-ok); }
+.scn-q.is-wrong { border-color: var(--scn-bad); }
+.scn-q-head { display: flex; align-items: flex-start; gap: 8px; }
+.scn-q-n {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface2); font-size: 12px; font-weight: 800; color: var(--text-muted);
+}
+.scn-q-text { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--text-strong); }
+.scn-q-tr-btn { flex: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; font-size: 15px; }
+.scn-q-tr { margin-top: 6px; margin-inline-start: 32px; font-size: 14px; color: var(--text-muted); }
+.scn-result { margin-top: 12px; text-align: center; }
+.scn-result .scn-task-actions { justify-content: center; }
+.scn-result .scn-check { margin-inline-start: 0; }
+.scn-result-ico { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scn-line.is-fresh .dlg-bubble, .scn-answer.is-bad { animation: none; }
+}

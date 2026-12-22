@@ -1,0 +1,200 @@
+{
+ "id": "sz-06",
+ "level": "sz",
+ "n": 6,
+ "emoji": "🏫",
+ "title": "Elternabend in der Grundschule",
+ "titleTr": "اجتماع أولياء الأمور في المدرسة الابتدائية",
+ "situation": "أول اجتماع لأولياء الأمور هذا العام: تتحدث المعلمة عن رحلة الصف. هالينا وصلت إلى ألمانيا منذ وقت قصير، ويساعدها الأب ماركوس والأم بيترا في فهم مسألة المال والاستمارات.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Frau Wolff",
+   "g": "f",
+   "lv": "b2",
+   "role": "معلمة الصف"
+  },
+  "B": {
+   "name": "Markus",
+   "g": "m",
+   "lv": "b1",
+   "role": "والد إميل"
+  },
+  "C": {
+   "name": "Halyna",
+   "g": "f",
+   "lv": "a2",
+   "role": "والدة تاراس، وصلت إلى ألمانيا حديثًا"
+  },
+  "D": {
+   "name": "Petra",
+   "g": "f",
+   "lv": "b1",
+   "role": "أم لثلاثة أطفال"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Guten Abend und herzlich willkommen zum ersten Elternabend in diesem Schuljahr.",
+   "tr": "مساء الخير، وأهلًا بكم في أول اجتماع لأولياء الأمور في هذا العام الدراسي."
+  },
+  {
+   "s": "B",
+   "de": "Guten Abend! Ich bin Markus Hahn, der Vater von Emil. Ich war letztes Jahr Elternvertreter.",
+   "tr": "مساء الخير! أنا ماركوس هان، والد إميل. كنت ممثل أولياء الأمور في العام الماضي."
+  },
+  {
+   "s": "C",
+   "de": "Guten Abend. Ich bin Halyna Lyssenko, die Mutter von Taras. Wir sind neu hier.",
+   "tr": "مساء الخير. أنا هالينا ليسينكو، والدة تاراس. نحن جدد هنا."
+  },
+  {
+   "s": "A",
+   "de": "Herzlich willkommen, Frau Lyssenko. Taras hat sich übrigens bemerkenswert schnell in die Klassengemeinschaft eingefügt.",
+   "tr": "أهلًا بكِ يا سيدة ليسينكو. بالمناسبة، اندمج تاراس في جماعة الصف بسرعة لافتة."
+  },
+  {
+   "s": "C",
+   "de": "Entschuldigung, können Sie das bitte langsamer sagen?",
+   "tr": "عذرًا، هل يمكنكِ أن تقولي ذلك ببطء أكثر من فضلكِ؟"
+  },
+  {
+   "s": "A",
+   "de": "Natürlich. Taras hat schon viele Freunde in der Klasse. Alle mögen ihn.",
+   "tr": "بالطبع. لدى تاراس الآن أصدقاء كثيرون في الصف. الجميع يحبونه."
+  },
+  {
+   "s": "C",
+   "de": "Oh, das ist schön! Zu Hause spricht er jetzt oft Deutsch.",
+   "tr": "آه، هذا جميل! في البيت صار يتكلم الألمانية كثيرًا."
+  },
+  {
+   "s": "A",
+   "de": "Damit kommen wir zum ersten Thema, der Klassenfahrt. Geplant sind drei Tage in einer Jugendherberge im Harz, Ende Mai.",
+   "tr": "وهذا ينقلنا إلى الموضوع الأول: رحلة الصف. نخطط لثلاثة أيام في نُزل للشباب في منطقة هارتس، في أواخر مايو."
+  },
+  {
+   "s": "D",
+   "de": "Was kostet die Fahrt ungefähr? Mit drei Kindern ist das für uns nicht ganz unwichtig.",
+   "tr": "كم تكلف الرحلة تقريبًا؟ مع ثلاثة أطفال، هذا أمر مهم بالنسبة لنا."
+  },
+  {
+   "s": "A",
+   "de": "Wir rechnen mit etwa hundertzwanzig Euro pro Kind. Familien mit geringem Einkommen können über das Bildungspaket einen Zuschuss beantragen.",
+   "tr": "نتوقع نحو مئة وعشرين يورو لكل طفل. ويمكن للعائلات ذات الدخل المحدود أن تطلب دعمًا من خلال «الحزمة التعليمية»."
+  },
+  {
+   "s": "C",
+   "de": "Was ist das Bildungspaket?",
+   "tr": "ما هي «الحزمة التعليمية»؟"
+  },
+  {
+   "s": "B",
+   "de": "Das ist Geld vom Staat für Schulsachen und Ausflüge. Man stellt einen Antrag beim Jobcenter oder bei der Stadt. Ich kann Ihnen das Formular geben.",
+   "tr": "إنها أموال من الدولة للأدوات المدرسية والرحلات. يُقدَّم الطلب في مركز العمل أو في البلدية. يمكنني أن أعطيكِ الاستمارة."
+  },
+  {
+   "s": "C",
+   "de": "Das ist sehr nett, danke! Kann Taras dann mitfahren?",
+   "tr": "هذا لطيف جدًا، شكرًا! هل يستطيع تاراس عندها أن يذهب معهم؟"
+  },
+  {
+   "s": "A",
+   "de": "Selbstverständlich. Die Teilnahme soll auf keinen Fall am Geld scheitern.",
+   "tr": "بالطبع. يجب ألّا تتعذّر المشاركة بسبب المال بأي حال من الأحوال."
+  },
+  {
+   "s": "D",
+   "de": "Und wer begleitet die Klasse? Letztes Jahr hat ja eine Begleitperson gefehlt.",
+   "tr": "ومن سيرافق الصف؟ ففي العام الماضي كان ينقصنا مرافق واحد."
+  },
+  {
+   "s": "A",
+   "de": "Außer mir fährt Herr Krause mit. Ich wäre jedoch dankbar, wenn sich zusätzlich ein Elternteil bereit erklären würde.",
+   "tr": "إضافة إليّ سيذهب السيد كراوزه. لكنني سأكون ممتنة لو تطوّع أحد أولياء الأمور أيضًا."
+  },
+  {
+   "s": "B",
+   "de": "Ich würde gern mitfahren, wenn ich Urlaub bekomme. Ich frage morgen meinen Chef.",
+   "tr": "يسعدني أن أذهب معهم إن حصلت على إجازة. سأسأل مديري غدًا."
+  },
+  {
+   "s": "C",
+   "de": "Ich kann auch helfen. Ich kann gut kochen!",
+   "tr": "أستطيع المساعدة أيضًا. أنا أطبخ جيدًا!"
+  },
+  {
+   "s": "D",
+   "de": "In der Jugendherberge wird zwar gekocht, aber für das Abschlussfest wäre ein Buffet toll.",
+   "tr": "صحيح أن النُّزل يقدّم الطعام، لكن بوفيه لحفلة الختام سيكون فكرة رائعة."
+  },
+  {
+   "s": "A",
+   "de": "Wunderbar, dann halten wir fest: Herr Hahn klärt seinen Urlaub, und Frau Lyssenko übernimmt mit Petra das Buffet.",
+   "tr": "رائع، إذن نسجّل ما يلي: السيد هان يستفسر عن إجازته، والسيدة ليسينكو تتولى البوفيه مع بيترا."
+  },
+  {
+   "s": "C",
+   "de": "Ja, gern! Ich mache Wareniki.",
+   "tr": "نعم، بكل سرور! سأحضّر الفارينيكي."
+  },
+  {
+   "s": "B",
+   "de": "Wareniki? Da melde ich mich gleich als Tester!",
+   "tr": "فارينيكي؟ إذن أسجّل نفسي فورًا متذوّقًا!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wohin fährt die Klasse?",
+   "qTr": "إلى أين سيذهب الصف؟",
+   "options": [
+    "In eine Jugendherberge im Harz.",
+    "An die Ostsee.",
+    "Nach Berlin."
+   ]
+  },
+  {
+   "q": "Wie viel kostet die Fahrt ungefähr?",
+   "qTr": "كم تكلف الرحلة تقريبًا؟",
+   "options": [
+    "Etwa hundertzwanzig Euro pro Kind.",
+    "Etwa zwanzig Euro pro Kind.",
+    "Etwa zweihundert Euro pro Kind."
+   ]
+  },
+  {
+   "q": "Wer kann Halyna das Formular für das Bildungspaket geben?",
+   "qTr": "من يستطيع أن يعطي هالينا استمارة «الحزمة التعليمية»؟",
+   "options": [
+    "Markus.",
+    "Frau Wolff.",
+    "Petra."
+   ]
+  },
+  {
+   "q": "Was macht Halyna für das Abschlussfest?",
+   "qTr": "ماذا ستحضّر هالينا لحفلة الختام؟",
+   "options": [
+    "Wareniki.",
+    "Einen Kuchen.",
+    "Einen Salat."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-06.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "DALIBRI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25910750",
+  "site": "Wikimedia Commons"
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "id": "sz-03",
+ "level": "sz",
+ "n": 3,
+ "emoji": "🍽️",
+ "title": "Abendessen bei Familie Schröder",
+ "titleTr": "عشاء عند عائلة شرودر",
+ "situation": "دُعيت ناتاليا إلى العشاء عند زميلها توماس. على المائدة أمه غيزيلا وابنه ليون ذو السبع سنوات. يتحدث الكبار بأساليب مختلفة، أما ليون فيتكلم كتلميذ حقيقي في الصف الأول.",
+ "levels": [
+  "a1",
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Thomas",
+   "g": "m",
+   "lv": "b2",
+   "role": "صاحب البيت، زميل"
+  },
+  "B": {
+   "name": "Leon",
+   "g": "m",
+   "lv": "a1",
+   "role": "ابن توماس، 7 أعوام"
+  },
+  "C": {
+   "name": "Natalija",
+   "g": "f",
+   "lv": "a2",
+   "role": "الضيفة، زميلة توماس"
+  },
+  "D": {
+   "name": "Oma Gisela",
+   "g": "f",
+   "lv": "b1",
+   "role": "والدة توماس"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Natalija, schön, dass Sie es einrichten konnten! Kommen Sie, wir haben gerade den Tisch gedeckt.",
+   "tr": "ناتاليا، يسعدني أنكِ استطعتِ المجيء! تفضّلي، لقد جهّزنا المائدة للتو."
+  },
+  {
+   "s": "C",
+   "de": "Guten Abend! Vielen Dank für die Einladung. Ich habe einen Kuchen mitgebracht.",
+   "tr": "مساء الخير! شكرًا جزيلًا على الدعوة. أحضرتُ معي كعكة."
+  },
+  {
+   "s": "B",
+   "de": "Kuchen! Was für ein Kuchen?",
+   "tr": "كعكة! أي نوع من الكعك؟"
+  },
+  {
+   "s": "C",
+   "de": "Ein Honigkuchen. Das ist ein Rezept aus der Ukraine. Er heißt Medovyk.",
+   "tr": "كعكة بالعسل. إنها وصفة من أوكرانيا. اسمها «ميدوفيك»."
+  },
+  {
+   "s": "D",
+   "de": "Ach, wie lieb von Ihnen! Den probieren wir nachher zum Kaffee. Setzen Sie sich doch neben mich.",
+   "tr": "يا له من لطف منكِ! سنتذوقها لاحقًا مع القهوة. اجلسي بجانبي."
+  },
+  {
+   "s": "A",
+   "de": "Heute gibt es Rinderrouladen mit Rotkohl und Klößen – ein Klassiker, den meine Mutter seit Jahrzehnten zubereitet.",
+   "tr": "اليوم لدينا لفائف لحم البقر مع الملفوف الأحمر وكرات البطاطس، وهي طبق كلاسيكي تطبخه أمي منذ عقود."
+  },
+  {
+   "s": "C",
+   "de": "Das sieht sehr lecker aus. Was ist ein Kloß?",
+   "tr": "يبدو لذيذًا جدًا. ما هو الـ Kloß؟"
+  },
+  {
+   "s": "B",
+   "de": "Das da! Der ist rund und weich. Ich mag Klöße!",
+   "tr": "هذا هناك! إنه مستدير وطري. أحب كرات البطاطس!"
+  },
+  {
+   "s": "D",
+   "de": "Klöße macht man aus Kartoffeln. Früher habe ich sie selbst gerieben, heute kaufe ich den Teig fertig.",
+   "tr": "تُصنع هذه الكرات من البطاطس. في الماضي كنت أبشرها بنفسي، أما اليوم فأشتري العجينة جاهزة."
+  },
+  {
+   "s": "C",
+   "de": "Bei uns gibt es etwas Ähnliches. Wir machen Kartoffelpuffer, Deruny.",
+   "tr": "عندنا شيء مشابه. نصنع فطائر البطاطس، واسمها ديروني."
+  },
+  {
+   "s": "A",
+   "de": "Deruny? Davon habe ich schon gehört. Sind die nicht ähnlich wie unsere Reibekuchen?",
+   "tr": "ديروني؟ سمعت عنها من قبل. أليست شبيهة بفطائر الـ Reibekuchen عندنا؟"
+  },
+  {
+   "s": "C",
+   "de": "Ja, genau. Aber wir essen sie oft mit saurer Sahne.",
+   "tr": "نعم، بالضبط. لكننا نأكلها غالبًا مع القشدة الحامضة."
+  },
+  {
+   "s": "B",
+   "de": "Papa, darf ich jetzt essen? Ich habe Hunger!",
+   "tr": "بابا، هل يمكنني أن آكل الآن؟ أنا جائع!"
+  },
+  {
+   "s": "A",
+   "de": "Gleich, Leon. Wir warten, bis alle etwas auf dem Teller haben. Also dann: Guten Appetit!",
+   "tr": "بعد قليل يا ليون. ننتظر حتى يكون في صحن كل واحد شيء. حسنًا إذن: بالهناء والشفاء!"
+  },
+  {
+   "s": "C",
+   "de": "Guten Appetit! … Mmh, das Fleisch ist sehr zart.",
+   "tr": "بالهناء والشفاء! … مم، اللحم طري جدًا."
+  },
+  {
+   "s": "D",
+   "de": "Das freut mich. Das Geheimnis ist, dass man es lange schmoren lässt – mindestens zwei Stunden.",
+   "tr": "يسعدني ذلك. السر أن يُترك على نار هادئة وقتًا طويلًا، ساعتين على الأقل."
+  },
+  {
+   "s": "B",
+   "de": "Natalija, hast du Kinder?",
+   "tr": "ناتاليا، هل عندكِ أطفال؟"
+  },
+  {
+   "s": "A",
+   "de": "Leon, zu Gästen sagen wir „Sie“, das weißt du doch.",
+   "tr": "ليون، نحن نخاطب الضيوف بصيغة الاحترام «Sie»، أنت تعرف ذلك."
+  },
+  {
+   "s": "C",
+   "de": "Kein Problem! Ja, Leon, ich habe eine Tochter. Sie ist acht Jahre alt.",
+   "tr": "لا مشكلة! نعم يا ليون، عندي ابنة. عمرها ثماني سنوات."
+  },
+  {
+   "s": "B",
+   "de": "Ich bin sieben! Kommt sie auch mal mit? Dann spielen wir Lego.",
+   "tr": "وأنا عمري سبع سنوات! هل ستأتي معكِ يومًا ما؟ عندها سنلعب بالليغو."
+  },
+  {
+   "s": "D",
+   "de": "Das wäre doch schön. Bringen Sie sie beim nächsten Mal einfach mit, wir freuen uns.",
+   "tr": "سيكون ذلك جميلًا. أحضريها معكِ في المرة القادمة، سنكون سعداء."
+  },
+  {
+   "s": "C",
+   "de": "Sehr gern! Und dann bringe ich wieder einen Medovyk mit.",
+   "tr": "بكل سرور! وعندها سأحضر كعكة ميدوفيك مرة أخرى."
+  },
+  {
+   "s": "A",
+   "de": "Dann ist es abgemacht. Aber vorher müssen wir ihn natürlich noch gründlich testen!",
+   "tr": "اتفقنا إذن. لكن قبل ذلك علينا بالطبع أن نتذوقها جيدًا!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Was hat Natalija mitgebracht?",
+   "qTr": "ماذا أحضرت ناتاليا معها؟",
+   "options": [
+    "Einen Honigkuchen.",
+    "Einen Blumenstrauß.",
+    "Eine Flasche Wein."
+   ]
+  },
+  {
+   "q": "Woraus macht man Klöße?",
+   "qTr": "مما تُصنع كرات الـ Klöße؟",
+   "options": [
+    "Aus Kartoffeln.",
+    "Aus Reis.",
+    "Aus Rindfleisch."
+   ]
+  },
+  {
+   "q": "Warum korrigiert der Vater Leon?",
+   "qTr": "لماذا يصحّح الأب كلام ليون؟",
+   "options": [
+    "Weil Leon zu einem Gast „du“ gesagt hat.",
+    "Weil Leon zu früh gegessen hat.",
+    "Weil Leon zu laut gesprochen hat."
+   ]
+  },
+  {
+   "q": "Wie alt ist Natalijas Tochter?",
+   "qTr": "كم عمر ابنة ناتاليا؟",
+   "options": [
+    "Acht Jahre.",
+    "Sieben Jahre.",
+    "Zehn Jahre."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-03.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "Lars Plougmann",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://www.flickr.com/photos/75062596@N00/6027975310",
+  "site": "Flickr"
+ }
+}

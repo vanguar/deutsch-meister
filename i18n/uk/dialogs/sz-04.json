@@ -1,0 +1,190 @@
+{
+ "id": "sz-04",
+ "level": "sz",
+ "n": 4,
+ "emoji": "🏢",
+ "title": "Die Hausversammlung",
+ "titleTr": "Збори мешканців",
+ "situation": "Управитель будинку зібрав мешканців: велосипеди на сходах, сортування сміття й ремонт фасаду. Пенсіонерка Петерсен незадоволена, студент Алі розуміє не все, а Олена пояснює йому головне.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Herr Albrecht",
+   "g": "m",
+   "lv": "b2",
+   "role": "управитель будинку"
+  },
+  "B": {
+   "name": "Frau Petersen",
+   "g": "f",
+   "lv": "b1",
+   "role": "сусідка, пенсіонерка"
+  },
+  "C": {
+   "name": "Ali",
+   "g": "m",
+   "lv": "a2",
+   "role": "студент, сусід"
+  },
+  "D": {
+   "name": "Olena",
+   "g": "f",
+   "lv": "b1",
+   "role": "сусідка, давно в будинку"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Guten Abend zusammen. Ich danke Ihnen, dass Sie so zahlreich erschienen sind. Wir haben heute drei Punkte auf der Tagesordnung.",
+   "tr": "Добрий вечір усім. Дякую, що ви прийшли в такій кількості. Сьогодні в нас три пункти на порядку денному."
+  },
+  {
+   "s": "B",
+   "de": "Hoffentlich geht es auch um die Fahrräder im Treppenhaus. Da kommt man kaum noch durch.",
+   "tr": "Сподіваюся, ітиметься й про велосипеди на сходах. Там уже майже не пройти."
+  },
+  {
+   "s": "A",
+   "de": "Genau damit beginnen wir. Laut Hausordnung dürfen Fahrräder aus Brandschutzgründen nicht im Treppenhaus abgestellt werden.",
+   "tr": "Саме з цього ми й почнемо. За правилами будинку велосипеди не можна залишати на сходах через пожежну безпеку."
+  },
+  {
+   "s": "C",
+   "de": "Entschuldigung, das ist mein Fahrrad. Aber der Keller ist immer zu. Ich habe keinen Schlüssel.",
+   "tr": "Перепрошую, це мій велосипед. Але підвал завжди зачинений. У мене немає ключа."
+  },
+  {
+   "s": "D",
+   "de": "Das Problem kenne ich. Den Schlüssel für den Fahrradkeller bekommt man nur beim Hausmeister, und der ist selten da.",
+   "tr": "Мені ця проблема знайома. Ключ від велосипедного підвалу можна отримати лише в завгоспа, а його рідко застанеш."
+  },
+  {
+   "s": "A",
+   "de": "Das ist ein berechtigter Einwand. Ich werde veranlassen, dass jede Wohnung bis Ende des Monats einen Schlüssel erhält.",
+   "tr": "Це слушне зауваження. Я розпоряджуся, щоб до кінця місяця кожна квартира отримала ключ."
+  },
+  {
+   "s": "C",
+   "de": "Gut, danke. Dann stelle ich mein Fahrrad in den Keller.",
+   "tr": "Добре, дякую. Тоді я поставлю свій велосипед у підвал."
+  },
+  {
+   "s": "B",
+   "de": "Na also. Und was ist mit dem Müll? Der gelbe Sack wird ständig falsch befüllt.",
+   "tr": "Ну от. А що зі сміттям? У жовтий мішок постійно кладуть не те."
+  },
+  {
+   "s": "C",
+   "de": "Der gelbe Sack? Was kommt da rein? Das ist für mich nicht klar.",
+   "tr": "Жовтий мішок? А що туди кладуть? Мені це незрозуміло."
+  },
+  {
+   "s": "D",
+   "de": "Da kommen Verpackungen aus Plastik und Metall rein, zum Beispiel Joghurtbecher und Dosen. Papier und Glas nicht.",
+   "tr": "Туди кладуть упаковку з пластику й металу, наприклад стаканчики з-під йогурту та консервні бляшанки. Папір і скло — ні."
+  },
+  {
+   "s": "B",
+   "de": "Genau! Und letzte Woche lag sogar eine alte Pfanne drin. Die gehört zum Sperrmüll oder auf den Wertstoffhof.",
+   "tr": "Отож! А минулого тижня там навіть лежала стара пательня. Її місце — у великогабаритному смітті або на пункті приймання вторсировини."
+  },
+  {
+   "s": "A",
+   "de": "Ich schlage vor, dass wir die Regeln zur Mülltrennung mehrsprachig im Hausflur aushängen. Wären Sie bereit, bei der Übersetzung zu helfen, Frau Schewtschenko?",
+   "tr": "Пропоную вивісити в під'їзді правила сортування сміття кількома мовами. Ви були б готові допомогти з перекладом, пані Шевченко?"
+  },
+  {
+   "s": "D",
+   "de": "Ja, gern. Ich kann das ins Ukrainische übersetzen. Und vielleicht macht Ali die arabische Version?",
+   "tr": "Так, залюбки. Я можу перекласти це українською. А може, Алі зробить арабську версію?"
+  },
+  {
+   "s": "C",
+   "de": "Ja, das kann ich machen. Arabisch ist meine Muttersprache.",
+   "tr": "Так, це я можу. Арабська — моя рідна мова."
+  },
+  {
+   "s": "A",
+   "de": "Hervorragend, vielen Dank. Kommen wir zum letzten Punkt: Im Frühjahr wird die Fassade saniert, voraussichtlich ab April.",
+   "tr": "Чудово, щиро дякую. Переходимо до останнього пункту: навесні ремонтуватимуть фасад, імовірно з квітня."
+  },
+  {
+   "s": "B",
+   "de": "Wird es dann sehr laut? Ich bin den ganzen Tag zu Hause.",
+   "tr": "Тоді буде дуже гучно? Я цілий день удома."
+  },
+  {
+   "s": "A",
+   "de": "Ein gewisser Lärm lässt sich leider nicht vermeiden. Die Arbeiten finden jedoch ausschließlich werktags zwischen acht und siebzehn Uhr statt.",
+   "tr": "Без шуму, на жаль, не обійтися. Але роботи триватимуть лише в будні, з восьмої до сімнадцятої години."
+  },
+  {
+   "s": "C",
+   "de": "Wird die Miete dann teurer?",
+   "tr": "А оренда потім подорожчає?"
+  },
+  {
+   "s": "A",
+   "de": "Eine berechtigte Frage. Eine Mieterhöhung wegen der Modernisierung ist möglich, darüber werden Sie aber rechtzeitig schriftlich informiert.",
+   "tr": "Слушне запитання. Підвищення орендної плати через модернізацію можливе, але про це вас вчасно повідомлять письмово."
+  },
+  {
+   "s": "D",
+   "de": "Ali, das bedeutet: Vielleicht wird die Miete ein bisschen höher. Aber vorher bekommen wir einen Brief.",
+   "tr": "Алі, це означає: можливо, оренда стане трохи вищою. Але спершу ми отримаємо лист."
+  },
+  {
+   "s": "C",
+   "de": "Ah, okay. Danke, Olena!",
+   "tr": "А, зрозуміло. Дякую, Олено!"
+  },
+  {
+   "s": "B",
+   "de": "Dann hoffen wir mal, dass die Fassade danach wenigstens schön aussieht.",
+   "tr": "Що ж, сподіватимемося, що потім фасад принаймні буде гарним."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Warum dürfen Fahrräder nicht im Treppenhaus stehen?",
+   "qTr": "Чому велосипеди не можна ставити на сходах?",
+   "options": [
+    "Aus Brandschutzgründen.",
+    "Weil sie zu schmutzig sind.",
+    "Weil der Hausmeister es verboten hat."
+   ]
+  },
+  {
+   "q": "Warum hat Ali sein Fahrrad nicht in den Keller gestellt?",
+   "qTr": "Чому Алі не поставив велосипед у підвал?",
+   "options": [
+    "Weil er keinen Schlüssel hat.",
+    "Weil der Keller voll ist.",
+    "Weil sein Fahrrad zu groß ist."
+   ]
+  },
+  {
+   "q": "Was gehört in den gelben Sack?",
+   "qTr": "Що кладуть у жовтий мішок?",
+   "options": [
+    "Verpackungen aus Plastik und Metall.",
+    "Papier und Glas.",
+    "Alte Pfannen und Töpfe."
+   ]
+  },
+  {
+   "q": "Wann finden die Arbeiten an der Fassade statt?",
+   "qTr": "Коли ремонтуватимуть фасад?",
+   "options": [
+    "Werktags von acht bis siebzehn Uhr.",
+    "Jeden Tag bis zweiundzwanzig Uhr.",
+    "Nur am Wochenende."
+   ]
+  }
+ ]
+}

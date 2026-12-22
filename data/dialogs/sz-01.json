@@ -1,0 +1,189 @@
+{
+ "id": "sz-01",
+ "level": "sz",
+ "n": 1,
+ "emoji": "🏛️",
+ "title": "Auf dem Bürgeramt",
+ "titleTr": "В бюро регистрации",
+ "situation": "Оксана учит немецкий всего два месяца и пришла регистрироваться по новому адресу. Сотрудница говорит официальным языком, а друг Оксаны Дмитрий пересказывает её слова попроще.",
+ "levels": [
+  "a1",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Frau Krüger",
+   "g": "f",
+   "lv": "b2",
+   "role": "сотрудница бюро"
+  },
+  "B": {
+   "name": "Oksana",
+   "g": "f",
+   "lv": "a1",
+   "role": "учит немецкий два месяца"
+  },
+  "C": {
+   "name": "Dmytro",
+   "g": "m",
+   "lv": "b1",
+   "role": "друг, давно живёт в Германии"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Guten Morgen. Sie hatten einen Termin um neun Uhr, nehme ich an?",
+   "tr": "Доброе утро. У вас, полагаю, была запись на девять часов?"
+  },
+  {
+   "s": "B",
+   "de": "Ja. Guten Morgen. Ich bin Oksana Bondar.",
+   "tr": "Да. Доброе утро. Я Оксана Бондарь."
+  },
+  {
+   "s": "C",
+   "de": "Ich bin ein Freund von Frau Bondar. Darf ich ihr ein bisschen helfen? Sie lernt erst seit zwei Monaten Deutsch.",
+   "tr": "Я друг госпожи Бондарь. Можно я ей немного помогу? Она учит немецкий всего два месяца."
+  },
+  {
+   "s": "A",
+   "de": "Selbstverständlich, solange Frau Bondar die Angaben selbst bestätigt. Worum geht es denn?",
+   "tr": "Разумеется, если госпожа Бондарь сама подтверждает сведения. О чём идёт речь?"
+  },
+  {
+   "s": "B",
+   "de": "Ich möchte mich anmelden. Ich habe eine Wohnung.",
+   "tr": "Я хочу зарегистрироваться. У меня есть квартира."
+  },
+  {
+   "s": "A",
+   "de": "Dann benötige ich Ihren Reisepass sowie die Wohnungsgeberbestätigung, die Ihr Vermieter ausgefüllt haben muss.",
+   "tr": "Тогда мне нужен ваш загранпаспорт, а также подтверждение от арендодателя, которое он должен был заполнить."
+  },
+  {
+   "s": "C",
+   "de": "Oksana, sie braucht deinen Pass und das Formular vom Vermieter. Das Papier mit der Unterschrift, weißt du?",
+   "tr": "Оксана, ей нужен твой паспорт и бланк от арендодателя. Бумага с подписью, помнишь?"
+  },
+  {
+   "s": "B",
+   "de": "Ah, ja! Hier, bitte. Der Pass und das Formular.",
+   "tr": "А, да! Вот, пожалуйста. Паспорт и бланк."
+  },
+  {
+   "s": "A",
+   "de": "Danke. Mir fällt auf, dass das Einzugsdatum fehlt. Wann sind Sie denn tatsächlich eingezogen?",
+   "tr": "Спасибо. Я вижу, что не указана дата въезда. Когда вы фактически въехали?"
+  },
+  {
+   "s": "B",
+   "de": "Entschuldigung, ich verstehe nicht.",
+   "tr": "Извините, я не понимаю."
+  },
+  {
+   "s": "C",
+   "de": "Sie fragt: Seit wann wohnst du in der Wohnung? Welcher Tag?",
+   "tr": "Она спрашивает: с какого времени ты живёшь в квартире? Какого числа?"
+  },
+  {
+   "s": "B",
+   "de": "Seit Montag. Seit dem ersten März.",
+   "tr": "С понедельника. С первого марта."
+  },
+  {
+   "s": "A",
+   "de": "Gut, das trage ich nach. Die Anmeldung muss innerhalb von zwei Wochen nach dem Einzug erfolgen, insofern liegen Sie gut in der Zeit.",
+   "tr": "Хорошо, я это допишу. Регистрироваться нужно в течение двух недель после въезда, так что вы успеваете."
+  },
+  {
+   "s": "C",
+   "de": "Das heißt, alles ist okay. Du bist nicht zu spät.",
+   "tr": "Это значит, всё в порядке. Ты не опоздала."
+  },
+  {
+   "s": "B",
+   "de": "Super! Danke. Brauche ich noch etwas?",
+   "tr": "Супер! Спасибо. Мне нужно что-то ещё?"
+  },
+  {
+   "s": "A",
+   "de": "Nein. Sie erhalten gleich die Meldebescheinigung. Bewahren Sie sie gut auf, denn sie wird unter anderem für die Kontoeröffnung verlangt.",
+   "tr": "Нет. Сейчас вы получите справку о регистрации. Храните её как следует: её требуют, среди прочего, при открытии счёта."
+  },
+  {
+   "s": "C",
+   "de": "Die Bescheinigung ist wichtig. Für die Bank brauchst du sie auch. Am besten machst du ein Foto davon.",
+   "tr": "Справка важная. Для банка она тебе тоже нужна. Лучше всего сфотографируй её."
+  },
+  {
+   "s": "B",
+   "de": "Okay. Ich mache ein Foto. Vielen Dank, Frau Krüger!",
+   "tr": "Хорошо. Я сделаю фото. Большое спасибо, госпожа Крюгер!"
+  },
+  {
+   "s": "A",
+   "de": "Gern geschehen. Und Ihr Deutsch ist für zwei Monate schon beachtlich.",
+   "tr": "Не за что. А ваш немецкий для двух месяцев уже впечатляет."
+  },
+  {
+   "s": "C",
+   "de": "Hast du gehört? Sie sagt, dein Deutsch ist schon richtig gut!",
+   "tr": "Слышала? Она говорит, что твой немецкий уже очень хороший!"
+  },
+  {
+   "s": "B",
+   "de": "Wirklich? Danke! Ich lerne jeden Tag.",
+   "tr": "Правда? Спасибо! Я учусь каждый день."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Was möchte Oksana auf dem Amt machen?",
+   "qTr": "Что Оксана хочет сделать в учреждении?",
+   "options": [
+    "Sie möchte sich anmelden.",
+    "Sie möchte ein Konto eröffnen.",
+    "Sie möchte einen Pass beantragen."
+   ]
+  },
+  {
+   "q": "Was fehlt auf dem Formular?",
+   "qTr": "Чего не хватает в бланке?",
+   "options": [
+    "Das Einzugsdatum.",
+    "Die Unterschrift.",
+    "Die Adresse."
+   ]
+  },
+  {
+   "q": "Bis wann muss man sich anmelden?",
+   "qTr": "В какой срок нужно зарегистрироваться?",
+   "options": [
+    "Innerhalb von zwei Wochen nach dem Einzug.",
+    "Innerhalb von zwei Monaten nach dem Einzug.",
+    "Schon vor dem Einzug."
+   ]
+  },
+  {
+   "q": "Wofür braucht Oksana die Meldebescheinigung auch?",
+   "qTr": "Для чего Оксане ещё понадобится справка о регистрации?",
+   "options": [
+    "Für die Bank.",
+    "Für den Arzt.",
+    "Für die Sprachschule."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-01.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "Lukas Beck",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=161953665",
+  "site": "Wikimedia Commons"
+ }
+}

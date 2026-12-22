@@ -1,0 +1,195 @@
+{
+ "id": "sz-02",
+ "level": "sz",
+ "n": 2,
+ "emoji": "🩺",
+ "title": "Beim Kinderarzt",
+ "titleTr": "У дитячого лікаря",
+ "situation": "Ірина прийшла до педіатра з маленькою донькою Софією. Сама Ірина говорить німецькою зовсім трохи, тому допомагає її син-підліток Максим: він відповідає лікарці й пояснює мамі головне.",
+ "levels": [
+  "a1",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Dr. Hoffmann",
+   "g": "f",
+   "lv": "b2",
+   "role": "дитяча лікарка"
+  },
+  "B": {
+   "name": "Iryna",
+   "g": "f",
+   "lv": "a1",
+   "role": "мама, починає вчити німецьку"
+  },
+  "C": {
+   "name": "Maksym",
+   "g": "m",
+   "lv": "b1",
+   "role": "син, 14 років"
+  },
+  "D": {
+   "name": "Sofia",
+   "g": "f",
+   "lv": "a1",
+   "role": "донька, 6 років"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Hallo, kommt herein! Wer von euch ist denn heute der Patient?",
+   "tr": "Вітаю, заходьте! Хто ж із вас сьогодні пацієнт?"
+  },
+  {
+   "s": "D",
+   "de": "Ich! Mein Hals tut weh.",
+   "tr": "Я! У мене болить горло."
+  },
+  {
+   "s": "B",
+   "de": "Guten Tag. Das ist Sofia. Sie ist krank. Seit zwei Tagen.",
+   "tr": "Добрий день. Це Софія. Вона хворіє. Уже два дні."
+  },
+  {
+   "s": "A",
+   "de": "Verstehe. Hatte Sofia Fieber, und wenn ja, wie hoch war es ungefähr?",
+   "tr": "Розумію. У Софії була температура, і якщо так, то приблизно яка?"
+  },
+  {
+   "s": "C",
+   "de": "Gestern Abend hatte sie 38,5 Grad. Meine Mutter hat ihr dann einen Fiebersaft gegeben.",
+   "tr": "Учора ввечері в неї було 38,5. Тоді мама дала їй жарознижувальний сироп."
+  },
+  {
+   "s": "B",
+   "de": "Ja. Paracetamol. Für Kinder.",
+   "tr": "Так. Парацетамол. Дитячий."
+  },
+  {
+   "s": "A",
+   "de": "Das war richtig so. Sofia, machst du bitte einmal den Mund ganz weit auf und sagst „Aaah“?",
+   "tr": "Це було правильно. Софіє, відкрий, будь ласка, рот ширше й скажи «А-а-а»."
+  },
+  {
+   "s": "D",
+   "de": "Aaah! … Ist das schlimm?",
+   "tr": "А-а-а! … Це страшно?"
+  },
+  {
+   "s": "A",
+   "de": "Nein, keine Sorge. Der Hals ist gerötet, aber die Mandeln sehen unauffällig aus. Vermutlich handelt es sich um einen viralen Infekt.",
+   "tr": "Ні, не хвилюйся. Горло червоне, але мигдалики виглядають нормально. Найімовірніше, це вірусна інфекція."
+  },
+  {
+   "s": "B",
+   "de": "Maksym, was sagt sie?",
+   "tr": "Максиме, що вона каже?"
+  },
+  {
+   "s": "C",
+   "de": "Es ist nicht schlimm, Mama. Es ist ein Virus. Sofia braucht kein Antibiotikum, oder?",
+   "tr": "Це не страшно, мамо. Це вірус. Софії ж не потрібен антибіотик?"
+  },
+  {
+   "s": "A",
+   "de": "Genau. Antibiotika würden bei einem Virus nicht helfen. Wichtig sind viel Flüssigkeit, Ruhe und bei Bedarf etwas gegen die Schmerzen.",
+   "tr": "Саме так. Від вірусу антибіотики не допомогли б. Важливо багато пити, відпочивати й за потреби прийняти щось від болю."
+  },
+  {
+   "s": "D",
+   "de": "Darf ich Eis essen?",
+   "tr": "Мені можна морозиво?"
+  },
+  {
+   "s": "A",
+   "de": "Ein bisschen Eis ist sogar erlaubt, das kühlt den Hals angenehm.",
+   "tr": "Трохи морозива навіть можна: воно приємно охолоджує горло."
+  },
+  {
+   "s": "D",
+   "de": "Juhu! Mama, ich darf Eis essen!",
+   "tr": "Ура! Мамо, мені можна морозиво!"
+  },
+  {
+   "s": "B",
+   "de": "Okay. Und die Kita? Wann kann Sofia in die Kita gehen?",
+   "tr": "Добре. А садочок? Коли Софія може піти в садочок?"
+  },
+  {
+   "s": "A",
+   "de": "Sobald sie einen Tag lang fieberfrei ist. Außerdem bekommen Sie eine Bescheinigung für Ihren Arbeitgeber, falls Sie zu Hause bleiben müssen.",
+   "tr": "Щойно в неї добу не буде температури. Крім того, ви отримаєте довідку для роботодавця, якщо вам доведеться залишитися вдома."
+  },
+  {
+   "s": "C",
+   "de": "Mama, du bekommst ein Papier für deine Arbeit. Dann kannst du bei Sofia bleiben.",
+   "tr": "Мамо, ти отримаєш папірець для роботи. Тоді ти зможеш залишитися із Софією."
+  },
+  {
+   "s": "B",
+   "de": "Sehr gut. Vielen Dank, Frau Doktor!",
+   "tr": "Дуже добре. Щиро дякую, пані лікарко!"
+  },
+  {
+   "s": "A",
+   "de": "Gern. Und Maksym, du hast hervorragend gedolmetscht. Gute Besserung, Sofia!",
+   "tr": "Будь ласка. А ти, Максиме, чудово перекладав. Одужуй, Софіє!"
+  },
+  {
+   "s": "D",
+   "de": "Tschüss! Danke!",
+   "tr": "Бувайте! Дякую!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wer ist krank?",
+   "qTr": "Хто хворіє?",
+   "options": [
+    "Sofia.",
+    "Maksym.",
+    "Iryna."
+   ]
+  },
+  {
+   "q": "Was hat Sofia vermutlich?",
+   "qTr": "Що, найімовірніше, у Софії?",
+   "options": [
+    "Einen viralen Infekt.",
+    "Eine Mandelentzündung.",
+    "Eine Allergie."
+   ]
+  },
+  {
+   "q": "Warum bekommt Sofia kein Antibiotikum?",
+   "qTr": "Чому Софії не дають антибіотик?",
+   "options": [
+    "Weil Antibiotika bei einem Virus nicht helfen.",
+    "Weil sie kein Fieber mehr hat.",
+    "Weil sie noch zu klein ist."
+   ]
+  },
+  {
+   "q": "Wann darf Sofia wieder in die Kita?",
+   "qTr": "Коли Софії можна знову в садочок?",
+   "options": [
+    "Wenn sie einen Tag lang fieberfrei ist.",
+    "Gleich morgen früh.",
+    "Erst nach zwei Wochen."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-02.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "SurfaceWarriors",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://www.flickr.com/photos/55244200@N05/9253857183",
+  "site": "Flickr"
+ }
+}

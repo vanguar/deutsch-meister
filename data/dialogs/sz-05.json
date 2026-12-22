@@ -1,0 +1,184 @@
+{
+ "id": "sz-05",
+ "level": "sz",
+ "n": 5,
+ "emoji": "💼",
+ "title": "Der erste Arbeitstag",
+ "titleTr": "Первый рабочий день",
+ "situation": "Андрей выходит на новую работу на логистический склад. Начальница Брандт говорит вежливо и официально, а коллега Йонас, который будет его наставником, — просто и по-дружески.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Frau Brandt",
+   "g": "f",
+   "lv": "b2",
+   "role": "руководитель отдела"
+  },
+  "B": {
+   "name": "Andrij",
+   "g": "m",
+   "lv": "a2",
+   "role": "новый сотрудник"
+  },
+  "C": {
+   "name": "Jonas",
+   "g": "m",
+   "lv": "b1",
+   "role": "коллега и наставник"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Herzlich willkommen im Team, Herr Kowalenko! Ich hoffe, Sie haben gut hergefunden.",
+   "tr": "Добро пожаловать в команду, господин Коваленко! Надеюсь, вы легко нас нашли."
+  },
+  {
+   "s": "B",
+   "de": "Ja, danke. Ich bin mit dem Bus gekommen. Er hält direkt vor der Firma.",
+   "tr": "Да, спасибо. Я приехал на автобусе. Он останавливается прямо у фирмы."
+  },
+  {
+   "s": "A",
+   "de": "Wunderbar. Das ist Jonas Weber. Er wird Sie in den ersten Wochen einarbeiten und steht Ihnen jederzeit für Fragen zur Verfügung.",
+   "tr": "Замечательно. Это Йонас Вебер. Он будет вводить вас в работу первые недели и всегда готов ответить на ваши вопросы."
+  },
+  {
+   "s": "C",
+   "de": "Hi, ich bin Jonas. Bei uns duzen sich eigentlich alle. Ist das okay für dich?",
+   "tr": "Привет, я Йонас. У нас вообще все на «ты». Тебе так нормально?"
+  },
+  {
+   "s": "B",
+   "de": "Ja, natürlich. Ich heiße Andrij.",
+   "tr": "Да, конечно. Меня зовут Андрей."
+  },
+  {
+   "s": "A",
+   "de": "Dann lasse ich Sie beide mal allein. Die Personalunterlagen bräuchte ich allerdings bis Freitag zurück, insbesondere die Steuer-ID und die Bankverbindung.",
+   "tr": "Тогда оставлю вас вдвоём. Но кадровые документы мне нужны обратно до пятницы, особенно налоговый номер и банковские реквизиты."
+  },
+  {
+   "s": "B",
+   "de": "Entschuldigung, was ist die Steuer-ID?",
+   "tr": "Извините, а что такое Steuer-ID?"
+  },
+  {
+   "s": "C",
+   "de": "Das ist eine Nummer für die Steuer. Die bekommt man nach der Anmeldung per Post, in einem Brief vom Bundeszentralamt für Steuern.",
+   "tr": "Это номер для налогов. Его присылают по почте после регистрации, в письме от Федерального центрального налогового ведомства."
+  },
+  {
+   "s": "B",
+   "de": "Ah, ich glaube, ich habe den Brief zu Hause. Ich bringe ihn morgen mit.",
+   "tr": "А, кажется, это письмо у меня дома. Я принесу его завтра."
+  },
+  {
+   "s": "A",
+   "de": "Perfekt. Und falls irgendetwas unklar sein sollte, wenden Sie sich gern direkt an mich. Meine Tür steht immer offen.",
+   "tr": "Отлично. А если что-то будет непонятно, смело обращайтесь прямо ко мне. Моя дверь всегда открыта."
+  },
+  {
+   "s": "C",
+   "de": "So, dann zeige ich dir jetzt alles. Hier ist die Halle. Die Arbeitsschuhe bekommst du gleich im Lager.",
+   "tr": "Так, теперь я тебе всё покажу. Вот наш цех. Рабочую обувь тебе сейчас выдадут на складе."
+  },
+  {
+   "s": "B",
+   "de": "Wann ist die Pause?",
+   "tr": "Когда перерыв?"
+  },
+  {
+   "s": "C",
+   "de": "Mittagspause ist von zwölf bis halb eins. Die Kantine ist oben, direkt über dem Eingang. Das Essen ist ziemlich gut.",
+   "tr": "Обеденный перерыв с двенадцати до половины первого. Столовая наверху, прямо над входом. Еда там довольно хорошая."
+  },
+  {
+   "s": "B",
+   "de": "Und brauche ich hier eine Karte? Für die Arbeitszeit?",
+   "tr": "А мне здесь нужна карточка? Для рабочего времени?"
+  },
+  {
+   "s": "C",
+   "de": "Ja, genau. Du stempelst morgens am Terminal ein und abends wieder aus. Vergiss das nicht, sonst fehlen dir Stunden.",
+   "tr": "Да, точно. Утром ты отмечаешь приход на терминале, а вечером — уход. Не забывай, иначе тебе не засчитают часы."
+  },
+  {
+   "s": "A",
+   "de": "Ach, Jonas, bevor ich es vergesse: Könntest du Herrn Kowalenko um vierzehn Uhr zur Sicherheitsunterweisung mitnehmen?",
+   "tr": "Ой, Йонас, пока не забыла: ты не мог бы взять господина Коваленко с собой на инструктаж по технике безопасности в четырнадцать часов?"
+  },
+  {
+   "s": "C",
+   "de": "Klar, mache ich. Andrij, um zwei gibt es eine Schulung. Da lernst du die Regeln für die Sicherheit.",
+   "tr": "Конечно, сделаю. Андрей, в два будет обучение. Там ты узнаешь правила безопасности."
+  },
+  {
+   "s": "B",
+   "de": "Okay. Muss ich etwas mitbringen?",
+   "tr": "Хорошо. Мне нужно что-нибудь взять с собой?"
+  },
+  {
+   "s": "A",
+   "de": "Nein, Sie benötigen lediglich Ihre Arbeitsschuhe. Die Warnweste wird Ihnen vor Ort ausgehändigt.",
+   "tr": "Нет, вам понадобится только рабочая обувь. Светоотражающий жилет вам выдадут на месте."
+  },
+  {
+   "s": "B",
+   "de": "Gut. Vielen Dank! Ich freue mich auf die Arbeit.",
+   "tr": "Хорошо. Большое спасибо! Я с нетерпением жду начала работы."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wer arbeitet Andrij ein?",
+   "qTr": "Кто вводит Андрея в работу?",
+   "options": [
+    "Jonas.",
+    "Frau Brandt.",
+    "Der Hausmeister."
+   ]
+  },
+  {
+   "q": "Was braucht Frau Brandt bis Freitag?",
+   "qTr": "Что нужно госпоже Брандт до пятницы?",
+   "options": [
+    "Die Steuer-ID und die Bankverbindung.",
+    "Den Reisepass und ein Foto.",
+    "Die Arbeitsschuhe."
+   ]
+  },
+  {
+   "q": "Wie lange dauert die Mittagspause?",
+   "qTr": "Сколько длится обеденный перерыв?",
+   "options": [
+    "Eine halbe Stunde.",
+    "Eine Stunde.",
+    "Zehn Minuten."
+   ]
+  },
+  {
+   "q": "Was bekommt Andrij bei der Sicherheitsunterweisung?",
+   "qTr": "Что Андрей получит на инструктаже по технике безопасности?",
+   "options": [
+    "Eine Warnweste.",
+    "Arbeitsschuhe.",
+    "Eine Karte für die Arbeitszeit."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-05.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "toolstop",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/42408834@N06/4325153724",
+  "site": "Flickr"
+ }
+}

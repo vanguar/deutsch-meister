@@ -1,0 +1,200 @@
+{
+ "id": "sz-06",
+ "level": "sz",
+ "n": 6,
+ "emoji": "🏫",
+ "title": "Elternabend in der Grundschule",
+ "titleTr": "Родительское собрание в начальной школе",
+ "situation": "Первое родительское собрание в году: учительница рассказывает о классной поездке. Галина недавно в Германии, папа Маркус и мама Петра помогают ей разобраться с деньгами и бланками.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Frau Wolff",
+   "g": "f",
+   "lv": "b2",
+   "role": "классная руководительница"
+  },
+  "B": {
+   "name": "Markus",
+   "g": "m",
+   "lv": "b1",
+   "role": "папа Эмиля"
+  },
+  "C": {
+   "name": "Halyna",
+   "g": "f",
+   "lv": "a2",
+   "role": "мама Тараса, недавно в Германии"
+  },
+  "D": {
+   "name": "Petra",
+   "g": "f",
+   "lv": "b1",
+   "role": "мама троих детей"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Guten Abend und herzlich willkommen zum ersten Elternabend in diesem Schuljahr.",
+   "tr": "Добрый вечер и добро пожаловать на первое родительское собрание в этом учебном году."
+  },
+  {
+   "s": "B",
+   "de": "Guten Abend! Ich bin Markus Hahn, der Vater von Emil. Ich war letztes Jahr Elternvertreter.",
+   "tr": "Добрый вечер! Я Маркус Хан, папа Эмиля. В прошлом году я был представителем родителей."
+  },
+  {
+   "s": "C",
+   "de": "Guten Abend. Ich bin Halyna Lyssenko, die Mutter von Taras. Wir sind neu hier.",
+   "tr": "Добрый вечер. Я Галина Лысенко, мама Тараса. Мы здесь новенькие."
+  },
+  {
+   "s": "A",
+   "de": "Herzlich willkommen, Frau Lyssenko. Taras hat sich übrigens bemerkenswert schnell in die Klassengemeinschaft eingefügt.",
+   "tr": "Добро пожаловать, госпожа Лысенко. Кстати, Тарас удивительно быстро влился в классный коллектив."
+  },
+  {
+   "s": "C",
+   "de": "Entschuldigung, können Sie das bitte langsamer sagen?",
+   "tr": "Извините, вы не могли бы сказать это помедленнее?"
+  },
+  {
+   "s": "A",
+   "de": "Natürlich. Taras hat schon viele Freunde in der Klasse. Alle mögen ihn.",
+   "tr": "Конечно. У Тараса уже много друзей в классе. Его все любят."
+  },
+  {
+   "s": "C",
+   "de": "Oh, das ist schön! Zu Hause spricht er jetzt oft Deutsch.",
+   "tr": "Ой, как приятно! Дома он теперь часто говорит по-немецки."
+  },
+  {
+   "s": "A",
+   "de": "Damit kommen wir zum ersten Thema, der Klassenfahrt. Geplant sind drei Tage in einer Jugendherberge im Harz, Ende Mai.",
+   "tr": "Это подводит нас к первой теме — классной поездке. Мы планируем три дня в молодёжном хостеле в Гарце, в конце мая."
+  },
+  {
+   "s": "D",
+   "de": "Was kostet die Fahrt ungefähr? Mit drei Kindern ist das für uns nicht ganz unwichtig.",
+   "tr": "Сколько примерно стоит поездка? С тремя детьми для нас это немаловажно."
+  },
+  {
+   "s": "A",
+   "de": "Wir rechnen mit etwa hundertzwanzig Euro pro Kind. Familien mit geringem Einkommen können über das Bildungspaket einen Zuschuss beantragen.",
+   "tr": "Мы рассчитываем примерно на сто двадцать евро на ребёнка. Семьи с низким доходом могут попросить доплату по «Образовательному пакету»."
+  },
+  {
+   "s": "C",
+   "de": "Was ist das Bildungspaket?",
+   "tr": "Что такое «Образовательный пакет»?"
+  },
+  {
+   "s": "B",
+   "de": "Das ist Geld vom Staat für Schulsachen und Ausflüge. Man stellt einen Antrag beim Jobcenter oder bei der Stadt. Ich kann Ihnen das Formular geben.",
+   "tr": "Это деньги от государства на школьные вещи и экскурсии. Заявление подают в джобцентр или в городскую администрацию. Я могу дать вам бланк."
+  },
+  {
+   "s": "C",
+   "de": "Das ist sehr nett, danke! Kann Taras dann mitfahren?",
+   "tr": "Это очень мило, спасибо! Тогда Тарас сможет поехать?"
+  },
+  {
+   "s": "A",
+   "de": "Selbstverständlich. Die Teilnahme soll auf keinen Fall am Geld scheitern.",
+   "tr": "Разумеется. Поездка ни в коем случае не должна сорваться из-за денег."
+  },
+  {
+   "s": "D",
+   "de": "Und wer begleitet die Klasse? Letztes Jahr hat ja eine Begleitperson gefehlt.",
+   "tr": "А кто будет сопровождать класс? В прошлом году ведь не хватало одного сопровождающего."
+  },
+  {
+   "s": "A",
+   "de": "Außer mir fährt Herr Krause mit. Ich wäre jedoch dankbar, wenn sich zusätzlich ein Elternteil bereit erklären würde.",
+   "tr": "Кроме меня, поедет господин Краузе. Но я была бы благодарна, если бы вызвался ещё кто-то из родителей."
+  },
+  {
+   "s": "B",
+   "de": "Ich würde gern mitfahren, wenn ich Urlaub bekomme. Ich frage morgen meinen Chef.",
+   "tr": "Я бы с удовольствием поехал, если мне дадут отпуск. Завтра спрошу начальника."
+  },
+  {
+   "s": "C",
+   "de": "Ich kann auch helfen. Ich kann gut kochen!",
+   "tr": "Я тоже могу помочь. Я хорошо готовлю!"
+  },
+  {
+   "s": "D",
+   "de": "In der Jugendherberge wird zwar gekocht, aber für das Abschlussfest wäre ein Buffet toll.",
+   "tr": "В хостеле, правда, кормят, но для прощального праздника шведский стол был бы отличной идеей."
+  },
+  {
+   "s": "A",
+   "de": "Wunderbar, dann halten wir fest: Herr Hahn klärt seinen Urlaub, und Frau Lyssenko übernimmt mit Petra das Buffet.",
+   "tr": "Чудесно, тогда фиксируем: господин Хан узнаёт насчёт отпуска, а госпожа Лысенко вместе с Петрой берёт на себя шведский стол."
+  },
+  {
+   "s": "C",
+   "de": "Ja, gern! Ich mache Wareniki.",
+   "tr": "Да, с удовольствием! Я сделаю вареники."
+  },
+  {
+   "s": "B",
+   "de": "Wareniki? Da melde ich mich gleich als Tester!",
+   "tr": "Вареники? Тогда я сразу записываюсь в дегустаторы!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wohin fährt die Klasse?",
+   "qTr": "Куда поедет класс?",
+   "options": [
+    "In eine Jugendherberge im Harz.",
+    "An die Ostsee.",
+    "Nach Berlin."
+   ]
+  },
+  {
+   "q": "Wie viel kostet die Fahrt ungefähr?",
+   "qTr": "Сколько примерно стоит поездка?",
+   "options": [
+    "Etwa hundertzwanzig Euro pro Kind.",
+    "Etwa zwanzig Euro pro Kind.",
+    "Etwa zweihundert Euro pro Kind."
+   ]
+  },
+  {
+   "q": "Wer kann Halyna das Formular für das Bildungspaket geben?",
+   "qTr": "Кто может дать Галине бланк для «Образовательного пакета»?",
+   "options": [
+    "Markus.",
+    "Frau Wolff.",
+    "Petra."
+   ]
+  },
+  {
+   "q": "Was macht Halyna für das Abschlussfest?",
+   "qTr": "Что Галина приготовит для прощального праздника?",
+   "options": [
+    "Wareniki.",
+    "Einen Kuchen.",
+    "Einen Salat."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-06.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "DALIBRI",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25910750",
+  "site": "Wikimedia Commons"
+ }
+}

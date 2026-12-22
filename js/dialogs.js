@@ -10,6 +10,9 @@
      • уровни A1–B2          — dialogs.html
      • диалоги уровня         — dialogs.html#l=a1
      • диалог                 — dialogs.html#d=a1-03
+   Отдельная плитка «Сцены» (#l=sz, #d=sz-01) — разговоры 3–5 персонажей
+   разного уровня с режимами «Сыграть роль» и «Вопросы»: разметка реплик
+   и оба режима — в js/scenes.js, здесь только роутинг и озвучка.
    Вглубь — запись в history: «назад» браузера, Telegram BackButton и
    кнопки «← …» поднимаются на уровень выше; с уровней — на главную.
    Соседние диалоги («‹ Предыдущий / Следующий ›») заменяют запись, чтобы
@@ -46,12 +49,14 @@ const Dialogs = (() => {
     { id: 'b1', code: 'B1', title: 'Средний',       text: 'Работа, жильё, учреждения и решение проблем' },
     { id: 'b2', code: 'B2', title: 'Выше среднего', text: 'Аргументы, переговоры и сложные ситуации' }
   ];
-  const LEVEL = Object.fromEntries(LEVELS.map(l => [l.id, l]));
+  const SCENES = { id: 'sz', code: '👥', title: 'Сцены',
+    text: 'Разговоры 3–4 человек, у каждого свой уровень немецкого — от A1 до B2' };
+  const LEVEL = Object.fromEntries([...LEVELS, SCENES].map(l => [l.id, l]));
   // Скорость системного голоса: на A1 медленнее, на B2 почти обычная.
   // На mp3 Google TTS не влияет — там скорость своя.
   // Медленнее 0.85 системные голоса звучат «механически» — держим скорость
   // уроков (0.85) и книг (0.9).
-  const RATE = { a1: 0.85, a2: 0.9, b1: 0.9, b2: 0.9 };
+  const RATE = { a1: 0.85, a2: 0.9, b1: 0.9, b2: 0.9, sz: 0.9 };
   const SCENE_ICONS = {
     'a1-01': 'bread', 'a1-02': 'door', 'a1-03': 'cart', 'a1-04': 'ticket', 'a1-05': 'coffee',
     'a1-06': 'route', 'a1-07': 'medical', 'a1-08': 'apple', 'a1-09': 'shirt', 'a1-10': 'book',
@@ -60,7 +65,9 @@ const Dialogs = (() => {
     'b1-01': 'home', 'b1-02': 'briefcase', 'b1-03': 'office', 'b1-04': 'bank', 'b1-05': 'heat',
     'b1-06': 'neighbors', 'b1-07': 'medical', 'b1-08': 'toy', 'b1-09': 'wrench', 'b1-10': 'phone',
     'b2-01': 'euro', 'b2-02': 'receipt', 'b2-03': 'team', 'b2-04': 'cap', 'b2-05': 'laptop',
-    'b2-06': 'shield', 'b2-07': 'compass', 'b2-08': 'school', 'b2-09': 'bike', 'b2-10': 'bed'
+    'b2-06': 'shield', 'b2-07': 'compass', 'b2-08': 'school', 'b2-09': 'bike', 'b2-10': 'bed',
+    'sz-01': 'office', 'sz-02': 'medical', 'sz-03': 'utensils', 'sz-04': 'neighbors', 'sz-05': 'briefcase',
+    'sz-06': 'school'
   };
 
   let el = {};
@@ -69,7 +76,8 @@ const Dialogs = (() => {
   let view   = { name: 'hub' };
   let dialog = null;        // открытый диалог (полный JSON)
   let loadSeq = 0;          // защита от гонки: открыли другой диалог, пока грузился прежний
-  let playing = null;       // 'all' | номер реплики | null
+  let playing = null;       // 'all' | номер реплики | 'scene' (режим роли) | null
+  let speakBox = null;      // где подсвечивать звучащую реплику: el.lines или чат роли
   const cache = {};
 
   /* ── Утилиты ── */
@@ -111,6 +119,8 @@ const Dialogs = (() => {
     return `<span>${n}</span> <span>${plural(n, ['реплика', 'реплики', 'реплик'])}</span>`;
   }
 
+  function isScene(d) { return !!d && d.level === SCENES.id; }
+
   function inLevel(lv) {
     return items.filter(it => it.level === lv).sort((a, b) => a.n - b.n);
   }
@@ -126,7 +136,7 @@ const Dialogs = (() => {
     const h = location.hash || '';
     let m = /^#d=([a-z0-9-]+)/.exec(h);
     if (m) return { name: 'dialog', id: m[1] };
-    m = /^#l=(a1|a2|b1|b2)\b/.exec(h);
+    m = /^#l=(a1|a2|b1|b2|sz)\b/.exec(h);
     if (m) return { name: 'level', level: m[1] };
     return { name: 'hub' };
   }
@@ -140,7 +150,7 @@ const Dialogs = (() => {
   function levelOfId(id) {
     const it = items.find(x => x.id === id);
     if (it) return it.level;
-    const m = /^(a1|a2|b1|b2)-/.exec(id || '');
+    const m = /^(a1|a2|b1|b2|sz)-/.exec(id || '');
     return m ? m[1] : null;
   }
 
@@ -195,6 +205,7 @@ const Dialogs = (() => {
 
   function show(v) {
     stopSpeech();
+    if (typeof Scenes !== 'undefined') Scenes.stop();
     // диалога нет в оглавлении (старая ссылка) — к его уровню или к уровням
     if (loaded && v.name === 'dialog' && !items.some(it => it.id === v.id)) {
       const lv = levelOfId(v.id);
@@ -259,9 +270,39 @@ const Dialogs = (() => {
     </a>`;
   }
 
+  // Плитка «Сцены» — шире уровней и с объяснением, что внутри: чем сцена
+  // отличается от диалога и что в ней можно делать
+  function scenesTileHtml() {
+    const list = inLevel(SCENES.id);
+    if (!list.length) return '';
+    return `<a class="news-tile is-live dlg-tile scn-tile" href="#l=sz" data-level="sz">
+      <span class="news-tile-badge fresh">Новое</span>
+      <div class="news-tile-top">
+        <div class="news-tile-ico dlg-lv-badge lv-sz" aria-hidden="true">👥</div>
+        <div class="news-tile-head">
+          <div class="news-tile-title">${esc(SCENES.title)}</div>
+          <div class="news-tile-text">${esc(SCENES.text)}</div>
+        </div>
+      </div>
+      <p class="scn-tile-about">Как в жизни: чиновница говорит официально, друг пересказывает попроще, а новичок отвечает короткими фразами. Слышно, как одно и то же звучит на разных уровнях.</p>
+      <ul class="scn-tile-feats">
+        <li><b>📖 Читать и слушать</b> <span>— как обычный диалог, у каждого героя свой цвет и уровень</span></li>
+        <li><b>🎭 Сыграть роль</b> <span>— выбираешь героя и сам собираешь его реплики по-немецки</span></li>
+        <li><b>✅ Вопросы</b> <span>— проверяешь, всё ли понял</span></li>
+      </ul>
+      <div class="dlg-tile-thumbs" aria-hidden="true">
+        ${list.slice(0, 4).map(it => thumbHtml(it, 'dlg-tile-thumb')).join('')}
+      </div>
+      <div class="news-tile-foot">
+        <span class="news-tile-count"><b>${list.length}</b> <span>${plural(list.length, ['сцена', 'сцены', 'сцен'])}</span></span>
+        <span class="news-tile-go">Открыть →</span>
+      </div>
+    </a>`;
+  }
+
   function renderHub() {
     el.levels.setAttribute('aria-busy', 'false');
-    el.levels.innerHTML = LEVELS.map(levelTileHtml).join('');
+    el.levels.innerHTML = LEVELS.map(levelTileHtml).join('') + scenesTileHtml();
     ImageReveal.show(el.levels);
   }
 
@@ -269,7 +310,7 @@ const Dialogs = (() => {
 
   function thumbHtml(it, cls) {
     const img = it.img || {};
-    return `<span class="${cls} dlg-ph" data-emoji="${esc(it.emoji || '💬')}">${img.thumb
+    return `<span class="${cls} dlg-ph${img.thumb ? '' : ' is-fallback'}" data-emoji="${esc(it.emoji || '💬')}">${img.thumb
       ? `<img src="${esc(img.thumb)}" alt="" width="${img.tw || 320}" height="${img.th || 180}" loading="lazy" decoding="async">`
       : ''}</span>`;
   }
@@ -290,15 +331,18 @@ const Dialogs = (() => {
     el.levelBadge.textContent = l.code;
     el.levelBadge.className = 'news-rubric-ico dlg-lv-badge lv-' + lv;
     el.levelTitle.textContent = l.title;
-    el.levelSub.innerHTML = list.length ? countHtml(list.length) : '';
+    const scenes = lv === SCENES.id;
+    el.levelSub.innerHTML = !list.length ? '' : scenes
+      ? `<b>${list.length}</b> <span>${plural(list.length, ['сцена', 'сцены', 'сцен'])}</span>` : countHtml(list.length);
+    el.levelIntro.hidden = !scenes;
     el.list.innerHTML = list.length ? list.map(it => `<li>
-      <a class="dlg-item" href="#d=${esc(it.id)}" data-dialog="${esc(it.id)}">
+      <a class="dlg-item${scenes ? ' scn-item' : ''}" href="#d=${esc(it.id)}" data-dialog="${esc(it.id)}">
         ${thumbHtml(it, 'dlg-item-thumb')}
         <span class="dlg-item-body">
           <span class="dlg-item-n">${it.n}</span>
           <span class="dlg-item-title" lang="de" dir="ltr">${esc(it.title)}</span>
           <span class="dlg-item-tr">${esc(it.titleTr)}</span>
-          <span class="dlg-item-meta">${linesHtml(it.lines)} · ${esc(it.speakers)}</span>
+          ${scenes ? Scenes.metaHtml(it) : `<span class="dlg-item-meta">${linesHtml(it.lines)} · ${esc(it.speakers)}</span>`}
         </span>
         <span class="dlg-item-go" aria-hidden="true">›</span>
       </a></li>`).join('')
@@ -358,15 +402,20 @@ const Dialogs = (() => {
     el.counter.textContent = (pos >= 0 ? pos + 1 : d.n) + ' / ' + (list.length || 10);
     el.figure.innerHTML = figureHtml(d);
     ImageReveal.show(el.figure);
-    el.levelChip.textContent = LEVEL[d.level] ? LEVEL[d.level].code : d.level.toUpperCase();
+    const scene = isScene(d);
+    el.levelChip.textContent = scene ? Scenes.levelsLabel(d.levels) : LEVEL[d.level] ? LEVEL[d.level].code : d.level.toUpperCase();
     el.levelChip.className = 'dlg-level-chip lv-' + d.level;
+    el.view.classList.toggle('is-scene', scene);
+    el.scnTabs.hidden = !scene;
+    el.cast.hidden = !scene;
+    el.cast.innerHTML = scene ? Scenes.castHtml(d) : '';
     el.title.textContent = d.title;
     el.titleTr.textContent = d.titleTr || '';
     el.situation.textContent = d.situation || '';
     document.title = d.title + ' | German Morning';
     const sp = d.speakers || {};
     const sceneIcon = SCENE_ICONS[d.id] || 'chat';
-    el.lines.innerHTML = d.lines.map((ln, i) => {
+    el.lines.innerHTML = scene ? d.lines.map((ln, i) => Scenes.lineHtml(d, ln, i, sceneIcon)).join('') : d.lines.map((ln, i) => {
       const who = sp[ln.s] || { name: ln.s };
       return `<li class="dlg-line side-${ln.s === 'A' ? 'a' : 'b'}" data-i="${i}">
         <div class="dlg-bubble" id="dlgLine-${i}">
@@ -385,6 +434,30 @@ const Dialogs = (() => {
     el.next.disabled = pos < 0 || pos >= list.length - 1;
     paintVoiceNote();
     paintPlay();
+    if (scene) {
+      Scenes.mount({
+        pane: el.scnPane, scene: d, icon: sceneIcon,
+        speak: (idx, onDone, box) => speakLines(idx[0], idx[idx.length - 1] + 1, 'scene', onDone, box),
+        stop: stopSpeech, trOn, onMode: paintSceneMode
+      });
+    } else {
+      el.scnPane.innerHTML = '';
+      paintSceneMode('read');
+    }
+  }
+
+  // Режим сцены: «Читать» — обычные реплики и кнопки; роль и вопросы — своя панель
+  function paintSceneMode(m) {
+    const read = m === 'read';
+    el.lines.hidden = !read;
+    el.controls.hidden = !read;
+    el.voiceNote.hidden = !read;
+    el.scnPane.hidden = read;
+    el.scnTabs.querySelectorAll('[data-scn-mode]').forEach(b => {
+      const on = b.dataset.scnMode === m;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
   }
 
   function neighbour(step) {
@@ -443,8 +516,56 @@ const Dialogs = (() => {
     return { two: false, names: name ? [name] : [], A: { voiceName: name }, B: { voiceName: name } };
   }
 
+  // Сцена: каждому персонажу — свой «живой» голос его пола, пока такие
+  // есть; не хватило — один лучший голос на всех (как в уроках)
+  function sceneSpeechPlan(sp) {
+    const voices = (TTS.germanVoices && TTS.germanVoices()) || [];
+    const score = v => (TTS.voiceScore ? TTS.voiceScore(v) : 0);
+    const gender = v => (TTS.voiceGender ? TTS.voiceGender(v) : '');
+    const best = voices[0] || null;
+    const good = voices.filter(v => score(v) >= 50);
+    const used = new Set();
+    const plan = { two: false, names: [] };
+    let ok = good.length > 1;
+    for (const k of Object.keys(sp)) {
+      if (!ok) break;
+      const v = good.find(x => !used.has(x) && gender(x) === sp[k].g) || good.find(x => gender(x) === sp[k].g);
+      if (!v) { ok = false; break; }
+      used.add(v);
+      plan[k] = { voiceName: v.name };
+    }
+    if (ok && used.size > 1) {
+      plan.two = true;
+      plan.names = [...used].map(v => v.name);
+      return plan;
+    }
+    const name = best ? best.name : null;
+    const one = { two: false, names: name ? [name] : [] };
+    for (const k of Object.keys(sp)) one[k] = { voiceName: name };
+    return one;
+  }
+
+  // Сдвиг тона в аудио-пути (кнопка «🎭»): мужские ниже, одинаковые по полу — чуть по-разному
+  function sceneDetune(sp) {
+    const out = {};
+    const seen = { f: 0, m: 0 };
+    for (const k of Object.keys(sp)) {
+      const g = sp[k].g === 'm' ? 'm' : 'f';
+      const n = seen[g]++;
+      out[k] = toneOn() ? (g === 'm' ? -150 : 0) - 60 * n : 0;
+    }
+    return out;
+  }
+
   function voicePlan() {
     const sp = (dialog && dialog.speakers) || {};
+    if (isScene(dialog)) {
+      if (TTS.mode && TTS.mode() === 'speech') return Object.assign({ mode: 'speech' }, sceneSpeechPlan(sp));
+      const dt = sceneDetune(sp);
+      const plan = { mode: 'audio', two: false };
+      for (const k of Object.keys(sp)) plan[k] = { detune: dt[k] };
+      return plan;
+    }
     if (TTS.mode && TTS.mode() === 'speech') return Object.assign({ mode: 'speech' }, speechPlan(sp));
     const dt = toneOn() ? detunePlan(sp) : { A: 0, B: 0 };
     return { mode: 'audio', two: false, A: { detune: dt.A }, B: { detune: dt.B } };
@@ -456,6 +577,18 @@ const Dialogs = (() => {
     const sp = dialog.speakers || {};
     el.tone.hidden = plan.mode !== 'audio';
     el.tone.setAttribute('aria-pressed', toneOn() ? 'true' : 'false');
+    if (isScene(dialog)) {
+      if (plan.mode === 'speech' && plan.two) {
+        el.voiceNote.innerHTML = `<span>Разные системные голоса</span>: ${plan.names.map(n => `<bdi dir="ltr">${esc(n)}</bdi>`).join(' · ')}`;
+      } else if (plan.mode === 'speech') {
+        el.voiceNote.innerHTML = '<span>Один голос для всех персонажей — как в уроках и книгах. Кто говорит, видно по цвету и имени.</span>';
+      } else if (toneOn()) {
+        el.voiceNote.innerHTML = '<span>Озвучка Google — один голос. Чтобы различать персонажей, у мужских тон немного ниже.</span>';
+      } else {
+        el.voiceNote.innerHTML = '<span>Озвучка Google — один голос для всех персонажей. Кто говорит, видно по цвету и имени.</span>';
+      }
+      return;
+    }
     if (plan.mode === 'speech' && plan.two) {
       el.voiceNote.innerHTML = `<span>Два системных голоса</span>: <bdi dir="ltr">${esc(plan.names[0])}</bdi> · <bdi dir="ltr">${esc(plan.names[1])}</bdi>`;
     } else if (plan.mode === 'speech') {
@@ -482,7 +615,7 @@ const Dialogs = (() => {
   }
 
   function markSound(item, audible) {
-    const line = el.lines.querySelector(`.dlg-line[data-i="${item.idx}"]`);
+    const line = (speakBox || el.lines).querySelector(`.dlg-line[data-i="${item.idx}"]`);
     if (!line) return;
     line.classList.toggle('is-speaking', audible);
     paintSay(line);
@@ -499,6 +632,7 @@ const Dialogs = (() => {
     el.playIco.setAttribute('href', on ? '#dlg-icon-stop' : '#dlg-icon-play');
     el.playLabel.textContent = on ? 'Стоп' : 'Слушать диалог';
     el.lines.querySelectorAll('.dlg-line').forEach(paintSay);
+    if (speakBox && speakBox !== el.lines && speakBox.isConnected) speakBox.querySelectorAll('.dlg-line').forEach(paintSay);
   }
 
   function stopSpeech() {
@@ -508,15 +642,18 @@ const Dialogs = (() => {
     paintPlay();
   }
 
-  function speakLines(from, to, kind) {
-    if (!dialog || typeof ReaderSpeak === 'undefined') return;
+  // kind: 'all' | номер реплики | 'scene'; onDone — для режима роли
+  // (js/scenes.js ждёт конца реплики); box — где подсвечивать. true — запустилось
+  function speakLines(from, to, kind, onDone, box) {
+    if (!dialog || typeof ReaderSpeak === 'undefined') return false;
     const plan = voicePlan();
     const seq = dialog.lines.slice(from, to).map((ln, k) => ({
       text: ln.de,
       idx: from + k,
-      tts: Object.assign({}, ln.s === 'A' ? plan.A : plan.B)
+      tts: Object.assign({}, plan[ln.s] || (ln.s === 'A' ? plan.A : plan.B))
     }));
     try { ReaderSpeak.stop(); } catch (e) {}
+    speakBox = box || el.lines;
     playing = kind;
     paintPlay();
     paintVoiceNote();
@@ -531,9 +668,11 @@ const Dialogs = (() => {
         if (playing !== kind) return;
         playing = null;
         paintPlay();
+        if (onDone) onDone();
       }
     });
     if (!started) { playing = null; paintPlay(); }
+    return !!started;
   }
 
   function togglePlay() {
@@ -541,9 +680,9 @@ const Dialogs = (() => {
     speakLines(0, dialog ? dialog.lines.length : 0, 'all');
   }
 
-  function sayLine(i) {
-    if (playing === i || el.lines.querySelector(`.dlg-line.is-speaking[data-i="${i}"]`)) { stopSpeech(); return; }
-    speakLines(i, i + 1, i);
+  function sayLine(i, box) {
+    if (playing === i || (box || el.lines).querySelector(`.dlg-line.is-speaking[data-i="${i}"]`)) { stopSpeech(); return; }
+    speakLines(i, i + 1, i, null, box);
   }
 
   /* ── События ── */
@@ -561,7 +700,18 @@ const Dialogs = (() => {
     const dl = e.target.closest('[data-dialog]');
     if (dl) { e.preventDefault(); go({ name: 'dialog', id: dl.dataset.dialog }); return; }
     const say = e.target.closest('[data-say]');
-    if (say) { e.preventDefault(); sayLine(Number(say.dataset.say)); return; }
+    if (say) {
+      e.preventDefault();
+      // в чате роли, пока звучит очередь сцены, повтор не перебивает её
+      const chat = say.closest('.scn-chat');
+      if (chat && playing === 'scene') return;
+      sayLine(Number(say.dataset.say), chat || null);
+      return;
+    }
+    if (view.name === 'dialog' && isScene(dialog) && typeof Scenes !== 'undefined' && Scenes.onClick(e)) {
+      e.preventDefault();
+      return;
+    }
     // нажатие на реплику открывает её перевод (когда общий перевод скрыт)
     const bubble = e.target.closest('.dlg-bubble');
     if (bubble && !e.target.closest('a')) bubble.parentNode.classList.toggle('tr-open');
@@ -582,7 +732,8 @@ const Dialogs = (() => {
     return fetch(INDEX_URL, { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(INDEX_URL + ': HTTP ' + r.status); return r.json(); })
       .then(data => {
-        items = (data && Array.isArray(data.items) ? data.items : []).filter(it => it && it.id && LEVEL[it.level]);
+        items = (data && Array.isArray(data.items) ? data.items : []).filter(it => it && it.id && LEVEL[it.level]
+          && (it.level !== SCENES.id || typeof Scenes !== 'undefined'));
         loaded = true;
         show(view);
       })
@@ -600,7 +751,8 @@ const Dialogs = (() => {
     el = {
       hub: $('dlgHub'), levels: $('dlgLevels'),
       level: $('dlgLevel'), list: $('dlgList'),
-      levelBadge: $('dlgLevelBadge'), levelTitle: $('dlgLevelTitle'), levelSub: $('dlgLevelSub'),
+      levelBadge: $('dlgLevelBadge'), levelTitle: $('dlgLevelTitle'), levelSub: $('dlgLevelSub'), levelIntro: $('dlgLevelIntro'),
+      cast: $('scnCast'), scnTabs: $('scnTabs'), scnPane: $('scnPane'), controls: $('dlgControls'),
       view: $('dlgView'), counter: $('dlgCounter'), figure: $('dlgFigure'),
       levelChip: $('dlgLevelChip'), title: $('dlgTitle'), titleTr: $('dlgTitleTr'), situation: $('dlgSituation'),
       play: $('dlgPlay'), trToggle: $('dlgTrToggle'), tone: $('dlgTone'), voiceNote: $('dlgVoiceNote'),
@@ -652,7 +804,7 @@ const Dialogs = (() => {
   return {
     init, up, go, stop: stopSpeech,
     get view() { return view; }, get dialog() { return dialog; }, get playing() { return playing; },
-    voicePlan, levels: LEVELS
+    voicePlan, levels: LEVELS, scenes: SCENES
   };
 })();
 

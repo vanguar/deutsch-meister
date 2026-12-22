@@ -21,6 +21,9 @@ tools/dialogs/build.py — сборка раздела «Диалоги» (dialo
 в украинском, арабский — арабицей), полнота переводов, совпадение
 переводов с общей памятью (одна русская строка — один перевод везде).
 
+Сцены — tools/dialogs/src/sz.json (см. SCENES ниже): тот же выход
+data/dialogs/sz-NN.json, уровень в оглавлении — 'sz'.
+
 Запуск: python tools/dialogs/build.py
 """
 
@@ -38,6 +41,15 @@ LANGS = ['uk', 'ar']
 # Реплик в диалоге по уровню (CEFR): от коротких бытовых до переговоров
 LINES = {'a1': (8, 12), 'a2': (12, 16), 'b1': (16, 20), 'b2': (20, 25)}
 PER_LEVEL = 10
+# Сцены (tools/dialogs/src/sz.json): 3–5 персонажей с разным уровнем речи
+# (lv у персонажа), реплика — ["A".."E", de, ru, uk, ar], у сцены вопросы
+# на понимание: q (de), qTr [ru, uk, ar], options (de, первый — верный).
+SCENES = 'sz'
+SPEAKER_KEYS = ['A', 'B', 'C', 'D', 'E']
+SCENE_CAST = (3, 5)
+SCENE_LINES = (16, 30)
+SCENE_MIN_SAID = 3
+QUIZ = (3, 6)
 
 CYR = re.compile(r'[А-Яа-яЁёІіЇїЄєҐґ]')
 ARABIC = re.compile(r'[؀-ۿ]')
@@ -102,6 +114,156 @@ def other_memory(lang):
             for k, v in read_json(path).items():
                 mem.setdefault(k, (v, os.path.relpath(path, BASE).replace(os.sep, '/')))
     return mem
+
+
+def remember(did, pairs, memory, per_dialog):
+    """Память переводов: одна русская строка — один перевод."""
+    for lang_i, lang in enumerate(LANGS):
+        mine = per_dialog[lang].setdefault(did, {})
+        for p in pairs:
+            ru, tr = p[0], p[1 + lang_i]
+            seen = memory[lang].get(ru)
+            if seen and seen[0] != tr:
+                err(f'{lang}: «{ru}» переведено по-разному в {seen[1]} и {did}: «{seen[0]}» / «{tr}»')
+            memory[lang].setdefault(ru, (tr, did))
+            mine[ru] = tr
+
+
+def image_of(did, where, images):
+    """(img для диалога, превью для оглавления) или (None, None)."""
+    img = images.get(did)
+    if not img:
+        warn(f'{where}: нет картинки — будет заглушка с эмодзи')
+        return None, None
+    src = f'data/dialogs/img/{did}.jpg'
+    tsrc = f'data/dialogs/img/{did}-t.jpg'
+    for f in (src, tsrc):
+        if not os.path.isfile(os.path.join(BASE, f)):
+            err(f'{where}: нет файла {f}')
+    for key in ('author', 'license', 'source'):
+        if not img.get(key):
+            err(f'{where}: у картинки нет {key}')
+    return ({'src': src, 'w': img.get('w', 800), 'h': img.get('h', 450),
+             'author': img.get('author'), 'license': img.get('license'),
+             'licenseUrl': img.get('licenseUrl', ''), 'source': img.get('source'),
+             'site': img.get('site', '')},
+            {'thumb': tsrc, 'tw': 320, 'th': 180})
+
+
+def check_de(where, de):
+    if not de.strip() or CYR.search(de) or ARABIC.search(de) or not LATIN_DE.search(de):
+        err(f'{where}: немецкий текст: {de!r}')
+    if de != de.strip() or '  ' in de:
+        err(f'{where}: лишние пробелы в немецком')
+    if len(de) > 200:
+        warn(f'{where}: длиннее 200 символов — озвучка разрежет на части')
+
+
+def build_scene(n, d, images, memory, per_dialog, index):
+    """Сцена: 3–5 персонажей разного уровня (lv), вопросы на понимание."""
+    did = d.get('id', '')
+    where = did or f'{SCENES}#{n}'
+    if did != f'{SCENES}-{n:02d}':
+        err(f'{where}: id должен быть {SCENES}-{n:02d}')
+    for key in ('emoji', 'title', 'titleTr', 'situation', 'speakers', 'lines', 'quiz'):
+        if not d.get(key):
+            err(f'{where}: нет поля {key}')
+            return
+    if CYR.search(d['title']) or not LATIN_DE.search(d['title']):
+        err(f'{where}: название — по-немецки: {d["title"]}')
+    tt, st = d['titleTr'], d['situation']
+    if len(tt) != 3 or len(st) != 3:
+        err(f'{where}: titleTr и situation — [ru, uk, ar]')
+        return
+    check_tr(f'{where} название', *tt)
+    check_tr(f'{where} ситуация', *st)
+    pairs = [tuple(tt), tuple(st)]
+
+    sp = d['speakers']
+    keys = list(sp)
+    lo, hi = SCENE_CAST
+    if keys != SPEAKER_KEYS[:len(keys)] or not lo <= len(keys) <= hi:
+        err(f'{where}: персонажи — {lo}–{hi} подряд из {"".join(SPEAKER_KEYS)}, а не {keys}')
+    sp_out = {}
+    for k, s in sp.items():
+        if not s.get('name') or s.get('g') not in ('f', 'm') or s.get('lv') not in LEVELS:
+            err(f'{where}: у персонажа {k} нужны name, g (f/m) и lv ({"/".join(LEVELS)})')
+            continue
+        if CYR.search(s['name']):
+            err(f'{where}: имя персонажа {k} — по-немецки')
+        role = s.get('role') or []
+        if len(role) != 3:
+            err(f'{where}: роль персонажа {k} — [ru, uk, ar]')
+            continue
+        check_tr(f'{where} роль {k}', *role)
+        pairs.append(tuple(role))
+        sp_out[k] = {'name': s['name'], 'g': s['g'], 'lv': s['lv'], 'role': role[0]}
+    lvs = sorted({s['lv'] for s in sp_out.values()}, key=LEVELS.index)
+    if len(lvs) < 2:
+        err(f'{where}: в сцене персонажи одного уровня — нужны разные')
+
+    lines = d['lines']
+    llo, lhi = SCENE_LINES
+    if not llo <= len(lines) <= lhi:
+        err(f'{where}: реплик {len(lines)}, для сцены нужно {llo}–{lhi}')
+    prev = None
+    out_lines = []
+    for i, ln in enumerate(lines, 1):
+        lw = f'{where} реплика {i}'
+        if len(ln) != 5:
+            err(f'{lw}: нужно [персонаж, de, ru, uk, ar], а не {len(ln)} полей')
+            continue
+        s, de, ru, uk, ar = ln
+        if s not in sp:
+            err(f'{lw}: персонаж {s!r}')
+        if s == prev:
+            err(f'{lw}: персонаж {s} говорит дважды подряд')
+        prev = s
+        check_de(lw, de)
+        check_tr(lw, ru, uk, ar)
+        pairs.append((ru, uk, ar))
+        out_lines.append({'s': s, 'de': de, 'tr': ru})
+    for k in sp:
+        said = sum(1 for x in out_lines if x['s'] == k)
+        if said < SCENE_MIN_SAID:
+            err(f'{where}: персонаж {k} говорит {said} раз — для роли нужно хотя бы {SCENE_MIN_SAID}')
+
+    quiz = d['quiz']
+    if not QUIZ[0] <= len(quiz) <= QUIZ[1]:
+        err(f'{where}: вопросов {len(quiz)}, нужно {QUIZ[0]}–{QUIZ[1]}')
+    quiz_out = []
+    for i, q in enumerate(quiz, 1):
+        qw = f'{where} вопрос {i}'
+        opts = q.get('options') or []
+        if not q.get('q') or len(q.get('qTr') or []) != 3 or len(opts) != 3 or len(set(opts)) != 3:
+            err(f'{qw}: нужны q, qTr [ru, uk, ar] и три разных варианта (первый — верный)')
+            continue
+        check_de(qw, q['q'])
+        for o in opts:
+            check_de(f'{qw} вариант', o)
+        check_tr(qw, *q['qTr'])
+        pairs.append(tuple(q['qTr']))
+        quiz_out.append({'q': q['q'], 'qTr': q['qTr'][0], 'options': opts})
+
+    remember(did, pairs, memory, per_dialog)
+    img_out, thumb = image_of(did, where, images)
+    full = {
+        'id': did, 'level': SCENES, 'n': n, 'emoji': d['emoji'],
+        'title': d['title'], 'titleTr': tt[0], 'situation': st[0],
+        'levels': lvs, 'speakers': sp_out, 'lines': out_lines, 'quiz': quiz_out,
+    }
+    if img_out:
+        full['img'] = img_out
+    write_json(os.path.join(OUT, did + '.json'), full)
+    item = {
+        'id': did, 'level': SCENES, 'n': n, 'emoji': d['emoji'],
+        'title': d['title'], 'titleTr': tt[0], 'lines': len(out_lines),
+        'speakers': ' · '.join(s['name'] for s in sp_out.values()),
+        'cast': len(sp_out), 'levels': lvs,
+    }
+    if thumb:
+        item['img'] = thumb
+    index.append(item)
 
 
 def main():
@@ -226,6 +388,12 @@ def main():
             if thumb:
                 item['img'] = thumb
             index.append(item)
+
+    scenes_path = os.path.join(SRC, SCENES + '.json')
+    if os.path.isfile(scenes_path):
+        present.append(SCENES)
+        for n, d in enumerate(read_json(scenes_path), 1):
+            build_scene(n, d, images, memory, per_dialog, index)
 
     # совпадение с остальной памятью переводов (уроки, книги, новости)
     for lang in LANGS:

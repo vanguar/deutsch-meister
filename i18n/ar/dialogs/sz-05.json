@@ -1,0 +1,184 @@
+{
+ "id": "sz-05",
+ "level": "sz",
+ "n": 5,
+ "emoji": "💼",
+ "title": "Der erste Arbeitstag",
+ "titleTr": "يوم العمل الأول",
+ "situation": "يبدأ أندريه عمله الجديد في مستودع للخدمات اللوجستية. تتحدث المديرة براندت بأسلوب مهذب ورسمي، أما زميله يوناس الذي سيكون مرشده فيتحدث ببساطة وود.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Frau Brandt",
+   "g": "f",
+   "lv": "b2",
+   "role": "مديرة القسم"
+  },
+  "B": {
+   "name": "Andrij",
+   "g": "m",
+   "lv": "a2",
+   "role": "الموظف الجديد"
+  },
+  "C": {
+   "name": "Jonas",
+   "g": "m",
+   "lv": "b1",
+   "role": "زميل ومرشد"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Herzlich willkommen im Team, Herr Kowalenko! Ich hoffe, Sie haben gut hergefunden.",
+   "tr": "أهلًا وسهلًا بك في الفريق يا سيد كوفالينكو! أرجو أنك وجدت المكان بسهولة."
+  },
+  {
+   "s": "B",
+   "de": "Ja, danke. Ich bin mit dem Bus gekommen. Er hält direkt vor der Firma.",
+   "tr": "نعم، شكرًا. جئت بالحافلة. إنها تتوقف أمام الشركة مباشرة."
+  },
+  {
+   "s": "A",
+   "de": "Wunderbar. Das ist Jonas Weber. Er wird Sie in den ersten Wochen einarbeiten und steht Ihnen jederzeit für Fragen zur Verfügung.",
+   "tr": "رائع. هذا يوناس فيبر. سيدرّبك على العمل في الأسابيع الأولى، وهو مستعد للإجابة عن أسئلتك في أي وقت."
+  },
+  {
+   "s": "C",
+   "de": "Hi, ich bin Jonas. Bei uns duzen sich eigentlich alle. Ist das okay für dich?",
+   "tr": "مرحبًا، أنا يوناس. الجميع هنا يخاطبون بعضهم بصيغة «أنت». هل يناسبك ذلك؟"
+  },
+  {
+   "s": "B",
+   "de": "Ja, natürlich. Ich heiße Andrij.",
+   "tr": "نعم، بالطبع. اسمي أندريه."
+  },
+  {
+   "s": "A",
+   "de": "Dann lasse ich Sie beide mal allein. Die Personalunterlagen bräuchte ich allerdings bis Freitag zurück, insbesondere die Steuer-ID und die Bankverbindung.",
+   "tr": "إذن سأترككما وحدكما. لكنني أحتاج إلى أوراق شؤون الموظفين قبل يوم الجمعة، وخاصة الرقم الضريبي وبيانات الحساب المصرفي."
+  },
+  {
+   "s": "B",
+   "de": "Entschuldigung, was ist die Steuer-ID?",
+   "tr": "عذرًا، ما هو الـ Steuer-ID؟"
+  },
+  {
+   "s": "C",
+   "de": "Das ist eine Nummer für die Steuer. Die bekommt man nach der Anmeldung per Post, in einem Brief vom Bundeszentralamt für Steuern.",
+   "tr": "إنه رقم خاص بالضرائب. يصلك بالبريد بعد تسجيل العنوان، في رسالة من المكتب الاتحادي المركزي للضرائب."
+  },
+  {
+   "s": "B",
+   "de": "Ah, ich glaube, ich habe den Brief zu Hause. Ich bringe ihn morgen mit.",
+   "tr": "آه، أظن أن الرسالة في البيت. سأحضرها غدًا."
+  },
+  {
+   "s": "A",
+   "de": "Perfekt. Und falls irgendetwas unklar sein sollte, wenden Sie sich gern direkt an mich. Meine Tür steht immer offen.",
+   "tr": "ممتاز. وإن كان هناك أي شيء غير واضح، فلا تتردد في التوجه إليّ مباشرة. بابي مفتوح دائمًا."
+  },
+  {
+   "s": "C",
+   "de": "So, dann zeige ich dir jetzt alles. Hier ist die Halle. Die Arbeitsschuhe bekommst du gleich im Lager.",
+   "tr": "حسنًا، سأريك الآن كل شيء. هذه هي القاعة. ستحصل على حذاء العمل بعد قليل من المخزن."
+  },
+  {
+   "s": "B",
+   "de": "Wann ist die Pause?",
+   "tr": "متى الاستراحة؟"
+  },
+  {
+   "s": "C",
+   "de": "Mittagspause ist von zwölf bis halb eins. Die Kantine ist oben, direkt über dem Eingang. Das Essen ist ziemlich gut.",
+   "tr": "استراحة الغداء من الثانية عشرة حتى الثانية عشرة والنصف. المقصف في الأعلى، فوق المدخل مباشرة. والطعام جيد إلى حد ما."
+  },
+  {
+   "s": "B",
+   "de": "Und brauche ich hier eine Karte? Für die Arbeitszeit?",
+   "tr": "وهل أحتاج هنا إلى بطاقة؟ لتسجيل ساعات العمل؟"
+  },
+  {
+   "s": "C",
+   "de": "Ja, genau. Du stempelst morgens am Terminal ein und abends wieder aus. Vergiss das nicht, sonst fehlen dir Stunden.",
+   "tr": "نعم، بالضبط. تسجّل دخولك صباحًا على الجهاز، وخروجك مساءً. لا تنسَ ذلك، وإلا ستنقصك ساعات."
+  },
+  {
+   "s": "A",
+   "de": "Ach, Jonas, bevor ich es vergesse: Könntest du Herrn Kowalenko um vierzehn Uhr zur Sicherheitsunterweisung mitnehmen?",
+   "tr": "آه يا يوناس، قبل أن أنسى: هل يمكنك أن تصطحب السيد كوفالينكو إلى تدريب السلامة في الساعة الثانية بعد الظهر؟"
+  },
+  {
+   "s": "C",
+   "de": "Klar, mache ich. Andrij, um zwei gibt es eine Schulung. Da lernst du die Regeln für die Sicherheit.",
+   "tr": "طبعًا، سأفعل. يا أندريه، في الثانية هناك تدريب. ستتعلم فيه قواعد السلامة."
+  },
+  {
+   "s": "B",
+   "de": "Okay. Muss ich etwas mitbringen?",
+   "tr": "حسنًا. هل عليّ أن أحضر شيئًا معي؟"
+  },
+  {
+   "s": "A",
+   "de": "Nein, Sie benötigen lediglich Ihre Arbeitsschuhe. Die Warnweste wird Ihnen vor Ort ausgehändigt.",
+   "tr": "لا، لن تحتاج إلا إلى حذاء العمل. أما السترة العاكسة فستُسلَّم إليك في المكان."
+  },
+  {
+   "s": "B",
+   "de": "Gut. Vielen Dank! Ich freue mich auf die Arbeit.",
+   "tr": "حسنًا. شكرًا جزيلًا! أنا متحمس لبدء العمل."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wer arbeitet Andrij ein?",
+   "qTr": "من سيدرّب أندريه على العمل؟",
+   "options": [
+    "Jonas.",
+    "Frau Brandt.",
+    "Der Hausmeister."
+   ]
+  },
+  {
+   "q": "Was braucht Frau Brandt bis Freitag?",
+   "qTr": "ماذا تحتاج السيدة براندت قبل يوم الجمعة؟",
+   "options": [
+    "Die Steuer-ID und die Bankverbindung.",
+    "Den Reisepass und ein Foto.",
+    "Die Arbeitsschuhe."
+   ]
+  },
+  {
+   "q": "Wie lange dauert die Mittagspause?",
+   "qTr": "كم تدوم استراحة الغداء؟",
+   "options": [
+    "Eine halbe Stunde.",
+    "Eine Stunde.",
+    "Zehn Minuten."
+   ]
+  },
+  {
+   "q": "Was bekommt Andrij bei der Sicherheitsunterweisung?",
+   "qTr": "ماذا سيحصل أندريه في تدريب السلامة؟",
+   "options": [
+    "Eine Warnweste.",
+    "Arbeitsschuhe.",
+    "Eine Karte für die Arbeitszeit."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-05.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "toolstop",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/42408834@N06/4325153724",
+  "site": "Flickr"
+ }
+}

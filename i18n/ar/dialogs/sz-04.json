@@ -1,0 +1,190 @@
+{
+ "id": "sz-04",
+ "level": "sz",
+ "n": 4,
+ "emoji": "🏢",
+ "title": "Die Hausversammlung",
+ "titleTr": "اجتماع السكان",
+ "situation": "جمع مدير العقار السكان لمناقشة الدراجات على الدرج وفرز النفايات وترميم الواجهة. المتقاعدة بيترسن مستاءة، والطالب علي لا يفهم كل شيء، فتشرح له أولينا الأهم.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Herr Albrecht",
+   "g": "m",
+   "lv": "b2",
+   "role": "مدير العقار"
+  },
+  "B": {
+   "name": "Frau Petersen",
+   "g": "f",
+   "lv": "b1",
+   "role": "جارة متقاعدة"
+  },
+  "C": {
+   "name": "Ali",
+   "g": "m",
+   "lv": "a2",
+   "role": "طالب، جار"
+  },
+  "D": {
+   "name": "Olena",
+   "g": "f",
+   "lv": "b1",
+   "role": "جارة تسكن في المبنى منذ زمن"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Guten Abend zusammen. Ich danke Ihnen, dass Sie so zahlreich erschienen sind. Wir haben heute drei Punkte auf der Tagesordnung.",
+   "tr": "مساء الخير جميعًا. أشكركم على حضوركم بهذا العدد الكبير. لدينا اليوم ثلاثة بنود على جدول الأعمال."
+  },
+  {
+   "s": "B",
+   "de": "Hoffentlich geht es auch um die Fahrräder im Treppenhaus. Da kommt man kaum noch durch.",
+   "tr": "أرجو أن نتحدث أيضًا عن الدراجات على الدرج. لم يعد بالإمكان المرور تقريبًا."
+  },
+  {
+   "s": "A",
+   "de": "Genau damit beginnen wir. Laut Hausordnung dürfen Fahrräder aus Brandschutzgründen nicht im Treppenhaus abgestellt werden.",
+   "tr": "بهذا بالضبط نبدأ. وفقًا لنظام المبنى، لا يجوز ترك الدراجات على الدرج لأسباب تتعلق بالوقاية من الحريق."
+  },
+  {
+   "s": "C",
+   "de": "Entschuldigung, das ist mein Fahrrad. Aber der Keller ist immer zu. Ich habe keinen Schlüssel.",
+   "tr": "عذرًا، هذه دراجتي. لكن القبو مغلق دائمًا. ليس لديّ مفتاح."
+  },
+  {
+   "s": "D",
+   "de": "Das Problem kenne ich. Den Schlüssel für den Fahrradkeller bekommt man nur beim Hausmeister, und der ist selten da.",
+   "tr": "أعرف هذه المشكلة. مفتاح قبو الدراجات لا يُعطى إلا عند حارس المبنى، وهو نادرًا ما يكون موجودًا."
+  },
+  {
+   "s": "A",
+   "de": "Das ist ein berechtigter Einwand. Ich werde veranlassen, dass jede Wohnung bis Ende des Monats einen Schlüssel erhält.",
+   "tr": "هذا اعتراض في محله. سأحرص على أن تحصل كل شقة على مفتاح قبل نهاية الشهر."
+  },
+  {
+   "s": "C",
+   "de": "Gut, danke. Dann stelle ich mein Fahrrad in den Keller.",
+   "tr": "حسنًا، شكرًا. إذن سأضع دراجتي في القبو."
+  },
+  {
+   "s": "B",
+   "de": "Na also. Und was ist mit dem Müll? Der gelbe Sack wird ständig falsch befüllt.",
+   "tr": "حسنًا إذن. وماذا عن النفايات؟ الكيس الأصفر يُملأ بشكل خاطئ باستمرار."
+  },
+  {
+   "s": "C",
+   "de": "Der gelbe Sack? Was kommt da rein? Das ist für mich nicht klar.",
+   "tr": "الكيس الأصفر؟ ماذا نضع فيه؟ هذا غير واضح بالنسبة لي."
+  },
+  {
+   "s": "D",
+   "de": "Da kommen Verpackungen aus Plastik und Metall rein, zum Beispiel Joghurtbecher und Dosen. Papier und Glas nicht.",
+   "tr": "نضع فيه العبوات البلاستيكية والمعدنية، مثل علب اللبن الزبادي وعلب المعلبات. أما الورق والزجاج فلا."
+  },
+  {
+   "s": "B",
+   "de": "Genau! Und letzte Woche lag sogar eine alte Pfanne drin. Die gehört zum Sperrmüll oder auf den Wertstoffhof.",
+   "tr": "بالضبط! والأسبوع الماضي كانت فيه حتى مقلاة قديمة. مكانها مع النفايات الكبيرة أو في مركز إعادة التدوير."
+  },
+  {
+   "s": "A",
+   "de": "Ich schlage vor, dass wir die Regeln zur Mülltrennung mehrsprachig im Hausflur aushängen. Wären Sie bereit, bei der Übersetzung zu helfen, Frau Schewtschenko?",
+   "tr": "أقترح أن نعلّق قواعد فرز النفايات بعدة لغات في مدخل المبنى. هل تودّين المساعدة في الترجمة يا سيدة شيفتشينكو؟"
+  },
+  {
+   "s": "D",
+   "de": "Ja, gern. Ich kann das ins Ukrainische übersetzen. Und vielleicht macht Ali die arabische Version?",
+   "tr": "نعم، بكل سرور. أستطيع ترجمتها إلى الأوكرانية. وربما يعدّ علي النسخة العربية؟"
+  },
+  {
+   "s": "C",
+   "de": "Ja, das kann ich machen. Arabisch ist meine Muttersprache.",
+   "tr": "نعم، أستطيع ذلك. العربية لغتي الأم."
+  },
+  {
+   "s": "A",
+   "de": "Hervorragend, vielen Dank. Kommen wir zum letzten Punkt: Im Frühjahr wird die Fassade saniert, voraussichtlich ab April.",
+   "tr": "ممتاز، شكرًا جزيلًا. ننتقل إلى البند الأخير: في الربيع سيتم ترميم الواجهة، ومن المتوقع أن يبدأ ذلك في أبريل."
+  },
+  {
+   "s": "B",
+   "de": "Wird es dann sehr laut? Ich bin den ganzen Tag zu Hause.",
+   "tr": "هل سيكون هناك ضجيج كبير؟ أنا في البيت طوال اليوم."
+  },
+  {
+   "s": "A",
+   "de": "Ein gewisser Lärm lässt sich leider nicht vermeiden. Die Arbeiten finden jedoch ausschließlich werktags zwischen acht und siebzehn Uhr statt.",
+   "tr": "للأسف لا يمكن تجنّب بعض الضجيج. لكن الأعمال ستجري في أيام العمل فقط، من الثامنة صباحًا حتى الخامسة مساءً."
+  },
+  {
+   "s": "C",
+   "de": "Wird die Miete dann teurer?",
+   "tr": "وهل سيرتفع الإيجار بعد ذلك؟"
+  },
+  {
+   "s": "A",
+   "de": "Eine berechtigte Frage. Eine Mieterhöhung wegen der Modernisierung ist möglich, darüber werden Sie aber rechtzeitig schriftlich informiert.",
+   "tr": "سؤال وجيه. من الممكن رفع الإيجار بسبب التحديث، لكن سيتم إبلاغكم بذلك كتابيًا في الوقت المناسب."
+  },
+  {
+   "s": "D",
+   "de": "Ali, das bedeutet: Vielleicht wird die Miete ein bisschen höher. Aber vorher bekommen wir einen Brief.",
+   "tr": "يا علي، هذا يعني أن الإيجار قد يرتفع قليلًا. لكننا سنتلقى رسالة قبل ذلك."
+  },
+  {
+   "s": "C",
+   "de": "Ah, okay. Danke, Olena!",
+   "tr": "آه، فهمت. شكرًا يا أولينا!"
+  },
+  {
+   "s": "B",
+   "de": "Dann hoffen wir mal, dass die Fassade danach wenigstens schön aussieht.",
+   "tr": "حسنًا، لنأمل أن تبدو الواجهة جميلة على الأقل بعد ذلك."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Warum dürfen Fahrräder nicht im Treppenhaus stehen?",
+   "qTr": "لماذا لا يجوز وضع الدراجات على الدرج؟",
+   "options": [
+    "Aus Brandschutzgründen.",
+    "Weil sie zu schmutzig sind.",
+    "Weil der Hausmeister es verboten hat."
+   ]
+  },
+  {
+   "q": "Warum hat Ali sein Fahrrad nicht in den Keller gestellt?",
+   "qTr": "لماذا لم يضع علي دراجته في القبو؟",
+   "options": [
+    "Weil er keinen Schlüssel hat.",
+    "Weil der Keller voll ist.",
+    "Weil sein Fahrrad zu groß ist."
+   ]
+  },
+  {
+   "q": "Was gehört in den gelben Sack?",
+   "qTr": "ماذا يوضع في الكيس الأصفر؟",
+   "options": [
+    "Verpackungen aus Plastik und Metall.",
+    "Papier und Glas.",
+    "Alte Pfannen und Töpfe."
+   ]
+  },
+  {
+   "q": "Wann finden die Arbeiten an der Fassade statt?",
+   "qTr": "متى ستجري أعمال ترميم الواجهة؟",
+   "options": [
+    "Werktags von acht bis siebzehn Uhr.",
+    "Jeden Tag bis zweiundzwanzig Uhr.",
+    "Nur am Wochenende."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "id": "sz-05",
+ "level": "sz",
+ "n": 5,
+ "emoji": "💼",
+ "title": "Der erste Arbeitstag",
+ "titleTr": "Перший робочий день",
+ "situation": "Андрій виходить на нову роботу на логістичний склад. Начальниця Брандт говорить ввічливо й офіційно, а колега Йонас, який буде його наставником, — просто й по-дружньому.",
+ "levels": [
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Frau Brandt",
+   "g": "f",
+   "lv": "b2",
+   "role": "керівниця відділу"
+  },
+  "B": {
+   "name": "Andrij",
+   "g": "m",
+   "lv": "a2",
+   "role": "новий працівник"
+  },
+  "C": {
+   "name": "Jonas",
+   "g": "m",
+   "lv": "b1",
+   "role": "колега й наставник"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Herzlich willkommen im Team, Herr Kowalenko! Ich hoffe, Sie haben gut hergefunden.",
+   "tr": "Ласкаво просимо до команди, пане Коваленко! Сподіваюся, ви легко нас знайшли."
+  },
+  {
+   "s": "B",
+   "de": "Ja, danke. Ich bin mit dem Bus gekommen. Er hält direkt vor der Firma.",
+   "tr": "Так, дякую. Я приїхав автобусом. Він зупиняється просто біля фірми."
+  },
+  {
+   "s": "A",
+   "de": "Wunderbar. Das ist Jonas Weber. Er wird Sie in den ersten Wochen einarbeiten und steht Ihnen jederzeit für Fragen zur Verfügung.",
+   "tr": "Чудово. Це Йонас Вебер. Він вводитиме вас у роботу перші тижні й завжди готовий відповісти на ваші запитання."
+  },
+  {
+   "s": "C",
+   "de": "Hi, ich bin Jonas. Bei uns duzen sich eigentlich alle. Ist das okay für dich?",
+   "tr": "Привіт, я Йонас. У нас узагалі всі на «ти». Тобі так нормально?"
+  },
+  {
+   "s": "B",
+   "de": "Ja, natürlich. Ich heiße Andrij.",
+   "tr": "Так, звісно. Мене звати Андрій."
+  },
+  {
+   "s": "A",
+   "de": "Dann lasse ich Sie beide mal allein. Die Personalunterlagen bräuchte ich allerdings bis Freitag zurück, insbesondere die Steuer-ID und die Bankverbindung.",
+   "tr": "Тоді залишу вас удвох. Але кадрові документи мені потрібні назад до п'ятниці, особливо податковий номер і банківські реквізити."
+  },
+  {
+   "s": "B",
+   "de": "Entschuldigung, was ist die Steuer-ID?",
+   "tr": "Перепрошую, а що таке Steuer-ID?"
+  },
+  {
+   "s": "C",
+   "de": "Das ist eine Nummer für die Steuer. Die bekommt man nach der Anmeldung per Post, in einem Brief vom Bundeszentralamt für Steuern.",
+   "tr": "Це номер для податків. Його надсилають поштою після реєстрації, у листі від Федерального центрального податкового відомства."
+  },
+  {
+   "s": "B",
+   "de": "Ah, ich glaube, ich habe den Brief zu Hause. Ich bringe ihn morgen mit.",
+   "tr": "А, здається, цей лист у мене вдома. Я принесу його завтра."
+  },
+  {
+   "s": "A",
+   "de": "Perfekt. Und falls irgendetwas unklar sein sollte, wenden Sie sich gern direkt an mich. Meine Tür steht immer offen.",
+   "tr": "Чудово. А якщо щось буде незрозуміло, сміливо звертайтеся просто до мене. Мої двері завжди відчинені."
+  },
+  {
+   "s": "C",
+   "de": "So, dann zeige ich dir jetzt alles. Hier ist die Halle. Die Arbeitsschuhe bekommst du gleich im Lager.",
+   "tr": "Отже, тепер я тобі все покажу. Ось наш цех. Робоче взуття тобі зараз видадуть на складі."
+  },
+  {
+   "s": "B",
+   "de": "Wann ist die Pause?",
+   "tr": "Коли перерва?"
+  },
+  {
+   "s": "C",
+   "de": "Mittagspause ist von zwölf bis halb eins. Die Kantine ist oben, direkt über dem Eingang. Das Essen ist ziemlich gut.",
+   "tr": "Обідня перерва з дванадцятої до пів на першу. Їдальня нагорі, просто над входом. Їжа там досить добра."
+  },
+  {
+   "s": "B",
+   "de": "Und brauche ich hier eine Karte? Für die Arbeitszeit?",
+   "tr": "А мені тут потрібна картка? Для робочого часу?"
+  },
+  {
+   "s": "C",
+   "de": "Ja, genau. Du stempelst morgens am Terminal ein und abends wieder aus. Vergiss das nicht, sonst fehlen dir Stunden.",
+   "tr": "Так, точно. Уранці ти відмічаєш прихід на терміналі, а ввечері — вихід. Не забувай, інакше тобі не зарахують години."
+  },
+  {
+   "s": "A",
+   "de": "Ach, Jonas, bevor ich es vergesse: Könntest du Herrn Kowalenko um vierzehn Uhr zur Sicherheitsunterweisung mitnehmen?",
+   "tr": "Ой, Йонасе, поки не забула: ти не міг би взяти пана Коваленка із собою на інструктаж із техніки безпеки о чотирнадцятій годині?"
+  },
+  {
+   "s": "C",
+   "de": "Klar, mache ich. Andrij, um zwei gibt es eine Schulung. Da lernst du die Regeln für die Sicherheit.",
+   "tr": "Звісно, зроблю. Андрію, о другій буде навчання. Там ти дізнаєшся правила безпеки."
+  },
+  {
+   "s": "B",
+   "de": "Okay. Muss ich etwas mitbringen?",
+   "tr": "Добре. Мені треба щось узяти із собою?"
+  },
+  {
+   "s": "A",
+   "de": "Nein, Sie benötigen lediglich Ihre Arbeitsschuhe. Die Warnweste wird Ihnen vor Ort ausgehändigt.",
+   "tr": "Ні, вам знадобиться лише робоче взуття. Світловідбивний жилет вам видадуть на місці."
+  },
+  {
+   "s": "B",
+   "de": "Gut. Vielen Dank! Ich freue mich auf die Arbeit.",
+   "tr": "Добре. Щиро дякую! Я з нетерпінням чекаю початку роботи."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wer arbeitet Andrij ein?",
+   "qTr": "Хто вводить Андрія в роботу?",
+   "options": [
+    "Jonas.",
+    "Frau Brandt.",
+    "Der Hausmeister."
+   ]
+  },
+  {
+   "q": "Was braucht Frau Brandt bis Freitag?",
+   "qTr": "Що потрібно пані Брандт до п'ятниці?",
+   "options": [
+    "Die Steuer-ID und die Bankverbindung.",
+    "Den Reisepass und ein Foto.",
+    "Die Arbeitsschuhe."
+   ]
+  },
+  {
+   "q": "Wie lange dauert die Mittagspause?",
+   "qTr": "Скільки триває обідня перерва?",
+   "options": [
+    "Eine halbe Stunde.",
+    "Eine Stunde.",
+    "Zehn Minuten."
+   ]
+  },
+  {
+   "q": "Was bekommt Andrij bei der Sicherheitsunterweisung?",
+   "qTr": "Що Андрій отримає на інструктажі з техніки безпеки?",
+   "options": [
+    "Eine Warnweste.",
+    "Arbeitsschuhe.",
+    "Eine Karte für die Arbeitszeit."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-05.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "toolstop",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/42408834@N06/4325153724",
+  "site": "Flickr"
+ }
+}

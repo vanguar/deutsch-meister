@@ -3,7 +3,8 @@
   "a1",
   "a2",
   "b1",
-  "b2"
+  "b2",
+  "sz"
  ],
  "items": [
   {
@@ -602,6 +603,128 @@
    "speakers": "Rezeptionistin · Herr Schmidt",
    "img": {
     "thumb": "data/dialogs/img/b2-10-t.jpg",
+    "tw": 320,
+    "th": 180
+   }
+  },
+  {
+   "id": "sz-01",
+   "level": "sz",
+   "n": 1,
+   "emoji": "🏛️",
+   "title": "Auf dem Bürgeramt",
+   "titleTr": "У бюро реєстрації",
+   "lines": 21,
+   "speakers": "Frau Krüger · Oksana · Dmytro",
+   "cast": 3,
+   "levels": [
+    "a1",
+    "b1",
+    "b2"
+   ],
+   "img": {
+    "thumb": "data/dialogs/img/sz-01-t.jpg",
+    "tw": 320,
+    "th": 180
+   }
+  },
+  {
+   "id": "sz-02",
+   "level": "sz",
+   "n": 2,
+   "emoji": "🩺",
+   "title": "Beim Kinderarzt",
+   "titleTr": "У дитячого лікаря",
+   "lines": 21,
+   "speakers": "Dr. Hoffmann · Iryna · Maksym · Sofia",
+   "cast": 4,
+   "levels": [
+    "a1",
+    "b1",
+    "b2"
+   ],
+   "img": {
+    "thumb": "data/dialogs/img/sz-02-t.jpg",
+    "tw": 320,
+    "th": 180
+   }
+  },
+  {
+   "id": "sz-03",
+   "level": "sz",
+   "n": 3,
+   "emoji": "🍽️",
+   "title": "Abendessen bei Familie Schröder",
+   "titleTr": "Вечеря в родини Шредер",
+   "lines": 23,
+   "speakers": "Thomas · Leon · Natalija · Oma Gisela",
+   "cast": 4,
+   "levels": [
+    "a1",
+    "a2",
+    "b1",
+    "b2"
+   ],
+   "img": {
+    "thumb": "data/dialogs/img/sz-03-t.jpg",
+    "tw": 320,
+    "th": 180
+   }
+  },
+  {
+   "id": "sz-04",
+   "level": "sz",
+   "n": 4,
+   "emoji": "🏢",
+   "title": "Die Hausversammlung",
+   "titleTr": "Збори мешканців",
+   "lines": 22,
+   "speakers": "Herr Albrecht · Frau Petersen · Ali · Olena",
+   "cast": 4,
+   "levels": [
+    "a2",
+    "b1",
+    "b2"
+   ]
+  },
+  {
+   "id": "sz-05",
+   "level": "sz",
+   "n": 5,
+   "emoji": "💼",
+   "title": "Der erste Arbeitstag",
+   "titleTr": "Перший робочий день",
+   "lines": 20,
+   "speakers": "Frau Brandt · Andrij · Jonas",
+   "cast": 3,
+   "levels": [
+    "a2",
+    "b1",
+    "b2"
+   ],
+   "img": {
+    "thumb": "data/dialogs/img/sz-05-t.jpg",
+    "tw": 320,
+    "th": 180
+   }
+  },
+  {
+   "id": "sz-06",
+   "level": "sz",
+   "n": 6,
+   "emoji": "🏫",
+   "title": "Elternabend in der Grundschule",
+   "titleTr": "Батьківські збори в початковій школі",
+   "lines": 22,
+   "speakers": "Frau Wolff · Markus · Halyna · Petra",
+   "cast": 4,
+   "levels": [
+    "a2",
+    "b1",
+    "b2"
+   ],
+   "img": {
+    "thumb": "data/dialogs/img/sz-06-t.jpg",
     "tw": 320,
     "th": 180
    }

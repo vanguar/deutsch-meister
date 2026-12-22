@@ -14,11 +14,27 @@ import { readFileSync } from 'fs';
 const B = 'http://127.0.0.1:8765';
 // живые уровни — те, у которых есть диалоги в data/dialogs/index.json
 // (DLG_LEVELS=a1,a2 — проверить только часть)
-const DATA_LEVELS = [...new Set(JSON.parse(readFileSync(new URL('../../data/dialogs/index.json', import.meta.url), 'utf8')).items.map(i => i.level))];
+const DATA_LEVELS = [...new Set(JSON.parse(readFileSync(new URL('../../data/dialogs/index.json', import.meta.url), 'utf8')).items.map(i => i.level).filter(l => l !== 'sz'))];   // сцены — tools/e2e/scenes_flow.mjs
 const LEVELS = process.env.DLG_LEVELS ? process.env.DLG_LEVELS.split(',') : DATA_LEVELS;
 const c = await start();
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
+
+// Платный доступ (js/access.js) в проде запущен: A2–B2 под замком. Здесь
+// проверяется сам раздел — сервер доступа отвечает «пейвол не запущен»
+// (замки проверяет tools/e2e/paywall_flow.mjs)
+await c.send('Fetch.enable', { patterns: [{ urlPattern: '*deutsch-meister-puce.vercel.app/api/*' }] });
+const apiTimer = setInterval(async () => {
+  while (c.events.some(e => e.method === 'Fetch.requestPaused')) {
+    const i = c.events.findIndex(e => e.method === 'Fetch.requestPaused');
+    const ev = c.events.splice(i, 1)[0].params;
+    const out = /\/api\/access/.test(ev.request.url) ? { ok: true, launched: false, launchTs: null, product: 'full_forever', products: [] } : { ok: true };
+    await c.send('Fetch.fulfillRequest', { requestId: ev.requestId, responseCode: ev.request.method === 'OPTIONS' ? 204 : 200,
+      responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Access-Control-Allow-Origin', value: '*' },
+        { name: 'Access-Control-Allow-Headers', value: 'Content-Type' }],
+      body: Buffer.from(ev.request.method === 'OPTIONS' ? '' : JSON.stringify(out)).toString('base64') }).catch(() => {});
+  }
+}, 30);
 
 async function waitFor(expr, ms = 6000) {
   for (let t = 0; t < ms; t += 100) { if (await c.ev(expr)) return true; await c.wait(100); }
@@ -60,8 +76,8 @@ await c.ev(`localStorage.clear(); localStorage.setItem('dm_theme', 'dark')`);
 // ── Уровни ──
 await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await c.go(B + '/dialogs.html', 1500);
-ok(await waitFor(`document.querySelectorAll('.dlg-tile').length === 4`), 'четыре плитки уровней');
-const hub = JSON.parse(await c.ev(`JSON.stringify([...document.querySelectorAll('.dlg-tile')].map(t => ({
+ok(await waitFor(`document.querySelectorAll('.dlg-tile:not(.scn-tile)').length === 4`), 'четыре плитки уровней');
+const hub = JSON.parse(await c.ev(`JSON.stringify([...document.querySelectorAll('.dlg-tile:not(.scn-tile)')].map(t => ({
   lv: t.dataset.level, live: t.classList.contains('is-live'), n: (t.querySelector('.news-tile-count b') || {}).textContent || '' })))`));
 for (const h of hub) {
   const want = LEVELS.includes(h.lv);
@@ -253,7 +269,7 @@ await c.shot('dlg_uk_390.png');
 // ── Арабский: RTL, немецкий LTR, весь раздел открыт ──
 await setLang('ar');
 await c.go(`${B}/dialogs.html`, 1800);
-ok(await waitFor(`document.querySelectorAll('.dlg-tile.is-live').length === ${LEVELS.length}`), 'ar: уровни с диалогами открыты (не «🔒 قريبًا»)');
+ok(await waitFor(`document.querySelectorAll('.dlg-tile.is-live:not(.scn-tile)').length === ${LEVELS.length}`), 'ar: уровни с диалогами открыты (не «🔒 قريبًا»)');
 ok(await c.ev(`document.documentElement.dir === 'rtl' && !document.querySelector('.ar-trial') && !document.querySelector('.ar-soon')`), 'ar: зеркальный интерфейс, без плашек «не переведено»');
 await c.shot('dlg_ar_hub.png');
 await c.go(`${B}/dialogs.html#d=${first}`, 1800);
@@ -293,6 +309,7 @@ ok(await waitFor(`location.pathname.endsWith('/dialogs.html')`), 'ar: пункт
 await setLang('ru');
 const errs = c.errors();
 ok(!errs.length, 'ошибок JS в консоли нет' + (errs.length ? ': ' + errs.join(' | ').slice(0, 300) : ''));
+clearInterval(apiTimer);
 c.close();
 console.log(fail ? `\nПРОВАЛЕНО: ${fail}` : '\nВсе проверки пройдены');
 process.exit(fail ? 1 : 0);

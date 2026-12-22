@@ -1,0 +1,206 @@
+{
+ "id": "sz-03",
+ "level": "sz",
+ "n": 3,
+ "emoji": "🍽️",
+ "title": "Abendessen bei Familie Schröder",
+ "titleTr": "Ужин у семьи Шрёдер",
+ "situation": "Наталия приглашена на ужин к коллеге Томасу. За столом его мама Гизела и семилетний сын Леон. Взрослые говорят по-разному, а Леон — как настоящий первоклассник.",
+ "levels": [
+  "a1",
+  "a2",
+  "b1",
+  "b2"
+ ],
+ "speakers": {
+  "A": {
+   "name": "Thomas",
+   "g": "m",
+   "lv": "b2",
+   "role": "хозяин дома, коллега"
+  },
+  "B": {
+   "name": "Leon",
+   "g": "m",
+   "lv": "a1",
+   "role": "сын Томаса, 7 лет"
+  },
+  "C": {
+   "name": "Natalija",
+   "g": "f",
+   "lv": "a2",
+   "role": "гостья, коллега Томаса"
+  },
+  "D": {
+   "name": "Oma Gisela",
+   "g": "f",
+   "lv": "b1",
+   "role": "мама Томаса"
+  }
+ },
+ "lines": [
+  {
+   "s": "A",
+   "de": "Natalija, schön, dass Sie es einrichten konnten! Kommen Sie, wir haben gerade den Tisch gedeckt.",
+   "tr": "Наталия, как хорошо, что у вас получилось прийти! Проходите, мы как раз накрыли на стол."
+  },
+  {
+   "s": "C",
+   "de": "Guten Abend! Vielen Dank für die Einladung. Ich habe einen Kuchen mitgebracht.",
+   "tr": "Добрый вечер! Большое спасибо за приглашение. Я принесла торт."
+  },
+  {
+   "s": "B",
+   "de": "Kuchen! Was für ein Kuchen?",
+   "tr": "Торт! А какой торт?"
+  },
+  {
+   "s": "C",
+   "de": "Ein Honigkuchen. Das ist ein Rezept aus der Ukraine. Er heißt Medovyk.",
+   "tr": "Медовый торт. Это рецепт из Украины. Он называется «Медовик»."
+  },
+  {
+   "s": "D",
+   "de": "Ach, wie lieb von Ihnen! Den probieren wir nachher zum Kaffee. Setzen Sie sich doch neben mich.",
+   "tr": "Ах, как мило с вашей стороны! Попробуем его потом к кофе. Садитесь рядом со мной."
+  },
+  {
+   "s": "A",
+   "de": "Heute gibt es Rinderrouladen mit Rotkohl und Klößen – ein Klassiker, den meine Mutter seit Jahrzehnten zubereitet.",
+   "tr": "Сегодня говяжьи рулеты с красной капустой и клёцками — классика, которую мама готовит уже несколько десятилетий."
+  },
+  {
+   "s": "C",
+   "de": "Das sieht sehr lecker aus. Was ist ein Kloß?",
+   "tr": "Выглядит очень вкусно. А что такое Kloß?"
+  },
+  {
+   "s": "B",
+   "de": "Das da! Der ist rund und weich. Ich mag Klöße!",
+   "tr": "Вот это! Она круглая и мягкая. Я люблю клёцки!"
+  },
+  {
+   "s": "D",
+   "de": "Klöße macht man aus Kartoffeln. Früher habe ich sie selbst gerieben, heute kaufe ich den Teig fertig.",
+   "tr": "Клёцки делают из картошки. Раньше я сама её тёрла, а теперь покупаю готовое тесто."
+  },
+  {
+   "s": "C",
+   "de": "Bei uns gibt es etwas Ähnliches. Wir machen Kartoffelpuffer, Deruny.",
+   "tr": "У нас есть что-то похожее. Мы делаем картофельные оладьи — деруны."
+  },
+  {
+   "s": "A",
+   "de": "Deruny? Davon habe ich schon gehört. Sind die nicht ähnlich wie unsere Reibekuchen?",
+   "tr": "Деруны? Я о них уже слышал. Они ведь похожи на наши Reibekuchen?"
+  },
+  {
+   "s": "C",
+   "de": "Ja, genau. Aber wir essen sie oft mit saurer Sahne.",
+   "tr": "Да, точно. Но мы часто едим их со сметаной."
+  },
+  {
+   "s": "B",
+   "de": "Papa, darf ich jetzt essen? Ich habe Hunger!",
+   "tr": "Папа, можно мне уже есть? Я хочу есть!"
+  },
+  {
+   "s": "A",
+   "de": "Gleich, Leon. Wir warten, bis alle etwas auf dem Teller haben. Also dann: Guten Appetit!",
+   "tr": "Сейчас, Леон. Подождём, пока у всех будет еда на тарелке. Ну что ж, приятного аппетита!"
+  },
+  {
+   "s": "C",
+   "de": "Guten Appetit! … Mmh, das Fleisch ist sehr zart.",
+   "tr": "Приятного аппетита! … М-м, мясо очень нежное."
+  },
+  {
+   "s": "D",
+   "de": "Das freut mich. Das Geheimnis ist, dass man es lange schmoren lässt – mindestens zwei Stunden.",
+   "tr": "Мне приятно. Секрет в том, что его долго тушат — минимум два часа."
+  },
+  {
+   "s": "B",
+   "de": "Natalija, hast du Kinder?",
+   "tr": "Наталия, у тебя есть дети?"
+  },
+  {
+   "s": "A",
+   "de": "Leon, zu Gästen sagen wir „Sie“, das weißt du doch.",
+   "tr": "Леон, гостям мы говорим «вы», ты же знаешь."
+  },
+  {
+   "s": "C",
+   "de": "Kein Problem! Ja, Leon, ich habe eine Tochter. Sie ist acht Jahre alt.",
+   "tr": "Ничего страшного! Да, Леон, у меня есть дочка. Ей восемь лет."
+  },
+  {
+   "s": "B",
+   "de": "Ich bin sieben! Kommt sie auch mal mit? Dann spielen wir Lego.",
+   "tr": "А мне семь! Она тоже как-нибудь придёт? Тогда мы поиграем в лего."
+  },
+  {
+   "s": "D",
+   "de": "Das wäre doch schön. Bringen Sie sie beim nächsten Mal einfach mit, wir freuen uns.",
+   "tr": "Это было бы чудесно. В следующий раз просто приводите её, мы будем рады."
+  },
+  {
+   "s": "C",
+   "de": "Sehr gern! Und dann bringe ich wieder einen Medovyk mit.",
+   "tr": "С удовольствием! И тогда я снова принесу медовик."
+  },
+  {
+   "s": "A",
+   "de": "Dann ist es abgemacht. Aber vorher müssen wir ihn natürlich noch gründlich testen!",
+   "tr": "Тогда договорились. Но сначала нам, конечно, нужно его как следует продегустировать!"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Was hat Natalija mitgebracht?",
+   "qTr": "Что принесла Наталия?",
+   "options": [
+    "Einen Honigkuchen.",
+    "Einen Blumenstrauß.",
+    "Eine Flasche Wein."
+   ]
+  },
+  {
+   "q": "Woraus macht man Klöße?",
+   "qTr": "Из чего делают клёцки?",
+   "options": [
+    "Aus Kartoffeln.",
+    "Aus Reis.",
+    "Aus Rindfleisch."
+   ]
+  },
+  {
+   "q": "Warum korrigiert der Vater Leon?",
+   "qTr": "Почему отец поправляет Леона?",
+   "options": [
+    "Weil Leon zu einem Gast „du“ gesagt hat.",
+    "Weil Leon zu früh gegessen hat.",
+    "Weil Leon zu laut gesprochen hat."
+   ]
+  },
+  {
+   "q": "Wie alt ist Natalijas Tochter?",
+   "qTr": "Сколько лет дочке Наталии?",
+   "options": [
+    "Acht Jahre.",
+    "Sieben Jahre.",
+    "Zehn Jahre."
+   ]
+  }
+ ],
+ "img": {
+  "src": "data/dialogs/img/sz-03.jpg",
+  "w": 800,
+  "h": 450,
+  "author": "Lars Plougmann",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://www.flickr.com/photos/75062596@N00/6027975310",
+  "site": "Flickr"
+ }
+}
