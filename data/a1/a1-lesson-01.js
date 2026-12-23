@@ -31,7 +31,7 @@ const LESSON_DATA = {
     { de: 'Freut mich!',                  ru: 'Очень приятно!',                note: 'Букв.: «(это) меня радует». Стандарт при знакомстве', audio: 'Freut mich!' },
     { de: 'Wie geht es dir?',             ru: 'Как у тебя дела?',              note: 'Неформально (dir = тебе)', audio: 'Wie geht es dir?' },
     { de: 'Wie geht es Ihnen?',           ru: 'Как у Вас дела?',               note: 'Формально (Ihnen = Вам)', audio: 'Wie geht es Ihnen?' },
-    { de: 'Danke, gut! Und dir?',         ru: 'Спасибо, хорошо! А у тебя?',    note: 'Стандартный ответ + встречный вопрос', audio: 'Danke gut! Und dir?' },
+    { de: 'Danke, gut! Und dir?',         ru: 'Спасибо, хорошо! А у тебя?',    note: 'Стандартный ответ + встречный вопрос', audio: 'Danke, gut! Und dir?' },
     { de: 'Es geht.',                     ru: 'Нормально. / Так себе.',        note: 'Когда дела не очень, но и не плохи', audio: 'Es geht' },
     { de: 'Nicht so gut.',                ru: 'Не очень хорошо.',              note: 'Если день не задался', audio: 'Nicht so gut' },
     { de: 'Woher kommst du?',             ru: 'Откуда ты?',                    note: 'woher = откуда. kommen aus + страна', audio: 'Woher kommst du?' },

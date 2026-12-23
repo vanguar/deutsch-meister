@@ -43,7 +43,7 @@ const LESSON_DATA = {
     { de: 'Den Kassenbon, bitte.',                 ru: 'Чек, пожалуйста.',                          note: 'der Kassenbon — кассовый чек', audio: 'Den Kassenbon, bitte' },
     { de: 'Schwarz ist schöner als Grau.',         ru: 'Чёрный красивее серого.',                   note: 'schön → schöner (с умлаутом!)', audio: 'Schwarz ist schöner als Grau' },
     { de: 'Diese Schuhe sind die besten.',         ru: 'Эти туфли — самые лучшие.',                 note: 'gut → besser → der/die/das beste', audio: 'Diese Schuhe sind die besten' },
-    { de: 'Vielen Dank, auf Wiedersehen!',         ru: 'Большое спасибо, до свидания!',             note: 'Стандартное прощание в магазине', audio: 'Vielen Dank auf Wiedersehen!' }
+    { de: 'Vielen Dank, auf Wiedersehen!',         ru: 'Большое спасибо, до свидания!',             note: 'Стандартное прощание в магазине', audio: 'Vielen Dank, auf Wiedersehen!' }
   ],
 
   /* ── Vocabulary ── */

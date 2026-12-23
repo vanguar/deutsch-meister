@@ -19,7 +19,7 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Entschuldigung, wo ist der Bahnhof?', ru: 'Извините, где находится вокзал?',          note: 'Entschuldigung — универсальное «извините»', audio: 'Entschuldigung wo ist der Bahnhof?' },
+    { de: 'Entschuldigung, wo ist der Bahnhof?', ru: 'Извините, где находится вокзал?',          note: 'Entschuldigung — универсальное «извините»', audio: 'Entschuldigung, wo ist der Bahnhof?' },
     { de: 'Gehen Sie geradeaus.',                ru: 'Идите прямо.',                              note: 'geradeaus = прямо', audio: 'Gehen Sie geradeaus' },
     { de: 'Biegen Sie links ab.',                ru: 'Поверните налево.',                         note: 'abbiegen = поворачивать (отделяемая ab-)', audio: 'Biegen Sie links ab' },
     { de: 'Biegen Sie rechts ab.',               ru: 'Поверните направо.',                        note: 'rechts = направо', audio: 'Biegen Sie rechts ab' },

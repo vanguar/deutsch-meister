@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { matches, keepsMarks } = require('./check_phrase_audio');
+const { matches, keepsMarks, keepsCommas } = require('./check_phrase_audio');
 
 for (const phrase of [
   { de: 'Ich kündige meinen Job, weil ich eine bessere Stelle gefunden habe.', audio: 'Ich kündige meinen Job' },
@@ -36,5 +36,16 @@ for (const [de, audio, ok] of [
   ['Bist du müde?', '', true],
 ]) {
   assert.equal(keepsMarks({ de, audio }), ok, `intonation marks: ${de} / ${audio}`);
+}
+for (const [de, audio, ok] of [
+  ['Die Speisekarte, bitte.', 'Die Speisekarte bitte', false],
+  ['Danke, gut! Und dir?', 'Danke gut! Und dir?', false],
+  ['Soweit ich weiß,…', 'Soweit ich weiß', false],
+  ['Die Speisekarte, bitte.', 'Die Speisekarte, bitte', true],
+  ['Soweit ich weiß,…', 'Soweit ich weiß,', true],
+  ['Das kostet 2,50 Euro.', 'Das kostet zwei Euro fünfzig', true],
+  ['Ohne, bitte.', '', true],
+]) {
+  assert.equal(keepsCommas({ de, audio }), ok, `pauses: ${de} / ${audio}`);
 }
 console.log('Phrase audio regression checks passed');

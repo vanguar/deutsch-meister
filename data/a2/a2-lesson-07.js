@@ -29,10 +29,10 @@ const LESSON_DATA = {
     { de: 'Ich verdiene 2500 Euro im Monat.',      ru: 'Я зарабатываю 2500 евро в месяц.',           note: 'verdienen — зарабатывать', audio: 'Ich verdiene zweitausendfünfhundert Euro im Monat' },
     { de: 'Ich arbeite von neun bis siebzehn Uhr.',ru: 'Я работаю с 9 до 17 часов.',                 note: 'von … bis … = с … до …', audio: 'Ich arbeite von neun bis siebzehn Uhr' },
     { de: 'Mein Chef ist sehr nett.',              ru: 'Мой шеф очень милый.',                       note: 'der Chef [ʃɛf]', audio: 'Mein Chef ist sehr nett' },
-    { de: 'Ich arbeite als Lehrer, weil ich Kinder mag.', ru: 'Я работаю учителем, потому что люблю детей.', note: 'weil → глагол в самый конец!', audio: 'Ich arbeite als Lehrer weil ich Kinder mag' },
-    { de: 'Ich finde, dass meine Arbeit interessant ist.', ru: 'Я считаю, что моя работа интересная.', note: 'dass → глагол в конец', audio: 'Ich finde dass meine Arbeit interessant ist' },
-    { de: 'Wenn ich Zeit habe, lese ich Bücher.',  ru: 'Когда у меня есть время, я читаю книги.',    note: 'wenn → глагол в конец; в гл.предл. инверсия', audio: 'Wenn ich Zeit habe lese ich Bücher' },
-    { de: 'Ich glaube, dass er ein guter Arzt ist.', ru: 'Я думаю, что он хороший врач.',           note: 'glauben + dass-Satz', audio: 'Ich glaube dass er ein guter Arzt ist' },
+    { de: 'Ich arbeite als Lehrer, weil ich Kinder mag.', ru: 'Я работаю учителем, потому что люблю детей.', note: 'weil → глагол в самый конец!', audio: 'Ich arbeite als Lehrer, weil ich Kinder mag' },
+    { de: 'Ich finde, dass meine Arbeit interessant ist.', ru: 'Я считаю, что моя работа интересная.', note: 'dass → глагол в конец', audio: 'Ich finde, dass meine Arbeit interessant ist' },
+    { de: 'Wenn ich Zeit habe, lese ich Bücher.',  ru: 'Когда у меня есть время, я читаю книги.',    note: 'wenn → глагол в конец; в гл.предл. инверсия', audio: 'Wenn ich Zeit habe, lese ich Bücher' },
+    { de: 'Ich glaube, dass er ein guter Arzt ist.', ru: 'Я думаю, что он хороший врач.',           note: 'glauben + dass-Satz', audio: 'Ich glaube, dass er ein guter Arzt ist' },
     { de: 'Warum lernst du Deutsch?',              ru: 'Почему ты учишь немецкий?',                  note: 'warum = почему', audio: 'Warum lernst du Deutsch?' },
     { de: 'Weil ich in Deutschland arbeiten will.',ru: 'Потому что я хочу работать в Германии.',     note: 'модальный + инфинитив в конце!', audio: 'Weil ich in Deutschland arbeiten will' },
     { de: 'Ich habe heute viel zu tun.',           ru: 'У меня сегодня много дел.',                  note: 'viel zu tun = много дел', audio: 'Ich habe heute viel zu tun' },
@@ -43,7 +43,7 @@ const LESSON_DATA = {
     { de: 'Ich habe um zehn ein Meeting.',         ru: 'У меня в 10 встреча.',                       note: 'das Meeting (англ.) или die Besprechung', audio: 'Ich habe um zehn ein Meeting' },
     { de: 'Heute habe ich frei.',                  ru: 'Сегодня у меня выходной.',                   note: 'frei haben — быть свободным/в отгуле', audio: 'Heute habe ich frei' },
     { de: 'Ich suche einen neuen Job.',            ru: 'Я ищу новую работу.',                        note: 'einen → Akk. (м.р.)', audio: 'Ich suche einen neuen Job' },
-    { de: 'Es freut mich, dass du da bist.',       ru: 'Я рад, что ты здесь.',                       note: 'es freut mich = я рад. dass-Satz', audio: 'Es freut mich dass du da bist' }
+    { de: 'Es freut mich, dass du da bist.',       ru: 'Я рад, что ты здесь.',                       note: 'es freut mich = я рад. dass-Satz', audio: 'Es freut mich, dass du da bist' }
   ],
 
   /* ── Vocabulary ── */
