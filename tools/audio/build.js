@@ -13,8 +13,9 @@ const { ROOT, LEVELS, collect, unique, json } = require('./texts.js');
 const SAMPLES = path.join(__dirname, 'samples');
 const num = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
-// 48 kbit/s = 6000 bytes a second.
-const bytes = text => 6000 * (0.5 + 0.07 * text.length);
+// 48 kbit/s = 6000 bytes a second; pace measured on the voice samples, where
+// a good part of the constant is the silence Azure adds at the end.
+const bytes = text => 6000 * (1.53 + 0.05 * text.length);
 
 // Adult voices of the plain Neural price. HD voices cost more, MAI ones are
 // still previews, Gisela is a child.
