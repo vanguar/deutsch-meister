@@ -34,6 +34,8 @@ button.on{background:var(--on);border-color:var(--on);color:#fff}
 footer{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px}
 footer .row{max-width:1088px;margin:auto}#now{min-width:100px}
 #out{flex:1;min-width:240px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+/* In a low window the fixed bar would cover the whole page. */
+@media(max-height:560px){footer{position:static}main{padding-bottom:24px}}
 </style></head><body><main>
 <h1>Образцы голосов</h1>
 <p>Выбери один основной голос для уроков и не меньше трёх женских и трёх мужских для диалогов. Строку внизу скопируй в чат.</p>
