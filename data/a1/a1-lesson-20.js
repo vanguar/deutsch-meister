@@ -18,7 +18,7 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Hallo! Ich heiße Anna und komme aus der Ukraine.', ru: 'Привет! Меня зовут Анна, я из Украины.', note: 'урок 1: знакомство', audio: 'Hallo. Ich heiße Anna und komme aus der Ukraine' },
+    { de: 'Hallo! Ich heiße Anna und komme aus der Ukraine.', ru: 'Привет! Меня зовут Анна, я из Украины.', note: 'урок 1: знакомство', audio: 'Hallo! Ich heiße Anna und komme aus der Ukraine' },
     { de: 'Ich bin dreißig Jahre alt und wohne in Berlin.', ru: 'Мне тридцать лет, я живу в Берлине.', note: 'уроки 1, 16: возраст и город', audio: 'Ich bin dreißig Jahre alt und wohne in Berlin' },
     { de: 'Ich bin Lehrerin von Beruf.',         ru: 'По профессии я учительница.',       note: 'урок 12: профессии без артикля', audio: 'Ich bin Lehrerin von Beruf' },
     { de: 'Meine Familie ist groß: ich habe zwei Brüder.', ru: 'Моя семья большая: у меня два брата.', note: 'урок 4: семья', audio: 'Meine Familie ist groß. Ich habe zwei Brüder' },
@@ -27,13 +27,13 @@ const LESSON_DATA = {
     { de: 'Zum Frühstück esse ich Brot mit Käse.', ru: 'На завтрак я ем хлеб с сыром.',   note: 'уроки 6, 13: еда', audio: 'Zum Frühstück esse ich Brot mit Käse' },
     { de: 'Im Café möchte ich einen Kaffee ohne Zucker.', ru: 'В кафе я хочу кофе без сахара.', note: 'урок 15: заказ', audio: 'Im Café möchte ich einen Kaffee ohne Zucker' },
     { de: 'Mein Hund ist braun und sehr klein.', ru: 'Моя собака коричневая и очень маленькая.', note: 'уроки 3, 11: цвета и животные', audio: 'Mein Hund ist braun und sehr klein' },
-    { de: 'Es ist halb acht. Ich muss gehen!',   ru: 'Половина восьмого. Мне нужно идти!', note: 'уроки 8, 17: время + müssen', audio: 'Es ist halb acht. Ich muss gehen' },
+    { de: 'Es ist halb acht. Ich muss gehen!',   ru: 'Половина восьмого. Мне нужно идти!', note: 'уроки 8, 17: время + müssen', audio: 'Es ist halb acht. Ich muss gehen!' },
     { de: 'Im Sommer kann man schwimmen gehen.', ru: 'Летом можно ходить плавать.',       note: 'уроки 10, 17: сезоны + man kann', audio: 'Im Sommer kann man schwimmen gehen' },
     { de: 'Mein Kopf tut weh. Ich bleibe zu Hause.', ru: 'У меня болит голова. Я останусь дома.', note: 'урок 9: части тела', audio: 'Mein Kopf tut weh. Ich bleibe zu Hause' },
     { de: 'Gestern habe ich im Supermarkt eingekauft.', ru: 'Вчера я сделал покупки в супермаркете.', note: 'уроки 13, 18: покупки в Perfekt', audio: 'Gestern habe ich im Supermarkt eingekauft' },
     { de: 'Am Wochenende sind wir nach Hamburg gefahren.', ru: 'На выходных мы ездили в Гамбург.', note: 'урок 18: Perfekt с sein', audio: 'Am Wochenende sind wir nach Hamburg gefahren' },
-    { de: 'Herzlichen Glückwunsch! Das Geschenk ist für dich.', ru: 'Поздравляю! Этот подарок для тебя.', note: 'урок 19: праздники', audio: 'Herzlichen Glückwunsch. Das Geschenk ist für dich' },
-    { de: 'Super! Du sprichst schon gut Deutsch!', ru: 'Супер! Ты уже хорошо говоришь по-немецки!', note: 'ты прошёл весь A1 — так держать!', audio: 'Super. Du sprichst schon gut Deutsch' }
+    { de: 'Herzlichen Glückwunsch! Das Geschenk ist für dich.', ru: 'Поздравляю! Этот подарок для тебя.', note: 'урок 19: праздники', audio: 'Herzlichen Glückwunsch! Das Geschenk ist für dich' },
+    { de: 'Super! Du sprichst schon gut Deutsch!', ru: 'Супер! Ты уже хорошо говоришь по-немецки!', note: 'ты прошёл весь A1 — так держать!', audio: 'Super! Du sprichst schon gut Deutsch!' }
   ],
 
   vocabulary: [

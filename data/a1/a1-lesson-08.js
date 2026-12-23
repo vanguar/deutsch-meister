@@ -19,8 +19,8 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Wie spät ist es?',                 ru: 'Который час?',                              note: 'Букв.: «Как поздно?». Самый частый вопрос о времени', audio: 'Wie spät ist es' },
-    { de: 'Wie viel Uhr ist es?',             ru: 'Сколько времени?',                          note: 'Альтернатива первому варианту', audio: 'Wie viel Uhr ist es' },
+    { de: 'Wie spät ist es?',                 ru: 'Который час?',                              note: 'Букв.: «Как поздно?». Самый частый вопрос о времени', audio: 'Wie spät ist es?' },
+    { de: 'Wie viel Uhr ist es?',             ru: 'Сколько времени?',                          note: 'Альтернатива первому варианту', audio: 'Wie viel Uhr ist es?' },
     { de: 'Es ist drei Uhr.',                 ru: 'Сейчас три часа.',                          note: '«Es ist + цифра + Uhr»', audio: 'Es ist drei Uhr' },
     { de: 'Es ist halb sieben.',              ru: 'Сейчас половина седьмого.',                 note: 'halb = ПОЛОВИНА СЛЕДУЮЩЕГО часа! Не путай', audio: 'Es ist halb sieben' },
     { de: 'Es ist Viertel nach acht.',        ru: 'Сейчас четверть девятого.',                 note: 'Viertel = четверть; nach = после', audio: 'Es ist Viertel nach acht' },
@@ -29,7 +29,7 @@ const LESSON_DATA = {
     { de: 'Es ist zwanzig vor sechs.',        ru: 'Сейчас без двадцати шесть.',                note: 'zwanzig vor = :40', audio: 'Es ist zwanzig vor sechs' },
     { de: 'Es ist Mittag.',                   ru: 'Сейчас полдень.',                           note: 'der Mittag = 12:00', audio: 'Es ist Mittag' },
     { de: 'Es ist Mitternacht.',              ru: 'Сейчас полночь.',                           note: 'die Mitternacht = 00:00', audio: 'Es ist Mitternacht' },
-    { de: 'Um wie viel Uhr stehst du auf?',   ru: 'Во сколько ты встаёшь?',                    note: 'aufstehen — отделяемый глагол', audio: 'Um wie viel Uhr stehst du auf' },
+    { de: 'Um wie viel Uhr stehst du auf?',   ru: 'Во сколько ты встаёшь?',                    note: 'aufstehen — отделяемый глагол', audio: 'Um wie viel Uhr stehst du auf?' },
     { de: 'Ich stehe um sieben Uhr auf.',     ru: 'Я встаю в семь часов.',                     note: 'auf уходит в конец!', audio: 'Ich stehe um sieben Uhr auf' },
     { de: 'Ich frühstücke um halb acht.',     ru: 'Я завтракаю в полвосьмого.',                note: 'frühstücken = завтракать', audio: 'Ich frühstücke um halb acht' },
     { de: 'Um neun Uhr beginne ich zu arbeiten.', ru: 'В девять я начинаю работать.',         note: 'beginnen = начинать', audio: 'Um neun Uhr beginne ich zu arbeiten' },

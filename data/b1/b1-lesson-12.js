@@ -33,11 +33,11 @@ const LESSON_DATA = {
     { de: 'Sie nimmt an einem Deutschkurs teil.',               ru: 'Она участвует в курсе немецкого.',                 note: 'teilnehmen an + Dativ', audio: 'Sie nimmt an einem Deutschkurs teil' },
     { de: 'Er hat Angst vor Spinnen.',                          ru: 'Он боится пауков.',                                note: 'Angst haben vor + Dativ', audio: 'Er hat Angst vor Spinnen' },
     { de: 'Ich erinnere mich gern an meine Schulzeit.',         ru: 'Я с удовольствием вспоминаю школьные годы.',       note: 'sich erinnern an + Akk.', audio: 'Ich erinnere mich gern an meine Schulzeit' },
-    { de: 'Worauf wartest du? — Auf eine Antwort.',             ru: 'Чего ты ждёшь? — Ответа.',                         note: 'wo(r) + предлог = вопрос о предмете', audio: 'Worauf wartest du. Auf eine Antwort' },
-    { de: 'Woran denkst du? — Daran, dass morgen Montag ist.',  ru: 'О чём ты думаешь? — О том, что завтра понедельник.', note: 'da(r) + предлог = «о том»', audio: 'Woran denkst du. Daran, dass morgen Montag ist' },
-    { de: 'Auf wen wartest du? — Auf meinen Bruder.',           ru: 'Кого ты ждёшь? — Своего брата.',                   note: 'о человеке: Präposition + wen/wem', audio: 'Auf wen wartest du. Auf meinen Bruder' },
+    { de: 'Worauf wartest du? — Auf eine Antwort.',             ru: 'Чего ты ждёшь? — Ответа.',                         note: 'wo(r) + предлог = вопрос о предмете', audio: 'Worauf wartest du? Auf eine Antwort' },
+    { de: 'Woran denkst du? — Daran, dass morgen Montag ist.',  ru: 'О чём ты думаешь? — О том, что завтра понедельник.', note: 'da(r) + предлог = «о том»', audio: 'Woran denkst du? Daran, dass morgen Montag ist' },
+    { de: 'Auf wen wartest du? — Auf meinen Bruder.',           ru: 'Кого ты ждёшь? — Своего брата.',                   note: 'о человеке: Präposition + wen/wem', audio: 'Auf wen wartest du? Auf meinen Bruder' },
     { de: 'Ich beschäftige mich viel mit Musik.',               ru: 'Я много занимаюсь музыкой.',                       note: 'sich beschäftigen mit + Dativ', audio: 'Ich beschäftige mich viel mit Musik' },
-    { de: 'Es geht um deine Zukunft!',                          ru: 'Речь идёт о твоём будущем!',                       note: 'es geht um + Akk.', audio: 'Es geht um deine Zukunft' }
+    { de: 'Es geht um deine Zukunft!',                          ru: 'Речь идёт о твоём будущем!',                       note: 'es geht um + Akk.', audio: 'Es geht um deine Zukunft!' }
   ],
 
   vocabulary: [

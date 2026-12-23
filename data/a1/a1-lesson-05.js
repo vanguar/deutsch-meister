@@ -19,26 +19,26 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Welcher Tag ist heute?',                ru: 'Какой сегодня день?',                     note: 'welcher = который (м.р.)', audio: 'Welcher Tag ist heute' },
+    { de: 'Welcher Tag ist heute?',                ru: 'Какой сегодня день?',                     note: 'welcher = который (м.р.)', audio: 'Welcher Tag ist heute?' },
     { de: 'Heute ist Montag.',                     ru: 'Сегодня понедельник.',                    note: 'Без артикля после ist', audio: 'Heute ist Montag' },
     { de: 'Morgen ist Dienstag.',                  ru: 'Завтра вторник.',                         note: 'morgen (нар.) = завтра', audio: 'Morgen ist Dienstag' },
     { de: 'Gestern war Sonntag.',                  ru: 'Вчера было воскресенье.',                 note: 'war = было (прош. от sein)', audio: 'Gestern war Sonntag' },
-    { de: 'Welches Datum ist heute?',              ru: 'Какое сегодня число?',                    note: 'welches — для ср.р.', audio: 'Welches Datum ist heute' },
+    { de: 'Welches Datum ist heute?',              ru: 'Какое сегодня число?',                    note: 'welches — для ср.р.', audio: 'Welches Datum ist heute?' },
     { de: 'Heute ist der 15. Mai.',                ru: 'Сегодня 15-е мая.',                       note: 'der fünfzehnte Mai', audio: 'Heute ist der fünfzehnte Mai' },
     { de: 'Am Montag habe ich Schule.',            ru: 'В понедельник у меня школа.',             note: 'am = an + dem (Dat.)', audio: 'Am Montag habe ich Schule' },
     { de: 'Am Wochenende bleibe ich zu Hause.',    ru: 'В выходные я остаюсь дома.',              note: 'zu Hause = дома', audio: 'Am Wochenende bleibe ich zu Hause' },
-    { de: 'Was machst du am Wochenende?',          ru: 'Что ты делаешь в выходные?',              note: 'machen = делать', audio: 'Was machst du am Wochenende' },
+    { de: 'Was machst du am Wochenende?',          ru: 'Что ты делаешь в выходные?',              note: 'machen = делать', audio: 'Was machst du am Wochenende?' },
     { de: 'Am Freitag gehe ich ins Kino.',         ru: 'В пятницу я иду в кино.',                 note: 'gehe — иду; ins = in das', audio: 'Am Freitag gehe ich ins Kino' },
     { de: 'Im Sommer fahre ich nach Italien.',     ru: 'Летом я еду в Италию.',                   note: 'im = in + dem; nach + страна', audio: 'Im Sommer fahre ich nach Italien' },
     { de: 'Im Januar ist es kalt.',                ru: 'В январе холодно.',                       note: 'im + месяц', audio: 'Im Januar ist es kalt' },
     { de: 'Mein Geburtstag ist im April.',         ru: 'Мой день рождения в апреле.',             note: 'der Geburtstag = ДР', audio: 'Mein Geburtstag ist im April' },
-    { de: 'Wann hast du Geburtstag?',              ru: 'Когда у тебя день рождения?',             note: 'wann = когда', audio: 'Wann hast du Geburtstag' },
+    { de: 'Wann hast du Geburtstag?',              ru: 'Когда у тебя день рождения?',             note: 'wann = когда', audio: 'Wann hast du Geburtstag?' },
     { de: 'Übermorgen ist Mittwoch.',              ru: 'Послезавтра — среда.',                    note: 'übermorgen = после завтра', audio: 'Übermorgen ist Mittwoch' },
     { de: 'Vorgestern war ich krank.',             ru: 'Позавчера я был болен.',                  note: 'vorgestern = до вчера', audio: 'Vorgestern war ich krank' },
-    { de: 'Welcher Monat ist jetzt?',              ru: 'Какой сейчас месяц?',                     note: 'jetzt = сейчас', audio: 'Welcher Monat ist jetzt' },
+    { de: 'Welcher Monat ist jetzt?',              ru: 'Какой сейчас месяц?',                     note: 'jetzt = сейчас', audio: 'Welcher Monat ist jetzt?' },
     { de: 'Es ist März.',                          ru: 'Сейчас март.',                            note: 'Месяцы — м.р., с большой', audio: 'Es ist März' },
     { de: 'Eine Woche hat sieben Tage.',           ru: 'В неделе семь дней.',                     note: 'Tage — мн.ч. от Tag', audio: 'Eine Woche hat sieben Tage' },
-    { de: 'Welche Jahreszeit magst du am liebsten?', ru: 'Какое время года тебе больше всего нравится?', note: 'am liebsten = больше всего', audio: 'Welche Jahreszeit magst du am liebsten' }
+    { de: 'Welche Jahreszeit magst du am liebsten?', ru: 'Какое время года тебе больше всего нравится?', note: 'am liebsten = больше всего', audio: 'Welche Jahreszeit magst du am liebsten?' }
   ],
 
   /* ── Vocabulary ── */

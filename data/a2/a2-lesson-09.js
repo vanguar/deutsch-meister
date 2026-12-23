@@ -19,21 +19,21 @@ const LESSON_DATA = {
 
   phrases: [
     { de: 'Ich möchte einen Tisch für zwei Personen reservieren.', ru: 'Я хотел бы забронировать столик на двоих.', note: 'reservieren — бронировать', audio: 'Ich möchte einen Tisch für zwei Personen reservieren' },
-    { de: 'Haben Sie einen Tisch am Fenster?',   ru: 'У вас есть столик у окна?',        note: 'am Fenster — у окна', audio: 'Haben Sie einen Tisch am Fenster' },
-    { de: 'Können Sie etwas empfehlen?',         ru: 'Вы можете что-нибудь порекомендовать?', note: 'empfehlen — рекомендовать', audio: 'Können Sie etwas empfehlen' },
+    { de: 'Haben Sie einen Tisch am Fenster?',   ru: 'У вас есть столик у окна?',        note: 'am Fenster — у окна', audio: 'Haben Sie einen Tisch am Fenster?' },
+    { de: 'Können Sie etwas empfehlen?',         ru: 'Вы можете что-нибудь порекомендовать?', note: 'empfehlen — рекомендовать', audio: 'Können Sie etwas empfehlen?' },
     { de: 'Als Vorspeise nehme ich die Suppe.',  ru: 'На закуску я возьму суп.',         note: 'die Vorspeise — закуска', audio: 'Als Vorspeise nehme ich die Suppe' },
     { de: 'Als Hauptgericht möchte ich das Schnitzel.', ru: 'На горячее я хотел бы шницель.', note: 'das Hauptgericht — основное блюдо', audio: 'Als Hauptgericht möchte ich das Schnitzel' },
-    { de: 'Was können Sie zum Nachtisch anbieten?', ru: 'Что вы можете предложить на десерт?', note: 'der Nachtisch — десерт; anbieten — предлагать', audio: 'Was können Sie zum Nachtisch anbieten' },
+    { de: 'Was können Sie zum Nachtisch anbieten?', ru: 'Что вы можете предложить на десерт?', note: 'der Nachtisch — десерт; anbieten — предлагать', audio: 'Was können Sie zum Nachtisch anbieten?' },
     { de: 'Ich bin Vegetarier.',                 ru: 'Я вегетарианец.',                  note: 'der Vegetarier — вегетарианец', audio: 'Ich bin Vegetarier' },
-    { de: 'Ist in diesem Gericht Fleisch?',      ru: 'В этом блюде есть мясо?',          note: 'das Gericht — блюдо', audio: 'Ist in diesem Gericht Fleisch' },
-    { de: 'Das Essen ist ausgezeichnet!',        ru: 'Еда превосходная!',                note: 'ausgezeichnet — превосходный', audio: 'Das Essen ist ausgezeichnet' },
+    { de: 'Ist in diesem Gericht Fleisch?',      ru: 'В этом блюде есть мясо?',          note: 'das Gericht — блюдо', audio: 'Ist in diesem Gericht Fleisch?' },
+    { de: 'Das Essen ist ausgezeichnet!',        ru: 'Еда превосходная!',                note: 'ausgezeichnet — превосходный', audio: 'Das Essen ist ausgezeichnet!' },
     { de: 'Entschuldigung, die Suppe ist kalt.', ru: 'Извините, суп холодный.',          note: 'вежливая жалоба', audio: 'Entschuldigung, die Suppe ist kalt' },
-    { de: 'Könnten Sie mir noch Wasser bringen?', ru: 'Не могли бы вы принести мне ещё воды?', note: 'könnten — вежливее, чем können', audio: 'Könnten Sie mir noch Wasser bringen' },
+    { de: 'Könnten Sie mir noch Wasser bringen?', ru: 'Не могли бы вы принести мне ещё воды?', note: 'könnten — вежливее, чем können', audio: 'Könnten Sie mir noch Wasser bringen?' },
     { de: 'Wir möchten bitte bezahlen.',         ru: 'Мы хотели бы расплатиться.',       note: 'bezahlen — оплачивать', audio: 'Wir möchten bitte bezahlen' },
     { de: 'Die Rechnung stimmt nicht.',          ru: 'Счёт неверный.',                   note: 'stimmen — быть верным', audio: 'Die Rechnung stimmt nicht' },
     { de: 'Das Trinkgeld ist für Sie.',          ru: 'Чаевые — для вас.',                note: 'обычно 5–10% в Германии', audio: 'Das Trinkgeld ist für Sie' },
-    { de: 'Hat es Ihnen geschmeckt?',            ru: 'Вам понравилось (было вкусно)?',   note: 'вопрос официанта после еды', audio: 'Hat es Ihnen geschmeckt' },
-    { de: 'Es war köstlich, danke!',             ru: 'Было очень вкусно, спасибо!',      note: 'köstlich — восхитительный на вкус', audio: 'Es war köstlich, danke' }
+    { de: 'Hat es Ihnen geschmeckt?',            ru: 'Вам понравилось (было вкусно)?',   note: 'вопрос официанта после еды', audio: 'Hat es Ihnen geschmeckt?' },
+    { de: 'Es war köstlich, danke!',             ru: 'Было очень вкусно, спасибо!',      note: 'köstlich — восхитительный на вкус', audio: 'Es war köstlich, danke!' }
   ],
 
   vocabulary: [

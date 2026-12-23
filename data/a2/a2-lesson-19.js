@@ -18,7 +18,7 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Was sind deine Pläne für die Zukunft?', ru: 'Какие у тебя планы на будущее?', note: 'der Plan → die Pläne; die Zukunft — будущее', audio: 'Was sind deine Pläne für die Zukunft' },
+    { de: 'Was sind deine Pläne für die Zukunft?', ru: 'Какие у тебя планы на будущее?', note: 'der Plan → die Pläne; die Zukunft — будущее', audio: 'Was sind deine Pläne für die Zukunft?' },
     { de: 'Ich werde nächstes Jahr nach Deutschland ziehen.', ru: 'В следующем году я перееду в Германию.', note: 'werden + Infinitiv = Futur I; ziehen — переезжать', audio: 'Ich werde nächstes Jahr nach Deutschland ziehen' },
     { de: 'Ich habe vor, Deutsch zu lernen.',    ru: 'Я планирую учить немецкий.',       note: 'vorhaben + zu + Infinitiv — планировать', audio: 'Ich habe vor, Deutsch zu lernen' },
     { de: 'Nächste Woche beginne ich einen Sprachkurs.', ru: 'На следующей неделе я начинаю языковой курс.', note: 'о планах часто говорят в настоящем!', audio: 'Nächste Woche beginne ich einen Sprachkurs' },
@@ -27,7 +27,7 @@ const LESSON_DATA = {
     { de: 'Ich möchte eine neue Sprache lernen.', ru: 'Я хотел бы выучить новый язык.',  note: 'die Sprache — язык', audio: 'Ich möchte eine neue Sprache lernen' },
     { de: 'Vielleicht mache ich eine Weltreise.', ru: 'Может быть, я отправлюсь в кругосветное путешествие.', note: 'vielleicht — может быть', audio: 'Vielleicht mache ich eine Weltreise' },
     { de: 'Ich träume von einem eigenen Café.',  ru: 'Я мечтаю о собственном кафе.',     note: 'träumen von + Dativ — мечтать о', audio: 'Ich träume von einem eigenen Café' },
-    { de: 'Was wirst du nach dem Studium machen?', ru: 'Что ты будешь делать после учёбы?', note: 'nach dem Studium — после учёбы', audio: 'Was wirst du nach dem Studium machen' },
+    { de: 'Was wirst du nach dem Studium machen?', ru: 'Что ты будешь делать после учёбы?', note: 'nach dem Studium — после учёбы', audio: 'Was wirst du nach dem Studium machen?' },
     { de: 'Ich hoffe, einen guten Job zu finden.', ru: 'Надеюсь найти хорошую работу.',  note: 'hoffen + zu + Infinitiv', audio: 'Ich hoffe, einen guten Job zu finden' },
     { de: 'In fünf Jahren spreche ich fließend Deutsch.', ru: 'Через пять лет я буду свободно говорить по-немецки.', note: 'in fünf Jahren — через 5 лет; fließend — свободно', audio: 'In fünf Jahren spreche ich fließend Deutsch' },
     { de: 'Es wird bald regnen.',                ru: 'Скоро пойдёт дождь.',              note: 'Futur I для предсказаний; bald — скоро', audio: 'Es wird bald regnen' },

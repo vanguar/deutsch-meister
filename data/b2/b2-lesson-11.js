@@ -18,13 +18,13 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Ich drücke dir die Daumen für die Prüfung!',         ru: 'Держу за тебя кулачки на экзамене!',               note: 'die Daumen drücken = желать удачи', audio: 'Ich drücke dir die Daumen für die Prüfung' },
+    { de: 'Ich drücke dir die Daumen für die Prüfung!',         ru: 'Держу за тебя кулачки на экзамене!',               note: 'die Daumen drücken = желать удачи', audio: 'Ich drücke dir die Daumen für die Prüfung!' },
     { de: 'Das ist mir Wurst.',                                 ru: 'Мне это без разницы.',                             note: 'дословно: «мне это колбаса»', audio: 'Das ist mir Wurst' },
     { de: 'Er hat wieder ins Fettnäpfchen getreten.',           ru: 'Он снова попал впросак.',                          note: 'ins Fettnäpfchen treten — сказать бестактность', audio: 'Er hat wieder ins Fettnäpfchen getreten' },
     { de: 'Jetzt verstehe ich nur Bahnhof.',                    ru: 'Я вообще ничего не понимаю.',                      note: 'nur Bahnhof verstehen', audio: 'Jetzt verstehe ich nur Bahnhof' },
-    { de: 'Du gehst mir auf die Nerven!',                       ru: 'Ты действуешь мне на нервы!',                      note: 'auf die Nerven gehen', audio: 'Du gehst mir auf die Nerven' },
+    { de: 'Du gehst mir auf die Nerven!',                       ru: 'Ты действуешь мне на нервы!',                      note: 'auf die Nerven gehen', audio: 'Du gehst mir auf die Nerven!' },
     { de: 'Er hat die Nase voll von seiner Arbeit.',            ru: 'Он сыт по горло своей работой.',                   note: 'die Nase voll haben', audio: 'Er hat die Nase voll von seiner Arbeit' },
-    { de: 'Das kostet doch kein Vermögen — es ist ein Schnäppchen!', ru: 'Это же не стоит целого состояния — это выгодная покупка!', note: 'das Schnäppchen — удачная покупка', audio: 'Das kostet doch kein Vermögen. Es ist ein Schnäppchen' },
+    { de: 'Das kostet doch kein Vermögen — es ist ein Schnäppchen!', ru: 'Это же не стоит целого состояния — это выгодная покупка!', note: 'das Schnäppchen — удачная покупка', audio: 'Das kostet doch kein Vermögen. Es ist ein Schnäppchen!' },
     { de: 'Ich muss jetzt die Ohren steif halten.',             ru: 'Мне сейчас нужно держаться / не падать духом.',    note: 'die Ohren steif halten', audio: 'Ich muss jetzt die Ohren steif halten' },
     { de: 'Er nimmt kein Blatt vor den Mund.',                  ru: 'Он говорит без обиняков.',                         note: 'kein Blatt vor den Mund nehmen', audio: 'Er nimmt kein Blatt vor den Mund' },
     { de: 'Das Projekt steht auf der Kippe.',                   ru: 'Проект висит на волоске.',                         note: 'auf der Kippe stehen', audio: 'Das Projekt steht auf der Kippe' },
@@ -32,12 +32,12 @@ const LESSON_DATA = {
     { de: 'Ich habe heute einen Kater — wir haben gestern gefeiert.', ru: 'У меня сегодня похмелье — мы вчера праздновали.', note: 'der Kater = похмелье (не только кот!)', audio: 'Ich habe heute einen Kater. Wir haben gestern gefeiert' },
     { de: 'Das war der Tropfen, der das Fass zum Überlaufen brachte.', ru: 'Это была последняя капля, переполнившая чашу.', note: 'das Fass zum Überlaufen bringen', audio: 'Das war der Tropfen, der das Fass zum Überlaufen brachte' },
     { de: 'Er schiebt die Entscheidung auf die lange Bank.',    ru: 'Он откладывает решение в долгий ящик.',            note: 'auf die lange Bank schieben', audio: 'Er schiebt die Entscheidung auf die lange Bank' },
-    { de: 'Hals- und Beinbruch!',                               ru: 'Ни пуха ни пера!',                                 note: 'дословно: «перелом шеи и ноги»', audio: 'Hals- und Beinbruch' },
+    { de: 'Hals- und Beinbruch!',                               ru: 'Ни пуха ни пера!',                                 note: 'дословно: «перелом шеи и ноги»', audio: 'Hals- und Beinbruch!' },
     { de: 'Wir sitzen alle im selben Boot.',                    ru: 'Мы все в одной лодке.',                            note: 'im selben Boot sitzen', audio: 'Wir sitzen alle im selben Boot' },
     { de: 'Er hat zwei linke Hände.',                           ru: 'У него руки не из того места растут.',             note: 'zwei linke Hände haben', audio: 'Er hat zwei linke Hände' },
-    { de: 'Das liegt mir auf der Zunge!',                       ru: 'Это вертится у меня на языке!',                    note: 'auf der Zunge liegen', audio: 'Das liegt mir auf der Zunge' },
+    { de: 'Das liegt mir auf der Zunge!',                       ru: 'Это вертится у меня на языке!',                    note: 'auf der Zunge liegen', audio: 'Das liegt mir auf der Zunge!' },
     { de: 'Sie macht aus einer Mücke einen Elefanten.',         ru: 'Она делает из мухи слона.',                        note: 'aus einer Mücke einen Elefanten machen', audio: 'Sie macht aus einer Mücke einen Elefanten' },
-    { de: 'Übung macht den Meister — bleib dran!',              ru: 'Повторение — мать учения, не бросай!',             note: 'Übung macht den Meister', audio: 'Übung macht den Meister. Bleib dran' }
+    { de: 'Übung macht den Meister — bleib dran!',              ru: 'Повторение — мать учения, не бросай!',             note: 'Übung macht den Meister', audio: 'Übung macht den Meister. Bleib dran!' }
   ],
 
   vocabulary: [

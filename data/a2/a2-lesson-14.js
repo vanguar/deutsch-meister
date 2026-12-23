@@ -18,22 +18,22 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Entschuldigung, wie komme ich zum Rathaus?', ru: 'Извините, как пройти к ратуше?', note: 'zum = zu + dem; das Rathaus — ратуша', audio: 'Entschuldigung, wie komme ich zum Rathaus' },
+    { de: 'Entschuldigung, wie komme ich zum Rathaus?', ru: 'Извините, как пройти к ратуше?', note: 'zum = zu + dem; das Rathaus — ратуша', audio: 'Entschuldigung, wie komme ich zum Rathaus?' },
     { de: 'Gehen Sie geradeaus.',                ru: 'Идите прямо.',                     note: 'geradeaus — прямо', audio: 'Gehen Sie geradeaus' },
     { de: 'Biegen Sie an der Ampel links ab.',   ru: 'Поверните налево на светофоре.',   note: 'abbiegen — поворачивать; die Ampel — светофор', audio: 'Biegen Sie an der Ampel links ab' },
     { de: 'Dann die zweite Straße rechts.',      ru: 'Потом вторая улица направо.',      note: 'rechts — направо; links — налево', audio: 'Dann die zweite Straße rechts' },
     { de: 'Die Apotheke ist neben der Bank.',    ru: 'Аптека рядом с банком.',           note: 'neben + Dativ — рядом с', audio: 'Die Apotheke ist neben der Bank' },
     { de: 'Das Museum liegt gegenüber dem Park.', ru: 'Музей находится напротив парка.', note: 'gegenüber + Dativ — напротив', audio: 'Das Museum liegt gegenüber dem Park' },
     { de: 'Gehen Sie über die Brücke.',          ru: 'Перейдите через мост.',            note: 'die Brücke — мост; über — через', audio: 'Gehen Sie über die Brücke' },
-    { de: 'Ist es weit von hier?',               ru: 'Это далеко отсюда?',               note: 'weit — далеко', audio: 'Ist es weit von hier' },
+    { de: 'Ist es weit von hier?',               ru: 'Это далеко отсюда?',               note: 'weit — далеко', audio: 'Ist es weit von hier?' },
     { de: 'Nein, nur fünf Minuten zu Fuß.',      ru: 'Нет, всего пять минут пешком.',    note: 'nur — только', audio: 'Nein, nur fünf Minuten zu Fuß' },
     { de: 'Sie können es nicht verfehlen.',      ru: 'Вы не пройдёте мимо.',             note: 'verfehlen — пропустить, не заметить', audio: 'Sie können es nicht verfehlen' },
     { de: 'Ich habe mich verlaufen.',            ru: 'Я заблудился.',                    note: 'sich verlaufen — заблудиться (пешком)', audio: 'Ich habe mich verlaufen' },
-    { de: 'Können Sie mir das auf der Karte zeigen?', ru: 'Можете показать мне это на карте?', note: 'die Karte — карта; zeigen — показывать', audio: 'Können Sie mir das auf der Karte zeigen' },
+    { de: 'Können Sie mir das auf der Karte zeigen?', ru: 'Можете показать мне это на карте?', note: 'die Karte — карта; zeigen — показывать', audio: 'Können Sie mir das auf der Karte zeigen?' },
     { de: 'An der Kreuzung rechts abbiegen.',    ru: 'На перекрёстке повернуть направо.', note: 'die Kreuzung — перекрёсток', audio: 'An der Kreuzung rechts abbiegen' },
     { de: 'Der Eingang ist um die Ecke.',        ru: 'Вход за углом.',                   note: 'der Eingang — вход; die Ecke — угол', audio: 'Der Eingang ist um die Ecke' },
     { de: 'Folgen Sie der Straße bis zur Kirche.', ru: 'Следуйте по улице до церкви.',   note: 'folgen + Dativ — следовать', audio: 'Folgen Sie der Straße bis zur Kirche' },
-    { de: 'Vielen Dank für Ihre Hilfe!',         ru: 'Большое спасибо за помощь!',       note: 'die Hilfe — помощь', audio: 'Vielen Dank für Ihre Hilfe' }
+    { de: 'Vielen Dank für Ihre Hilfe!',         ru: 'Большое спасибо за помощь!',       note: 'die Hilfe — помощь', audio: 'Vielen Dank für Ihre Hilfe!' }
   ],
 
   vocabulary: [

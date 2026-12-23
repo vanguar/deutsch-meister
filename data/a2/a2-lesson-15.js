@@ -33,7 +33,7 @@ const LESSON_DATA = {
     { de: 'Wir haben viel gemeinsam.',           ru: 'У нас много общего.',              note: 'gemeinsam — общий, совместный', audio: 'Wir haben viel gemeinsam' },
     { de: 'Sie erzählt mir alles.',              ru: 'Она рассказывает мне всё.',        note: 'erzählen — рассказывать', audio: 'Sie erzählt mir alles' },
     { de: 'Ich vermisse dich.',                  ru: 'Я скучаю по тебе.',                note: 'vermissen + Akk. — скучать по', audio: 'Ich vermisse dich' },
-    { de: 'Bleiben wir in Kontakt!',             ru: 'Будем на связи!',                  note: 'in Kontakt bleiben — оставаться на связи', audio: 'Bleiben wir in Kontakt' }
+    { de: 'Bleiben wir in Kontakt!',             ru: 'Будем на связи!',                  note: 'in Kontakt bleiben — оставаться на связи', audio: 'Bleiben wir in Kontakt!' }
   ],
 
   vocabulary: [

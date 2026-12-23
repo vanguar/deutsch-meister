@@ -23,7 +23,7 @@ const LESSON_DATA = {
     { de: 'Meine Augen sind blau.',          ru: 'У меня голубые глаза.',          note: 'Букв.: «мои глаза — голубые»', audio: 'Meine Augen sind blau' },
     { de: 'Mein Kopf tut weh.',              ru: 'У меня болит голова.',           note: 'weh tun — болеть (о части тела)', audio: 'Mein Kopf tut weh' },
     { de: 'Ich habe lange Haare.',           ru: 'У меня длинные волосы.',         note: 'die Haare — волосы (обычно мн. число)', audio: 'Ich habe lange Haare' },
-    { de: 'Wasch dir die Hände!',            ru: 'Помой руки!',                    note: 'повелительная форма для du', audio: 'Wasch dir die Hände' },
+    { de: 'Wasch dir die Hände!',            ru: 'Помой руки!',                    note: 'повелительная форма для du', audio: 'Wasch dir die Hände!' },
     { de: 'Er hat starke Arme.',             ru: 'У него сильные руки.',           note: 'der Arm — рука (от плеча до кисти)', audio: 'Er hat starke Arme' },
     { de: 'Mein Bauch tut weh.',             ru: 'У меня болит живот.',            note: 'der Bauch — живот', audio: 'Mein Bauch tut weh' },
     { de: 'Ich putze mir die Zähne.',        ru: 'Я чищу зубы.',                   note: 'sich die Zähne putzen — чистить зубы', audio: 'Ich putze mir die Zähne' },

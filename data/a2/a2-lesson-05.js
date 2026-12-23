@@ -20,30 +20,30 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Kann ich Ihnen helfen?',                ru: 'Я могу Вам помочь?',                        note: 'Стандартное приветствие продавца', audio: 'Kann ich Ihnen helfen' },
+    { de: 'Kann ich Ihnen helfen?',                ru: 'Я могу Вам помочь?',                        note: 'Стандартное приветствие продавца', audio: 'Kann ich Ihnen helfen?' },
     { de: 'Ich suche eine Hose.',                  ru: 'Я ищу брюки.',                              note: 'die Hose — ед.ч. в нем. (одни «штаны»)', audio: 'Ich suche eine Hose' },
-    { de: 'Welche Größe haben Sie?',               ru: 'Какой у Вас размер?',                       note: 'die Größe — размер', audio: 'Welche Größe haben Sie' },
+    { de: 'Welche Größe haben Sie?',               ru: 'Какой у Вас размер?',                       note: 'die Größe — размер', audio: 'Welche Größe haben Sie?' },
     { de: 'Ich habe Größe 38.',                    ru: 'У меня 38 размер.',                         note: 'Размеры читаются как числа', audio: 'Ich habe Größe achtunddreißig' },
-    { de: 'Darf ich das anprobieren?',             ru: 'Можно это примерить?',                      note: 'anprobieren — примерять (отделяемая!)', audio: 'Darf ich das anprobieren' },
-    { de: 'Wo ist die Umkleidekabine?',            ru: 'Где примерочная?',                          note: 'die Umkleidekabine — примерочная', audio: 'Wo ist die Umkleidekabine' },
+    { de: 'Darf ich das anprobieren?',             ru: 'Можно это примерить?',                      note: 'anprobieren — примерять (отделяемая!)', audio: 'Darf ich das anprobieren?' },
+    { de: 'Wo ist die Umkleidekabine?',            ru: 'Где примерочная?',                          note: 'die Umkleidekabine — примерочная', audio: 'Wo ist die Umkleidekabine?' },
     { de: 'Das passt mir gut.',                    ru: 'Это мне хорошо подходит.',                  note: 'passen + Dat. — подходить (по размеру)', audio: 'Das passt mir gut' },
     { de: 'Das passt mir nicht.',                  ru: 'Это мне не подходит.',                      note: 'Часто слышишь в магазине', audio: 'Das passt mir nicht' },
-    { de: 'Das steht dir gut!',                    ru: 'Тебе это идёт!',                            note: 'stehen + Dat. — идти кому-то (о цвете/виде)', audio: 'Das steht dir gut' },
-    { de: 'Haben Sie das in Blau?',                ru: 'У вас это есть в синем?',                   note: 'in + Farbe — в каком-то цвете', audio: 'Haben Sie das in Blau' },
+    { de: 'Das steht dir gut!',                    ru: 'Тебе это идёт!',                            note: 'stehen + Dat. — идти кому-то (о цвете/виде)', audio: 'Das steht dir gut!' },
+    { de: 'Haben Sie das in Blau?',                ru: 'У вас это есть в синем?',                   note: 'in + Farbe — в каком-то цвете', audio: 'Haben Sie das in Blau?' },
     { de: 'Das ist zu teuer.',                     ru: 'Это слишком дорого.',                       note: 'zu + прил. = слишком', audio: 'Das ist zu teuer' },
-    { de: 'Gibt es etwas Billigeres?',             ru: 'Есть что-нибудь подешевле?',                note: 'Komparativ + es → billigeres', audio: 'Gibt es etwas Billigeres' },
+    { de: 'Gibt es etwas Billigeres?',             ru: 'Есть что-нибудь подешевле?',                note: 'Komparativ + es → billigeres', audio: 'Gibt es etwas Billigeres?' },
     { de: 'Diese Hose ist billiger als die andere.',ru: 'Эти брюки дешевле, чем те.',                note: 'Komparativ + als (чем)', audio: 'Diese Hose ist billiger als die andere' },
     { de: 'Das T-Shirt ist am billigsten.',        ru: 'Эта футболка самая дешёвая.',               note: 'Superlativ: am + ___sten', audio: 'Das T-Shirt ist am billigsten' },
     { de: 'Ich nehme das.',                        ru: 'Я возьму это.',                             note: 'nehmen — взять (du nimmst, er nimmt)', audio: 'Ich nehme das' },
-    { de: 'Wie viel macht das zusammen?',          ru: 'Сколько это вместе?',                       note: 'zusammen = вместе, в сумме', audio: 'Wie viel macht das zusammen' },
+    { de: 'Wie viel macht das zusammen?',          ru: 'Сколько это вместе?',                       note: 'zusammen = вместе, в сумме', audio: 'Wie viel macht das zusammen?' },
     { de: 'Das macht 49,90 Euro.',                 ru: 'Это будет 49,90 евро.',                     note: 'Запятая в нем. = точка в русском', audio: 'Das macht neunundvierzig Euro neunzig' },
-    { de: 'Zahle ich bar oder mit Karte?',         ru: 'Я плачу наличными или картой?',             note: 'bar = наличными, mit Karte = картой', audio: 'Zahle ich bar oder mit Karte' },
+    { de: 'Zahle ich bar oder mit Karte?',         ru: 'Я плачу наличными или картой?',             note: 'bar = наличными, mit Karte = картой', audio: 'Zahle ich bar oder mit Karte?' },
     { de: 'Mit Karte, bitte.',                     ru: 'Картой, пожалуйста.',                       note: 'die Karte — карта', audio: 'Mit Karte, bitte' },
-    { de: 'Brauchen Sie eine Tüte?',               ru: 'Вам нужен пакет?',                          note: 'die Tüte — пакет (в Германии часто платный)', audio: 'Brauchen Sie eine Tüte' },
+    { de: 'Brauchen Sie eine Tüte?',               ru: 'Вам нужен пакет?',                          note: 'die Tüte — пакет (в Германии часто платный)', audio: 'Brauchen Sie eine Tüte?' },
     { de: 'Den Kassenbon, bitte.',                 ru: 'Чек, пожалуйста.',                          note: 'der Kassenbon — кассовый чек', audio: 'Den Kassenbon, bitte' },
     { de: 'Schwarz ist schöner als Grau.',         ru: 'Чёрный красивее серого.',                   note: 'schön → schöner (с умлаутом!)', audio: 'Schwarz ist schöner als Grau' },
     { de: 'Diese Schuhe sind die besten.',         ru: 'Эти туфли — самые лучшие.',                 note: 'gut → besser → der/die/das beste', audio: 'Diese Schuhe sind die besten' },
-    { de: 'Vielen Dank, auf Wiedersehen!',         ru: 'Большое спасибо, до свидания!',             note: 'Стандартное прощание в магазине', audio: 'Vielen Dank auf Wiedersehen' }
+    { de: 'Vielen Dank, auf Wiedersehen!',         ru: 'Большое спасибо, до свидания!',             note: 'Стандартное прощание в магазине', audio: 'Vielen Dank auf Wiedersehen!' }
   ],
 
   /* ── Vocabulary ── */

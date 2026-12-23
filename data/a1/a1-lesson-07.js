@@ -19,26 +19,26 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Entschuldigung, wo ist der Bahnhof?', ru: 'Извините, где находится вокзал?',          note: 'Entschuldigung — универсальное «извините»', audio: 'Entschuldigung wo ist der Bahnhof' },
+    { de: 'Entschuldigung, wo ist der Bahnhof?', ru: 'Извините, где находится вокзал?',          note: 'Entschuldigung — универсальное «извините»', audio: 'Entschuldigung wo ist der Bahnhof?' },
     { de: 'Gehen Sie geradeaus.',                ru: 'Идите прямо.',                              note: 'geradeaus = прямо', audio: 'Gehen Sie geradeaus' },
     { de: 'Biegen Sie links ab.',                ru: 'Поверните налево.',                         note: 'abbiegen = поворачивать (отделяемая ab-)', audio: 'Biegen Sie links ab' },
     { de: 'Biegen Sie rechts ab.',               ru: 'Поверните направо.',                        note: 'rechts = направо', audio: 'Biegen Sie rechts ab' },
     { de: 'Das ist auf der rechten Seite.',      ru: 'Это с правой стороны.',                     note: 'Seite = сторона', audio: 'Das ist auf der rechten Seite' },
-    { de: 'Wie weit ist es?',                    ru: 'Как далеко это?',                           note: 'weit = далеко', audio: 'Wie weit ist es' },
+    { de: 'Wie weit ist es?',                    ru: 'Как далеко это?',                           note: 'weit = далеко', audio: 'Wie weit ist es?' },
     { de: 'Es sind etwa zehn Minuten zu Fuß.',   ru: 'Это около десяти минут пешком.',            note: 'zu Fuß = пешком', audio: 'Es sind etwa zehn Minuten zu Fuß' },
-    { de: 'Wie komme ich zum Hotel?',            ru: 'Как добраться до отеля?',                   note: 'zum = zu + dem (Dat.)', audio: 'Wie komme ich zum Hotel' },
+    { de: 'Wie komme ich zum Hotel?',            ru: 'Как добраться до отеля?',                   note: 'zum = zu + dem (Dat.)', audio: 'Wie komme ich zum Hotel?' },
     { de: 'Mit dem Bus oder zu Fuß.',            ru: 'На автобусе или пешком.',                   note: 'mit dem Bus = на автобусе', audio: 'Mit dem Bus oder zu Fuß' },
-    { de: 'Wo ist die nächste Apotheke?',        ru: 'Где ближайшая аптека?',                     note: 'nächste = ближайший(ая)', audio: 'Wo ist die nächste Apotheke' },
+    { de: 'Wo ist die nächste Apotheke?',        ru: 'Где ближайшая аптека?',                     note: 'nächste = ближайший(ая)', audio: 'Wo ist die nächste Apotheke?' },
     { de: 'Gleich um die Ecke.',                 ru: 'Сразу за углом.',                           note: 'gleich = сразу; Ecke = угол', audio: 'Gleich um die Ecke' },
-    { de: 'Wo ist die Haltestelle?',             ru: 'Где остановка?',                            note: 'Haltestelle = остановка автобуса/трамвая', audio: 'Wo ist die Haltestelle' },
-    { de: 'Welche Linie fährt zum Zentrum?',     ru: 'Какая линия идёт в центр?',                 note: 'Linie = маршрут/линия', audio: 'Welche Linie fährt zum Zentrum' },
+    { de: 'Wo ist die Haltestelle?',             ru: 'Где остановка?',                            note: 'Haltestelle = остановка автобуса/трамвая', audio: 'Wo ist die Haltestelle?' },
+    { de: 'Welche Linie fährt zum Zentrum?',     ru: 'Какая линия идёт в центр?',                 note: 'Linie = маршрут/линия', audio: 'Welche Linie fährt zum Zentrum?' },
     { de: 'Nehmen Sie die U-Bahn.',              ru: 'Сядьте на метро.',                          note: 'U-Bahn = метро', audio: 'Nehmen Sie die U-Bahn' },
-    { de: 'Wo kann ich ein Ticket kaufen?',      ru: 'Где можно купить билет?',                   note: 'kann ich = могу я', audio: 'Wo kann ich ein Ticket kaufen' },
+    { de: 'Wo kann ich ein Ticket kaufen?',      ru: 'Где можно купить билет?',                   note: 'kann ich = могу я', audio: 'Wo kann ich ein Ticket kaufen?' },
     { de: 'Am Automaten.',                       ru: 'В автомате.',                               note: 'an + dem → am', audio: 'Am Automaten' },
-    { de: 'Ist hier ein Park in der Nähe?',      ru: 'Здесь рядом есть парк?',                    note: 'in der Nähe = поблизости', audio: 'Ist hier ein Park in der Nähe' },
+    { de: 'Ist hier ein Park in der Nähe?',      ru: 'Здесь рядом есть парк?',                    note: 'in der Nähe = поблизости', audio: 'Ist hier ein Park in der Nähe?' },
     { de: 'Ja, hinter dem Rathaus.',             ru: 'Да, за ратушей.',                           note: 'hinter + Dat.', audio: 'Ja, hinter dem Rathaus' },
     { de: 'Ich verstehe nicht.',                 ru: 'Я не понимаю.',                             note: 'verstehen = понимать', audio: 'Ich verstehe nicht' },
-    { de: 'Können Sie das wiederholen?',         ru: 'Можете повторить?',                         note: 'wiederholen = повторять', audio: 'Können Sie das wiederholen' }
+    { de: 'Können Sie das wiederholen?',         ru: 'Можете повторить?',                         note: 'wiederholen = повторять', audio: 'Können Sie das wiederholen?' }
   ],
 
   /* ── Vocabulary ── */

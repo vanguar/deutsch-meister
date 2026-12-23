@@ -20,7 +20,7 @@ const LESSON_DATA = {
   phrases: [
     { de: 'Er muss krank sein — er ist heute nicht gekommen.',  ru: 'Он, должно быть, болен — он сегодня не пришёл.',   note: 'müssen = уверенность ~90%', audio: 'Er muss krank sein. Er ist heute nicht gekommen' },
     { de: 'Sie dürfte jetzt schon zu Hause sein.',              ru: 'Она, вероятно, уже дома.',                         note: 'dürfte (Konj. II) = вероятно ~70%', audio: 'Sie dürfte jetzt schon zu Hause sein' },
-    { de: 'Das kann nicht wahr sein!',                          ru: 'Это не может быть правдой!',                       note: 'kann nicht = исключено', audio: 'Das kann nicht wahr sein' },
+    { de: 'Das kann nicht wahr sein!',                          ru: 'Это не может быть правдой!',                       note: 'kann nicht = исключено', audio: 'Das kann nicht wahr sein!' },
     { de: 'Er könnte im Stau stehen.',                          ru: 'Возможно, он стоит в пробке.',                     note: 'könnte = возможно ~50%', audio: 'Er könnte im Stau stehen' },
     { de: 'Sie mag etwa vierzig Jahre alt sein.',               ru: 'Ей, пожалуй, около сорока лет.',                   note: 'mag = допущение', audio: 'Sie mag etwa vierzig Jahre alt sein' },
     { de: 'Er will das Problem allein gelöst haben.',           ru: 'Он утверждает, что решил проблему сам.',           note: 'wollen = хвастливое утверждение о себе', audio: 'Er will das Problem allein gelöst haben' },

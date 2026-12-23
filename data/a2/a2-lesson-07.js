@@ -20,10 +20,10 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Was bist du von Beruf?',                ru: 'Кто ты по профессии?',                       note: 'von Beruf = по профессии', audio: 'Was bist du von Beruf' },
+    { de: 'Was bist du von Beruf?',                ru: 'Кто ты по профессии?',                       note: 'von Beruf = по профессии', audio: 'Was bist du von Beruf?' },
     { de: 'Ich bin Lehrer von Beruf.',             ru: 'Я учитель по профессии.',                    note: 'Без артикля у профессии после sein!', audio: 'Ich bin Lehrer von Beruf' },
     { de: 'Ich arbeite als Ingenieur.',            ru: 'Я работаю инженером.',                       note: 'arbeiten als + проф. (без артикля)', audio: 'Ich arbeite als Ingenieur' },
-    { de: 'Wo arbeitest du?',                      ru: 'Где ты работаешь?',                          note: 'arbeiten — du arbeitest (с -e- вставлен.)', audio: 'Wo arbeitest du' },
+    { de: 'Wo arbeitest du?',                      ru: 'Где ты работаешь?',                          note: 'arbeiten — du arbeitest (с -e- вставлен.)', audio: 'Wo arbeitest du?' },
     { de: 'Ich arbeite bei einer Firma.',          ru: 'Я работаю в фирме.',                         note: 'bei + Dat. = в (компании)', audio: 'Ich arbeite bei einer Firma' },
     { de: 'Ich arbeite in einem Büro.',            ru: 'Я работаю в офисе.',                         note: 'in + Dat. (где?). das Büro — Dat. einem', audio: 'Ich arbeite in einem Büro' },
     { de: 'Ich verdiene 2500 Euro im Monat.',      ru: 'Я зарабатываю 2500 евро в месяц.',           note: 'verdienen — зарабатывать', audio: 'Ich verdiene zweitausendfünfhundert Euro im Monat' },
@@ -33,7 +33,7 @@ const LESSON_DATA = {
     { de: 'Ich finde, dass meine Arbeit interessant ist.', ru: 'Я считаю, что моя работа интересная.', note: 'dass → глагол в конец', audio: 'Ich finde dass meine Arbeit interessant ist' },
     { de: 'Wenn ich Zeit habe, lese ich Bücher.',  ru: 'Когда у меня есть время, я читаю книги.',    note: 'wenn → глагол в конец; в гл.предл. инверсия', audio: 'Wenn ich Zeit habe lese ich Bücher' },
     { de: 'Ich glaube, dass er ein guter Arzt ist.', ru: 'Я думаю, что он хороший врач.',           note: 'glauben + dass-Satz', audio: 'Ich glaube dass er ein guter Arzt ist' },
-    { de: 'Warum lernst du Deutsch?',              ru: 'Почему ты учишь немецкий?',                  note: 'warum = почему', audio: 'Warum lernst du Deutsch' },
+    { de: 'Warum lernst du Deutsch?',              ru: 'Почему ты учишь немецкий?',                  note: 'warum = почему', audio: 'Warum lernst du Deutsch?' },
     { de: 'Weil ich in Deutschland arbeiten will.',ru: 'Потому что я хочу работать в Германии.',     note: 'модальный + инфинитив в конце!', audio: 'Weil ich in Deutschland arbeiten will' },
     { de: 'Ich habe heute viel zu tun.',           ru: 'У меня сегодня много дел.',                  note: 'viel zu tun = много дел', audio: 'Ich habe heute viel zu tun' },
     { de: 'Die Arbeit macht mir Spaß.',            ru: 'Работа доставляет мне удовольствие.',        note: 'machen + Dat. + Akk.', audio: 'Die Arbeit macht mir Spaß' },

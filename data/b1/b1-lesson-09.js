@@ -35,7 +35,7 @@ const LESSON_DATA = {
     { de: 'Mein bester Freund wohnt in einer anderen Stadt.',   ru: 'Мой лучший друг живёт в другом городе.',           note: 'mein склоняется как ein', audio: 'Mein bester Freund wohnt in einer anderen Stadt' },
     { de: 'Wir hatten einen wunderbaren Urlaub am Schwarzen Meer.', ru: 'У нас был чудесный отпуск на Чёрном море.',    note: 'am Schwarzen Meer — устойчивое название', audio: 'Wir hatten einen wunderbaren Urlaub am Schwarzen Meer' },
     { de: 'Der Preis des neuen Autos ist zu hoch.',             ru: 'Цена нового автомобиля слишком высокая.',          note: 'Genitiv: des neuen', audio: 'Der Preis des neuen Autos ist zu hoch' },
-    { de: 'Ich gratuliere dir zum bestandenen Examen!',         ru: 'Поздравляю тебя со сданным экзаменом!',            note: 'Partizip II как прилагательное', audio: 'Ich gratuliere dir zum bestandenen Examen' },
+    { de: 'Ich gratuliere dir zum bestandenen Examen!',         ru: 'Поздравляю тебя со сданным экзаменом!',            note: 'Partizip II как прилагательное', audio: 'Ich gratuliere dir zum bestandenen Examen!' },
     { de: 'Frisches Obst und grünes Gemüse sind gesund.',       ru: 'Свежие фрукты и зелёные овощи полезны.',           note: 'без артикля n → -es', audio: 'Frisches Obst und grünes Gemüse sind gesund' },
     { de: 'Das Gute daran ist: Übung macht den Meister.',       ru: 'Хорошее в этом то, что практика ведёт к мастерству.', note: 'das Gute — прилагательное как существительное', audio: 'Das Gute daran ist: Übung macht den Meister' }
   ],

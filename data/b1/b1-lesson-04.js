@@ -25,7 +25,7 @@ const LESSON_DATA = {
     { de: 'Wenn ich Zeit habe, lese ich.',                     ru: 'Когда у меня есть время, я читаю.',               note: 'wenn — условие или повторение', audio: 'Wenn ich Zeit habe, lese ich' },
     { de: 'Wenn es regnet, bleibe ich zu Hause.',              ru: 'Если идёт дождь, я остаюсь дома.',               note: 'wenn (= если) — условие', audio: 'Wenn es regnet, bleibe ich zu Hause' },
     { de: 'Ich frage mich, ob er kommt.',                      ru: 'Мне интересно, придёт ли он.',                   note: 'ob — косвенный вопрос (ли)', audio: 'Ich frage mich, ob er kommt' },
-    { de: 'Weißt du, ob der Zug pünktlich ist?',               ru: 'Ты знаешь, придёт ли поезд вовремя?',           note: 'ob — yes/no вопрос в косвенной речи', audio: 'Weißt du, ob der Zug pünktlich ist' },
+    { de: 'Weißt du, ob der Zug pünktlich ist?',               ru: 'Ты знаешь, придёт ли поезд вовремя?',           note: 'ob — yes/no вопрос в косвенной речи', audio: 'Weißt du, ob der Zug pünktlich ist?' },
     { de: 'Obwohl es kalt ist, geht er spazieren.',            ru: 'Хотя холодно, он идёт гулять.',                  note: 'obwohl — уступка (несмотря на)', audio: 'Obwohl es kalt ist, geht er spazieren' },
     { de: 'Sie arbeitet viel, obwohl sie müde ist.',           ru: 'Она много работает, хотя устала.',               note: 'obwohl — вопреки ожиданию', audio: 'Sie arbeitet viel, obwohl sie müde ist' },
     { de: 'Als ich jung war, spielte ich Gitarre.',            ru: 'Когда я был молодым, я играл на гитаре.',         note: 'als — однократное событие в прошлом', audio: 'Als ich jung war, spielte ich Gitarre' },

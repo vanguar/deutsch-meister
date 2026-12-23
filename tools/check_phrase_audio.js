@@ -1,6 +1,7 @@
 /* Check every course phrase: speech must contain the displayed German text.
    Run: node tools/check_phrase_audio.js [data/.../lesson.js ...]
-   Only reviewed number/date/abbreviation readings may differ from the text. */
+   Only reviewed number/date/abbreviation readings may differ from the text.
+   Question and exclamation marks must survive: they carry the intonation. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -29,6 +30,19 @@ function matches(phrase) {
   return normalize(audio) === normalize(expected);
 }
 
+// Which words are followed by «?» or «!»: without the mark a voice reads
+// a question as a statement. The final mark is compared on its own, because
+// the last word may be a reviewed reading (25 -> fünfundzwanzig).
+function marks(text) {
+  const inner = [...text.trim().matchAll(/([\p{L}\p{N}]+)[^\p{L}\p{N}?!]*([?!]+)(?=.)/gu)]
+    .map(m => m[1].toLowerCase() + m[2]);
+  return JSON.stringify([inner, (/[?!]+$/.exec(text.trim()) || [''])[0]]);
+}
+
+function keepsMarks(phrase) {
+  return marks(phrase.audio || phrase.de) === marks(phrase.de);
+}
+
 if (require.main === module) {
   const files = process.argv.slice(2);
   if (!files.length) {
@@ -44,7 +58,7 @@ if (require.main === module) {
     vm.runInNewContext(fs.readFileSync(file, 'utf8') + ';globalThis.data = LESSON_DATA;', context);
     for (const [index, phrase] of context.data.phrases.entries()) {
       count++;
-      if (!matches(phrase)) {
+      if (!matches(phrase) || !keepsMarks(phrase)) {
         failures++;
         console.error(`${path.relative(ROOT, file)} phrase ${index + 1}:\n  text:  ${phrase.de}\n  audio: ${phrase.audio}`);
       }
@@ -54,4 +68,4 @@ if (require.main === module) {
   process.exitCode = failures ? 1 : 0;
 }
 
-module.exports = { matches };
+module.exports = { matches, keepsMarks };

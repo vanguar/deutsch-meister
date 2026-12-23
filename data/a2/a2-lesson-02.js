@@ -20,8 +20,8 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Was machst du in deiner Freizeit?',     ru: 'Что ты делаешь в свободное время?',         note: 'die Freizeit = свободное время', audio: 'Was machst du in deiner Freizeit' },
-    { de: 'Was sind deine Hobbys?',                ru: 'Какие у тебя хобби?',                       note: 'das Hobby — англицизм, ст. с большой', audio: 'Was sind deine Hobbys' },
+    { de: 'Was machst du in deiner Freizeit?',     ru: 'Что ты делаешь в свободное время?',         note: 'die Freizeit = свободное время', audio: 'Was machst du in deiner Freizeit?' },
+    { de: 'Was sind deine Hobbys?',                ru: 'Какие у тебя хобби?',                       note: 'das Hobby — англицизм, ст. с большой', audio: 'Was sind deine Hobbys?' },
     { de: 'Ich lese gern Bücher.',                 ru: 'Я люблю читать книги.',                     note: 'gern + глагол = делать с удовольствием', audio: 'Ich lese gern Bücher' },
     { de: 'Ich höre gern Musik.',                  ru: 'Я люблю слушать музыку.',                   note: 'hören = слышать / слушать', audio: 'Ich höre gern Musik' },
     { de: 'Ich kann sehr gut kochen.',             ru: 'Я очень хорошо умею готовить.',             note: 'können = уметь. Инфинитив — в конце!', audio: 'Ich kann sehr gut kochen' },
@@ -31,19 +31,19 @@ const LESSON_DATA = {
     { de: 'Ich mag Fußball.',                      ru: 'Мне нравится футбол.',                      note: 'mögen + сущ. в Akk. — нравится что-то', audio: 'Ich mag Fußball' },
     { de: 'Ich spiele zweimal pro Woche Fußball.', ru: 'Я играю в футбол два раза в неделю.',       note: 'zweimal pro Woche = два раза в неделю', audio: 'Ich spiele zweimal pro Woche Fußball' },
     { de: 'Ich gehe oft schwimmen.',               ru: 'Я часто хожу плавать.',                     note: 'gehen + инф. без zu (часто с движением)', audio: 'Ich gehe oft schwimmen' },
-    { de: 'Spielst du ein Instrument?',            ru: 'Ты играешь на инструменте?',                note: 'Klavier / Gitarre spielen', audio: 'Spielst du ein Instrument' },
-    { de: 'Treibst du Sport?',                     ru: 'Ты занимаешься спортом?',                   note: 'Sport treiben — устойчивое выражение', audio: 'Treibst du Sport' },
+    { de: 'Spielst du ein Instrument?',            ru: 'Ты играешь на инструменте?',                note: 'Klavier / Gitarre spielen', audio: 'Spielst du ein Instrument?' },
+    { de: 'Treibst du Sport?',                     ru: 'Ты занимаешься спортом?',                   note: 'Sport treiben — устойчивое выражение', audio: 'Treibst du Sport?' },
     { de: 'Ich treibe gern Sport.',                ru: 'Я люблю заниматься спортом.',               note: 'Sport (без артикля!) treiben', audio: 'Ich treibe gern Sport' },
     { de: 'Wir können ins Kino gehen.',            ru: 'Мы можем пойти в кино.',                    note: 'ins Kino gehen — в кино (Akk.)', audio: 'Wir können ins Kino gehen' },
     { de: 'Ich muss heute lernen.',                ru: 'Мне нужно сегодня учиться.',                note: 'müssen = быть должным, надо', audio: 'Ich muss heute lernen' },
-    { de: 'Kannst du Schach spielen?',             ru: 'Ты умеешь играть в шахматы?',               note: 'Schach — без артикля', audio: 'Kannst du Schach spielen' },
-    { de: 'Magst du Filme?',                       ru: 'Тебе нравятся фильмы?',                     note: 'mögen + Pl. Akk.', audio: 'Magst du Filme' },
-    { de: 'Möchtest du einen Kaffee?',             ru: 'Хочешь кофе?',                              note: 'möchten — вежливое предложение', audio: 'Möchtest du einen Kaffee' },
+    { de: 'Kannst du Schach spielen?',             ru: 'Ты умеешь играть в шахматы?',               note: 'Schach — без артикля', audio: 'Kannst du Schach spielen?' },
+    { de: 'Magst du Filme?',                       ru: 'Тебе нравятся фильмы?',                     note: 'mögen + Pl. Akk.', audio: 'Magst du Filme?' },
+    { de: 'Möchtest du einen Kaffee?',             ru: 'Хочешь кофе?',                              note: 'möchten — вежливое предложение', audio: 'Möchtest du einen Kaffee?' },
     { de: 'Heute Abend will ich tanzen gehen.',    ru: 'Сегодня вечером я хочу пойти танцевать.',   note: 'инверсия: время → глагол → подлеж.', audio: 'Heute Abend will ich tanzen gehen' },
     { de: 'Ich darf hier nicht rauchen.',          ru: 'Здесь мне нельзя курить.',                  note: 'dürfen + nicht = нельзя (запрет)', audio: 'Ich darf hier nicht rauchen' },
     { de: 'Wir sollen pünktlich sein.',            ru: 'Мы должны быть пунктуальны.',               note: 'sollen — должен (от чужого требования)', audio: 'Wir sollen pünktlich sein' },
-    { de: 'Hast du Lust auf Pizza?',               ru: 'Хочешь пиццы? / Не желаешь?',               note: 'Lust haben auf + Akk. = хотеть чего-то', audio: 'Hast du Lust auf Pizza' },
-    { de: 'Das macht Spaß!',                       ru: 'Это весело! / Это в кайф!',                 note: 'Spaß machen — приносить удовольствие', audio: 'Das macht Spaß' }
+    { de: 'Hast du Lust auf Pizza?',               ru: 'Хочешь пиццы? / Не желаешь?',               note: 'Lust haben auf + Akk. = хотеть чего-то', audio: 'Hast du Lust auf Pizza?' },
+    { de: 'Das macht Spaß!',                       ru: 'Это весело! / Это в кайф!',                 note: 'Spaß machen — приносить удовольствие', audio: 'Das macht Spaß!' }
   ],
 
   /* ── Vocabulary ── */

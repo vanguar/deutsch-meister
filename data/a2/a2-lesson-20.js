@@ -25,15 +25,15 @@ const LESSON_DATA = {
     { de: 'Diese Jacke ist billiger als die blaue.', ru: 'Эта куртка дешевле, чем синяя.', note: 'уроки 5, 18: Komparativ + als', audio: 'Diese Jacke ist billiger als die blaue' },
     { de: 'Der Schlüssel liegt auf dem Tisch in der Küche.', ru: 'Ключ лежит на столе на кухне.', note: 'урок 6: Wo? → Dativ', audio: 'Der Schlüssel liegt auf dem Tisch in der Küche' },
     { de: 'Ich lerne Deutsch, weil ich in Berlin arbeiten will.', ru: 'Я учу немецкий, потому что хочу работать в Берлине.', note: 'урок 7: weil — глагол в конец', audio: 'Ich lerne Deutsch, weil ich in Berlin arbeiten will' },
-    { de: 'Könnten Sie mir bitte die Speisekarte bringen?', ru: 'Не могли бы вы принести мне меню?', note: 'урок 9: сверхвежливая просьба', audio: 'Könnten Sie mir bitte die Speisekarte bringen' },
-    { de: 'Ich gratuliere dir herzlich zum Geburtstag!', ru: 'Сердечно поздравляю тебя с днём рождения!', note: 'урок 10: gratulieren + Dativ + zu', audio: 'Ich gratuliere dir herzlich zum Geburtstag' },
+    { de: 'Könnten Sie mir bitte die Speisekarte bringen?', ru: 'Не могли бы вы принести мне меню?', note: 'урок 9: сверхвежливая просьба', audio: 'Könnten Sie mir bitte die Speisekarte bringen?' },
+    { de: 'Ich gratuliere dir herzlich zum Geburtstag!', ru: 'Сердечно поздравляю тебя с днём рождения!', note: 'урок 10: gratulieren + Dativ + zu', audio: 'Ich gratuliere dir herzlich zum Geburtstag!' },
     { de: 'Ruf mich heute Abend an, wir müssen reden.', ru: 'Позвони мне сегодня вечером, нам нужно поговорить.', note: 'уроки 11, 16: anrufen + императив на du', audio: 'Ruf mich heute Abend an, wir müssen reden' },
     { de: 'Ich freue mich schon auf den Urlaub.', ru: 'Я уже с нетерпением жду отпуска.', note: 'урок 12: sich freuen auf + Akkusativ', audio: 'Ich freue mich schon auf den Urlaub' },
     { de: 'Ich mache seit einem Jahr Yoga.', ru: 'Я занимаюсь йогой уже год.', note: 'урок 13: seit + Dativ', audio: 'Ich mache seit einem Jahr Yoga' },
     { de: 'Gehen Sie geradeaus und dann links, das Museum ist neben der Bank.', ru: 'Идите прямо, потом налево, музей рядом с банком.', note: 'урок 14: дорога + neben + Dativ', audio: 'Gehen Sie geradeaus und dann links, das Museum ist neben der Bank' },
     { de: 'Wir kennen uns seit der Schule und verstehen uns super.', ru: 'Мы знакомы со школы и отлично ладим.', note: 'урок 15: взаимное uns', audio: 'Wir kennen uns seit der Schule und verstehen uns super' },
     { de: 'Als Kind hatte ich einen Hund und war sehr glücklich.', ru: 'В детстве у меня была собака, и я был очень счастлив.', note: 'урок 17: hatte + war', audio: 'Als Kind hatte ich einen Hund und war sehr glücklich' },
-    { de: 'Nächstes Jahr werde ich die B1-Prüfung machen!', ru: 'В следующем году я буду сдавать экзамен B1!', note: 'уроки 8, 19: Futur I — ты готов идти дальше!', audio: 'Nächstes Jahr werde ich die B1-Prüfung machen' }
+    { de: 'Nächstes Jahr werde ich die B1-Prüfung machen!', ru: 'В следующем году я буду сдавать экзамен B1!', note: 'уроки 8, 19: Futur I — ты готов идти дальше!', audio: 'Nächstes Jahr werde ich die B1-Prüfung machen!' }
   ],
 
   vocabulary: [

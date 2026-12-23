@@ -23,21 +23,21 @@ const LESSON_DATA = {
     { de: 'vielen Dank für Ihre schnelle Rückmeldung.',         ru: 'Большое спасибо за ваш быстрый ответ.',            note: 'die Rückmeldung — обратная связь', audio: 'Vielen Dank für Ihre schnelle Rückmeldung' },
     { de: 'Ich beziehe mich auf Ihr Schreiben vom 12. März.',   ru: 'Я ссылаюсь на ваше письмо от 12 марта.',           note: 'sich beziehen auf + A', audio: 'Ich beziehe mich auf Ihr Schreiben vom zwölften März' },
     { de: 'Hiermit bestätige ich den Termin am Montag.',        ru: 'Настоящим подтверждаю встречу в понедельник.',     note: 'hiermit — настоящим (офиц.)', audio: 'Hiermit bestätige ich den Termin am Montag' },
-    { de: 'Könnten wir den Termin auf Donnerstag verschieben?', ru: 'Могли бы мы перенести встречу на четверг?',        note: 'verschieben auf + A', audio: 'Könnten wir den Termin auf Donnerstag verschieben' },
+    { de: 'Könnten wir den Termin auf Donnerstag verschieben?', ru: 'Могли бы мы перенести встречу на четверг?',        note: 'verschieben auf + A', audio: 'Könnten wir den Termin auf Donnerstag verschieben?' },
     { de: 'Im Anhang finden Sie die gewünschten Unterlagen.',   ru: 'Во вложении вы найдёте запрошенные документы.',    note: 'der Anhang — вложение', audio: 'Im Anhang finden Sie die gewünschten Unterlagen' },
     { de: 'Bitte lassen Sie mich wissen, ob der Vorschlag für Sie passt.', ru: 'Пожалуйста, дайте мне знать, подходит ли вам это предложение.', note: 'jemanden wissen lassen', audio: 'Bitte lassen Sie mich wissen, ob der Vorschlag für Sie passt' },
     { de: 'Ich melde mich, sobald ich Näheres weiß.',           ru: 'Я свяжусь с вами, как только узнаю подробности.',  note: 'sich melden — выйти на связь', audio: 'Ich melde mich, sobald ich Näheres weiß' },
     { de: 'Mit freundlichen Grüßen',                            ru: 'С уважением (стандартная подпись)',                note: 'сокращается как MfG, но в письме — полностью!', audio: 'Mit freundlichen Grüßen' },
     { de: 'Guten Tag, Sie sprechen mit Anna Kowal von der Firma Solaris.', ru: 'Добрый день, с вами говорит Анна Коваль из фирмы «Солярис».', note: 'представление по телефону', audio: 'Guten Tag, Sie sprechen mit Anna Kowal von der Firma Solaris' },
-    { de: 'Worum geht es denn genau?',                          ru: 'О чём конкретно идёт речь?',                       note: 'телефонное уточнение', audio: 'Worum geht es denn genau' },
-    { de: 'Könnten Sie mich bitte mit Herrn Weber verbinden?',  ru: 'Не могли бы вы соединить меня с господином Вебером?', note: 'verbinden mit + D', audio: 'Könnten Sie mich bitte mit Herrn Weber verbinden' },
-    { de: 'Er ist gerade in einer Besprechung. Soll ich etwas ausrichten?', ru: 'Он сейчас на совещании. Что-нибудь передать?', note: 'etwas ausrichten — передать сообщение', audio: 'Er ist gerade in einer Besprechung. Soll ich etwas ausrichten' },
+    { de: 'Worum geht es denn genau?',                          ru: 'О чём конкретно идёт речь?',                       note: 'телефонное уточнение', audio: 'Worum geht es denn genau?' },
+    { de: 'Könnten Sie mich bitte mit Herrn Weber verbinden?',  ru: 'Не могли бы вы соединить меня с господином Вебером?', note: 'verbinden mit + D', audio: 'Könnten Sie mich bitte mit Herrn Weber verbinden?' },
+    { de: 'Er ist gerade in einer Besprechung. Soll ich etwas ausrichten?', ru: 'Он сейчас на совещании. Что-нибудь передать?', note: 'etwas ausrichten — передать сообщение', audio: 'Er ist gerade in einer Besprechung. Soll ich etwas ausrichten?' },
     { de: 'Ich rufe später noch einmal zurück.',                ru: 'Я перезвоню позже.',                               note: 'zurückrufen — перезвонить', audio: 'Ich rufe später noch einmal zurück' },
     { de: 'Lassen Sie uns einen Termin für nächste Woche vereinbaren.', ru: 'Давайте договоримся о встрече на следующей неделе.', note: 'einen Termin vereinbaren', audio: 'Lassen Sie uns einen Termin für nächste Woche vereinbaren' },
     { de: 'Ich fasse die wichtigsten Punkte kurz zusammen.',    ru: 'Кратко подведу итог по важнейшим пунктам.',        note: 'zusammenfassen — резюмировать', audio: 'Ich fasse die wichtigsten Punkte kurz zusammen' },
-    { de: 'Gibt es dazu noch Fragen oder Anmerkungen?',         ru: 'Есть ли ещё вопросы или замечания по этому поводу?', note: 'die Anmerkung — замечание', audio: 'Gibt es dazu noch Fragen oder Anmerkungen' },
+    { de: 'Gibt es dazu noch Fragen oder Anmerkungen?',         ru: 'Есть ли ещё вопросы или замечания по этому поводу?', note: 'die Anmerkung — замечание', audio: 'Gibt es dazu noch Fragen oder Anmerkungen?' },
     { de: 'Ich bin ab Montag wieder im Büro erreichbar.',       ru: 'С понедельника я снова буду на связи в офисе.',    note: 'erreichbar — доступный для связи', audio: 'Ich bin ab Montag wieder im Büro erreichbar' },
-    { de: 'Vielen Dank im Voraus für Ihre Mühe!',               ru: 'Заранее большое спасибо за ваши старания!',        note: 'im Voraus — заранее', audio: 'Vielen Dank im Voraus für Ihre Mühe' }
+    { de: 'Vielen Dank im Voraus für Ihre Mühe!',               ru: 'Заранее большое спасибо за ваши старания!',        note: 'im Voraus — заранее', audio: 'Vielen Dank im Voraus für Ihre Mühe!' }
   ],
 
   vocabulary: [

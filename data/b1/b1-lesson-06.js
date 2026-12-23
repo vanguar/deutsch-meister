@@ -19,12 +19,12 @@ const LESSON_DATA = {
 
   phrases: [
     { de: 'Ich bewerbe mich um die Stelle als Ingenieur.',      ru: 'Я претендую на должность инженера.',               note: 'sich bewerben um + Akk. — подавать заявку', audio: 'Ich bewerbe mich um die Stelle als Ingenieur' },
-    { de: 'Haben Sie Erfahrung in diesem Bereich?',             ru: 'У вас есть опыт в этой области?',                  note: 'Erfahrung + Präp. in — опыт в области', audio: 'Haben Sie Erfahrung in diesem Bereich' },
+    { de: 'Haben Sie Erfahrung in diesem Bereich?',             ru: 'У вас есть опыт в этой области?',                  note: 'Erfahrung + Präp. in — опыт в области', audio: 'Haben Sie Erfahrung in diesem Bereich?' },
     { de: 'Ich habe fünf Jahre Berufserfahrung.',               ru: 'У меня пять лет профессионального опыта.',         note: 'Berufserfahrung — профессиональный опыт', audio: 'Ich habe fünf Jahre Berufserfahrung' },
-    { de: 'Welche Qualifikationen haben Sie?',                   ru: 'Какие у вас квалификации?',                        note: 'die Qualifikation — квалификация', audio: 'Welche Qualifikationen haben Sie' },
+    { de: 'Welche Qualifikationen haben Sie?',                   ru: 'Какие у вас квалификации?',                        note: 'die Qualifikation — квалификация', audio: 'Welche Qualifikationen haben Sie?' },
     { de: 'Ich spreche fließend Englisch und Russisch.',         ru: 'Я свободно говорю по-английски и по-русски.',      note: 'fließend — свободно (о языке)', audio: 'Ich spreche fließend Englisch und Russisch' },
     { de: 'Meine Stärken sind Teamarbeit und Kreativität.',      ru: 'Мои сильные стороны — командная работа и творчество.', note: 'die Stärke — сильная сторона', audio: 'Meine Stärken sind Teamarbeit und Kreativität' },
-    { de: 'Warum möchten Sie bei uns arbeiten?',                 ru: 'Почему вы хотите работать у нас?',                 note: 'Типичный вопрос на собеседовании', audio: 'Warum möchten Sie bei uns arbeiten' },
+    { de: 'Warum möchten Sie bei uns arbeiten?',                 ru: 'Почему вы хотите работать у нас?',                 note: 'Типичный вопрос на собеседовании', audio: 'Warum möchten Sie bei uns arbeiten?' },
     { de: 'Ich bin motiviert und zuverlässig.',                  ru: 'Я мотивирован и надёжен.',                         note: 'zuverlässig — надёжный', audio: 'Ich bin motiviert und zuverlässig' },
     { de: 'Das Gehalt beträgt 3.500 Euro pro Monat.',            ru: 'Зарплата составляет 3500 евро в месяц.',           note: 'das Gehalt — зарплата (для офисных работников)', audio: 'Das Gehalt beträgt 3500 Euro pro Monat' },
     { de: 'Ich bin bereit, Überstunden zu machen.',              ru: 'Я готов работать сверхурочно.',                    note: 'bereit sein + zu + Infinitiv', audio: 'Ich bin bereit, Überstunden zu machen' },
@@ -39,7 +39,7 @@ const LESSON_DATA = {
     { de: 'Ich arbeite in Vollzeit / Teilzeit.',                 ru: 'Я работаю полный / неполный день.',                note: 'Vollzeit / Teilzeit — полная / частичная занятость', audio: 'Ich arbeite in Vollzeit oder Teilzeit' },
     { de: 'Das ist eine Festanstellung, keine Zeitarbeit.',      ru: 'Это постоянная работа, не временная.',             note: 'die Festanstellung — постоянная должность', audio: 'Das ist eine Festanstellung, keine Zeitarbeit' },
     { de: 'Ich mache zurzeit ein Praktikum.',                    ru: 'Сейчас я на стажировке.',                         note: 'das Praktikum — практика, стажировка', audio: 'Ich mache zurzeit ein Praktikum' },
-    { de: 'Welche Aufgaben hat diese Stelle?',                   ru: 'Какие задачи у этой должности?',                   note: 'die Aufgabe — задача, обязанность', audio: 'Welche Aufgaben hat diese Stelle' },
+    { de: 'Welche Aufgaben hat diese Stelle?',                   ru: 'Какие задачи у этой должности?',                   note: 'die Aufgabe — задача, обязанность', audio: 'Welche Aufgaben hat diese Stelle?' },
     { de: 'Ich bin selbstständig / angestellt.',                 ru: 'Я самозанятый / наёмный работник.',               note: 'selbstständig — самозанятый; angestellt — наёмный', audio: 'Ich bin selbstständig oder angestellt' },
     { de: 'Das Team arbeitet sehr gut zusammen.',                ru: 'Команда работает очень хорошо вместе.',            note: 'zusammenarbeiten — работать вместе', audio: 'Das Team arbeitet sehr gut zusammen' }
   ],

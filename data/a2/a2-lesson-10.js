@@ -27,12 +27,12 @@ const LESSON_DATA = {
     { de: 'Der Karneval beginnt im Februar.',    ru: 'Карнавал начинается в феврале.',    note: 'der Karneval — карнавал (особенно в Кёльне)', audio: 'Der Karneval beginnt im Februar' },
     { de: 'Die Leute tragen lustige Kostüme.',   ru: 'Люди носят весёлые костюмы.',       note: 'tragen — носить; das Kostüm — костюм', audio: 'Die Leute tragen lustige Kostüme' },
     { de: 'Das Oktoberfest findet in München statt.', ru: 'Октоберфест проходит в Мюнхене.', note: 'stattfinden — состояться (отделяемая приставка)', audio: 'Das Oktoberfest findet in München statt' },
-    { de: 'Wir gratulieren dir zum Feiertag!',   ru: 'Поздравляем тебя с праздником!',    note: 'gratulieren + Dativ + zu', audio: 'Wir gratulieren dir zum Feiertag' },
+    { de: 'Wir gratulieren dir zum Feiertag!',   ru: 'Поздравляем тебя с праздником!',    note: 'gratulieren + Dativ + zu', audio: 'Wir gratulieren dir zum Feiertag!' },
     { de: 'Am ersten Mai haben alle frei.',      ru: 'Первого мая у всех выходной.',      note: 'frei haben — иметь выходной', audio: 'Am ersten Mai haben alle frei' },
     { de: 'Die ganze Familie kommt zusammen.',   ru: 'Вся семья собирается вместе.',      note: 'zusammenkommen — собираться', audio: 'Die ganze Familie kommt zusammen' },
     { de: 'Es gibt traditionelles Essen.',       ru: 'Есть традиционная еда.',            note: 'traditionell — традиционный', audio: 'Es gibt traditionelles Essen' },
     { de: 'Um Mitternacht stoßen wir an.',       ru: 'В полночь мы чокаемся.',            note: 'anstoßen — чокаться; die Mitternacht — полночь', audio: 'Um Mitternacht stoßen wir an' },
-    { de: 'Ich wünsche dir ein frohes Fest!',    ru: 'Желаю тебе счастливого праздника!', note: 'wünschen — желать', audio: 'Ich wünsche dir ein frohes Fest' },
+    { de: 'Ich wünsche dir ein frohes Fest!',    ru: 'Желаю тебе счастливого праздника!', note: 'wünschen — желать', audio: 'Ich wünsche dir ein frohes Fest!' },
     { de: 'Diese Tradition ist sehr alt.',       ru: 'Эта традиция очень старая.',        note: 'die Tradition — традиция', audio: 'Diese Tradition ist sehr alt' }
   ],
 

@@ -19,23 +19,23 @@ const LESSON_DATA = {
 
   /* ── Phrases ── */
   phrases: [
-    { de: 'Welche Farbe hat das Auto?',           ru: 'Какого цвета машина?',                       note: 'Farbe = цвет, hat = имеет', audio: 'Welche Farbe hat das Auto' },
+    { de: 'Welche Farbe hat das Auto?',           ru: 'Какого цвета машина?',                       note: 'Farbe = цвет, hat = имеет', audio: 'Welche Farbe hat das Auto?' },
     { de: 'Das Auto ist rot.',                    ru: 'Машина красная.',                            note: 'После ist прилагательное не меняется', audio: 'Das Auto ist rot' },
     { de: 'Der Himmel ist blau.',                 ru: 'Небо синее.',                                note: 'der Himmel — мужской род', audio: 'Der Himmel ist blau' },
     { de: 'Die Wand ist weiß.',                   ru: 'Стена белая.',                               note: 'die Wand — женский род', audio: 'Die Wand ist weiß' },
-    { de: 'Welche Farbe magst du?',               ru: 'Какой цвет тебе нравится?',                  note: 'mögen = любить, нравиться', audio: 'Welche Farbe magst du' },
+    { de: 'Welche Farbe magst du?',               ru: 'Какой цвет тебе нравится?',                  note: 'mögen = любить, нравиться', audio: 'Welche Farbe magst du?' },
     { de: 'Meine Lieblingsfarbe ist Grün.',       ru: 'Мой любимый цвет — зелёный.',                note: 'Lieblings- = любимый. Цвет как сущ. — с большой', audio: 'Meine Lieblingsfarbe ist Grün' },
     { de: 'Ich mag Schwarz und Weiß.',            ru: 'Мне нравятся чёрный и белый.',               note: 'Цвета как существительные — с большой буквы', audio: 'Ich mag Schwarz und Weiß' },
     { de: 'Das T-Shirt ist hellblau.',            ru: 'Футболка светло-голубая.',                   note: 'hell- = светло-', audio: 'Das T-Shirt ist hellblau' },
     { de: 'Die Hose ist dunkelgrau.',             ru: 'Брюки тёмно-серые.',                         note: 'dunkel- = тёмно-', audio: 'Die Hose ist dunkelgrau' },
-    { de: 'Wie findest du die Jacke?',            ru: 'Как тебе куртка?',                           note: 'finden = находить (= считать)', audio: 'Wie findest du die Jacke' },
+    { de: 'Wie findest du die Jacke?',            ru: 'Как тебе куртка?',                           note: 'finden = находить (= считать)', audio: 'Wie findest du die Jacke?' },
     { de: 'Sie ist sehr schön.',                  ru: 'Она очень красивая.',                        note: 'sehr = очень', audio: 'Sie ist sehr schön' },
     { de: 'Das gefällt mir.',                     ru: 'Мне это нравится.',                          note: 'gefallen = нравиться (с Dat.)', audio: 'Das gefällt mir' },
     { de: 'Das gefällt mir nicht.',               ru: 'Мне это не нравится.',                       note: 'nicht = не', audio: 'Das gefällt mir nicht' },
-    { de: 'Welche Farbe ist im Trend?',           ru: 'Какой цвет в моде?',                         note: 'im Trend = в тренде', audio: 'Welche Farbe ist im Trend' },
+    { de: 'Welche Farbe ist im Trend?',           ru: 'Какой цвет в моде?',                         note: 'im Trend = в тренде', audio: 'Welche Farbe ist im Trend?' },
     { de: 'Rot ist die Farbe der Liebe.',         ru: 'Красный — цвет любви.',                      note: 'der Liebe = любви (Genitiv)', audio: 'Rot ist die Farbe der Liebe' },
     { de: 'Mein Auto ist nicht weiß, sondern silber.', ru: 'Моя машина не белая, а серебристая.', note: 'sondern = «а» (после nicht)', audio: 'Mein Auto ist nicht weiß, sondern silber' },
-    { de: 'Welche Farben hat die Flagge?',        ru: 'Какие цвета у флага?',                       note: 'Farben — мн.ч.', audio: 'Welche Farben hat die Flagge' },
+    { de: 'Welche Farben hat die Flagge?',        ru: 'Какие цвета у флага?',                       note: 'Farben — мн.ч.', audio: 'Welche Farben hat die Flagge?' },
     { de: 'Schwarz, Rot, Gold.',                  ru: 'Чёрный, красный, золотой.',                  note: 'Цвета флага Германии', audio: 'Schwarz, Rot, Gold' }
   ],
 

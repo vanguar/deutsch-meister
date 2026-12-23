@@ -29,20 +29,20 @@ const LESSON_DATA = {
     { de: 'Wir haben am Strand gelegen.',          ru: 'Мы лежали на пляже.',                       note: 'liegen → gelegen (неправильный)', audio: 'Wir haben am Strand gelegen' },
     { de: 'Ich bin im Meer geschwommen.',          ru: 'Я плавал в море.',                          note: 'schwimmen с sein! Partizip = geschwommen', audio: 'Ich bin im Meer geschwommen' },
     { de: 'Es hat viel Spaß gemacht.',             ru: 'Было очень весело.',                        note: 'Spaß machen — приносить удовольствие', audio: 'Es hat viel Spaß gemacht' },
-    { de: 'Wo warst du im Urlaub?',                ru: 'Где ты был в отпуске?',                     note: 'warst — Präteritum от sein (так чаще!)', audio: 'Wo warst du im Urlaub' },
+    { de: 'Wo warst du im Urlaub?',                ru: 'Где ты был в отпуске?',                     note: 'warst — Präteritum от sein (так чаще!)', audio: 'Wo warst du im Urlaub?' },
     { de: 'Ich war in Spanien.',                   ru: 'Я был в Испании.',                          note: 'sein → war (прош. вр., короткая форма)', audio: 'Ich war in Spanien' },
-    { de: 'Wie war das Wetter?',                   ru: 'Какая была погода?',                        note: 'es war = было, sie war = она была', audio: 'Wie war das Wetter' },
+    { de: 'Wie war das Wetter?',                   ru: 'Какая была погода?',                        note: 'es war = было, sie war = она была', audio: 'Wie war das Wetter?' },
     { de: 'Das Wetter war fantastisch.',           ru: 'Погода была фантастической.',               note: 'fantastisch / toll / super — синонимы', audio: 'Das Wetter war fantastisch' },
     { de: 'Ich habe deutsches Bier getrunken.',    ru: 'Я пил немецкое пиво.',                      note: 'trinken → getrunken (неправильный)', audio: 'Ich habe deutsches Bier getrunken' },
     { de: 'Wir haben viel gegessen.',              ru: 'Мы много ели.',                             note: 'essen → gegessen — двойная ge-!', audio: 'Wir haben viel gegessen' },
     { de: 'Ich bin durch die Altstadt gelaufen.',  ru: 'Я гулял по старому городу.',                note: 'durch + Akk. = через. laufen с sein', audio: 'Ich bin durch die Altstadt gelaufen' },
     { de: 'Wir haben ein Museum besichtigt.',    ru: 'Мы осматривали музей.',                     note: 'besichtigen → besichtigt (без ge-)', audio: 'Wir haben ein Museum besichtigt' },
-    { de: 'Hast du gut geschlafen?',               ru: 'Ты хорошо спал?',                           note: 'schlafen → geschlafen (с haben)', audio: 'Hast du gut geschlafen' },
-    { de: 'Wann seid ihr zurückgekommen?',         ru: 'Когда вы вернулись?',                       note: 'zurückkommen — приставка ge- между!', audio: 'Wann seid ihr zurückgekommen' },
+    { de: 'Hast du gut geschlafen?',               ru: 'Ты хорошо спал?',                           note: 'schlafen → geschlafen (с haben)', audio: 'Hast du gut geschlafen?' },
+    { de: 'Wann seid ihr zurückgekommen?',         ru: 'Когда вы вернулись?',                       note: 'zurückkommen — приставка ge- между!', audio: 'Wann seid ihr zurückgekommen?' },
     { de: 'Wir sind am Sonntag angekommen.',       ru: 'Мы прибыли в воскресенье.',                 note: 'ankommen → angekommen (с sein)', audio: 'Wir sind am Sonntag angekommen' },
     { de: 'Ich habe einen Brief geschrieben.',     ru: 'Я написал письмо.',                         note: 'schreiben → geschrieben', audio: 'Ich habe einen Brief geschrieben' },
     { de: 'Ich habe das Buch gelesen.',            ru: 'Я прочитал книгу.',                         note: 'lesen → gelesen', audio: 'Ich habe das Buch gelesen' },
-    { de: 'Was hast du am Wochenende gemacht?',    ru: 'Что ты делал на выходных?',                 note: 'самый частый вопрос в понедельник!', audio: 'Was hast du am Wochenende gemacht' }
+    { de: 'Was hast du am Wochenende gemacht?',    ru: 'Что ты делал на выходных?',                 note: 'самый частый вопрос в понедельник!', audio: 'Was hast du am Wochenende gemacht?' }
   ],
 
   /* ── Vocabulary ── */

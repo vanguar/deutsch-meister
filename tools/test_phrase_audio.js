@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { matches } = require('./check_phrase_audio');
+const { matches, keepsMarks } = require('./check_phrase_audio');
 
 for (const phrase of [
   { de: 'Ich kündige meinen Job, weil ich eine bessere Stelle gefunden habe.', audio: 'Ich kündige meinen Job' },
@@ -22,5 +22,19 @@ for (const phrase of [
   { de: 'Ich arbeite in Vollzeit / Teilzeit.', audio: 'Ich arbeite in Vollzeit oder Teilzeit' },
 ]) {
   assert.equal(matches(phrase), true, `must accept full text or reviewed reading: ${phrase.de}`);
+}
+for (const [de, audio, ok] of [
+  ['Wie heißt du?', 'Wie heißt du', false],
+  ['Hallo!', 'Hallo', false],
+  ['Danke, gut! Und dir?', 'Danke gut Und dir?', false],
+  ['Wie heißt du?', 'Wie heißt du!', false],
+  ['Das Auto ist rot.', 'Das Auto ist rot?', false],
+  ['Wie heißt du?', 'Wie heißt du?', true],
+  ['Das Auto ist rot.', 'Das Auto ist rot', true],
+  ['Worauf wartest du? — Auf eine Antwort.', 'Worauf wartest du? Auf eine Antwort', true],
+  ['Bist du 25?', 'Bist du fünfundzwanzig?', true],
+  ['Bist du müde?', '', true],
+]) {
+  assert.equal(keepsMarks({ de, audio }), ok, `intonation marks: ${de} / ${audio}`);
 }
 console.log('Phrase audio regression checks passed');
