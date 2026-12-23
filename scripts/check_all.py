@@ -29,6 +29,7 @@ commands = [
     PY + ['scripts/test_bot_lang.py'],
     PY + ['scripts/test_bot_users.py'],
     PY + ['scripts/test_payments.py'],
+    PY + ['scripts/test_vercelignore.py'],
     PY + ['tools/access/inject.py', '--check'],
     ['node', 'tools/test_access.js'],
     PY + ['scripts/test_audience_wording.py'],
