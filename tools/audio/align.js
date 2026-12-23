@@ -68,4 +68,43 @@ function align(text, heard, duration, from = 0) {
   return { times: start.map(t => Math.round(t * 100)), ...report };
 }
 
-module.exports = { WORD_RE, words, likeness, align };
+// 1952 and «neunzehnhundertzweiundfünfzig» are the same to the ear
+const ONES = 'null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split(' ');
+const TENS = ' zehn zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split(' ');
+function number(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return (n % 10 ? ONES[n % 10] + 'und' : '') + TENS[Math.floor(n / 10)];
+  if (n < 1000 || (n >= 1100 && n < 2000)) return number(Math.floor(n / 100)) + 'hundert' + (n % 100 ? number(n % 100) : '');
+  if (n < 1e6) return number(Math.floor(n / 1000)) + 'tausend' + (n % 1000 ? number(n % 1000) : '');
+  return String(n);
+}
+
+const ordinal = n => (({ 1: 'erste', 3: 'dritte', 7: 'siebte', 8: 'achte' })[n] || number(n) + (n < 20 ? 'te' : 'ste'));
+// Recognition writes numbers its own way: «halb sieben» comes back as 6:30 Uhr,
+// «null eins sieben» as 017, «eins, zwei, drei» as 123. Every reading is tried.
+function readings(text) {
+  const base = text.replace(/(\d)[. ](?=\d{3}\b)/g, '$1').replace(/%/g, ' prozent').replace(/km\/h/g, ' kilometer pro stunde')
+    .replace(/(\d+),(\d\d) ?(?:€|Euro)/g, '$1 euro $2').replace(/€/g, ' euro').replace(/\+/g, ' plus ').replace(/CO₂/g, 'CO2')
+    .replace(/\bDr\./g, 'Doktor').replace(/(\d) ?cm\b/g, '$1 Zentimeter').replace(/(\d) ?km\b/g, '$1 Kilometer');
+  const clock = half => t => t.replace(/\b(\d{1,2}):(\d\d)( Uhr)?/g, (_, h, m, uhr) => {
+    h = Number(h); m = Number(m);
+    if (half && m === 30) return 'halb ' + number(h % 12 + 1);
+    if (half && m === 15) return 'viertel nach ' + number(h % 12 || 12);
+    if (half && m === 45) return 'viertel vor ' + number(h % 12 + 1);
+    return (h === 1 ? 'ein' : number(h)) + ' uhr ' + (m ? number(m) : '');
+  });
+  const cardinal = t => t.replace(/\d+/g, n => number(Number(n)));
+  const digits = t => t.replace(/\d+/g, n => [...n].map(d => ONES[d]).join(''));
+  const ordinals = t => t.replace(/\b(\d{1,2})\.(?=\s+\p{L})/gu, (_, n) => ordinal(Number(n)));
+  return [...new Set([clock(false), clock(true)].flatMap(c => [t => t, ordinals].flatMap(o => [cardinal, digits].map(d => norm(d(o(c(base))))))))];
+}
+
+/* How much of the text was heard, 0…1. Spaces do not count: recognition joins
+   and splits compounds as it likes. */
+function similar(text, heard) {
+  let best = 0;
+  for (const a of readings(text)) for (const b of readings(heard)) best = Math.max(best, likeness(a, b));
+  return best;
+}
+
+module.exports = { WORD_RE, words, likeness, similar, align };

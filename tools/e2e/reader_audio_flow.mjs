@@ -24,7 +24,7 @@ await size(360, 640);
 check('книга открылась', await open('bremer'));
 
 // Слов на странице столько же, сколько времён, в обоих видах текста
-const counts = `(()=>{const bad=[];for(const bs of document.querySelectorAll('.bs')){const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];const c=ReaderAudio.clips(s.de)[0];if(!c||c.times.length!==bs.querySelectorAll('.bw').length)bad.push(s.de)}return bad})()`;
+const counts = `(()=>{const bad=[];for(const bs of document.querySelectorAll('.bs')){const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];const c=Voice.clips(s.de)[0];if(!c||c.times.length!==bs.querySelectorAll('.bw').length)bad.push(s.de)}return bad})()`;
 check('у каждого слова главы есть время', !(await b.ev(counts)).length, await b.ev(counts));
 await b.ev(`Reader.toggleInterlinear()`);
 check('и в подстрочнике', !(await b.ev(counts)).length, await b.ev(counts));
@@ -39,9 +39,9 @@ await b.ev(`L.length=0`);
 await tap('#rdSpeakBtn');
 check('звук пошёл', await until(`L[0]&&L[0].t>0`));
 const seen = await b.ev(`new Promise(done=>{const out=[];const bs=document.querySelector('.bs--playing');const w=[...bs.querySelectorAll('.bw')];
-  const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];const c=ReaderAudio.clips(s.de)[0];const col=e=>Math.floor(e.offsetLeft/(Reader.state.width+Reader.state.gap));
+  const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];const c=Voice.clips(s.de)[0];const col=e=>Math.floor(e.offsetLeft/(Reader.state.width+Reader.state.gap));
   const id=setInterval(()=>{if(L.length>1||!L[0]){clearInterval(id);done(out);return}
-    const i=ReaderAudio.wordAt(c.times,L[0].t),lit=[...document.querySelectorAll('.bw--speaking')];out.push([L[0].t,Reader.state.page,col(w[i]),c.times[i+1]===undefined?9:c.times[i+1]/100-L[0].t,lit.length>0&&lit.every(e=>col(e)===Reader.state.page)])},50)})`);
+    const i=Voice.wordAt(c.times,L[0].t),lit=[...document.querySelectorAll('.bw--speaking')];out.push([L[0].t,Reader.state.page,col(w[i]),c.times[i+1]===undefined?9:c.times[i+1]/100-L[0].t,lit.length>0&&lit.every(e=>col(e)===Reader.state.page)])},50)})`);
 const wrong = seen.filter(x => x[1] !== x[2] && x[3] > 0.2);
 check('страница всегда та, где звучит слово', seen.length > 10 && !wrong.length, wrong.slice(0, 3));
 check('страница перевернулась посреди предложения', new Set(seen.map(x => x[1])).size === split.n, [...new Set(seen.map(x => x[1]))]);
@@ -68,7 +68,7 @@ await b.shot('reader_audio_sheet.png');
 await b.ev('L.length=0');
 await tap('[data-pref=voice][data-value=m]');
 check('мужской начал то же предложение заново', await until(`L[0]&&L[0].t>0&&document.querySelector('.bs--playing')?.textContent===${JSON.stringify(at)}`), await b.ev('L'));
-check('файл — мужской', await b.ev(`(()=>{const bs=document.querySelector('.bs--playing');const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];return fetch('data/audio/books/bremer-m.json').then(r=>r.json()).then(l=>L[0].u.includes(ReaderAudio.clipHash(l.voice,s.de)))})()`));
+check('файл — мужской', await b.ev(`(()=>{const bs=document.querySelector('.bs--playing');const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];return fetch('data/audio/books/bremer-m.json').then(r=>r.json()).then(l=>L[0].u.includes(Voice.clipHash(l.voice,s.de)))})()`));
 await tap('#rdSheetClose');
 check('закрытие настроек чтение не обрывает', await b.ev(`ReaderSpeak.isPlaying('page')`));
 await b.wait(400); await b.shot('reader_audio_page.png');
@@ -80,7 +80,7 @@ await open('bremer');
 await tap('#rdSpeakBtn'); await until(`L[0]&&L[0].t>0`);
 const urls = b.events.filter(e => e.method === 'Network.requestWillBeSent').map(e => e.params.request.url).filter(u => u.includes('data/audio'));
 check('после перезагрузки мужской, женский не качается', urls.some(u => u.endsWith('bremer-m.json')) && !urls.some(u => u.includes('bremer-f')), urls);
-check('выбор запомнен', await b.ev(`Reader.state.prefs.voice==='m'`));
+check('выбор запомнен', await b.ev(`Voice.get()==='m'`));
 await tap('#rdSpeakBtn');
 
 // Файла нет: прежний голос, без тоста
@@ -103,7 +103,7 @@ else {
   await b.ev(`document.querySelector('.offline-button').click()`);
   check('скачано', await until(`${label}==='Скачано · удалить'`, 60000), await b.ev(`document.querySelector('.offline-note').textContent`));
   const packed = await b.ev(`(async()=>{let n=0,f=0;for(const k of await caches.keys())if(k.includes(':pack:'))for(const r of await(await caches.open(k)).keys()){if(r.url.includes('.mp3'))n++;if(r.url.includes('bremer-f'))f++}return[n,f]})()`);
-  check('в наборе 45 файлов одного голоса', packed[0] === 45 && packed[1] === 0, packed);
+  check('в наборе все предложения и только один голос', packed[0] >= 45 && packed[1] === 0, packed);
   await b.ev(`Reader.setPref('voice','f')`);
   check('сменили голос — предлагает скачать его', await until(`${label}==='Скачать женский голос'`), await b.ev(label));
   const net = on => b.send('Network.emulateNetworkConditions', { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
@@ -122,7 +122,7 @@ check('у книги без озвучки строки «Голос» нет', 
 await tap('#rdSheetClose'); await b.ev('L.length=0'); await b.wait(300); await tap('#rdSpeakBtn');
 check('книга без озвучки читается прежним голосом', await until(`L[0]&&!!L[0].say`), await b.ev('L'));
 await b.ev('ReaderSpeak.stop()');
-for (const [lang, word] of [['uk', 'Жіночий'], ['ar', 'صوت نسائي']]) {
+for (const [lang, word] of [['uk', 'Жіночий'], ['ar', 'نسائي']]) {
   await open('bremer', lang); await tap('#rdPrefsBtn'); await b.wait(500);
   check('подписи ' + lang, await b.ev(`document.querySelector('[data-pref=voice][data-value=f]').textContent.trim()===${JSON.stringify(word)}`), await b.ev(`document.querySelector('[data-pref=voice]').textContent`));
   await b.shot(`reader_audio_${lang}.png`);

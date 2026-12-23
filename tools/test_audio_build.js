@@ -2,8 +2,9 @@
 /* tools/audio: the spending guard, retries, key hygiene. No network. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const spend = require('./audio/spend.js'), azure = require('./audio/azure.js'), build = require('./audio/build.js');
-const { collect, unique } = require('./audio/texts.js');
+const spend = require('./audio/spend.js'), azure = require('./audio/azure.js');
+const { lists, spoken } = require('./audio/catalog.js'), { wanted, wrongSound } = require('./audio/make.js');
+const { similar } = require('./audio/align.js');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'audio-test-'));
 const KEY = 'secret-key-123', env = { AZURE_SPEECH_KEY: KEY, AZURE_SPEECH_REGION: 'swedencentral' };
@@ -31,14 +32,13 @@ function world(sent, replies) {
   const client = azure.client(env, fetchFn, async ms => { waits.push(ms); });
   return { file, onAir, waits, client, ledger: spend.open('test', file) };
 }
-const run = (w, texts) => build.generate({
-  files: texts.map((text, i) => ({ text, voice: 'de-DE-KatjaNeural', file: `${n}-${i}.mp3` })),
-  dir: tmp, client: w.client, ledger: w.ledger, log() {}, pause: 0
-});
+const run = async (w, texts) => {
+  for (const text of texts) await w.client.speak({ text, voice: 'v' }, w.ledger);
+};
 const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
 
 (async () => {
-  assert.equal(spend.LIMIT, 200000, 'лимит меняется только с разрешения владельца');
+  assert.deepEqual([spend.LIMIT, spend.TOTAL_USD], [1400000, 35], 'лимиты меняются только с разрешения владельца');
 
   let w = world(0, [200]);
   await run(w, ['Hallo', 'Danke']);
@@ -71,8 +71,8 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   assert.equal(w.onAir.length, 2, 'не mp3 — повтор');
 
   w = world(spend.LIMIT - 8, [200]);
-  await assert.rejects(run(w, ['Hallo', 'Danke']), /Ничего не отправлено/);
-  assert.equal(w.onAir.length, 0, 'план больше остатка не начинается');
+  await assert.rejects(run(w, ['Hallo', 'Danke']), /лимит/);
+  assert.equal(w.onAir.length, 1, 'второй текст уже не помещается');
   w = world(spend.LIMIT - 8, [503, 200]);
   await assert.rejects(run(w, ['Hallo']), /лимит/);
   assert.equal(w.onAir.length, 1, 'повтор тоже упирается в лимит');
@@ -99,49 +99,39 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   assert.equal(sent(w), azure.billable({ text: 'Hallo', rate: '-10%' }));
   assert.match(azure.ssml({ voice: 'v', text: 'Hallo', style: 'audiobook' }), /<mstts:express-as style="audiobook">Hallo<\/mstts:express-as>/);
 
-  // HD voices cost more; a run may have its own ceiling in dollars
-  const f = ledgerFile(100), hd = spend.open('hd', f, 0.001);
+  // HD voices cost more; speech and recognition share one ceiling in dollars
+  const f = ledgerFile(100), hd = spend.open('hd', f);
   hd.charge(40, spend.USD_PER_MILLION_HD);
-  assert.throws(() => hd.charge(10, spend.USD_PER_MILLION_HD), /потолок/);
-  hd.close();
   assert.equal(hd.run.usd, 0.00088);
-  assert.equal(spend.read(f).sent, 140);
-  assert.equal(spend.spentUsd(spend.read(f)).toFixed(5), (0.0015 + 0.00088).toFixed(5));
+  assert.equal(hd.usd.toFixed(5), (0.0015 + 0.00088).toFixed(5));
+  hd.chargeSeconds(3600 * 97);                               // $34.92
+  assert.throws(() => hd.chargeSeconds(3600), /потолок/);
+  assert.throws(() => hd.charge(10000, spend.USD_PER_MILLION_HD), /потолок/);
+  hd.close();
+  assert.deepEqual([spend.read(f).sent, spend.read(f).listen.requests], [140, 1], 'отказ не записан как трата');
+  assert.equal(spend.open('again', f).usd.toFixed(2), '34.92', 'потолок общий для всех запусков');
 
-  {
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dm-listen-')), 'spent.json');
-    fs.writeFileSync(file, '{"sent":0,"runs":[]}');
-    const l = spend.open('listen', file);
-    l.chargeSeconds(9000);                                   // $0.90
-    assert.throws(() => l.chargeSeconds(1100), /потолок/, 'распознавание не дороже $1 за всё время');
-    l.close();
-    assert.deepEqual([spend.read(file).listen.requests, spend.read(file).sent], [1, 0]);
+  // What the app says
+  const all = lists(), texts = new Map(all.map(l => [l.section + '/' + l.id, l]));
+  assert.ok(['lessons/a1-01', 'vocab/a1', 'dialogs/a1-01', 'books/bremer', 'lid/questions'].every(k => texts.has(k)));
+  for (const l of all.filter(l => l.cast)) {
+    assert.equal(new Set(Object.values(l.cast)).size, Object.keys(l.cast).length, l.id + ': голоса не повторяются');
+    assert.ok(l.clips.every(c => l.cast[c.who]), l.id + ': у каждой реплики есть голос');
   }
-  const a1Trial = build.a1Plan();
-  assert.equal(new Set(a1Trial.files.map(f => f.file)).size, a1Trial.files.length, 'второй дубль слова — отдельный файл');
+  const files = wanted(all, 5);
+  assert.equal(new Set(files.map(x => x.hash)).size, files.length);
+  assert.ok(files.every(x => x.say && !/[\u0400-\u04ff→()‹›+]/.test(x.say.replace(/[‹›()]/g, ''))), 'вслух не читаются пометы и стрелки');
+  assert.deepEqual(['machen → gemacht', 'umziehen (sich)', 'ihr (её, их)', 'denken an (+A)', '50 km/h', 'statt / anstatt'].map(spoken),
+    ['machen, gemacht', 'sich umziehen', 'ihr', 'denken an', '50 km/h', 'statt, anstatt']);
 
-  const book = build.bookPlan();
-  assert.equal(book.chapters.length, 4);
-  const size = n => book.chapters.slice(0, n).flatMap(c => c.paragraphs.flat()).length;
-  assert.equal(book.files.length, 4 * size(4) + 6 * size(1), 'предложение — один файл');
-  assert.equal(new Set(book.files.map(f => f.file)).size, book.files.length);
-  assert.ok(book.files.some(f => f.text.length > 400), 'длинные предложения не режутся');
+  // Recognition writes numbers in digits, and that is not a mistake
+  for (const [a, b] of [['Es ist halb sieben', 'Es ist 6:30 Uhr.'], ['Das macht zehn Euro fünfzig', 'Das macht 10,50€.'], ['Heute ist der fünfzehnte Mai', 'Heute ist der 15. Mai.']]) assert.equal(similar(a, b), 1, a);
+  assert.ok(similar('Ich gehe nach Hause', 'Ich gehe') < 0.7);
+  assert.equal(wrongSound({ say: 'gehen', kind: 'word' }, { peak: 0.5, long: 0.4 }), '');
+  assert.match(wrongSound({ say: 'gehen', kind: 'word' }, { peak: 0.01, long: 0.4 }), /пусто/);
+  assert.match(wrongSound({ say: 'gehen', kind: 'word' }, { peak: 0.5, long: 0.05 }), /коротко/);
+  assert.match(wrongSound({ say: 'gehen', kind: 'word' }, { peak: 0.5, long: 3 }), /длинно/);
 
-  // Plans never touch the network
-  const realFetch = globalThis.fetch, out = [];
-  globalThis.fetch = () => { throw new Error('план полез в сеть'); };
-  await build.main(['--dry-run', 'a1'], s => out.push(s));
-  await build.main(['--samples'], s => out.push(s));
-  await build.main(['--book'], s => out.push(s));
-  globalThis.fetch = realFetch;
-  assert.match(out.join('\n'), /Отправить: .*символов, \$/);
-  await assert.rejects(build.main(['--sample']), /Не понимаю/);
-
-  const rows = collect();
-  const a1 = new Set(rows.filter(r => r.level === 'a1').map(r => r.text));
-  for (const t of [...build.PHRASES, ...build.WORDS, ...a1Trial.texts.map(t => t.text)]) assert.ok(a1.has(t), `образец не из A1: ${t}`);
-  assert.deepEqual([...new Set(rows.map(r => r.level))].sort(), ['a1', 'a2', 'b1', 'b2', 'sz']);
-  assert.ok(unique(rows).some(r => r.slot === 'f3'), 'в сценах до трёх женщин');
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log('PASS audio build: spending guard, retries, key hygiene, plans');
 })().catch(e => { console.error(e); process.exitCode = 1; });

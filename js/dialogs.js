@@ -396,6 +396,7 @@ const Dialogs = (() => {
 
   function renderDialog() {
     const d = dialog;
+    Voice.use('dialogs/' + d.id, { cast: true }).then(() => { if (dialog === d) paintVoiceNote(); });
     if (window.Offline) Offline.dialog(document.querySelector('.dlg-heading'), d.id, d.title, d.img?.src);
     const list = inLevel(d.level);
     const pos = list.findIndex(it => it.id === d.id);
@@ -557,6 +558,11 @@ const Dialogs = (() => {
     return out;
   }
 
+  // Готовый звук диалога: у каждого персонажа свой голос (js/voice.js)
+  function recorded() {
+    return !!dialog && dialog.lines.some(ln => TTS.clips(ln.de, ln.s).length);
+  }
+
   function voicePlan() {
     const sp = (dialog && dialog.speakers) || {};
     if (isScene(dialog)) {
@@ -573,6 +579,7 @@ const Dialogs = (() => {
 
   function paintVoiceNote() {
     if (!dialog || typeof TTS === 'undefined') return;
+    if (recorded()) { el.tone.hidden = true; el.voiceNote.textContent = ''; return; }
     const plan = voicePlan();
     const sp = dialog.speakers || {};
     el.tone.hidden = plan.mode !== 'audio';
@@ -650,6 +657,7 @@ const Dialogs = (() => {
     const seq = dialog.lines.slice(from, to).map((ln, k) => ({
       text: ln.de,
       idx: from + k,
+      who: ln.s,
       tts: Object.assign({}, plan[ln.s] || (ln.s === 'A' ? plan.A : plan.B))
     }));
     try { ReaderSpeak.stop(); } catch (e) {}

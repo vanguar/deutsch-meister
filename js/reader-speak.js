@@ -164,7 +164,8 @@ const ReaderSpeak = (() => {
     }
 
     // opts.tts элемента (голос, высота, сдвиг тона) — поверх общей скорости
-    const ttsOpts = Object.assign({ rate: state.rate }, cur.item.tts || {});
+    // recorded: false — готовый звук здесь уже искали
+    const ttsOpts = Object.assign({ rate: state.rate, recorded: false }, cur.item.tts || {});
     const isCurrent = () => state && state.token === token && token === gen;
     const play = cur.clips
       ? opts => TTS.playClip(cur.clips[0].url, Object.assign(opts, {
@@ -197,7 +198,7 @@ const ReaderSpeak = (() => {
         }
         // Пауза между элементами (реплики диалога), не между кусками одной
         const nx = state.q[state.k];
-        const gap = cur.clips ? cur.item.gap || 0 : state.gap;
+        const gap = cur.item.gap === undefined ? state.gap : cur.item.gap;
         if (gap > 0 && nx && nx.first) {
           setTimeout(() => { if (state && state.token === token && token === gen) step(); }, gap);
           return;
@@ -212,7 +213,8 @@ const ReaderSpeak = (() => {
     const q = [];
     items.forEach((it, i) => {
       const idx = base === undefined ? i : base;
-      if (it.clips && it.clips.length) { q.push({ clips: it.clips, item: it, idx, first: true }); return; }
+      const clips = it.clips === undefined ? TTS.clips(it.text, it.who) : it.clips;
+      if (clips && clips.length) { q.push({ clips, item: it, idx, first: true }); return; }
       chunkForTts(it.text).forEach((chunk, ci) => q.push({ chunk, item: it, idx, first: ci === 0 }));
     });
     return q;
@@ -222,8 +224,8 @@ const ReaderSpeak = (() => {
   // много. tts — опции TTS.speak для этого элемента (voiceName, pitch,
   // detune): так у реплик диалога разные голоса. opts.gap — пауза (мс)
   // между элементами, opts.preload — качать следующий кусок заранее.
-  // Готовая озвучка: item.clips — файлы по порядку предпочтения, item.gap —
-  // пауза после него, item.fallback — чем читать, если не сыграл ни один.
+  // Готовая озвучка ищется сама (item.who — кто говорит в диалоге); item.gap —
+  // своя пауза после элемента, item.fallback — чем читать, если файл не сыграл.
   // opts.onProgress(item, секунда, файл) — где сейчас звук.
   function run(items, opts) {
     const o = opts || {};

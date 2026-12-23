@@ -72,6 +72,7 @@ const Vocab = (() => {
     loading = fetch('data/vocab/index.json')
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(d => {
+        if (typeof Voice !== 'undefined') Voice.use(['a1', 'a2', 'b1', 'b2'].map(l => 'vocab/' + l));
         items = (d.items || []).map((it, i) => Object.assign(it, { i, f: fold(it.de) + ' ' + fold(it.ru) }));
         return items;
       })

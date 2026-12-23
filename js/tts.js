@@ -461,7 +461,7 @@ const TTS = (() => {
       .catch(e => { diag('WebAudio не смог: ' + (e && e.message) + ' → <audio>'); playAudioEl(text, spans, ses); });
   }
 
-  /* ── Готовый mp3 (js/reader-audio.js) ──
+  /* ── Готовый mp3 (js/voice.js) ──
      Тот же договор, что у speak(): onEnd ровно один раз, stop() обрывает.
      Файл не загрузился или не раскодировался — reason 'clip', и вызвавший
      сам решает, чем его заменить. gain — в децибелах, onProgress(секунды)
@@ -485,7 +485,7 @@ const TTS = (() => {
 
   function preloadClip(url) { loadClip(url).catch(() => {}); }
 
-  function playClip(url, { gain = 0, onStart = null, onEnd = null, onProgress = null } = {}) {
+  function playClip(url, { gain = 0, spans = null, onStart = null, onEnd = null, onProgress = null } = {}) {
     stopCurrent();
     const ses = newSession('', onEnd, onStart);
     activeSession = ses;
@@ -508,6 +508,7 @@ const TTS = (() => {
       currentSource = s;
       const t0 = c.currentTime;
       ses.start();
+      hlByDuration(spans, buf.duration);
       ses.arm(buf.duration * 1000 * 1.6 + 500);
       if (onProgress) {
         const timer = setInterval(() => {
@@ -518,6 +519,25 @@ const TTS = (() => {
     }).catch(e => {
       diag('clip failed: ' + (e && e.message));
       ses.finish(false, 'clip');
+    });
+  }
+
+  // Готовый звук текста; who — кто говорит (в диалоге)
+  function clips(text, who) {
+    return typeof Voice === 'undefined' ? [] : Voice.clips(cleanText(text), who);
+  }
+
+  // Файлы по порядку предпочтения, а не сыграл ни один — прежний голос
+  function playRecorded(found, text, opts) {
+    const [clip, ...rest] = found;
+    playClip(clip.url, {
+      gain: clip.gain, spans: opts.spans, onStart: opts.onStart,
+      onEnd: res => {
+        if (res.reason === 'clip') {
+          if (rest.length) playRecorded(rest, text, opts);
+          else speak(text, Object.assign({}, opts, { recorded: false }));
+        } else if (typeof opts.onEnd === 'function') opts.onEnd(res);
+      }
     });
   }
 
@@ -588,6 +608,8 @@ const TTS = (() => {
   // при игре фраза загрузится обычным путём.
   function preload(text) {
     text = cleanText(text);
+    const found = clips(text);
+    if (found.length) { preloadClip(found[0].url); return; }
     if (!text || mode() !== 'audio' || !getCtx()) return;
     loadBuffer(text).catch(() => {});
   }
@@ -634,10 +656,14 @@ const TTS = (() => {
 
   /* opts.voiceName — имя системного голоса (speechSynthesis), opts.detune —
      сдвиг тона в центах для аудио-пути (mp3 Google TTS). Оба необязательны:
-     без них поведение прежнее. */
-  function speak(text, { rate = 0.85, pitch = 1, fallbackDelay = null, spans = null, onEnd = null,
-                         voiceName = null, detune = 0, onStart = null, noticeHost = null } = {}) {
+     без них поведение прежнее. Сначала играем готовый звук, если он есть;
+     opts.recorded: false — сразу прежним голосом. */
+  function speak(text, opts = {}) {
+    const { rate = 0.85, pitch = 1, fallbackDelay = null, spans = null, onEnd = null,
+            voiceName = null, detune = 0, onStart = null, noticeHost = null, recorded = true } = opts;
     text = cleanText(text);
+    const found = recorded && text ? clips(text) : [];
+    if (found.length) { playRecorded(found, text, opts); return; }
     if (!text) {
       // Озвучивать нечего, но ждущий onEnd не должен зависнуть
       if (typeof onEnd === 'function') setTimeout(() => onEnd({ ok: false, reason: 'empty' }), 0);
@@ -733,7 +759,7 @@ const TTS = (() => {
   }
 
   function speakSlow(text, opts) {
-    speak(text, Object.assign({ rate: 0.65 }, opts || {}));
+    speak(text, Object.assign({ rate: 0.65, recorded: false }, opts || {}));
   }
 
   function init() {
@@ -750,7 +776,7 @@ const TTS = (() => {
     }
   }
 
-  return { init, speak, speakPhrase, speakSlow, stop, preload, playClip, preloadClip, mode, germanVoices, voiceGender, voiceScore, inTelegram };
+  return { init, speak, speakPhrase, speakSlow, stop, preload, clips, playClip, preloadClip, mode, germanVoices, voiceGender, voiceScore, inTelegram };
 })();
 
 TTS.init();

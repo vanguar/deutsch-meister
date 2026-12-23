@@ -1,16 +1,17 @@
 'use strict';
-/* Recorded books without a browser: js/tts.js + js/reader-speak.js in a vm with
+/* Recorded speech without a browser: js/tts.js + js/reader-speak.js in a vm with
    a fake network and Web Audio, the word alignment, and the files themselves. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
-const RA = require('../js/reader-audio.js');
+const RA = require('../js/voice.js');
 const { align } = require('./audio/align.js');
-const { check } = require('./audio/book.js');
+const { check } = require('./audio/make.js');
+const { lists } = require('./audio/catalog.js');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // files: url → 'ok' | 'missing' | 'broken' | 'slow'. The old voice is speechSynthesis.
-function boot(files = {}) {
+function boot(files = {}, recorded = () => []) {
   const log = { fetch: [], played: [], spoken: [], toasts: 0, stopped: 0 };
   const t0 = Date.now();
   class Ctx {
@@ -36,6 +37,7 @@ function boot(files = {}) {
     fetch: async url => { log.fetch.push(url); await sleep(files[url] === 'slow' ? 60 : 2); return { ok: files[url] !== 'missing', status: 404, arrayBuffer: async () => ({ url }) }; },
     setTimeout, clearTimeout, setInterval, clearInterval, isFinite, encodeURIComponent
   };
+  w.Voice = { clips: recorded };
   w.window = w;
   vm.createContext(w);
   vm.runInContext(read('js/tts.js') + read('js/reader-speak.js') + ';this.TTS=TTS;this.RS=ReaderSpeak;', w);
@@ -106,6 +108,20 @@ const run = (RS, items, opts = {}) => new Promise(done => { RS.run(items, { kind
   assert.deepEqual([RA.wordAt([10, 50, 90], 0), RA.wordAt([10, 50, 90], 0.5), RA.wordAt([10, 50, 90], 9)], [0, 1, 2]);
   assert.notEqual(RA.clipHash('a', 'Hallo'), RA.clipHash('b', 'Hallo'));
 
-  check(() => {});     // every sentence of the book has its own sound and times
+  // TTS.speak finds the recorded sound itself; a lost file gives way to the old voice
+  {
+    const { log, TTS } = boot({}, text => (text === 'Hallo' ? [clip('a')] : [])), ends = [];
+    const say = (t, o) => new Promise(done => TTS.speak(t, { ...o, onEnd: x => { ends.push(x.ok); done(); } }));
+    await say('Hallo'); await say('Neu'); await say('Hallo', { recorded: false });
+    assert.deepEqual([log.played.map(p => p.url), log.spoken, ends], [['a'], ['Neu', 'Hallo'], [true, true, true]]);
+  }
+  {
+    const { log, TTS } = boot({ a: 'missing' }, () => [clip('a')]), ends = [];
+    await new Promise(done => TTS.speak('Hallo', { onEnd: x => { ends.push(x.ok); done(); } }));
+    await sleep(30);
+    assert.deepEqual([log.played.length, log.spoken, ends, log.toasts], [0, ['Hallo'], [true], 0]);
+  }
+
+  check(lists(), () => {});     // every list agrees with its files
   console.log('PASS recorded books: queue, fallbacks, stop, word times, files');
 })().catch(e => { console.error(e); process.exitCode = 1; });

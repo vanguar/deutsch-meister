@@ -37,6 +37,9 @@ await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
   const f = window.fetch;
   window.fetch = function (u) { if (/\\/api\\/tts/.test(String(u))) window.__proxy++; return f.apply(this, arguments); };
 })();` });
+// Запасной путь: готовой озвучки будто нет (её проверяет voice_flow.mjs)
+await c.send('Network.enable');
+await c.send('Network.setBlockedURLs', { urls: ['*data/audio/*'] });
 await c.go(`${B}/dialogs.html?audio=1#d=${ID}`, 2500);
 ok(await waitFor(`typeof Dialogs !== 'undefined' && Dialogs.dialog && document.querySelectorAll('.dlg-line').length > 0`), `${ID}: открыт`);
 ok(await c.ev(`TTS.inTelegram() && TTS.mode() === 'audio'`), 'режим Telegram: аудио-путь (mp3 Google TTS)');

@@ -16,7 +16,8 @@ tools/sources/*.tokens.txt
 # рабочие списки переводчика (tools/i18n.js todo)
 i18n/*/.todo/
 
-# образцы голосов (tools/audio/build.js --samples), замок и временные файлы генератора
+# записи и рабочие файлы генератора озвучки (tools/audio/make.js), старые образцы голосов
 tools/audio/samples/
+tools/audio/work/
 tools/audio/*.lock
 tools/audio/*.tmp

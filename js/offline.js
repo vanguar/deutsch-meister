@@ -7,6 +7,8 @@
   const tr = s => window.I18N ? I18N.t(s) : s;
   const at = p => new URL(p, root).href;
   let sequence = 0;
+  const MAX_FILES = 500;            // столько же в service-worker.js
+  const mounted = new Map();        // место кнопки → материал
 
   async function request(type, data = {}, onProgress) {
     if (!('serviceWorker' in navigator)) throw new Error(tr('Офлайн недоступен в этом браузере'));
@@ -50,17 +52,21 @@
 
   async function filesFor(pack) {
     const pages = await Promise.all([pageFiles(at('index.html')), pageFiles(pack.page)]);
-    const urls = pages.flat().concat(pack.files || [], pack.voice ? (await ReaderAudio.files(pack.book, pack.voice)).map(at) : []);
+    const urls = pages.flat().concat(pack.files || [], []);
     // i18n injects dictionaries before rendering. Include those used by this page.
     document.querySelectorAll('script[src],link[rel="stylesheet"][href]').forEach(el => {
       const u = localResource(el.src || el.href, location.href);
       if (u) urls.push(u);
     });
-    return [...new Set(urls)];
+    const all = [...new Set(urls)];
+    // Воркер берёт не больше 500 адресов: предложения влезают всегда, а самым
+    // редким словам длинной книги места может не хватить
+    return pack.sound ? all.concat(await Voice.files(pack.sound, pack, MAX_FILES - all.length)) : all;
   }
 
   async function mount(host, pack) {
     if (!host) return;
+    mounted.set(host, pack);
     const previous = host.querySelector('.offline-control');
     previous?._observer?.disconnect(); previous?.remove();
     const box = document.createElement('div');
@@ -77,11 +83,9 @@
     const buttonText = document.createElement('span'); button.append(buttonText);
     const help = document.createElement('details'); help.className = 'offline-help';
     const summary = document.createElement('summary');
-    summary.textContent = tr(pack.voice ? 'Озвучка скачивается вместе с книгой' : 'Озвучка может требовать интернет');
+    summary.textContent = tr('Озвучка может требовать интернет');
     const explanation = document.createElement('p');
-    explanation.textContent = tr(pack.voice
-      ? 'Скачается только выбранный голос, его можно сменить в настройках «Aa». Отдельным словам по нажатию может понадобиться интернет.'
-      : 'Текст и упражнения — без сети. Озвучка в Telegram требует интернета; в браузере нужен немецкий голос на телефоне.');
+    explanation.textContent = tr('Текст и упражнения — без сети. Озвучка в Telegram требует интернета; в браузере нужен немецкий голос на телефоне.');
     help.append(summary, explanation);
     const note = document.createElement('span');
     note.className = 'offline-note'; note.setAttribute('role', 'status');
@@ -96,6 +100,12 @@
       iconPath.setAttribute('d', saved ? 'm4.5 10 3.5 3.5 7.5-7.5' : 'M10 3v9m-3-3 3 3 3-3M4 13v3h12v-3');
     }
     label();
+    if (pack.sound && typeof Voice !== 'undefined' && (await Voice.files(pack.sound, pack, 1)).length) {
+      if (!pack.cast) pack = { ...pack, voice: Voice.get() };
+      summary.textContent = tr('Озвучка скачивается вместе с текстом');
+      explanation.textContent = tr(pack.cast ? 'Скачаются голоса всех персонажей.'
+        : 'Скачается только выбранный голос. Отдельным словам по нажатию может понадобиться интернет.');
+    }
     try {
       const packs = await request('OFFLINE_LIST');
       const own = packs.find(p => p.id === pack.id);
@@ -131,13 +141,12 @@
     });
   }
 
-  // voice — голос готовой озвучки ('f' | 'm'), если она у книги есть
-  async function book(host, id, count, title, voice) {
+  async function book(host, id, count, title) {
     const lang = window.I18N?.lang || 'ru';
     const dir = lang === 'ru' ? 'data/books/' : 'i18n/' + lang + '/books/';
     const files = [at(dir + 'index.json'), at(dir + id + '/meta.json'), at(dir + id + '/glossary.json')];
     for (let i = 1; i <= count; i++) files.push(at(dir + id + '/ch-' + String(i).padStart(2, '0') + '.json'));
-    return mount(host, { id: 'book:' + id + ':' + lang, lang, title, page: at('books.html'), href: at('books.html#book=' + id), files, book: id, voice: voice || undefined });
+    return mount(host, { id: 'book:' + id + ':' + lang, lang, title, page: at('books.html'), href: at('books.html#book=' + id), files, sound: 'books/' + id });
   }
 
   function dialog(host, id, title, img) {
@@ -145,7 +154,7 @@
     const dir = lang === 'ru' ? 'data/dialogs/' : 'i18n/' + lang + '/dialogs/';
     const files = [at(dir + 'index.json'), at(dir + id + '.json')];
     const picture = localResource(img, location.href); if (picture) files.push(picture);
-    return mount(host, { id: 'dialog:' + id + ':' + lang, lang, title, page: at('dialogs.html'), href: at('dialogs.html#d=' + id), files });
+    return mount(host, { id: 'dialog:' + id + ':' + lang, lang, title, page: at('dialogs.html'), href: at('dialogs.html#d=' + id), files, sound: 'dialogs/' + id, cast: true });
   }
 
   async function renderSaved() {
@@ -173,8 +182,10 @@
       const lang = window.I18N?.lang || 'ru';
       const page = new URL(location.pathname, location.origin).href;
       mount(document.querySelector('.lesson-meta'), { id: 'lesson:' + LESSON_DATA.id + ':' + lang, lang,
-        title: LESSON_DATA.id.toUpperCase() + ' · ' + (LESSON_DATA.title || document.title), page, href: page, files: [] });
+        title: LESSON_DATA.id.toUpperCase() + ' · ' + (LESSON_DATA.title || document.title), page, href: page, files: [], sound: 'lessons/' + LESSON_DATA.id });
     }
+    // Сменили голос — кнопка предложит скачать его
+    if (typeof Voice !== 'undefined') Voice.onChange(() => mounted.forEach((pack, host) => { if (host.isConnected && pack.sound && !pack.cast) mount(host, pack); }));
     renderSaved();
   }
   window.Offline = { mount, book, dialog, renderSaved };

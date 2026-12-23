@@ -92,11 +92,11 @@ const Reader = (() => {
   const TR_RTL = document.documentElement.dir === 'rtl';
 
   const DEFAULT_PREFS = {
-    fs: 1, lh: 1, theme: 'system', margin: 1, font: 'system', ruStyle: 'plain', voice: 'f'
+    fs: 1, lh: 1, theme: 'system', margin: 1, font: 'system', ruStyle: 'plain'
   };
 
   const SHEET_ROWS = [
-    // Только у книги с готовой озвучкой: у остальных голос один
+    // Только у текста с готовой озвучкой. Выбор общий для приложения (js/voice.js)
     { key: 'voice',  label: 'Голос', when: () => hasRecorded(),
       opts: [{ v: 'f', text: 'Женский' }, { v: 'm', text: 'Мужской' }] },
     { key: 'fs',     label: 'Размер шрифта',
@@ -118,7 +118,7 @@ const Reader = (() => {
   ];
 
   function hasRecorded() {
-    return typeof ReaderAudio !== 'undefined' && ReaderAudio.has(st.bookId);
+    return !!st.recorded;
   }
 
   function hasRhymed() {
@@ -817,8 +817,10 @@ const Reader = (() => {
         for (let i = 0; i < st.chTotal; i++) files.push(getJson(chapterFile(i)));
         // Список готовой озвучки — заодно, чтобы «слушать» сразу знало о нём.
         // Но книга его не ждёт дольше полутора секунд: текст важнее звука.
-        const sound = hasRecorded() && Promise.race([
-          ReaderAudio.use(id, st.prefs.voice), new Promise(done => setTimeout(done, 1500))]);
+        st.recorded = false;
+        const sound = typeof Voice !== 'undefined' && Promise.race([
+          Voice.use(BOOKS_DIR.split('/')[1] + '/' + id).then(ok => { if (request === loadRequest) st.recorded = ok; }),
+          new Promise(done => setTimeout(done, 1500))]);
         return Promise.all([Promise.all(files), sound]).then(([chapters]) => {
           if (request !== loadRequest) return;
           st.chapters = chapters;
@@ -905,8 +907,7 @@ const Reader = (() => {
         margin: clampIdx(p.margin, MARGIN_STEPS.length, DEFAULT_PREFS.margin),
         theme:  THEMES.indexOf(p.theme) >= 0 ? p.theme : DEFAULT_PREFS.theme,
         font:   FONTS[p.font] ? p.font : DEFAULT_PREFS.font,
-        ruStyle: RU_STYLES.indexOf(p.ruStyle) >= 0 ? p.ruStyle : DEFAULT_PREFS.ruStyle,
-        voice:  p.voice === 'm' ? 'm' : DEFAULT_PREFS.voice
+        ruStyle: RU_STYLES.indexOf(p.ruStyle) >= 0 ? p.ruStyle : DEFAULT_PREFS.ruStyle
       };
     } catch (e) {
       console.warn('[Reader] повреждённые настройки → значения по умолчанию', e);
@@ -950,13 +951,13 @@ const Reader = (() => {
   }
 
   function setPref(key, value) {
+    if (key === 'voice') { Voice.set(value); return; }
     if (!st.prefs || !(key in st.prefs)) return;
-    const strKey = (key === 'theme' || key === 'font' || key === 'ruStyle' || key === 'voice');
+    const strKey = (key === 'theme' || key === 'font' || key === 'ruStyle');
     const next = strKey ? String(value) : Number(value);
     if (displayedPref(key) === next) return;
     st.prefs[key] = next;
     savePrefs();
-    if (key === 'voice') { markSheet(); changeVoice(); return; }
     applyPrefs();
     markSheet();
     // ruStyle меняет сам ТЕКСТ, а не геометрию: одной перепагинации мало,
@@ -1139,7 +1140,7 @@ const Reader = (() => {
   }
 
   function displayedPref(key) {
-    return key === 'theme' ? themeName() : st.prefs[key];
+    return key === 'theme' ? themeName() : key === 'voice' ? Voice.get() : st.prefs[key];
   }
 
   function openSheet() {
@@ -1510,7 +1511,7 @@ const Reader = (() => {
     const text = sentenceDeOf(bs);
     const parts = sentenceParts(bs).filter(part => part.text);
     const old = parts.map(part => ({ el: bs, text: part.text, page: part.page, split: parts.length > 1 }));
-    const clips = hasRecorded() ? ReaderAudio.clips(text) : [];
+    const clips = TTS.clips(text);
     if (!clips.length || !old.length) return old;
     const next = bs.nextElementSibling;
     const last = !(next && next.classList.contains('bs'));   // конец абзаца
@@ -1522,8 +1523,8 @@ const Reader = (() => {
   // поворот экрана или другой шрифт посреди фразы ничего не ломает.
   function followSound(item, sec, clip) {
     const words = item.el.querySelectorAll('.bw');
-    if (words.length !== clip.times.length) return;
-    const page = clampPage(colOf(words[ReaderAudio.wordAt(clip.times, sec + 0.1)]));
+    if (!clip.times || words.length !== clip.times.length) return;
+    const page = clampPage(colOf(words[Voice.wordAt(clip.times, sec + 0.1)]));
     if (page === st.page) return;
     goTo(page);
     setPlayingPart(item.el, page);
@@ -1533,22 +1534,20 @@ const Reader = (() => {
     return speakReady() && ReaderSpeak.isPlaying('page') ? elContent.querySelector('.bs--playing') : null;
   }
 
-  // Другой голос: кнопка офлайна предложит его, а начатое чтение
-  // продолжится с того же предложения.
-  function changeVoice() {
-    const voice = st.prefs.voice, book = st.bookId;
+  // Другой голос: начатое чтение продолжится с того же предложения
+  function changeVoice(voice) {
+    if (!st.open) return;
     const from = playingSentence() || st.voiceFrom;
     speakStop();
-    offlineControl();
-    ReaderAudio.use(book, voice).then(() => {
-      if (from && st.open && st.bookId === book && st.prefs.voice === voice && from.isConnected) readFrom(from);
+    markSheet();
+    Voice.ready().then(() => {
+      if (from && st.open && Voice.get() === voice && from.isConnected) readFrom(from);
     });
   }
 
   function offlineControl() {
     if (IS_NEWS || IS_LAND || IS_CULTURE || !window.Offline) return;
-    Offline.book(document.getElementById('rdOffline'), st.bookId, st.chTotal, st.meta.title || st.bookId,
-      hasRecorded() ? st.prefs.voice : null);
+    Offline.book(document.getElementById('rdOffline'), st.bookId, st.chTotal, st.meta.title || st.bookId);
   }
 
   // Кнопка «🔊 дальше»: читает подряд от текущей страницы и сама листает,
@@ -1934,6 +1933,7 @@ const Reader = (() => {
       const isReader = e.state && e.state.view === 'reader';
       if (st.open && !isReader) close(true);
     });
+    if (typeof Voice !== 'undefined') Voice.onChange(changeVoice);
     updateTranslationControls();
     // A downloaded book must open directly from the saved-materials list.
     if (!IS_NEWS && !IS_LAND && !IS_CULTURE && location.hash.startsWith('#book=')) {

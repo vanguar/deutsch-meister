@@ -37,7 +37,9 @@ const context = vm.createContext({ URL, Response, Request, AbortController, setT
   self: { registration: { scope }, location: { origin: 'https://test' }, clients: { claim: async () => {} }, skipWaiting() {}, addEventListener: (name, fn) => { events[name] = fn; } },
   fetch: network
 });
-vm.runInContext(workerSource, context);
+// Small halves of the speech cache, so that a few clips fill them
+assert(workerSource.includes('50 * 1024 * 1024'));
+vm.runInContext(workerSource.replace('50 * 1024 * 1024', '600'), context);
 async function send(data) {
   let result, promise;
   events.message({ data, ports: [{ postMessage: r => { if (!r.progress) result = r; } }], waitUntil: p => { promise = p; } });
@@ -82,8 +84,8 @@ async function load(path, mode = 'cors') {
   await send({ type: 'OFFLINE_REMOVE', id: pack.id });
   assert.equal((await send({ type: 'OFFLINE_LIST' })).result.length, 0);
 
-  // Recorded speech: only a downloaded voice plays offline, and listening
-  // online never fills the cache of visited pages.
+  // Recorded speech: a downloaded voice and what was listened to play offline;
+  // the cache of visited pages stays free of it.
   offline = false;
   const clip = 'data/audio/ab/abc.mp3?v=11111111', other = 'data/audio/cd/cde.mp3?v=22222222';
   assert.equal((await send({ type: 'OFFLINE_SAVE', pack: { ...pack, voice: 'm' }, urls: [...urls, scope + clip] })).result, true);
@@ -94,9 +96,19 @@ async function load(path, mode = 'cors') {
   assert.equal(fetched.length, before, 'downloaded speech is not fetched again');
   offline = true;
   assert.equal((await load(clip)).status, 200);
-  assert.equal((await load(other)).status, 503);
+  assert.equal((await load(other)).status, 200, 'listened speech is kept');
   await send({ type: 'OFFLINE_REMOVE', id: pack.id });
-  assert.equal((await load(clip)).status, 503);
+  assert.equal((await load(clip)).status, 503, 'a removed download is gone');
+  offline = false;
+  // About 100 MB of the latest speech: here the halves hold a few clips each
+  const at = i => `data/audio/ee/${String(i).padStart(3, '0')}.mp3?v=33333333`;
+  for (let i = 0; i < 40; i++) await load(at(i));
+  offline = true;
+  assert.equal((await load(at(39))).status, 200, 'the latest clip stays');
+  assert.equal((await load(at(0))).status, 503, 'the oldest clip is gone');
+  let kept = 0;
+  for (let i = 0; i < 40; i++) if ((await load(at(i))).status === 200) kept++;
+  assert(kept >= 5 && kept <= 20, 'kept ' + kept);
 
   offline = false;
   const lessonPath = 'lessons/b2/lesson-04/index.html';

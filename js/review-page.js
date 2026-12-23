@@ -213,7 +213,11 @@
     status(t('Загружаем слова…'));
     $('rvRetry').hidden = true;
     Review.load()
-      .then(list => { items = list; start(); })
+      .then(list => {
+        items = list;
+        Voice.use(['a1', 'a2', 'b1', 'b2'].map(l => 'vocab/' + l));
+        start();
+      })
       .catch(() => {
         status(t('Не удалось загрузить слова. Проверьте интернет и попробуйте ещё раз.'));
         $('rvRetry').hidden = false;
