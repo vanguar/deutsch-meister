@@ -1920,10 +1920,3 @@ body.rd-open { overflow: hidden; }
 
 .bw:focus-visible { outline:2px solid var(--accent2); outline-offset:2px; }
 #rdOffline { padding:0 12px; flex-shrink:0; }
-
-/* Выбор голоса готовой озвучки: над текстом, всегда на виду */
-.rd-voice { display:flex; align-items:center; gap:12px; padding:2px 12px 8px; flex-shrink:0; }
-.rd-voice[hidden] { display:none; }
-.rd-voice-label { flex:none; font-size:14px; font-weight:600; color:var(--rd-text); }
-.rd-voice .rd-seg { flex:1; max-width:320px; }
-.rd-voice .rd-seg button { min-height:44px; }
