@@ -21,20 +21,20 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 
   <!-- язык интерфейса: первым, до данных и стилей -->
-  <script src="js/i18n.js?v=278"></script>
+  <script src="js/i18n.js?v=279"></script>
   <!-- платный доступ: сразу после языка, до данных и первой отрисовки -->
-  <script src="js/access.js?v=278"></script>
+  <script src="js/access.js?v=279"></script>
   <!-- цвета темы Telegram — до первой отрисовки (js/tg-theme.js) -->
-  <script src="js/tg-theme.js?v=278"></script>
-  <link rel="stylesheet" href="css/base.css?v=278">
+  <script src="js/tg-theme.js?v=279"></script>
+  <link rel="stylesheet" href="css/base.css?v=279">
   <!-- lesson.css — только ради класса .word-tip, который переиспользует ридер -->
-  <link rel="stylesheet" href="css/lesson.css?v=278">
+  <link rel="stylesheet" href="css/lesson.css?v=279">
   <!-- exercises.css — ради анимации переворота карточки (.flashcard,
        .card-face, .fc-dot): карточки книги переиспользуют её целиком -->
-  <link rel="stylesheet" href="css/exercises.css?v=278">
-  <link rel="stylesheet" href="css/reader.css?v=278">
-<link rel="stylesheet" href="css/offline.css?v=278">
-<script src="js/theme.js?v=278"></script>
+  <link rel="stylesheet" href="css/exercises.css?v=279">
+  <link rel="stylesheet" href="css/reader.css?v=279">
+<link rel="stylesheet" href="css/offline.css?v=279">
+<script src="js/theme.js?v=279"></script>
 </head>
 <body>
 
@@ -84,6 +84,14 @@
   </header>
 
   <div id="rdOffline"></div>
+  <!-- Только у книги с готовой озвучкой, показывает js/reader.js -->
+  <div class="rd-voice" id="rdVoice" hidden>
+    <span class="rd-voice-label" id="rdVoiceLabel"><span aria-hidden="true">🔊</span> <span>Голос</span></span>
+    <div class="rd-seg" role="group" aria-labelledby="rdVoiceLabel">
+      <button type="button" data-pref="voice" data-value="f" aria-pressed="true">Женский</button>
+      <button type="button" data-pref="voice" data-value="m" aria-pressed="false">Мужской</button>
+    </div>
+  </div>
     <div class="rd-viewport" id="rdViewport">
     <div class="rd-content" id="rdContent" lang="de"></div>
     <div class="rd-state" id="rdState" hidden></div>
@@ -234,25 +242,25 @@
   </div>
 </section>
 
-<script src="js/progress-model.js?v=278"></script>
-<script src="js/progress.js?v=278"></script>
-<script src="js/cloud-sync.js?v=278"></script>
-<script src="js/sw-register.js?v=278"></script>
-<script src="js/tts.js?v=278"></script>
-<script src="js/library.js?v=278"></script>
-<script src="js/reader-words.js?v=278"></script>
-<script src="js/reader-speak.js?v=278"></script>
-<script src="js/reader-audio.js?v=278"></script>
-<script src="js/tip-swipe.js?v=278"></script>
-<script src="js/reader-tip.js?v=278"></script>
-<script src="js/reader-gloss.js?v=278"></script>
-<script src="js/reader-cards.js?v=278"></script>
-<script src="js/reader-dict.js?v=278"></script>
-<script src="js/flashcards.js?v=278"></script>
-<script src="js/image-reveal.js?v=278"></script>
-<script src="js/reader.js?v=278"></script>
+<script src="js/progress-model.js?v=279"></script>
+<script src="js/progress.js?v=279"></script>
+<script src="js/cloud-sync.js?v=279"></script>
+<script src="js/sw-register.js?v=279"></script>
+<script src="js/tts.js?v=279"></script>
+<script src="js/library.js?v=279"></script>
+<script src="js/reader-words.js?v=279"></script>
+<script src="js/reader-speak.js?v=279"></script>
+<script src="js/reader-audio.js?v=279"></script>
+<script src="js/tip-swipe.js?v=279"></script>
+<script src="js/reader-tip.js?v=279"></script>
+<script src="js/reader-gloss.js?v=279"></script>
+<script src="js/reader-cards.js?v=279"></script>
+<script src="js/reader-dict.js?v=279"></script>
+<script src="js/flashcards.js?v=279"></script>
+<script src="js/image-reveal.js?v=279"></script>
+<script src="js/reader.js?v=279"></script>
 <!-- SDK Telegram: цвета темы (js/tg-theme.js), expand -->
-<script src="js/telegram.js?v=278"></script>
+<script src="js/telegram.js?v=279"></script>
 <script>
 
 
@@ -265,6 +273,6 @@
   })();
 </script>
 
-<script src="js/offline.js?v=278"></script>
+<script src="js/offline.js?v=279"></script>
 </body>
 </html>

@@ -96,7 +96,8 @@ const Reader = (() => {
   };
 
   const SHEET_ROWS = [
-    // Только у книги с готовой озвучкой: у остальных голос один
+    // Только у книги с готовой озвучкой: у остальных голос один.
+    // Те же кнопки стоят над текстом (#rdVoice).
     { key: 'voice',  label: 'Голос', when: () => hasRecorded(),
       opts: [{ v: 'f', text: 'Женский' }, { v: 'm', text: 'Мужской' }] },
     { key: 'fs',     label: 'Размер шрифта',
@@ -178,7 +179,7 @@ const Reader = (() => {
 
   /* ── DOM ── */
   let loadRequest = 0;
-  let elLib, elView, elViewport, elContent, elState,
+  let elLib, elView, elVoice, elViewport, elContent, elState,
       elTitle, elSub, elPages, elBar, elPrev, elNext,
       elSheet, elSheetBack, elSheetBody,
       elCardsBtn, elCardsN,
@@ -804,6 +805,9 @@ const Reader = (() => {
         st.meta    = meta;
         st.gloss   = gloss;
         st.chTotal = Number(meta.chapters) || 1;
+        // Строка голоса занимает место: ставим её до первой пагинации
+        if (elVoice) elVoice.hidden = !hasRecorded();
+        markSheet();
         offlineControl();
         // Состав панели зависит от КНИГИ (кнопка «в рифму» есть не у всех),
         // а open() успел отрисовать её до загрузки meta.json — обновляем,
@@ -1130,9 +1134,9 @@ const Reader = (() => {
     location.reload();
   }
 
+  // Кнопки настроек есть и в шторке, и над текстом (голос)
   function markSheet() {
-    if (!elSheetBody) return;
-    elSheetBody.querySelectorAll('button[data-pref]').forEach(btn => {
+    elView.querySelectorAll('button[data-pref]').forEach(btn => {
       const same = String(displayedPref(btn.dataset.pref)) === String(btn.dataset.value);
       btn.setAttribute('aria-pressed', same ? 'true' : 'false');
     });
@@ -1884,6 +1888,7 @@ const Reader = (() => {
     elInterlinearBtn = document.getElementById('rdInterlinearBtn');
     elFullTranslationBtn = document.getElementById('rdFullTranslationBtn');
     elRhymeBtn     = document.getElementById('rdRhymeBtn');
+    elVoice     = document.getElementById('rdVoice');
     elSheet     = document.getElementById('rdSheet');
     elSheetBack = document.getElementById('rdSheetBack');
     elSheetBody = document.getElementById('rdSheetBody');
@@ -1912,6 +1917,10 @@ const Reader = (() => {
       if (sheetDrag && sheetDrag.on && e.cancelable) e.preventDefault();
     }, { passive: false });
     elSheetBack?.addEventListener('click', closeSheet);
+    elVoice?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-pref]');
+      if (btn) setPref(btn.dataset.pref, btn.dataset.value);
+    });
     elSheetBody?.addEventListener('click', e => {
       const btn = e.target.closest('button[data-pref]');
       if (btn) { setPref(btn.dataset.pref, btn.dataset.value); return; }
