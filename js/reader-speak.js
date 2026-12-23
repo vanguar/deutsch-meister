@@ -158,18 +158,35 @@ const ReaderSpeak = (() => {
     // Следующий кусок качаем, пока звучит этот (только аудио-путь, см.
     // TTS.preload) — без паузы на сеть между репликами
     const next = state.q[state.k];
-    if (state.preload && next && typeof TTS.preload === 'function') {
+    if (next && next.clips) TTS.preloadClip(next.clips[0].url);
+    else if (state.preload && next && typeof TTS.preload === 'function') {
       try { TTS.preload(next.chunk); } catch (e) { /* не критично */ }
     }
 
     // opts.tts элемента (голос, высота, сдвиг тона) — поверх общей скорости
     const ttsOpts = Object.assign({ rate: state.rate }, cur.item.tts || {});
     const isCurrent = () => state && state.token === token && token === gen;
-    TTS.speak(cur.chunk, Object.assign(ttsOpts, {
+    const play = cur.clips
+      ? opts => TTS.playClip(cur.clips[0].url, Object.assign(opts, {
+          gain: cur.clips[0].gain,
+          onProgress: sec => { if (isCurrent()) state.onProgress?.(cur.item, sec, cur.clips[0]); }
+        }))
+      : opts => TTS.speak(cur.chunk, Object.assign(ttsOpts, opts));
+    play({
       onStart: () => { if (isCurrent()) setSound(state, cur.item); },
       onEnd: res => {
         if (!isCurrent()) return;
         setSound(state, null);
+        // Готовый файл не сыграл: берём запасной, а нет его — читаем то же
+        // предложение прежним голосом и прежними кусками. Без тоста.
+        if (res.reason === 'clip') {
+          const rest = cur.clips.slice(1);
+          state.q.splice(--state.k, 1, ...(rest.length
+            ? [Object.assign({}, cur, { clips: rest, first: false })]
+            : chunksOf(cur.item.fallback || [{ ...cur.item, clips: null }], cur.idx)));
+          step();
+          return;
+        }
         if (res.reason === 'interrupted') { finish(false, res.reason); return; }
         if (res.reason === 'empty') { step(); return; }                 // нечего играть
         if (!res.ok) {
@@ -180,19 +197,34 @@ const ReaderSpeak = (() => {
         }
         // Пауза между элементами (реплики диалога), не между кусками одной
         const nx = state.q[state.k];
-        if (state.gap > 0 && nx && nx.first) {
-          setTimeout(() => { if (state && state.token === token && token === gen) step(); }, state.gap);
+        const gap = cur.clips ? cur.item.gap || 0 : state.gap;
+        if (gap > 0 && nx && nx.first) {
+          setTimeout(() => { if (state && state.token === token && token === gen) step(); }, gap);
           return;
         }
         step();
       }
-    }));
+    });
+  }
+
+  // Элементы → куски очереди. Готовый mp3 играет целиком, его не режем.
+  function chunksOf(items, base) {
+    const q = [];
+    items.forEach((it, i) => {
+      const idx = base === undefined ? i : base;
+      if (it.clips && it.clips.length) { q.push({ clips: it.clips, item: it, idx, first: true }); return; }
+      chunkForTts(it.text).forEach((chunk, ci) => q.push({ chunk, item: it, idx, first: ci === 0 }));
+    });
+    return q;
   }
 
   // items: [{ text, el, tts? }] — для предложения один элемент, для страницы
   // много. tts — опции TTS.speak для этого элемента (voiceName, pitch,
   // detune): так у реплик диалога разные голоса. opts.gap — пауза (мс)
   // между элементами, opts.preload — качать следующий кусок заранее.
+  // Готовая озвучка: item.clips — файлы по порядку предпочтения, item.gap —
+  // пауза после него, item.fallback — чем читать, если не сыграл ни один.
+  // opts.onProgress(item, секунда, файл) — где сейчас звук.
   function run(items, opts) {
     const o = opts || {};
     stop();                             // новый запрос прерывает прежний
@@ -200,12 +232,7 @@ const ReaderSpeak = (() => {
     const list = (items || []).filter(it => it && String(it.text || '').trim());
     if (!list.length) return false;
 
-    const q = [];
-    list.forEach((it, idx) => {
-      chunkForTts(it.text).forEach((chunk, ci) => {
-        q.push({ chunk, item: it, idx, first: ci === 0 });
-      });
-    });
+    const q = chunksOf(list);
     if (!q.length) return false;
 
     state = {
@@ -218,6 +245,7 @@ const ReaderSpeak = (() => {
       preload: !!o.preload,
       onItem: o.onItem || null,
       onSound: o.onSound || null,
+      onProgress: o.onProgress || null,
       sounding: null,
       onDone: o.onDone || null
     };

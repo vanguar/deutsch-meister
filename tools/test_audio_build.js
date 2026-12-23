@@ -108,10 +108,22 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   assert.equal(spend.read(f).sent, 140);
   assert.equal(spend.spentUsd(spend.read(f)).toFixed(5), (0.0015 + 0.00088).toFixed(5));
 
+  {
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dm-listen-')), 'spent.json');
+    fs.writeFileSync(file, '{"sent":0,"runs":[]}');
+    const l = spend.open('listen', file);
+    l.chargeSeconds(9000);                                   // $0.90
+    assert.throws(() => l.chargeSeconds(1100), /потолок/, 'распознавание не дороже $1 за всё время');
+    l.close();
+    assert.deepEqual([spend.read(file).listen.requests, spend.read(file).sent], [1, 0]);
+  }
+  const a1Trial = build.a1Plan();
+  assert.equal(new Set(a1Trial.files.map(f => f.file)).size, a1Trial.files.length, 'второй дубль слова — отдельный файл');
+
   const book = build.bookPlan();
   assert.equal(book.chapters.length, 4);
   const size = n => book.chapters.slice(0, n).flatMap(c => c.paragraphs.flat()).length;
-  assert.equal(book.files.length, 2 * size(4) + 8 * size(1), 'предложение — один файл');
+  assert.equal(book.files.length, 4 * size(4) + 6 * size(1), 'предложение — один файл');
   assert.equal(new Set(book.files.map(f => f.file)).size, book.files.length);
   assert.ok(book.files.some(f => f.text.length > 400), 'длинные предложения не режутся');
 
@@ -127,7 +139,7 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
 
   const rows = collect();
   const a1 = new Set(rows.filter(r => r.level === 'a1').map(r => r.text));
-  for (const t of [...build.PHRASES, ...build.WORDS]) assert.ok(a1.has(t), `образец не из A1: ${t}`);
+  for (const t of [...build.PHRASES, ...build.WORDS, ...a1Trial.texts.map(t => t.text)]) assert.ok(a1.has(t), `образец не из A1: ${t}`);
   assert.deepEqual([...new Set(rows.map(r => r.level))].sort(), ['a1', 'a2', 'b1', 'b2', 'sz']);
   assert.ok(unique(rows).some(r => r.slot === 'f3'), 'в сценах до трёх женщин');
   fs.rmSync(tmp, { recursive: true, force: true });

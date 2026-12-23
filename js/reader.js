@@ -92,10 +92,13 @@ const Reader = (() => {
   const TR_RTL = document.documentElement.dir === 'rtl';
 
   const DEFAULT_PREFS = {
-    fs: 1, lh: 1, theme: 'system', margin: 1, font: 'system', ruStyle: 'plain'
+    fs: 1, lh: 1, theme: 'system', margin: 1, font: 'system', ruStyle: 'plain', voice: 'f'
   };
 
   const SHEET_ROWS = [
+    // Только у книги с готовой озвучкой: у остальных голос один
+    { key: 'voice',  label: 'Голос', when: () => hasRecorded(),
+      opts: [{ v: 'f', text: 'Женский' }, { v: 'm', text: 'Мужской' }] },
     { key: 'fs',     label: 'Размер шрифта',
       opts: FS_STEPS.map((_, i) => ({ v: i, text: 'A', cls: 'fs-' + i })) },
     { key: 'lh',     label: 'Межстрочный интервал',
@@ -113,6 +116,10 @@ const Reader = (() => {
     { key: 'ruStyle', label: 'Русский перевод', when: hasRhymed,
       opts: [{ v: 'plain', text: 'Дословный' }, { v: 'rhymed', text: 'В рифму' }] }
   ];
+
+  function hasRecorded() {
+    return typeof ReaderAudio !== 'undefined' && ReaderAudio.has(st.bookId);
+  }
 
   function hasRhymed() {
     return !!(st.meta && st.meta.rhymed);
@@ -797,7 +804,7 @@ const Reader = (() => {
         st.meta    = meta;
         st.gloss   = gloss;
         st.chTotal = Number(meta.chapters) || 1;
-        if (!IS_NEWS && !IS_LAND && !IS_CULTURE && window.Offline) Offline.book(document.getElementById('rdOffline'), id, st.chTotal, meta.title || id);
+        offlineControl();
         // Состав панели зависит от КНИГИ (кнопка «в рифму» есть не у всех),
         // а open() успел отрисовать её до загрузки meta.json — обновляем,
         // как только книга известна.
@@ -808,7 +815,11 @@ const Reader = (() => {
         // переход между ними становится мгновенным.
         const files = [];
         for (let i = 0; i < st.chTotal; i++) files.push(getJson(chapterFile(i)));
-        return Promise.all(files).then(chapters => {
+        // Список готовой озвучки — заодно, чтобы «слушать» сразу знало о нём.
+        // Но книга его не ждёт дольше полутора секунд: текст важнее звука.
+        const sound = hasRecorded() && Promise.race([
+          ReaderAudio.use(id, st.prefs.voice), new Promise(done => setTimeout(done, 1500))]);
+        return Promise.all([Promise.all(files), sound]).then(([chapters]) => {
           if (request !== loadRequest) return;
           st.chapters = chapters;
           st.chPages  = chapters.map(() => 1);
@@ -894,7 +905,8 @@ const Reader = (() => {
         margin: clampIdx(p.margin, MARGIN_STEPS.length, DEFAULT_PREFS.margin),
         theme:  THEMES.indexOf(p.theme) >= 0 ? p.theme : DEFAULT_PREFS.theme,
         font:   FONTS[p.font] ? p.font : DEFAULT_PREFS.font,
-        ruStyle: RU_STYLES.indexOf(p.ruStyle) >= 0 ? p.ruStyle : DEFAULT_PREFS.ruStyle
+        ruStyle: RU_STYLES.indexOf(p.ruStyle) >= 0 ? p.ruStyle : DEFAULT_PREFS.ruStyle,
+        voice:  p.voice === 'm' ? 'm' : DEFAULT_PREFS.voice
       };
     } catch (e) {
       console.warn('[Reader] повреждённые настройки → значения по умолчанию', e);
@@ -939,11 +951,12 @@ const Reader = (() => {
 
   function setPref(key, value) {
     if (!st.prefs || !(key in st.prefs)) return;
-    const strKey = (key === 'theme' || key === 'font' || key === 'ruStyle');
+    const strKey = (key === 'theme' || key === 'font' || key === 'ruStyle' || key === 'voice');
     const next = strKey ? String(value) : Number(value);
     if (displayedPref(key) === next) return;
     st.prefs[key] = next;
     savePrefs();
+    if (key === 'voice') { markSheet(); changeVoice(); return; }
     applyPrefs();
     markSheet();
     // ruStyle меняет сам ТЕКСТ, а не геометрию: одной перепагинации мало,
@@ -1132,6 +1145,7 @@ const Reader = (() => {
   function openSheet() {
     if (!elSheet) return;
     tipClose();
+    st.voiceFrom = playingSentence();   // сменят голос — продолжим отсюда
     speakStop();
     buildSheet();
     st.sheet = true;
@@ -1142,6 +1156,7 @@ const Reader = (() => {
   function closeSheet() {
     if (!elSheet) return;
     st.sheet = false;
+    st.voiceFrom = null;
     sheetDragReset();
     elSheet.classList.remove('show');
     elSheetBack.classList.remove('show');
@@ -1387,25 +1402,22 @@ const Reader = (() => {
       // половина звучит на невидимой странице и вести текст глазами
       // нельзя. Неразорванное предложение даёт одну часть — и ведёт себя
       // ровно как раньше: ни перехода, ни лишней подсветки.
-      const parts = sentenceParts(ctx.bs).filter(part => part.text);
-      if (!parts.length) return;
-      const split = parts.length > 1;
+      // С готовым mp3 часть одна, а страницу по ходу звука листает followSound.
+      const items = speakItems(ctx.bs);
+      if (!items.length) return;
 
       // Предложение подсвечивается в тексте, а та же кнопка «дальше» на
       // нижней панели превращается в «стоп»: никаких слоёв над страницей.
-      ReaderSpeak.run(parts.map(part => ({
-        el:   ctx.bs,
-        text: part.text,
-        page: part.page
-      })), {
+      ReaderSpeak.run(items, {
         kind: 'sentence',
+        onProgress: followSound,
         onItem: it => {
           tipSpeaking('sentence');
           // goTo, а не next(): листание читателем обязано обрывать
           // озвучку, а переход за звучащей частью — нет.
           if (it.page !== st.page) goTo(it.page);
           setPlayingSentence(ctx.bs);
-          setPlayingPart(split ? ctx.bs : null, it.page);
+          setPlayingPart(it.split ? ctx.bs : null, it.page);
           setSpeakBtn(true);
           tipCollapse();
         },
@@ -1491,6 +1503,54 @@ const Reader = (() => {
     return out;
   }
 
+  // Предложение → элементы очереди. Готовая озвучка: один файл на всё
+  // предложение, сколько бы страниц оно ни занимало. Без неё — прежние
+  // ЧАСТИ: на одной странице одна, разорванное — по части на страницу.
+  function speakItems(bs) {
+    const text = sentenceDeOf(bs);
+    const parts = sentenceParts(bs).filter(part => part.text);
+    const old = parts.map(part => ({ el: bs, text: part.text, page: part.page, split: parts.length > 1 }));
+    const clips = hasRecorded() ? ReaderAudio.clips(text) : [];
+    if (!clips.length || !old.length) return old;
+    const next = bs.nextElementSibling;
+    const last = !(next && next.classList.contains('bs'));   // конец абзаца
+    return [{ el: bs, text, page: old[0].page, split: old.length > 1, clips, gap: last ? 900 : 400, fallback: old }];
+  }
+
+  // Звук идёт — страница за ним: листаем перед первым словом, которое уже
+  // на другой странице. Колонку спрашиваем у слова каждый раз, поэтому
+  // поворот экрана или другой шрифт посреди фразы ничего не ломает.
+  function followSound(item, sec, clip) {
+    const words = item.el.querySelectorAll('.bw');
+    if (words.length !== clip.times.length) return;
+    const page = clampPage(colOf(words[ReaderAudio.wordAt(clip.times, sec + 0.1)]));
+    if (page === st.page) return;
+    goTo(page);
+    setPlayingPart(item.el, page);
+  }
+
+  function playingSentence() {
+    return speakReady() && ReaderSpeak.isPlaying('page') ? elContent.querySelector('.bs--playing') : null;
+  }
+
+  // Другой голос: кнопка офлайна предложит его, а начатое чтение
+  // продолжится с того же предложения.
+  function changeVoice() {
+    const voice = st.prefs.voice, book = st.bookId;
+    const from = playingSentence() || st.voiceFrom;
+    speakStop();
+    offlineControl();
+    ReaderAudio.use(book, voice).then(() => {
+      if (from && st.open && st.bookId === book && st.prefs.voice === voice && from.isConnected) readFrom(from);
+    });
+  }
+
+  function offlineControl() {
+    if (IS_NEWS || IS_LAND || IS_CULTURE || !window.Offline) return;
+    Offline.book(document.getElementById('rdOffline'), st.bookId, st.chTotal, st.meta.title || st.bookId,
+      hasRecorded() ? st.prefs.voice : null);
+  }
+
   // Кнопка «🔊 дальше»: читает подряд от текущей страницы и сама листает,
   // чтобы звучащее предложение всегда было на экране. Листаем через goTo,
   // а не через next(): next() — действие читателя и обязан обрывать
@@ -1499,19 +1559,12 @@ const Reader = (() => {
   function speakOn() {
     if (st.fullTranslation || !speakReady()) return;
     if (ReaderSpeak.isPlaying()) { speakStop(); return; }
+    readFrom((sentencesFrom(st.page)[0] || {}).el);
+  }
 
-    // Очередь идёт ЧАСТЯМИ, а не предложениями: предложение на одной
-    // странице даёт одну часть, разорванное — по части на страницу.
-    // Внутри части работает прежний chunkForTts с лимитом прокси.
-    const items = [];
-    sentencesFrom(st.page).forEach(it => {
-      const parts = sentenceParts(it.el);
-      parts.forEach(part => {
-        if (!part.text) return;
-        items.push({ el: it.el, text: part.text, page: part.page,
-                     split: parts.length > 1 });
-      });
-    });
+  function readFrom(bs) {
+    const all = Array.from(elContent.querySelectorAll('.bs'));
+    const items = bs ? all.slice(all.indexOf(bs)).flatMap(speakItems) : [];
     if (!items.length) return;
 
     // Читаем подряд — подсказка по одному слову тут уже не нужна. Активная
@@ -1519,6 +1572,7 @@ const Reader = (() => {
     tipClose();
 
     const started = ReaderSpeak.page(items, {
+      onProgress: followSound,
       onItem: it => {
         // Пауза на стыке страниц совпадает с перелистыванием — так и надо
         if (it.page !== st.page) goTo(it.page);

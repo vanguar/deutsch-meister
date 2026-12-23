@@ -461,6 +461,66 @@ const TTS = (() => {
       .catch(e => { diag('WebAudio не смог: ' + (e && e.message) + ' → <audio>'); playAudioEl(text, spans, ses); });
   }
 
+  /* ── Готовый mp3 (js/reader-audio.js) ──
+     Тот же договор, что у speak(): onEnd ровно один раз, stop() обрывает.
+     Файл не загрузился или не раскодировался — reason 'clip', и вызвавший
+     сам решает, чем его заменить. gain — в децибелах, onProgress(секунды)
+     идёт по часам звука, а не по таймеру: остановился звук — стоит и он. */
+  const CLIP_WAIT = 8000;
+  const clipBuffers = new Map();   // последние три: минута звука — это мегабайты
+
+  function loadClip(url) {
+    const c = getCtx();
+    if (!c) return Promise.reject(new Error('no AudioContext'));
+    if (!clipBuffers.has(url)) {
+      const p = fetch(url)
+        .then(r => { if (!r.ok) throw new Error('clip HTTP ' + r.status); return r.arrayBuffer(); })
+        .then(ab => new Promise((res, rej) => { c.decodeAudioData(ab, res, rej); }));
+      p.catch(() => { if (clipBuffers.get(url) === p) clipBuffers.delete(url); });
+      clipBuffers.set(url, p);
+      if (clipBuffers.size > 3) clipBuffers.delete(clipBuffers.keys().next().value);
+    }
+    return clipBuffers.get(url);
+  }
+
+  function preloadClip(url) { loadClip(url).catch(() => {}); }
+
+  function playClip(url, { gain = 0, onStart = null, onEnd = null, onProgress = null } = {}) {
+    stopCurrent();
+    const ses = newSession('', onEnd, onStart);
+    activeSession = ses;
+    unlock();
+    const late = new Promise((_, rej) => setTimeout(() => rej(new Error('clip timeout')), CLIP_WAIT));
+    Promise.race([loadClip(url), late]).then(buf => {
+      if (ses.done) return;            // остановили, пока файл ехал
+      const c = getCtx();
+      if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+      const s = c.createBufferSource(), vol = c.createGain();
+      s.buffer = buf;
+      vol.gain.value = Math.pow(10, gain / 20);
+      s.connect(vol);
+      vol.connect(c.destination);
+      s.onended = () => {
+        if (currentSource === s) currentSource = null;
+        ses.finish(true, 'end');
+      };
+      s.start(0);
+      currentSource = s;
+      const t0 = c.currentTime;
+      ses.start();
+      ses.arm(buf.duration * 1000 * 1.6 + 500);
+      if (onProgress) {
+        const timer = setInterval(() => {
+          if (ses.done) { clearInterval(timer); return; }
+          onProgress(c.currentTime - t0);
+        }, 60);
+      }
+    }).catch(e => {
+      diag('clip failed: ' + (e && e.message));
+      ses.finish(false, 'clip');
+    });
+  }
+
   /* Выбор самого «живого» немецкого голоса из тех, что есть в системе.
      Раньше брали первый попавшийся de-DE — чаще всего это старый
      синтезатор (Microsoft Hedda, eSpeak), отсюда «механический» звук.
@@ -690,7 +750,7 @@ const TTS = (() => {
     }
   }
 
-  return { init, speak, speakPhrase, speakSlow, stop, preload, mode, germanVoices, voiceGender, voiceScore, inTelegram };
+  return { init, speak, speakPhrase, speakSlow, stop, preload, playClip, preloadClip, mode, germanVoices, voiceGender, voiceScore, inTelegram };
 })();
 
 TTS.init();

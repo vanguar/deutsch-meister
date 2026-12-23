@@ -1,0 +1,111 @@
+'use strict';
+/* Recorded books without a browser: js/tts.js + js/reader-speak.js in a vm with
+   a fake network and Web Audio, the word alignment, and the files themselves. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const RA = require('../js/reader-audio.js');
+const { align } = require('./audio/align.js');
+const { check } = require('./audio/book.js');
+const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// files: url → 'ok' | 'missing' | 'broken' | 'slow'. The old voice is speechSynthesis.
+function boot(files = {}) {
+  const log = { fetch: [], played: [], spoken: [], toasts: 0, stopped: 0 };
+  const t0 = Date.now();
+  class Ctx {
+    constructor() { this.state = 'running'; this.destination = {}; }
+    get currentTime() { return (Date.now() - t0) / 1000; }
+    resume() {}
+    createGain() { return { gain: { value: 1 }, connect() {} }; }
+    decodeAudioData(ab, ok, no) { if (ab.url && files[ab.url] === 'broken') no(new Error('decode')); else ok({ duration: 0.2, url: ab.url }); }
+    createBufferSource() {
+      const s = { playbackRate: { value: 1 }, connect(to) { s.vol = to.gain; }, stop() { s.off = true; log.stopped++; },
+        start() { log.played.push({ url: s.buffer.url, gain: s.vol && s.vol.value }); setTimeout(() => { if (!s.off && s.onended) s.onended(); }, 200); } };
+      return s;
+    }
+  }
+  const voices = [{ name: 'Anna', lang: 'de-DE', localService: true }];
+  const w = {
+    navigator: { userAgent: 'Chrome', onLine: true }, addEventListener() {}, console: { log() {}, warn() {} },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {} },
+    document: { addEventListener() {}, getElementById: () => null, createElement: () => ({ setAttribute() {}, classList: { add() {}, remove() {} } }), body: { appendChild() { log.toasts++; } } },
+    speechSynthesis: { getVoices: () => voices, cancel() {}, speak(u) { log.spoken.push(u.text); setTimeout(() => { u.onstart(); u.onend(); }, 1); } },
+    SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
+    AudioContext: Ctx, Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} removeEventListener() {} },
+    fetch: async url => { log.fetch.push(url); await sleep(files[url] === 'slow' ? 60 : 2); return { ok: files[url] !== 'missing', status: 404, arrayBuffer: async () => ({ url }) }; },
+    setTimeout, clearTimeout, setInterval, clearInterval, isFinite, encodeURIComponent
+  };
+  w.window = w;
+  vm.createContext(w);
+  vm.runInContext(read('js/tts.js') + read('js/reader-speak.js') + ';this.TTS=TTS;this.RS=ReaderSpeak;', w);
+  return { log, TTS: w.TTS, RS: w.RS };
+}
+const clip = (url, gain = 0) => ({ url, gain, times: [0, 5, 10] });
+const run = (RS, items, opts = {}) => new Promise(done => { RS.run(items, { kind: 'page', ...opts, onDone: done }); });
+
+(async () => {
+  // A long sentence plays as one file, evened out, and its clock runs forward
+  {
+    const { log, RS } = boot(), seconds = [], shown = [];
+    const long = 'Wort '.repeat(80);
+    const r = await run(RS, [{ text: long, clips: [clip('a', 6)] }, { text: 'zwei', clips: [clip('b')] }],
+      { onProgress: (it, sec, c) => seconds.push([c.url, sec]), onItem: it => shown.push(it.text) });
+    assert(r.ok);
+    assert.deepEqual(log.played.map(p => p.url), ['a', 'b']);
+    assert(Math.abs(log.played[0].gain - 1.995) < 0.01, '6 дБ = вдвое');
+    assert.equal(log.spoken.length, 0);
+    assert.deepEqual(shown, [long, 'zwei']);
+    const own = seconds.filter(s => s[0] === 'a').map(s => s[1]);
+    assert(own.length > 1 && own.every((s, i) => s >= (own[i - 1] || 0)));
+    assert.equal(new Set(log.fetch).size, log.fetch.length, 'следующий файл качается один раз');
+  }
+  // Missing or broken file: spare voice, then the old voice with the old parts; no toast
+  for (const state of ['missing', 'broken']) {
+    const { log, RS } = boot({ a: state, b: state }), parts = [];
+    const fallback = [{ text: 'erster Teil', page: 1 }, { text: 'zweiter Teil', page: 2 }];
+    const r = await run(RS, [{ text: 'erster Teil zweiter Teil', clips: [clip('a'), clip('b')], fallback }, { text: 'danach', clips: [clip('c')] }],
+      { onItem: it => parts.push(it.page) });
+    assert(r.ok, state);
+    assert.deepEqual(log.spoken, ['erster Teil', 'zweiter Teil']);
+    assert.deepEqual(parts, [undefined, 1, 2, undefined]);
+    assert.deepEqual(log.played.map(p => p.url), ['c']);
+    assert.equal(log.toasts, 0);
+  }
+  {
+    const { log, RS } = boot({ a: 'missing' });
+    await run(RS, [{ text: 'eins', clips: [clip('a'), clip('b')] }]);
+    assert.deepEqual([log.played.map(p => p.url), log.spoken], [['b'], []], 'играет запасной голос');
+  }
+  // stop() while the file is on its way: silence, and onEnd / onDone exactly once
+  {
+    const { log, RS, TTS } = boot({ a: 'slow' }), ends = [], done = [];
+    TTS.playClip('a', { onEnd: r => ends.push(r.reason) });
+    TTS.stop(); TTS.stop();
+    RS.run([{ text: 'eins', clips: [clip('a')] }], { onDone: r => done.push(r.ok) });
+    RS.stop();
+    await sleep(120);
+    assert.deepEqual([ends, done, log.played.length, log.spoken.length], [['interrupted'], [false], 0, 0]);
+    TTS.playClip('b', { onEnd: r => ends.push(r.reason) });
+    await sleep(50); TTS.stop(); await sleep(250);
+    assert.deepEqual(ends, ['interrupted', 'interrupted']);
+    assert.equal(log.stopped, 1);
+    TTS.playClip('b', { onEnd: r => ends.push(r.reason) });
+    TTS.speak('neu'); await sleep(50);
+    assert.deepEqual([ends.length, log.spoken], [3, ['neu']], 'старый голос прерывает файл');
+  }
+
+  // Word times: misheard and lost words get a place, extra ones are reported
+  const heard = (...w) => w.map(([text, start]) => ({ text, start, end: start + 0.3 }));
+  let r = align("Da ward's still, und er jappte.", heard(['Da', 0.1], ['war', 0.5], ['es', 0.7], ['still,', 0.9], ['und', 1.5], ['jappte.', 2.1]), 2.6);
+  assert.deepEqual([r.times.length, r.times[0], r.times[2], r.times[3], r.times[5]], [6, 10, 90, 150, 210]);
+  assert(r.times[4] > 150 && r.times[4] < 210);
+  assert.deepEqual([r.missing, r.extra], [['er'], ['es']]);
+  r = align('eins zwei drei', [], 3);
+  assert(r.times.every((t, i) => t >= (r.times[i - 1] || 0) && t <= 300), 'ничего не услышано — время всё равно по порядку');
+  assert.deepEqual([RA.wordAt([10, 50, 90], 0), RA.wordAt([10, 50, 90], 0.5), RA.wordAt([10, 50, 90], 9)], [0, 1, 2]);
+  assert.notEqual(RA.clipHash('a', 'Hallo'), RA.clipHash('b', 'Hallo'));
+
+  check(() => {});     // every sentence of the book has its own sound and times
+  console.log('PASS recorded books: queue, fallbacks, stop, word times, files');
+})().catch(e => { console.error(e); process.exitCode = 1; });

@@ -43,7 +43,7 @@ ${book ? `<h2>Книга «Die Bremer Stadtmusikanten»</h2>
 <div class="row"><select id="chapter" aria-label="Глава"></select><button id="play-b">▶ Глава подряд</button><button id="take"></button></div>
 <div class="row bv" id="bf" role="group" aria-label="Женские голоса книги"><b>Женские</b></div>
 <div class="row bv" id="bm" role="group" aria-label="Мужские голоса книги"><b>Мужские</b></div>
-<p style="margin-top:10px">Нажми на предложение, чтобы слушать с него. Голос можно менять на ходу: предложение начнётся заново. Голоса «−10%» читают всю книгу, остальные только первую главу.</p>
+<p style="margin-top:10px">Нажми на предложение, чтобы слушать с него. Голос можно менять на ходу: предложение начнётся заново. Всю книгу читают Seraphina HD, Florian HD и голоса «−10%», остальные только первую главу.</p>
 <div id="book" lang="de"></div>
 ` : ''}<h2>Одна фраза всеми голосами</h2>
 <div class="row"><select id="text" aria-label="Фраза"></select><button id="all-f">▶ Женские подряд</button><button id="all-m">▶ Мужские подряд</button></div>

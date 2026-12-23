@@ -32,6 +32,31 @@ function client(env = process.env, fetchFn = fetch, sleep = ms => new Promise(r 
   const fail = text => Object.assign(
     new Error(text.split(key).join('***').replace(/\s+/g, ' ').trim().slice(0, 200)), { fatal: true });
 
+  async function attempts(count, send, take) {
+    for (let attempt = 1; ; attempt++) {
+      count();
+      let why, wait = 0;
+      try {
+        const res = await send();
+        if (res.ok) {
+          const got = await take(res);
+          if (got.value) return got.value;
+          why = got.why;
+        } else {
+          why = `HTTP ${res.status}`;
+          // A wrong key, tier or request will not heal: stop the whole run.
+          if (!RETRY.has(res.status)) throw fail(`${why} ${await res.text().catch(() => '')}`);
+          wait = Number(res.headers.get('retry-after')) * 1000 || 0;
+        }
+      } catch (e) {
+        if (e.fatal) throw e;
+        why = `сеть: ${e.name}`;
+      }
+      if (attempt >= ATTEMPTS) throw fail(`${why}, попыток: ${attempt}`);
+      await sleep(Math.min(60000, Math.max(wait, 2000 * 2 ** (attempt - 1))));
+    }
+  }
+
   return {
     async voices() {
       const res = await fetchFn(`${base}/voices/list`, { headers: { 'Ocp-Apim-Subscription-Key': key } });
@@ -39,40 +64,39 @@ function client(env = process.env, fetchFn = fetch, sleep = ms => new Promise(r 
       return (await res.json()).filter(v => v.Locale === 'de-DE');
     },
 
-    // item: { voice, text, rate?, style?, price? }. ledger.charge() runs before every attempt: a retry is counted as well.
-    async speak(item, ledger) {
-      for (let attempt = 1; ; attempt++) {
-        ledger.charge(billable(item), item.price);
-        let why, wait = 0;
-        try {
-          const res = await fetchFn(`${base}/v1`, {
-            method: 'POST',
-            body: ssml(item),
-            signal: AbortSignal.timeout(120000),
-            headers: {
-              'Ocp-Apim-Subscription-Key': key,
-              'Content-Type': 'application/ssml+xml',
-              'X-Microsoft-OutputFormat': FORMAT,
-              'User-Agent': 'audio-build'
-            }
-          });
-          if (res.ok) {
-            const mp3 = Buffer.from(await res.arrayBuffer());
-            if (isMp3(mp3)) return mp3;
-            why = `ответ не похож на mp3 (${mp3.length} байт)`;
-          } else {
-            why = `HTTP ${res.status}`;
-            // A wrong key, tier or request will not heal: stop the whole run.
-            if (!RETRY.has(res.status)) throw fail(`${why} ${await res.text().catch(() => '')}`);
-            wait = Number(res.headers.get('retry-after')) * 1000 || 0;
-          }
-        } catch (e) {
-          if (e.fatal) throw e;
-          why = `сеть: ${e.name}`;
+    // item: { voice, text, rate?, style?, price? }. Counted before every
+    // attempt: a retry is paid for as well.
+    speak(item, ledger) {
+      return attempts(() => ledger.charge(billable(item), item.price), () => fetchFn(`${base}/v1`, {
+        method: 'POST',
+        body: ssml(item),
+        signal: AbortSignal.timeout(120000),
+        headers: {
+          'Ocp-Apim-Subscription-Key': key,
+          'Content-Type': 'application/ssml+xml',
+          'X-Microsoft-OutputFormat': FORMAT,
+          'User-Agent': 'audio-build'
         }
-        if (attempt >= ATTEMPTS) throw fail(`${why}, попыток: ${attempt}`);
-        await sleep(Math.min(60000, Math.max(wait, 2000 * 2 ** (attempt - 1))));
-      }
+      }), async res => {
+        const mp3 = Buffer.from(await res.arrayBuffer());
+        return isMp3(mp3) ? { value: mp3 } : { why: `ответ не похож на mp3 (${mp3.length} байт)` };
+      });
+    },
+
+    // What was said and when: [{ text, start, end }] in seconds.
+    listen(mp3, seconds, ledger) {
+      return attempts(() => ledger.chargeSeconds(seconds), () => {
+        const form = new FormData();
+        form.append('audio', new Blob([mp3], { type: 'audio/mpeg' }), 'clip.mp3');
+        form.append('definition', JSON.stringify({ locales: ['de-DE'], profanityFilterMode: 'None' }));
+        return fetchFn(`https://${region}.api.cognitive.microsoft.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15`,
+          { method: 'POST', body: form, signal: AbortSignal.timeout(120000), headers: { 'Ocp-Apim-Subscription-Key': key } });
+      }, async res => {
+        const data = await res.json();
+        const list = (data.phrases || []).flatMap(p => p.words || [])
+          .map(w => ({ text: w.text, start: w.offsetMilliseconds / 1000, end: (w.offsetMilliseconds + w.durationMilliseconds) / 1000 }));
+        return list.length ? { value: list } : { why: 'слова не распознаны' };
+      });
     }
   };
 }

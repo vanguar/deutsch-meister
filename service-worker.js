@@ -51,6 +51,7 @@ const STATIC = [
   BASE + '/js/reader-gloss.js?v=278',
   BASE + '/js/reader-words.js?v=278',
   BASE + '/js/reader-speak.js?v=278',
+  BASE + '/js/reader-audio.js?v=278',
   BASE + '/js/reader-cards.js?v=278',
   BASE + '/js/reader-dict.js?v=278',
   BASE + '/css/news.css?v=278',
@@ -213,7 +214,7 @@ async function savePack(pack, rawUrls, progress) {
       progress({ done: i + 1, total: urls.length });
     }
     // Commit marker LAST. A failed/quota-exceeded download is never advertised.
-    await cache.put(META, new Response(JSON.stringify({ id: pack.id, lang: ['ru', 'uk', 'ar'].includes(pack.lang) ? pack.lang : 'ru', title: String(pack.title || pack.id), page, href: href.href, savedAt: Date.now(), count: urls.length }), { headers: { 'Content-Type': 'application/json' } }));
+    await cache.put(META, new Response(JSON.stringify({ id: pack.id, lang: ['ru', 'uk', 'ar'].includes(pack.lang) ? pack.lang : 'ru', voice: ['f', 'm'].includes(pack.voice) ? pack.voice : undefined, title: String(pack.title || pack.id), page, href: href.href, savedAt: Date.now(), count: urls.length }), { headers: { 'Content-Type': 'application/json' } }));
     for (const old of await packs()) if (old.meta.id === pack.id && old.key !== key) await caches.delete(old.key);
     return true;
   } catch (err) { await caches.delete(key); throw err; }
@@ -266,8 +267,15 @@ async function rememberResponse(req, response) {
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== self.location.origin || !u.pathname.startsWith(BASE + '/') || isNoStore(req.url)) return;
+  const speech = u.pathname.startsWith(BASE + '/data/audio/') && u.pathname.endsWith('.mp3') && !!u.search;
   e.respondWith((async () => {
     try {
+      // Recorded speech: ?v= is the fingerprint of the sound, so a cached
+      // file is always the right one and is never downloaded twice.
+      if (speech) {
+        const own = await caches.match(req.url).catch(() => null);
+        if (own) return own;
+      }
       // A saved page may still link to retired shared assets. Prefer this
       // release's precache over both the HTTP cache and the old saved copy.
       const requested = /^\?v=(\d+)$/.exec(u.search);
@@ -281,7 +289,9 @@ self.addEventListener('fetch', e => {
       const res = await fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined);
       // Keep the worker alive for persistence without holding the response
       // behind disk writes and a full runtime-cache enumeration.
-      if (res.ok) e.waitUntil(rememberResponse(req, res.clone()));
+      // Speech stays out: a book of clips would push visited pages out of the
+      // runtime cache. Offline it plays from the downloaded pack.
+      if (res.ok && !speech) e.waitUntil(rememberResponse(req, res.clone()));
       return res;
     } catch (_) {
       const hit = await cached(req); if (hit) return hit;

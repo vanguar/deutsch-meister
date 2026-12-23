@@ -10,6 +10,9 @@ const LIMIT = 200000;
 // Prices of swedencentral, USD per million characters.
 const USD_PER_MILLION = 15;      // Neural
 const USD_PER_MILLION_HD = 22;   // Neural HD and MAI-Voice
+// Speech recognition is billed by time and has its own ceiling, for good.
+const USD_PER_HOUR = 0.36;       // Fast Transcription
+const LISTEN_USD = 1;
 const FILE = path.join(__dirname, 'spent.json');
 
 const money = dollars => '$' + dollars.toFixed(2);
@@ -38,6 +41,11 @@ function open(what, file = FILE, maxUsd = Infinity) {
   let data;
   try { data = read(file); } catch (e) { fs.unlinkSync(lock); throw e; }
   let run = null;
+  const save = () => {
+    const tmp = file + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 1) + '\n');
+    fs.renameSync(tmp, file);
+  };
   return {
     get sent() { return data.sent; },
     get left() { return LIMIT - data.sent; },
@@ -53,12 +61,17 @@ function open(what, file = FILE, maxUsd = Infinity) {
       if (!run) data.runs.push(run = { at: new Date().toISOString(), what, requests: 0, chars: 0, usd: 0 });
       data.sent += chars; run.requests++; run.chars += chars;
       run.usd = Number((run.usd + cost).toFixed(6));
-      const tmp = file + '.tmp';
-      fs.writeFileSync(tmp, JSON.stringify(data, null, 1) + '\n');
-      fs.renameSync(tmp, file);
+      save();
+    },
+    chargeSeconds(seconds) {
+      const l = data.listen || (data.listen = { requests: 0, seconds: 0, usd: 0 });
+      const cost = seconds * USD_PER_HOUR / 3600;
+      if (!(seconds > 0) || l.usd + cost > LISTEN_USD) throw Object.assign(new Error(`Стоп: потолок распознавания ${money(LISTEN_USD)}, запрос не ушёл.`), { fatal: true });
+      l.requests++; l.seconds = Number((l.seconds + seconds).toFixed(3)); l.usd = Number((l.usd + cost).toFixed(6));
+      save();
     },
     close() { try { fs.unlinkSync(lock); } catch (e) {} }
   };
 }
 
-module.exports = { LIMIT, USD_PER_MILLION, USD_PER_MILLION_HD, FILE, money, spentUsd, read, open };
+module.exports = { LIMIT, USD_PER_MILLION, USD_PER_MILLION_HD, USD_PER_HOUR, LISTEN_USD, FILE, money, spentUsd, read, open };

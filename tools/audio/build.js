@@ -4,6 +4,7 @@
      node tools/audio/build.js --voices                     German voices of the region; free
      node tools/audio/build.js --samples                    plan of the voice samples; sends nothing
      node tools/audio/build.js --samples --yes              makes the missing samples
+     node tools/audio/build.js --a1 [--yes]                 the same for the lesson voices on A1
      node tools/audio/build.js --book [--yes]               the same for the book trial
    --voices and --yes need AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
@@ -37,20 +38,35 @@ const BOOK = {
   // db: brings every voice to -22 LUFS on the page, or the loudest one would win.
   // chapters: how many to read. Speed «-10%» works for plain voices only.
   voices: [
-    { key: 'Seraphina-HD', db: 2.1, label: 'Seraphina HD', g: 'f', voice: 'de-DE-Seraphina:DragonHDLatestNeural', price: HD, chapters: 1 },
+    { key: 'Seraphina-HD', db: 2.1, label: 'Seraphina HD', g: 'f', voice: 'de-DE-Seraphina:DragonHDLatestNeural', price: HD, chapters: 4 },
     { key: 'Harper-MAI', db: -5.3, label: 'Harper HD (MAI)', g: 'f', voice: 'de-DE-Harper:MAI-Voice-2.1', style: 'audiobook', price: HD, chapters: 1 },
     { key: 'Seraphina', db: -0.7, label: 'Seraphina', g: 'f', voice: voiceId('Seraphina'), chapters: 1 },
     { key: 'Katja', db: -1, label: 'Katja', g: 'f', voice: voiceId('Katja'), chapters: 1 },
     { key: 'Katja-slow', db: -1, label: 'Katja −10%', g: 'f', voice: voiceId('Katja'), rate: '-10%', chapters: 4 },
-    { key: 'Florian-HD', db: 0.9, label: 'Florian HD', g: 'm', voice: 'de-DE-Florian:DragonHDLatestNeural', price: HD, chapters: 1 },
+    { key: 'Florian-HD', db: 0.9, label: 'Florian HD', g: 'm', voice: 'de-DE-Florian:DragonHDLatestNeural', price: HD, chapters: 4 },
     { key: 'Grant-MAI', db: -0.2, label: 'Grant HD (MAI)', g: 'm', voice: 'de-DE-Grant:MAI-Voice-2.1', style: 'audiobook', price: HD, chapters: 1 },
     { key: 'Florian', db: -0.8, label: 'Florian', g: 'm', voice: voiceId('Florian'), chapters: 1 },
     { key: 'Conrad', db: -1.3, label: 'Conrad', g: 'm', voice: voiceId('Conrad'), chapters: 1 },
     { key: 'Conrad-slow', db: -1.3, label: 'Conrad −10%', g: 'm', voice: voiceId('Conrad'), rate: '-10%', chapters: 4 }
   ]
 };
+// Lesson voices on A1 texts. An HD voice may read the same word differently,
+// so its words are recorded twice. vol evens the loudness out (see BOOK.db).
+const A1 = {
+  maxUsd: 0.5,
+  voices: [
+    { key: 'Seraphina-HD', label: 'Seraphina HD', g: 'f', voice: 'de-DE-Seraphina:DragonHDLatestNeural', price: HD, takes: 2, vol: 1 },
+    { key: 'Katja', label: 'Katja', g: 'f', voice: voiceId('Katja'), takes: 1, vol: 0.7 },
+    { key: 'Louisa', label: 'Louisa', g: 'f', voice: voiceId('Louisa'), takes: 1, vol: 0.7 },
+    { key: 'Florian-HD', label: 'Florian HD', g: 'm', voice: 'de-DE-Florian:DragonHDLatestNeural', price: HD, takes: 2, vol: 0.87 },
+    { key: 'Conrad', label: 'Conrad', g: 'm', voice: voiceId('Conrad'), takes: 1, vol: 0.68 }
+  ],
+  words: ['das Brötchen', 'die Straße', 'der Freitag', 'die Geschwister', 'der Zucker', 'Hallo', 'zwanzig', 'übermorgen', 'fahren', 'links'],
+  phrases: ['Wie heißt du?', 'Danke, gut! Und dir?', 'Um wie viel Uhr stehst du auf?', 'Zusammen oder getrennt?', 'Ich möchte einen Kaffee, bitte'],
+  dialog: 'a1-05'
+};
 const fileName = (prefix, f) =>
-  `${prefix}-${crypto.createHash('sha1').update([f.voice, f.rate, f.style, f.text].filter(Boolean).join('\n')).digest('hex').slice(0, 10)}.mp3`;
+  `${prefix}-${crypto.createHash('sha1').update([f.voice, f.rate, f.style, f.take > 1 && 'take ' + f.take, f.text].filter(Boolean).join('\n')).digest('hex').slice(0, 10)}.mp3`;
 const chars = f => azure.billable(f);
 const usd = f => chars(f) * (f.price || spend.USD_PER_MILLION) / 1e6;
 
@@ -68,6 +84,17 @@ function samplePlan() {
     files.push({ ...f, file: fileName(name, f) });
   }
   return { texts, files };
+}
+
+function a1Plan() {
+  const d = json(`data/dialogs/${A1.dialog}.json`);
+  const texts = [...A1.words.map(text => ({ kind: 'word', text })), ...A1.phrases.map(text => ({ kind: 'phrase', text })),
+    ...d.lines.map(l => ({ kind: 'dialog', g: d.speakers[l.s].g, text: clean(l.de) }))];
+  const files = A1.voices.flatMap(v => texts.flatMap(t => Array.from({ length: t.kind === 'word' ? v.takes : 1 }, (_, i) => {
+    const f = { text: t.text, voice: v.voice, price: v.price, take: i + 1 };
+    return { ...f, key: v.key, file: fileName('a1-' + v.key, f) };
+  })));
+  return { texts, files, voices: A1.voices };
 }
 
 function bookPlan() {
@@ -116,7 +143,7 @@ function dryRun(levels, log) {
   const line = (name, list) => {
     const u = unique(list);
     const mb = (sum(u, r => bytes(r.text)) / 1e6).toFixed(1);
-    log(`${name.padEnd(16)} ${num(u.length).padStart(6)} файлов ${num(sum(u, chars)).padStart(8)} символов ${mb.padStart(6)} МБ ${spend.money(sum(u, usd)).padStart(6)}`);
+    log(`${name.padEnd(16)} ${num(u.length).padStart(6)} файлов ${num(sum(u, chars)).padStart(8)} символов ${mb.padStart(6)} МБ ${spend.money(sum(u, usd)).padStart(6)} / HD ${spend.money(sum(u, chars) * HD / 1e6)}`);
   };
   for (const level of levels) {
     const own = rows.filter(r => r.level === level);
@@ -131,14 +158,16 @@ const ready = f => fs.existsSync(path.join(SAMPLES, f.file));
 
 async function samples(what, send, log) {
   const plan = samplePlan(), book = bookPlan();
-  const files = what === 'book' ? book.files : plan.files;
+  const a1 = a1Plan();
+  const files = { book, a1, samples: plan }[what].files;
   const missing = files.filter(f => !ready(f));
-  log(what === 'book'
+  if (what === 'a1') log(`Голоса для уроков: ${A1.voices.map(v => v.label).join(', ')}; готово ${files.length - missing.length} из ${files.length}.`);
+  else log(what === 'book'
     ? `Книга ${BOOK.id}: ${BOOK.voices.map(v => v.label).join(', ')}; готово ${files.length - missing.length} из ${files.length}.`
     : `Образцы: ${CANDIDATES.f.length} женских и ${CANDIDATES.m.length} мужских голосов по ${plan.texts.length} текстов, готово ${files.length - missing.length} из ${files.length}.`);
   showCost(missing, spend.read(), log);
   if (!send) return log('Это только план. Отправить: node tools/audio/build.js --' + what + ' --yes');
-  const maxUsd = what === 'book' ? BOOK.maxUsd : Infinity;
+  const maxUsd = { book: BOOK.maxUsd, a1: A1.maxUsd }[what] || Infinity;
   if (sum(missing, usd) > maxUsd) throw new Error(`Стоп: дороже потолка ${spend.money(maxUsd)}. Ничего не отправлено.`);
   if (missing.length) {
     const client = azure.client();
@@ -152,6 +181,10 @@ async function samples(what, send, log) {
       log(`Отправлено сейчас: ${num(ledger.run.chars)} символов, ${ledger.run.requests} запросов, ${spend.money(ledger.run.usd)}. За всё время: ${num(ledger.sent)}.`);
       ledger.close();
     }
+  }
+  if (what === 'a1') {
+    fs.writeFileSync(path.join(SAMPLES, 'a1.html'), require('./a1_page.js').page(a1));
+    return log('Страница: ' + path.relative(ROOT, path.join(SAMPLES, 'a1.html')));
   }
   const page = path.join(SAMPLES, 'index.html');
   const withBook = book.files.every(ready);
@@ -168,7 +201,7 @@ async function samples(what, send, log) {
 async function main(args, log = console.log) {
   const flags = args.filter(a => a.startsWith('--')), levels = args.filter(a => !a.startsWith('--'));
   const bad = [
-    ...flags.filter(f => !['--dry-run', '--voices', '--samples', '--book', '--yes'].includes(f)),
+    ...flags.filter(f => !['--dry-run', '--voices', '--samples', '--a1', '--book', '--yes'].includes(f)),
     ...levels.filter(l => !LEVELS.includes(l))
   ];
   if (bad.length) throw new Error('Не понимаю: ' + bad.join(' '));
@@ -177,9 +210,9 @@ async function main(args, log = console.log) {
     for (const v of await azure.client().voices()) log(`${v.ShortName} | ${v.Gender} | ${v.VoiceType} | ${v.Status}`);
     return;
   }
-  for (const what of ['samples', 'book']) if (flags.includes('--' + what)) return samples(what, flags.includes('--yes'), log);
-  throw new Error('Режимы: --dry-run [уровни], --voices, --samples [--yes], --book [--yes]');
+  for (const what of ['samples', 'a1', 'book']) if (flags.includes('--' + what)) return samples(what, flags.includes('--yes'), log);
+  throw new Error('Режимы: --dry-run [уровни], --voices, --samples [--yes], --a1 [--yes], --book [--yes]');
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode = 1; });
-module.exports = { main, generate, samplePlan, bookPlan, PHRASES, WORDS };
+module.exports = { SAMPLES, main, generate, samplePlan, a1Plan, bookPlan, PHRASES, WORDS };

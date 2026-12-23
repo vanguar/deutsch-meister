@@ -19,7 +19,9 @@ const buckets = new Map(), events = {};
 const caches = {
   async keys() { return [...buckets.keys()]; },
   async open(key) { if (!buckets.has(key)) buckets.set(key, new Cache()); return buckets.get(key); },
-  async match(url, { cacheName }) { return buckets.get(cacheName)?.match(url); },
+  async match(url, { cacheName } = {}) {
+    for (const [key, bucket] of buckets) if (!cacheName || key === cacheName) { const hit = await bucket.match(url); if (hit) return hit; }
+  },
   async delete(key) { return buckets.delete(key); }
 };
 let offline = false, bad = null;
@@ -79,6 +81,22 @@ async function load(path, mode = 'cors') {
   assert.equal((await load('js/reader.js?v=2')).status, 200, 'downloaded asset remains usable after version change');
   await send({ type: 'OFFLINE_REMOVE', id: pack.id });
   assert.equal((await send({ type: 'OFFLINE_LIST' })).result.length, 0);
+
+  // Recorded speech: only a downloaded voice plays offline, and listening
+  // online never fills the cache of visited pages.
+  offline = false;
+  const clip = 'data/audio/ab/abc.mp3?v=11111111', other = 'data/audio/cd/cde.mp3?v=22222222';
+  assert.equal((await send({ type: 'OFFLINE_SAVE', pack: { ...pack, voice: 'm' }, urls: [...urls, scope + clip] })).result, true);
+  assert.equal((await send({ type: 'OFFLINE_LIST' })).result[0].voice, 'm');
+  assert.equal((await load(other)).status, 200);
+  const before = fetched.length;
+  assert.equal(await (await load(clip)).text(), scope + clip);
+  assert.equal(fetched.length, before, 'downloaded speech is not fetched again');
+  offline = true;
+  assert.equal((await load(clip)).status, 200);
+  assert.equal((await load(other)).status, 503);
+  await send({ type: 'OFFLINE_REMOVE', id: pack.id });
+  assert.equal((await load(clip)).status, 503);
 
   offline = false;
   const lessonPath = 'lessons/b2/lesson-04/index.html';

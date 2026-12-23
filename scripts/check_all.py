@@ -35,6 +35,7 @@ commands = [
     PY + ['scripts/test_audience_wording.py'],
     PY + ['tools/fahrschule/test_build.py'],
     ['node', 'tools/test_audio_build.js'],
+    ['node', 'tools/test_reader_audio.js'],
     ['node', 'tools/test_phrase_audio.js'],
     ['node', 'tools/check_phrase_audio.js'],
     ['node', 'tools/check_tips.js'],
