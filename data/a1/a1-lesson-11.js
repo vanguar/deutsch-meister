@@ -18,7 +18,7 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Hast du ein Haustier?',            ru: 'У тебя есть питомец?',            note: 'das Haustier — домашнее животное', audio: 'Hast du ein Haustier' },
+    { de: 'Hast du ein Haustier?',            ru: 'У тебя есть питомец?',            note: 'das Haustier — домашнее животное', audio: 'Hast du ein Haustier?' },
     { de: 'Ich habe einen Hund.',             ru: 'У меня есть собака.',             note: 'der Hund → einen Hund (Akkusativ)', audio: 'Ich habe einen Hund' },
     { de: 'Meine Katze heißt Mimi.',          ru: 'Мою кошку зовут Мими.',           note: 'die Katze — кошка', audio: 'Meine Katze heißt Mimi' },
     { de: 'Der Hund ist mein Freund.',        ru: 'Собака — мой друг.',              note: 'der Freund — друг', audio: 'Der Hund ist mein Freund' },
@@ -28,7 +28,7 @@ const LESSON_DATA = {
     { de: 'Das Pferd ist groß und stark.',    ru: 'Лошадь большая и сильная.',       note: 'das Pferd — лошадь', audio: 'Das Pferd ist groß und stark' },
     { de: 'Die Kuh gibt Milch.',              ru: 'Корова даёт молоко.',             note: 'die Kuh — корова; die Milch — молоко', audio: 'Die Kuh gibt Milch' },
     { de: 'Ich gehe mit dem Hund spazieren.', ru: 'Я гуляю с собакой.',              note: 'spazieren gehen — гулять', audio: 'Ich gehe mit dem Hund spazieren' },
-    { de: 'Magst du Tiere?',                  ru: 'Ты любишь животных?',             note: 'das Tier → die Tiere', audio: 'Magst du Tiere' },
+    { de: 'Magst du Tiere?',                  ru: 'Ты любишь животных?',             note: 'das Tier → die Tiere', audio: 'Magst du Tiere?' },
     { de: 'Im Zoo gibt es viele Tiere.',      ru: 'В зоопарке много животных.',      note: 'es gibt — есть, имеется', audio: 'Im Zoo gibt es viele Tiere' },
     { de: 'Der Löwe ist der König der Tiere.', ru: 'Лев — царь зверей.',             note: 'der Löwe — лев; der König — король', audio: 'Der Löwe ist der König der Tiere' },
     { de: 'Die Maus ist sehr klein.',         ru: 'Мышь очень маленькая.',           note: 'die Maus — мышь', audio: 'Die Maus ist sehr klein' },

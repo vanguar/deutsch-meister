@@ -16,9 +16,13 @@
     ]);
     return new Promise((resolve, reject) => {
       const channel = new MessageChannel();
-      const timer = setTimeout(() => { channel.port1.close(); reject(new Error(tr('Загрузка прервана. Попробуйте снова.'))); }, 180000);
+      // Ждём три минуты без единого нового файла, а не три минуты на всё:
+      // книга с озвучкой на медленной сети качается дольше.
+      let timer;
+      const wait = () => { clearTimeout(timer); timer = setTimeout(() => { channel.port1.close(); reject(new Error(tr('Загрузка прервана. Попробуйте снова.'))); }, 180000); };
+      wait();
       channel.port1.onmessage = e => {
-        if (e.data.progress) { if (onProgress) onProgress(e.data.progress); return; }
+        if (e.data.progress) { wait(); if (onProgress) onProgress(e.data.progress); return; }
         clearTimeout(timer); channel.port1.close();
         if (e.data.error) reject(new Error(e.data.error)); else resolve(e.data.result);
       };
@@ -46,7 +50,7 @@
 
   async function filesFor(pack) {
     const pages = await Promise.all([pageFiles(at('index.html')), pageFiles(pack.page)]);
-    const urls = pages.flat().concat(pack.files || []);
+    const urls = pages.flat().concat(pack.files || [], pack.voice ? (await ReaderAudio.files(pack.book, pack.voice)).map(at) : []);
     // i18n injects dictionaries before rendering. Include those used by this page.
     document.querySelectorAll('script[src],link[rel="stylesheet"][href]').forEach(el => {
       const u = localResource(el.src || el.href, location.href);
@@ -73,25 +77,29 @@
     const buttonText = document.createElement('span'); button.append(buttonText);
     const help = document.createElement('details'); help.className = 'offline-help';
     const summary = document.createElement('summary');
-    summary.textContent = tr('Озвучка может требовать интернет');
+    summary.textContent = tr(pack.voice ? 'Озвучка скачивается вместе с книгой' : 'Озвучка может требовать интернет');
     const explanation = document.createElement('p');
-    explanation.textContent = tr('Текст и упражнения — без сети. Озвучка в Telegram требует интернета; в браузере нужен немецкий голос на телефоне.');
+    explanation.textContent = tr(pack.voice
+      ? 'Скачается только выбранный голос, его можно сменить над текстом. Отдельным словам по нажатию может понадобиться интернет.'
+      : 'Текст и упражнения — без сети. Озвучка в Telegram требует интернета; в браузере нужен немецкий голос на телефоне.');
     help.append(summary, explanation);
     const note = document.createElement('span');
     note.className = 'offline-note'; note.setAttribute('role', 'status');
     box.append(button, help, note); host.append(box);
     const resized = () => { if (typeof Reader !== 'undefined') Reader.repaginate(); };
     if (typeof ResizeObserver !== 'undefined') { const observer = new ResizeObserver(resized); observer.observe(box); box._observer = observer; }
-    let saved = false, busy = false;
+    let saved = false, busy = false, older = false;   // older — скачано, но без выбранного голоса
     function label() {
-      buttonText.textContent = tr(saved ? 'Скачано · удалить' : 'Сохранить офлайн');
+      buttonText.textContent = tr(saved ? 'Скачано · удалить'
+        : older ? (pack.voice === 'm' ? 'Скачать мужской голос' : 'Скачать женский голос') : 'Сохранить офлайн');
       button.dataset.saved = String(saved);
       iconPath.setAttribute('d', saved ? 'm4.5 10 3.5 3.5 7.5-7.5' : 'M10 3v9m-3-3 3 3 3-3M4 13v3h12v-3');
     }
     label();
     try {
       const packs = await request('OFFLINE_LIST');
-      saved = packs.some(p => p.id === pack.id); label();
+      const own = packs.find(p => p.id === pack.id);
+      saved = !!own && (!pack.voice || own.voice === pack.voice); older = !!own && !saved; label();
     } catch (_) { /* Button explains errors on an explicit attempt. */ }
     button.addEventListener('click', async () => {
       if (busy) return;
@@ -100,7 +108,7 @@
       spinner.hidden = false;
       try {
         if (saved) {
-          await request('OFFLINE_REMOVE', { id: pack.id }); saved = false;
+          await request('OFFLINE_REMOVE', { id: pack.id }); saved = older = false;
           note.textContent = tr('Скачанная копия удалена');
         } else {
           note.textContent = tr('Подготовка загрузки…');
@@ -123,12 +131,13 @@
     });
   }
 
-  async function book(host, id, count, title) {
+  // voice — голос готовой озвучки ('f' | 'm'), если она у книги есть
+  async function book(host, id, count, title, voice) {
     const lang = window.I18N?.lang || 'ru';
     const dir = lang === 'ru' ? 'data/books/' : 'i18n/' + lang + '/books/';
     const files = [at(dir + 'index.json'), at(dir + id + '/meta.json'), at(dir + id + '/glossary.json')];
     for (let i = 1; i <= count; i++) files.push(at(dir + id + '/ch-' + String(i).padStart(2, '0') + '.json'));
-    return mount(host, { id: 'book:' + id + ':' + lang, lang, title, page: at('books.html'), href: at('books.html#book=' + id), files });
+    return mount(host, { id: 'book:' + id + ':' + lang, lang, title, page: at('books.html'), href: at('books.html#book=' + id), files, book: id, voice: voice || undefined });
   }
 
   function dialog(host, id, title, img) {

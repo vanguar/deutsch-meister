@@ -27,7 +27,7 @@ const LESSON_DATA = {
     { de: 'Die Schönheit der Natur ist einzigartig.',           ru: 'Красота природы уникальна.',                    note: 'schön → die Schönheit (-heit)', audio: 'Die Schönheit der Natur ist einzigartig' },
     { de: 'Die Freiheit ist ein hohes Gut.',                    ru: 'Свобода — высокое благо.',                      note: 'frei → die Freiheit (-heit)', audio: 'Die Freiheit ist ein hohes Gut' },
     { de: 'Die Gleichheit aller Menschen ist ein Grundsatz.',   ru: 'Равенство всех людей — основной принцип.',      note: 'gleich → die Gleichheit', audio: 'Die Gleichheit aller Menschen ist ein Grundsatz' },
-    { de: 'Die Möglichkeit, zu reisen, begeistert sie.',        ru: 'Возможность путешествовать её восхищает.',      note: 'möglich → die Möglichkeit (-keit)', audio: 'Die Möglichkeit zu reisen begeistert sie' },
+    { de: 'Die Möglichkeit, zu reisen, begeistert sie.',        ru: 'Возможность путешествовать её восхищает.',      note: 'möglich → die Möglichkeit (-keit)', audio: 'Die Möglichkeit, zu reisen, begeistert sie' },
     { de: 'Die Wichtigkeit dieser Aufgabe ist klar.',           ru: 'Важность этой задачи очевидна.',                note: 'wichtig → die Wichtigkeit', audio: 'Die Wichtigkeit dieser Aufgabe ist klar' },
     { de: 'Das Schreiben des Berichts dauerte zwei Stunden.',   ru: 'Написание отчёта заняло два часа.',             note: 'субстантивированный инфинитив с Genitivattribut', audio: 'Das Schreiben des Berichts dauerte zwei Stunden' },
     { de: 'Die Lösung des Problems wurde gefunden.',            ru: 'Решение проблемы было найдено.',                note: 'lösen → die Lösung (-ung)', audio: 'Die Lösung des Problems wurde gefunden' },

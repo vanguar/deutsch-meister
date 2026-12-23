@@ -18,22 +18,22 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Ist hier noch frei?',                  ru: 'Здесь свободно?',                  note: 'frei — свободный', audio: 'Ist hier noch frei' },
+    { de: 'Ist hier noch frei?',                  ru: 'Здесь свободно?',                  note: 'frei — свободный', audio: 'Ist hier noch frei?' },
     { de: 'Die Speisekarte, bitte.',              ru: 'Меню, пожалуйста.',                note: 'die Speisekarte — меню', audio: 'Die Speisekarte, bitte' },
-    { de: 'Was möchten Sie trinken?',             ru: 'Что вы хотите пить?',              note: 'möchten — хотеть (вежливо)', audio: 'Was möchten Sie trinken' },
+    { de: 'Was möchten Sie trinken?',             ru: 'Что вы хотите пить?',              note: 'möchten — хотеть (вежливо)', audio: 'Was möchten Sie trinken?' },
     { de: 'Ich möchte einen Kaffee, bitte.',      ru: 'Мне кофе, пожалуйста.',            note: 'der Kaffee → einen Kaffee (Akkusativ)', audio: 'Ich möchte einen Kaffee, bitte' },
     { de: 'Einen Tee mit Zitrone, bitte.',        ru: 'Чай с лимоном, пожалуйста.',       note: 'der Tee — чай; die Zitrone — лимон', audio: 'Einen Tee mit Zitrone, bitte' },
-    { de: 'Mit Milch und Zucker?',                ru: 'С молоком и сахаром?',             note: 'der Zucker — сахар', audio: 'Mit Milch und Zucker' },
+    { de: 'Mit Milch und Zucker?',                ru: 'С молоком и сахаром?',             note: 'der Zucker — сахар', audio: 'Mit Milch und Zucker?' },
     { de: 'Ohne Zucker, bitte.',                  ru: 'Без сахара, пожалуйста.',          note: 'ohne — без (+ Akkusativ)', audio: 'Ohne Zucker, bitte' },
     { de: 'Ich nehme ein Stück Kuchen.',          ru: 'Я возьму кусочек торта.',          note: 'das Stück — кусок; der Kuchen — пирог, торт', audio: 'Ich nehme ein Stück Kuchen' },
-    { de: 'Schmeckt es Ihnen?',                   ru: 'Вам вкусно?',                      note: 'schmecken — быть вкусным', audio: 'Schmeckt es Ihnen' },
-    { de: 'Es schmeckt sehr gut!',                ru: 'Очень вкусно!',                    note: 'стандартный комплимент еде', audio: 'Es schmeckt sehr gut' },
-    { de: 'Zahlen, bitte!',                       ru: 'Счёт, пожалуйста!',                note: 'так подзывают официанта для оплаты', audio: 'Zahlen, bitte' },
+    { de: 'Schmeckt es Ihnen?',                   ru: 'Вам вкусно?',                      note: 'schmecken — быть вкусным', audio: 'Schmeckt es Ihnen?' },
+    { de: 'Es schmeckt sehr gut!',                ru: 'Очень вкусно!',                    note: 'стандартный комплимент еде', audio: 'Es schmeckt sehr gut!' },
+    { de: 'Zahlen, bitte!',                       ru: 'Счёт, пожалуйста!',                note: 'так подзывают официанта для оплаты', audio: 'Zahlen, bitte!' },
     { de: 'Die Rechnung, bitte.',                 ru: 'Счёт, пожалуйста.',                note: 'die Rechnung — счёт', audio: 'Die Rechnung, bitte' },
-    { de: 'Zusammen oder getrennt?',              ru: 'Вместе или раздельно?',            note: 'вопрос официанта при оплате', audio: 'Zusammen oder getrennt' },
+    { de: 'Zusammen oder getrennt?',              ru: 'Вместе или раздельно?',            note: 'вопрос официанта при оплате', audio: 'Zusammen oder getrennt?' },
     { de: 'Das macht acht Euro fünfzig.',         ru: 'С вас восемь евро пятьдесят.',     note: 'das macht… — итого…', audio: 'Das macht acht Euro fünfzig' },
-    { de: 'Stimmt so!',                           ru: 'Сдачи не надо!',                   note: 'так оставляют чаевые', audio: 'Stimmt so' },
-    { de: 'Guten Appetit!',                       ru: 'Приятного аппетита!',              note: 'стандартное пожелание', audio: 'Guten Appetit' }
+    { de: 'Stimmt so!',                           ru: 'Сдачи не надо!',                   note: 'так оставляют чаевые', audio: 'Stimmt so!' },
+    { de: 'Guten Appetit!',                       ru: 'Приятного аппетита!',              note: 'стандартное пожелание', audio: 'Guten Appetit!' }
   ],
 
   vocabulary: [

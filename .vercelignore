@@ -1,0 +1,30 @@
+# Что уходит на Vercel при `vercel --prod`. Белый список: бэкенду нужны только
+# api/, pyproject.toml и JSON, которые читает api/payments.py (load_config и
+# INDEX). Сайт раздаёт GitHub Pages, поэтому остальное (в том числе data/audio)
+# загружать незачем: у тарифа Hobby лимит 100 МБ на загрузку.
+# Новый раздел в INDEX — новая пара строк здесь; следит scripts/test_vercelignore.py.
+# Посмотреть список без деплоя: vercel deploy --dry
+/*
+!/api
+!/pyproject.toml
+!/data
+/data/*
+!/data/access.json
+!/data/books
+/data/books/*
+!/data/books/index.json
+!/data/news
+/data/news/*
+!/data/news/index.json
+!/data/history
+/data/history/*
+!/data/history/index.json
+!/data/holidays
+/data/holidays/*
+!/data/holidays/index.json
+!/data/laender
+/data/laender/*
+!/data/laender/index.json
+!/data/fahrschule
+/data/fahrschule/*
+!/data/fahrschule/index.json

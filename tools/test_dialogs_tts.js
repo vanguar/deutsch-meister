@@ -135,6 +135,21 @@ function speakAsync(TTS, text, opts) {
     check('браузер офлайн: нет запроса, гарантий в подсказке нет', log.fetch.length === 0 && /не гарантируется/.test(log.notices[0]?.textContent));
   }
   {
+    // Фраза урока: подсветка слов ведёт на mp3, но без сети его нет
+    const span = { style: {}, textContent: 'Hallo' };
+    const { ctx, TTS, log } = boot();
+    ctx.navigator.onLine = false;
+    const off = await new Promise(res => TTS.speakPhrase('Hallo', [span], { onEnd: res }));
+    check('браузер офлайн: фраза с подсветкой — локальным голосом, без запроса',
+      off.ok && log.utter[0]?.voice.localService === true && log.fetch.length === 0 && log.audio.length === 0, off);
+    ctx.navigator.onLine = true;
+    const on = await new Promise(res => TTS.speakPhrase('Hallo', [span], { onEnd: res }));
+    check('браузер онлайн: фраза с подсветкой — по-прежнему mp3', on.ok && log.utter.length === 1 && log.sources.length === 1, on);
+    const tg = boot({ tg: true, online: false });
+    const r = await new Promise(res => tg.TTS.speakPhrase('Hallo', [span], { onEnd: res }));
+    check('Telegram офлайн: фраза с подсветкой — честный отказ', r.reason === 'offline' && tg.log.utter.length === 0 && tg.log.fetch.length === 0, r);
+  }
+  {
     const session = new Map();
     const { ctx, TTS, log, windowListeners } = boot({ tg: true, online: false, session });
     let note, position, wordNotices = 0;

@@ -30,7 +30,7 @@ const LESSON_DATA = {
     { de: 'Er hat endlich Abschied von seinen Kollegen genommen.', ru: 'Он наконец попрощался с коллегами.',            note: 'Abschied nehmen von = sich verabschieden', audio: 'Er hat endlich Abschied von seinen Kollegen genommen' },
     { de: 'Die Polizei hat den Fall in Angriff genommen.',      ru: 'Полиция взялась за это дело.',                     note: 'in Angriff nehmen — приступить', audio: 'Die Polizei hat den Fall in Angriff genommen' },
     { de: 'Seine Worte haben mich tief in Erstaunen versetzt.', ru: 'Его слова глубоко удивили меня.',                  note: 'in Erstaunen versetzen — изумить', audio: 'Seine Worte haben mich tief in Erstaunen versetzt' },
-    { de: 'Bitte nehmen Sie Platz!',                            ru: 'Пожалуйста, присаживайтесь!',                      note: 'Platz nehmen = sich setzen', audio: 'Bitte nehmen Sie Platz' },
+    { de: 'Bitte nehmen Sie Platz!',                            ru: 'Пожалуйста, присаживайтесь!',                      note: 'Platz nehmen = sich setzen', audio: 'Bitte nehmen Sie Platz!' },
     { de: 'Sie hat von dem Angebot Gebrauch gemacht.',          ru: 'Она воспользовалась предложением.',                note: 'Gebrauch machen von = benutzen', audio: 'Sie hat von dem Angebot Gebrauch gemacht' },
     { de: 'Das Thema Umwelt spielt heute eine wichtige Rolle.', ru: 'Тема экологии играет сегодня важную роль.',        note: 'eine Rolle spielen', audio: 'Das Thema Umwelt spielt heute eine wichtige Rolle' },
     { de: 'Ich möchte zunächst einige Fragen stellen.',         ru: 'Сначала я хотел бы задать несколько вопросов.',    note: 'eine Frage stellen = fragen', audio: 'Ich möchte zunächst einige Fragen stellen' },

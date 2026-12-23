@@ -1,6 +1,7 @@
 /* Check every course phrase: speech must contain the displayed German text.
    Run: node tools/check_phrase_audio.js [data/.../lesson.js ...]
-   Only reviewed number/date/abbreviation readings may differ from the text. */
+   Only reviewed number/date/abbreviation readings may differ from the text.
+   Question and exclamation marks must survive: they carry the intonation. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -29,6 +30,41 @@ function matches(phrase) {
   return normalize(audio) === normalize(expected);
 }
 
+// Which words are followed by «?» or «!»: without the mark a voice reads
+// a question as a statement. The final mark is compared on its own, because
+// the last word may be a reviewed reading (25 -> fünfundzwanzig).
+function marks(text) {
+  const inner = [...text.trim().matchAll(/([\p{L}\p{N}]+)[^\p{L}\p{N}?!]*([?!]+)(?=.)/gu)]
+    .map(m => m[1].toLowerCase() + m[2]);
+  return JSON.stringify([inner, (/[?!]+$/.exec(text.trim()) || [''])[0]]);
+}
+
+function keepsMarks(phrase) {
+  return marks(phrase.audio || phrase.de) === marks(phrase.de);
+}
+
+// A comma is a pause: the same word of the audio must be followed by a pause
+// mark too. A reviewed reading may have other words (2,50 -> zwei Euro fünfzig),
+// then only the number of pauses is compared. A comma that closes the phrase
+// counts only before an ellipsis («Soweit ich weiß,…»), where the voice hangs.
+const PAUSE = /[,.;:?!…—–]/;
+function gaps(text) {
+  const words = [...text.matchAll(/[\p{L}\p{N}]+(?:[-'’.,][\p{L}\p{N}]+)*/gu)];
+  return words.map((w, i) => text.slice(w.index + w[0].length, words[i + 1]?.index));
+}
+
+function keepsCommas(phrase) {
+  const de = gaps(phrase.de);
+  const audio = gaps(phrase.audio || phrase.de);
+  const last = de.length - 1;
+  if (/,\s*(…|\.{3})/.test(de[last]) && !PAUSE.test(audio.at(-1))) return false;
+  if (de.length === audio.length) {
+    return de.every((gap, i) => i === last || !gap.includes(',') || PAUSE.test(audio[i]));
+  }
+  return audio.slice(0, -1).filter(gap => PAUSE.test(gap)).length
+    >= de.slice(0, -1).filter(gap => gap.includes(',')).length;
+}
+
 if (require.main === module) {
   const files = process.argv.slice(2);
   if (!files.length) {
@@ -44,7 +80,7 @@ if (require.main === module) {
     vm.runInNewContext(fs.readFileSync(file, 'utf8') + ';globalThis.data = LESSON_DATA;', context);
     for (const [index, phrase] of context.data.phrases.entries()) {
       count++;
-      if (!matches(phrase)) {
+      if (!matches(phrase) || !keepsMarks(phrase) || !keepsCommas(phrase)) {
         failures++;
         console.error(`${path.relative(ROOT, file)} phrase ${index + 1}:\n  text:  ${phrase.de}\n  audio: ${phrase.audio}`);
       }
@@ -54,4 +90,4 @@ if (require.main === module) {
   process.exitCode = failures ? 1 : 0;
 }
 
-module.exports = { matches };
+module.exports = { matches, keepsMarks, keepsCommas };

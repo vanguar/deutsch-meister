@@ -18,7 +18,7 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Was hast du gestern gemacht?',        ru: 'Что ты делал вчера?',              note: 'gestern — вчера; machen → gemacht', audio: 'Was hast du gestern gemacht' },
+    { de: 'Was hast du gestern gemacht?',        ru: 'Что ты делал вчера?',              note: 'gestern — вчера; machen → gemacht', audio: 'Was hast du gestern gemacht?' },
     { de: 'Ich habe Deutsch gelernt.',           ru: 'Я учил немецкий.',                 note: 'lernen → gelernt (ge- + -t)', audio: 'Ich habe Deutsch gelernt' },
     { de: 'Wir haben Pizza gegessen.',           ru: 'Мы ели пиццу.',                    note: 'essen → gegessen (неправильный)', audio: 'Wir haben Pizza gegessen' },
     { de: 'Er hat Fußball gespielt.',            ru: 'Он играл в футбол.',               note: 'spielen → gespielt', audio: 'Er hat Fußball gespielt' },
@@ -26,9 +26,9 @@ const LESSON_DATA = {
     { de: 'Sie hat ein Buch gelesen.',           ru: 'Она читала книгу.',                note: 'lesen → gelesen', audio: 'Sie hat ein Buch gelesen' },
     { de: 'Ich bin nach Hause gegangen.',        ru: 'Я пошёл домой.',                   note: 'движение → sein: bin gegangen', audio: 'Ich bin nach Hause gegangen' },
     { de: 'Wir sind nach Berlin gefahren.',      ru: 'Мы поехали в Берлин.',             note: 'fahren → (sein) gefahren', audio: 'Wir sind nach Berlin gefahren' },
-    { de: 'Bist du gut angekommen?',             ru: 'Ты хорошо доехал?',                note: 'ankommen → angekommen', audio: 'Bist du gut angekommen' },
+    { de: 'Bist du gut angekommen?',             ru: 'Ты хорошо доехал?',                note: 'ankommen → angekommen', audio: 'Bist du gut angekommen?' },
     { de: 'Ich habe gut geschlafen.',            ru: 'Я хорошо спал.',                   note: 'schlafen → geschlafen', audio: 'Ich habe gut geschlafen' },
-    { de: 'Was hast du gekauft?',                ru: 'Что ты купил?',                    note: 'kaufen → gekauft', audio: 'Was hast du gekauft' },
+    { de: 'Was hast du gekauft?',                ru: 'Что ты купил?',                    note: 'kaufen → gekauft', audio: 'Was hast du gekauft?' },
     { de: 'Ich habe Brot und Käse gekauft.',     ru: 'Я купил хлеб и сыр.',              note: 'Perfekt: haben на 2-м месте, Partizip в конце', audio: 'Ich habe Brot und Käse gekauft' },
     { de: 'Er ist spät aufgestanden.',           ru: 'Он поздно встал.',                 note: 'aufstehen → (sein) aufgestanden', audio: 'Er ist spät aufgestanden' },
     { de: 'Wir haben viel gelacht.',             ru: 'Мы много смеялись.',               note: 'lachen → gelacht', audio: 'Wir haben viel gelacht' },

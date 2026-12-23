@@ -18,22 +18,22 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Herzlichen Glückwunsch zum Geburtstag!', ru: 'С днём рождения!',              note: 'стандартное поздравление', audio: 'Herzlichen Glückwunsch zum Geburtstag' },
-    { de: 'Alles Gute!',                         ru: 'Всего хорошего!',                  note: 'короткое поздравление', audio: 'Alles Gute' },
-    { de: 'Wann hast du Geburtstag?',            ru: 'Когда у тебя день рождения?',      note: 'Geburtstag haben — иметь день рождения', audio: 'Wann hast du Geburtstag' },
+    { de: 'Herzlichen Glückwunsch zum Geburtstag!', ru: 'С днём рождения!',              note: 'стандартное поздравление', audio: 'Herzlichen Glückwunsch zum Geburtstag!' },
+    { de: 'Alles Gute!',                         ru: 'Всего хорошего!',                  note: 'короткое поздравление', audio: 'Alles Gute!' },
+    { de: 'Wann hast du Geburtstag?',            ru: 'Когда у тебя день рождения?',      note: 'Geburtstag haben — иметь день рождения', audio: 'Wann hast du Geburtstag?' },
     { de: 'Ich habe am fünften Mai Geburtstag.', ru: 'У меня день рождения пятого мая.', note: 'am + порядковое числительное + месяц', audio: 'Ich habe am fünften Mai Geburtstag' },
     { de: 'Ich lade dich zu meiner Party ein.',  ru: 'Я приглашаю тебя на свою вечеринку.', note: 'einladen — приглашать (отделяемая приставка)', audio: 'Ich lade dich zu meiner Party ein' },
-    { de: 'Kommst du zu meiner Feier?',          ru: 'Ты придёшь на моё торжество?',     note: 'die Feier — торжество, праздник', audio: 'Kommst du zu meiner Feier' },
-    { de: 'Ja, gerne! Ich komme.',               ru: 'Да, с удовольствием! Я приду.',    note: 'gerne — охотно', audio: 'Ja, gerne. Ich komme' },
+    { de: 'Kommst du zu meiner Feier?',          ru: 'Ты придёшь на моё торжество?',     note: 'die Feier — торжество, праздник', audio: 'Kommst du zu meiner Feier?' },
+    { de: 'Ja, gerne! Ich komme.',               ru: 'Да, с удовольствием! Я приду.',    note: 'gerne — охотно', audio: 'Ja, gerne! Ich komme' },
     { de: 'Hier ist ein Geschenk für dich.',     ru: 'Вот подарок для тебя.',            note: 'das Geschenk — подарок; für + Akk.', audio: 'Hier ist ein Geschenk für dich' },
-    { de: 'Vielen Dank! Wie schön!',             ru: 'Большое спасибо! Как красиво!',    note: 'реакция на подарок', audio: 'Vielen Dank. Wie schön' },
+    { de: 'Vielen Dank! Wie schön!',             ru: 'Большое спасибо! Как красиво!',    note: 'реакция на подарок', audio: 'Vielen Dank! Wie schön!' },
     { de: 'Wir feiern Weihnachten mit der Familie.', ru: 'Мы празднуем Рождество с семьёй.', note: 'feiern — праздновать; Weihnachten — Рождество', audio: 'Wir feiern Weihnachten mit der Familie' },
-    { de: 'Frohe Weihnachten!',                  ru: 'Счастливого Рождества!',           note: 'froh — радостный', audio: 'Frohe Weihnachten' },
-    { de: 'Ein gutes neues Jahr!',               ru: 'С Новым годом!',                   note: 'также: Frohes neues Jahr!', audio: 'Ein gutes neues Jahr' },
+    { de: 'Frohe Weihnachten!',                  ru: 'Счастливого Рождества!',           note: 'froh — радостный', audio: 'Frohe Weihnachten!' },
+    { de: 'Ein gutes neues Jahr!',               ru: 'С Новым годом!',                   note: 'также: Frohes neues Jahr!', audio: 'Ein gutes neues Jahr!' },
     { de: 'Wir machen eine Torte.',              ru: 'Мы делаем торт.',                  note: 'die Torte — торт', audio: 'Wir machen eine Torte' },
     { de: 'Die Kerzen brennen.',                 ru: 'Свечи горят.',                     note: 'die Kerze — свеча; brennen — гореть', audio: 'Die Kerzen brennen' },
     { de: 'Wir singen ein Geburtstagslied.',     ru: 'Мы поём песню на день рождения.',  note: 'das Lied — песня', audio: 'Wir singen ein Geburtstagslied' },
-    { de: 'Die Party war super!',                ru: 'Вечеринка была супер!',            note: 'war — была (прошедшее от sein)', audio: 'Die Party war super' }
+    { de: 'Die Party war super!',                ru: 'Вечеринка была супер!',            note: 'war — была (прошедшее от sein)', audio: 'Die Party war super!' }
   ],
 
   vocabulary: [

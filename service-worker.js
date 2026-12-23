@@ -1,4 +1,4 @@
-const CACHE = 'deutsch-meister-v277';
+const CACHE = 'deutsch-meister-v279';
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
 const BASE = SCOPE_PATH === '' ? '' : SCOPE_PATH;
 
@@ -7,89 +7,90 @@ const STATIC = [
   BASE + '/',
   BASE + '/index.html',
   BASE + '/manifest.json',
-  BASE + '/css/base.css?v=277',
-  BASE + '/css/sidebar.css?v=277',
-  BASE + '/css/home.css?v=277',
-  BASE + '/css/lesson.css?v=277',
-  BASE + '/css/exercises.css?v=277',
-  BASE + '/js/i18n.js?v=277',
-  BASE + '/js/access.js?v=277',
-  BASE + '/i18n/uk/ui.js?v=277',
-  BASE + '/i18n/ar/ui.js?v=277',
-  BASE + '/js/tg-theme.js?v=277',
-  BASE + '/js/theme.js?v=277',
-  BASE + '/js/progress-model.js?v=277',
-  BASE + '/js/progress.js?v=277',
-  BASE + '/js/offline.js?v=277',
-  BASE + '/css/offline.css?v=277',
-  BASE + '/js/lesson-render.js?v=277',
+  BASE + '/css/base.css?v=279',
+  BASE + '/css/sidebar.css?v=279',
+  BASE + '/css/home.css?v=279',
+  BASE + '/css/lesson.css?v=279',
+  BASE + '/css/exercises.css?v=279',
+  BASE + '/js/i18n.js?v=279',
+  BASE + '/js/access.js?v=279',
+  BASE + '/i18n/uk/ui.js?v=279',
+  BASE + '/i18n/ar/ui.js?v=279',
+  BASE + '/js/tg-theme.js?v=279',
+  BASE + '/js/theme.js?v=279',
+  BASE + '/js/progress-model.js?v=279',
+  BASE + '/js/progress.js?v=279',
+  BASE + '/js/offline.js?v=279',
+  BASE + '/css/offline.css?v=279',
+  BASE + '/js/lesson-render.js?v=279',
   BASE + '/data/course/previews.json',
   BASE + '/i18n/uk/course/previews.json',
   BASE + '/i18n/ar/course/previews.json',
-  BASE + '/js/exercises.js?v=277',
-  BASE + '/js/flashcards.js?v=277',
-  BASE + '/js/tts.js?v=277',
-  BASE + '/js/telegram.js?v=277',
-  BASE + '/js/cloud-sync.js?v=277',
-  BASE + '/js/install-app.js?v=277',
-  BASE + '/js/support.js?v=277',
-  BASE + '/js/home.js?v=277',
-  BASE + '/js/vocab.js?v=277',
-  BASE + '/js/sw-register.js?v=277',
+  BASE + '/js/exercises.js?v=279',
+  BASE + '/js/flashcards.js?v=279',
+  BASE + '/js/tts.js?v=279',
+  BASE + '/js/telegram.js?v=279',
+  BASE + '/js/cloud-sync.js?v=279',
+  BASE + '/js/install-app.js?v=279',
+  BASE + '/js/support.js?v=279',
+  BASE + '/js/home.js?v=279',
+  BASE + '/js/vocab.js?v=279',
+  BASE + '/js/sw-register.js?v=279',
   // Читалка: оболочка библиотеки и её движок. Каталог книг — маленький
   // и нужен сразу, поэтому он в прекеше; ?v= у .json нет намеренно:
   // bump_version.py версионирует только .js/.css, а запросы всё равно
   // идут network-first, так что свежее приходит из сети.
   BASE + '/books.html',
   BASE + '/news.html',
-  BASE + '/css/reader.css?v=277',
-  BASE + '/js/image-reveal.js?v=277',
-  BASE + '/js/library.js?v=277',
-  BASE + '/js/reader.js?v=277',
-  BASE + '/js/tip-swipe.js?v=277',
-  BASE + '/js/reader-tip.js?v=277',
-  BASE + '/js/reader-gloss.js?v=277',
-  BASE + '/js/reader-words.js?v=277',
-  BASE + '/js/reader-speak.js?v=277',
-  BASE + '/js/reader-cards.js?v=277',
-  BASE + '/js/reader-dict.js?v=277',
-  BASE + '/css/news.css?v=277',
-  BASE + '/js/news.js?v=277',
+  BASE + '/css/reader.css?v=279',
+  BASE + '/js/image-reveal.js?v=279',
+  BASE + '/js/library.js?v=279',
+  BASE + '/js/reader.js?v=279',
+  BASE + '/js/tip-swipe.js?v=279',
+  BASE + '/js/reader-tip.js?v=279',
+  BASE + '/js/reader-gloss.js?v=279',
+  BASE + '/js/reader-words.js?v=279',
+  BASE + '/js/reader-speak.js?v=279',
+  BASE + '/js/reader-audio.js?v=279',
+  BASE + '/js/reader-cards.js?v=279',
+  BASE + '/js/reader-dict.js?v=279',
+  BASE + '/css/news.css?v=279',
+  BASE + '/js/news.js?v=279',
   // Диалоги: оболочка, движок и оглавление; сами диалоги (data/dialogs/*.json)
   // и фото кладутся в кеш при первом открытии, как главы книг
   BASE + '/dialogs.html',
-  BASE + '/css/dialogs.css?v=277',
-  BASE + '/js/scenes.js?v=277',
-  BASE + '/js/dialogs.js?v=277',
+  BASE + '/css/dialogs.css?v=279',
+  BASE + '/js/scenes.js?v=279',
+  BASE + '/js/dialogs.js?v=279',
   // Автошкола: оболочка, движок и оглавление; уроки и знаки — при открытии
   BASE + '/fahrschule.html',
-  BASE + '/css/fahrschule.css?v=277',
-  BASE + '/js/fahrschule.js?v=277',
+  BASE + '/css/fahrschule.css?v=279',
+  BASE + '/js/fahrschule.js?v=279',
   // Земли Германии: оболочка, движок, витрина и карта; тексты — при открытии
   BASE + '/history.html',
-  BASE + '/css/history.css?v=277',
-  BASE + '/js/history.js?v=277',
+  BASE + '/css/history.css?v=279',
+  BASE + '/js/history.js?v=279',
   BASE + '/data/history/index.json',
-  BASE + '/js/reader-shell.js?v=277',
+  BASE + '/js/reader-shell.js?v=279',
   BASE + '/holidays.html',
-  BASE + '/css/holidays.css?v=277',
-  BASE + '/js/holidays.js?v=277',
+  BASE + '/css/holidays.css?v=279',
+  BASE + '/js/holidays.js?v=279',
   BASE + '/data/holidays/index.json',
   BASE + '/i18n/uk/holidays/index.json',
   BASE + '/i18n/ar/holidays/index.json',
   // Повторение слов: оболочка и движок; словарь — data/vocab/index.json ниже
   BASE + '/review.html',
-  BASE + '/css/review.css?v=277',
-  BASE + '/js/review.js?v=277',
-  BASE + '/js/review-page.js?v=277',
+  BASE + '/css/review.css?v=279',
+  BASE + '/js/review.js?v=279',
+  BASE + '/js/review-page.js?v=279',
   // Leben in Deutschland: оболочка, движок, оглавление; вопросы и картинки — при открытии
   BASE + '/lid.html',
-  BASE + '/css/lid.css?v=277',
-  BASE + '/js/lid.js?v=277',
+  BASE + '/css/lid.css?v=279',
+  BASE + '/js/lid.js?v=279',
   BASE + '/data/lid/index.json',
   BASE + '/laender.html',
-  BASE + '/css/laender.css?v=277',
-  BASE + '/js/laender.js?v=277',
+  BASE + '/css/laender.css?v=279',
+  BASE + '/js/laender.js?v=279',
   BASE + '/data/laender/lands.json',
   BASE + '/data/laender/map.json',
   BASE + '/data/books/index.json',
@@ -213,7 +214,7 @@ async function savePack(pack, rawUrls, progress) {
       progress({ done: i + 1, total: urls.length });
     }
     // Commit marker LAST. A failed/quota-exceeded download is never advertised.
-    await cache.put(META, new Response(JSON.stringify({ id: pack.id, lang: ['ru', 'uk', 'ar'].includes(pack.lang) ? pack.lang : 'ru', title: String(pack.title || pack.id), page, href: href.href, savedAt: Date.now(), count: urls.length }), { headers: { 'Content-Type': 'application/json' } }));
+    await cache.put(META, new Response(JSON.stringify({ id: pack.id, lang: ['ru', 'uk', 'ar'].includes(pack.lang) ? pack.lang : 'ru', voice: ['f', 'm'].includes(pack.voice) ? pack.voice : undefined, title: String(pack.title || pack.id), page, href: href.href, savedAt: Date.now(), count: urls.length }), { headers: { 'Content-Type': 'application/json' } }));
     for (const old of await packs()) if (old.meta.id === pack.id && old.key !== key) await caches.delete(old.key);
     return true;
   } catch (err) { await caches.delete(key); throw err; }
@@ -266,8 +267,15 @@ async function rememberResponse(req, response) {
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== self.location.origin || !u.pathname.startsWith(BASE + '/') || isNoStore(req.url)) return;
+  const speech = u.pathname.startsWith(BASE + '/data/audio/') && u.pathname.endsWith('.mp3') && !!u.search;
   e.respondWith((async () => {
     try {
+      // Recorded speech: ?v= is the fingerprint of the sound, so a cached
+      // file is always the right one and is never downloaded twice.
+      if (speech) {
+        const own = await caches.match(req.url).catch(() => null);
+        if (own) return own;
+      }
       // A saved page may still link to retired shared assets. Prefer this
       // release's precache over both the HTTP cache and the old saved copy.
       const requested = /^\?v=(\d+)$/.exec(u.search);
@@ -281,7 +289,9 @@ self.addEventListener('fetch', e => {
       const res = await fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined);
       // Keep the worker alive for persistence without holding the response
       // behind disk writes and a full runtime-cache enumeration.
-      if (res.ok) e.waitUntil(rememberResponse(req, res.clone()));
+      // Speech stays out: a book of clips would push visited pages out of the
+      // runtime cache. Offline it plays from the downloaded pack.
+      if (res.ok && !speech) e.waitUntil(rememberResponse(req, res.clone()));
       return res;
     } catch (_) {
       const hit = await cached(req); if (hit) return hit;

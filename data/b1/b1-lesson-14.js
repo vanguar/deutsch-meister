@@ -19,7 +19,7 @@ const LESSON_DATA = {
 
   phrases: [
     { de: 'Wenn ich mehr Zeit hätte, würde ich mehr reisen.',   ru: 'Если бы у меня было больше времени, я бы больше путешествовал.', note: 'урок 1: Konjunktiv II', audio: 'Wenn ich mehr Zeit hätte, würde ich mehr reisen' },
-    { de: 'Könnten Sie mir bitte helfen?',                      ru: 'Не могли бы вы мне помочь?',                       note: 'урок 1: вежливость через Konj. II', audio: 'Könnten Sie mir bitte helfen' },
+    { de: 'Könnten Sie mir bitte helfen?',                      ru: 'Не могли бы вы мне помочь?',                       note: 'урок 1: вежливость через Konj. II', audio: 'Könnten Sie mir bitte helfen?' },
     { de: 'Das Haus wurde vor hundert Jahren gebaut.',          ru: 'Дом был построен сто лет назад.',                  note: 'урок 2: Passiv Präteritum', audio: 'Das Haus wurde vor hundert Jahren gebaut' },
     { de: 'Der Mann, der dort steht, ist mein Nachbar.',        ru: 'Мужчина, который там стоит, — мой сосед.',         note: 'урок 3: Relativsatz', audio: 'Der Mann, der dort steht, ist mein Nachbar' },
     { de: 'Ich weiß nicht, ob er heute kommt.',                 ru: 'Я не знаю, придёт ли он сегодня.',                 note: 'урок 4: ob — ли', audio: 'Ich weiß nicht, ob er heute kommt' },
@@ -33,7 +33,7 @@ const LESSON_DATA = {
     { de: 'Als ich nach Deutschland kam, konnte ich kein Wort Deutsch.', ru: 'Когда я приехал в Германию, я не знал ни слова по-немецки.', note: 'урок 11: als', audio: 'Als ich nach Deutschland kam, konnte ich kein Wort Deutsch' },
     { de: 'Ich freue mich darauf, dich bald wiederzusehen.',    ru: 'Я с нетерпением жду нашей скорой встречи.',        note: 'уроки 5, 12: darauf + zu-Infinitiv', audio: 'Ich freue mich darauf, dich bald wiederzusehen' },
     { de: 'Laut den Nachrichten wird das Wetter morgen besser.', ru: 'Согласно новостям, завтра погода будет лучше.',   note: 'урок 13: laut + СМИ', audio: 'Laut den Nachrichten wird das Wetter morgen besser' },
-    { de: 'Du hast B1 geschafft — darauf kannst du stolz sein!', ru: 'Ты одолел B1 — этим можно гордиться!',            note: 'stolz sein auf — весь уровень позади!', audio: 'Du hast B1 geschafft. Darauf kannst du stolz sein' }
+    { de: 'Du hast B1 geschafft — darauf kannst du stolz sein!', ru: 'Ты одолел B1 — этим можно гордиться!',            note: 'stolz sein auf — весь уровень позади!', audio: 'Du hast B1 geschafft. Darauf kannst du stolz sein!' }
   ],
 
   vocabulary: [

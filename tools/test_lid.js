@@ -93,4 +93,77 @@ assert.ok(!js[0].q.bad, 'битый id отброшен');
 assert.equal(js[0].q['g-001'].l, 1, 'последний ответ — по времени');
 assert.equal(js[3].q['g-003'].l, 1, 'при равном времени остаётся первая запись');
 
+/* ── озвучка: длинный вопрос звучит целиком, частями до 200 символов ──
+   Настоящие js/lid.js и js/reader-speak.js; TTS и страница — заглушки. */
+const vm = require('node:vm');
+async function spokenBy(questions) {
+  const html = fs.readFileSync(path.join(root, 'lid.html'), 'utf8');
+  const order = ['js/tts.js', 'js/reader-speak.js', 'js/lid.js'].map(f => html.indexOf(`src="${f}?`));
+  assert.ok(order[0] > 0 && order[0] < order[1] && order[1] < order[2], 'lid.html: tts → reader-speak → lid');
+
+  const nodes = {}, clicks = [], calls = [];
+  const node = () => ({
+    style: {}, dataset: {}, listeners: {}, classes: new Set(),
+    classList: { add() {}, remove() {}, toggle() {} },
+    setAttribute() {}, getAttribute: () => '', querySelectorAll: () => [], querySelector: () => node(),
+    addEventListener(name, fn) { this.listeners[name] = fn; }
+  });
+  const ctx = {
+    console, setTimeout, clearTimeout, setInterval, clearInterval, Promise,
+    localStorage: { getItem: () => null, setItem() {} },
+    requestAnimationFrame() {}, scrollTo() {}, addEventListener() {}, matchMedia: () => ({ matches: true }),
+    Image: class {},
+    document: {
+      readyState: 'complete', title: '', body: node(),
+      getElementById: id => nodes[id] || (nodes[id] = node()),
+      createElement: node, addEventListener: (name, fn) => clicks.push(fn)
+    },
+    fetch: url => Promise.resolve({ ok: true, json: () => Promise.resolve(/index/.test(url) ? index : { items: questions }) }),
+    TTS: {
+      stop() {}, preload() {},
+      speak(text, opts) { calls.push({ text, opts }); setImmediate(() => { opts.onStart(); opts.onEnd({ ok: true, reason: 'end' }); }); }
+    }
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/reader-speak.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/lid.js'), 'utf8'), ctx);
+  const settle = () => new Promise(res => setTimeout(res, 20));
+  await settle();
+  const press = (selector, el) => clicks.forEach(fn => fn({ target: { closest: s => (s === selector ? el : null) } }));
+  press('[data-mode]', { dataset: { mode: 'b0' } });
+
+  const spoken = [];
+  for (let i = 0; i < questions.length; i++) {
+    if (i) { nodes.ldNext.listeners.click(); }
+    calls.length = 0;
+    const active = [];
+    const button = Object.assign(node(), { closest: () => 'question-card' });
+    button.classList = { add() {}, remove() {}, toggle: (name, on) => active.push(name + ':' + on) };
+    press('[data-say]', button);
+    await settle();
+    spoken.push({ parts: calls.map(c => c.text), host: calls.every(c => c.opts.noticeHost === 'question-card'), active });
+  }
+  return spoken;
+}
+
+(async () => {
+  const long = langs.ru.filter(q => q.q.length > 200 && !q.land);
+  const all = langs.ru.filter(q => q.q.length > 200);
+  assert.equal(all.length, 3, 'длинных вопросов три — g-070, g-235, g-281');
+  assert.equal(long.length, 3);
+  const questions = [langs.ru[0], ...long];
+  const spoken = await spokenBy(questions);
+  spoken.forEach(({ parts, host, active }, i) => {
+    const q = questions[i];
+    assert.equal(parts.join(''), q.q, `${q.id}: вопрос звучит целиком`);
+    assert.ok(parts.every(p => p.length <= 200), `${q.id}: части до 200 символов`);
+    assert.equal(parts.length > 1, q.q.length > 200, `${q.id}: короткий вопрос не режется`);
+    assert.ok(host, `${q.id}: офлайн-подсказка остаётся у вопроса`);
+    assert.equal(active[0], 'is-active:true');
+    assert.equal(active.at(-1), 'is-active:false', `${q.id}: кнопка гаснет после последней части`);
+  });
+  console.log('PASS lid speech: ' + spoken.map(s => s.parts.length).join(', ') + ' parts');
+})().catch(err => { console.error(err); process.exitCode = 1; });
+
 console.log('PASS lid: 460 questions × ru/uk/ar, answers, images, translation hygiene, exam sets, merge parity');

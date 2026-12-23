@@ -1,0 +1,57 @@
+{
+ "sent": 46819,
+ "runs": [
+  {
+   "at": "2026-12-23T20:46:34.561Z",
+   "what": "samples",
+   "requests": 256,
+   "chars": 6704
+  },
+  {
+   "at": "2026-12-23T20:56:22.329Z",
+   "what": "book bremer",
+   "requests": 90,
+   "chars": 16282
+  },
+  {
+   "at": "2026-12-23T21:06:03.746Z",
+   "what": "book bremer",
+   "requests": 64,
+   "chars": 9176,
+   "usd": 0.172836
+  },
+  {
+   "at": "2026-12-23T21:21:19.956Z",
+   "what": "book bremer",
+   "requests": 74,
+   "chars": 11418,
+   "usd": 0.251196
+  },
+  {
+   "at": "2026-12-23T21:36:42.332Z",
+   "what": "a1",
+   "requests": 150,
+   "chars": 3082,
+   "usd": 0.055624
+  },
+  {
+   "at": "2026-12-23T22:24:18.179Z",
+   "what": "book bremer",
+   "requests": 1,
+   "chars": 78,
+   "usd": 0.001716
+  },
+  {
+   "at": "2026-12-23T22:25:56.481Z",
+   "what": "book bremer",
+   "requests": 1,
+   "chars": 79,
+   "usd": 0.001738
+  }
+ ],
+ "listen": {
+  "requests": 95,
+  "seconds": 756.192,
+  "usd": 0.075621
+ }
+}

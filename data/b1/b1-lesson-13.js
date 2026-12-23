@@ -18,7 +18,7 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Hast du die Nachrichten heute schon gesehen?',       ru: 'Ты уже видел сегодня новости?',                    note: 'die Nachrichten — всегда Plural', audio: 'Hast du die Nachrichten heute schon gesehen' },
+    { de: 'Hast du die Nachrichten heute schon gesehen?',       ru: 'Ты уже видел сегодня новости?',                    note: 'die Nachrichten — всегда Plural', audio: 'Hast du die Nachrichten heute schon gesehen?' },
     { de: 'Ich lese jeden Morgen die Schlagzeilen online.',     ru: 'Каждое утро я читаю заголовки онлайн.',            note: 'die Schlagzeile — заголовок', audio: 'Ich lese jeden Morgen die Schlagzeilen online' },
     { de: 'In der Zeitung steht, dass die Preise steigen.',     ru: 'В газете написано, что цены растут.',              note: 'in der Zeitung steht = написано', audio: 'In der Zeitung steht, dass die Preise steigen' },
     { de: 'Laut einer Studie schlafen die Deutschen zu wenig.', ru: 'Согласно исследованию, немцы слишком мало спят.',  note: 'laut + Dativ — согласно', audio: 'Laut einer Studie schlafen die Deutschen zu wenig' },
@@ -31,13 +31,13 @@ const LESSON_DATA = {
     { de: 'Diese Zeitung erscheint täglich.',                   ru: 'Эта газета выходит ежедневно.',                    note: 'erscheinen — выходить (о прессе)', audio: 'Diese Zeitung erscheint täglich' },
     { de: 'Ich höre auf dem Weg zur Arbeit immer einen Podcast.', ru: 'По дороге на работу я всегда слушаю подкаст.',   note: 'auf dem Weg zu + Dativ', audio: 'Ich höre auf dem Weg zur Arbeit immer einen Podcast' },
     { de: 'Viele junge Leute informieren sich über soziale Medien.', ru: 'Многие молодые люди получают информацию из соцсетей.', note: 'sich informieren über + Akk.', audio: 'Viele junge Leute informieren sich über soziale Medien' },
-    { de: 'Das ist eine Falschmeldung — glaub das nicht!',      ru: 'Это фейковая новость — не верь этому!',            note: 'die Falschmeldung = Fake News', audio: 'Das ist eine Falschmeldung. Glaub das nicht' },
+    { de: 'Das ist eine Falschmeldung — glaub das nicht!',      ru: 'Это фейковая новость — не верь этому!',            note: 'die Falschmeldung = Fake News', audio: 'Das ist eine Falschmeldung. Glaub das nicht!' },
     { de: 'Man sollte immer die Quelle prüfen.',                ru: 'Всегда следует проверять источник.',               note: 'die Quelle — источник', audio: 'Man sollte immer die Quelle prüfen' },
     { de: 'Im Radio wurde gemeldet, dass die Bahn streikt.',    ru: 'По радио сообщили, что железная дорога бастует.',  note: 'Passiv: wurde gemeldet', audio: 'Im Radio wurde gemeldet, dass die Bahn streikt' },
     { de: 'Ihrer Meinung nach berichten die Medien zu negativ.', ru: 'По её мнению, СМИ сообщают слишком негативно.',   note: 'Meinung nach (урок 10)', audio: 'Ihrer Meinung nach berichten die Medien zu negativ' },
-    { de: 'Ich habe die Sendung verpasst. Gibt es eine Wiederholung?', ru: 'Я пропустил передачу. Будет повтор?',       note: 'verpassen — пропустить', audio: 'Ich habe die Sendung verpasst. Gibt es eine Wiederholung' },
+    { de: 'Ich habe die Sendung verpasst. Gibt es eine Wiederholung?', ru: 'Я пропустил передачу. Будет повтор?',       note: 'verpassen — пропустить', audio: 'Ich habe die Sendung verpasst. Gibt es eine Wiederholung?' },
     { de: 'Der Moderator stellt den Gästen kritische Fragen.',  ru: 'Ведущий задаёт гостям острые вопросы.',            note: 'jemandem Fragen stellen', audio: 'Der Moderator stellt den Gästen kritische Fragen' },
-    { de: 'Abonnierst du eine Zeitung oder liest du alles kostenlos?', ru: 'Ты подписан на газету или читаешь всё бесплатно?', note: 'abonnieren — подписываться', audio: 'Abonnierst du eine Zeitung oder liest du alles kostenlos' }
+    { de: 'Abonnierst du eine Zeitung oder liest du alles kostenlos?', ru: 'Ты подписан на газету или читаешь всё бесплатно?', note: 'abonnieren — подписываться', audio: 'Abonnierst du eine Zeitung oder liest du alles kostenlos?' }
   ],
 
   vocabulary: [

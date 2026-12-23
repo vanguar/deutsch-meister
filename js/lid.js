@@ -225,19 +225,21 @@
   }
   function stopSpeech() {
     if (speaking) { const b = speaking.btn; speaking = null; paintSay(b, false); }
-    if (typeof TTS !== 'undefined') { try { TTS.stop(); } catch (e) {} }
+    if (typeof ReaderSpeak !== 'undefined') ReaderSpeak.stop();
   }
   function say(btn, text) {
-    if (typeof TTS === 'undefined' || !text) return;
+    if (typeof ReaderSpeak === 'undefined' || !text) return;
     if (speaking && speaking.btn === btn) { stopSpeech(); return; }
     stopSpeech();
     const mine = { btn };
     speaking = mine;
     paintSay(btn, true);
-    TTS.speak(text, {
-      noticeHost: btn.closest('.ld-question'),
-      onStart() { if (speaking === mine) btn.classList.add('is-speaking'); },
-      onEnd() { if (speaking === mine) { speaking = null; paintSay(btn, false); } }
+    // Через очередь: прокси озвучки берёт не больше 200 символов, длинный
+    // вопрос она читает частями (chunkForTts в js/reader-speak.js)
+    ReaderSpeak.run([{ text, tts: { noticeHost: btn.closest('.ld-question') } }], {
+      kind: 'lid', rate: 0.85, preload: true,
+      onSound(item, on) { if (speaking === mine) btn.classList.toggle('is-speaking', on); },
+      onDone() { if (speaking === mine) { speaking = null; paintSay(btn, false); } }
     });
   }
 

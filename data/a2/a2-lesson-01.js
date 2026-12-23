@@ -41,8 +41,8 @@ const LESSON_DATA = {
     { de: 'Ich dusche mich.',                      ru: 'Я принимаю душ.',                           note: 'sich duschen. Также: «Ich dusche» — без mich', audio: 'Ich dusche mich' },
     { de: 'Ich gehe um elf ins Bett.',             ru: 'Я ложусь спать в одиннадцать.',             note: 'ins Bett gehen — ложиться. ins = in + das', audio: 'Ich gehe um elf ins Bett' },
     { de: 'Ich schlafe gut.',                      ru: 'Я хорошо сплю.',                            note: 'schlafen — е → ä в du/er форме (du schläfst)', audio: 'Ich schlafe gut' },
-    { de: 'Wann stehst du normalerweise auf?',     ru: 'Когда ты обычно встаёшь?',                  note: 'normalerweise = обычно. wann = когда', audio: 'Wann stehst du normalerweise auf' },
-    { de: 'Wie sieht dein Tag aus?',               ru: 'Как выглядит твой день?',                   note: 'aussehen = выглядеть. Идиоматический вопрос', audio: 'Wie sieht dein Tag aus' },
+    { de: 'Wann stehst du normalerweise auf?',     ru: 'Когда ты обычно встаёшь?',                  note: 'normalerweise = обычно. wann = когда', audio: 'Wann stehst du normalerweise auf?' },
+    { de: 'Wie sieht dein Tag aus?',               ru: 'Как выглядит твой день?',                   note: 'aussehen = выглядеть. Идиоматический вопрос', audio: 'Wie sieht dein Tag aus?' },
     { de: 'Ich habe viel zu tun.',                 ru: 'У меня много дел.',                         note: 'viel zu tun haben — быть очень занятым', audio: 'Ich habe viel zu tun' }
   ],
 

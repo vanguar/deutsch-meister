@@ -18,11 +18,11 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Was bist du von Beruf?',            ru: 'Кто ты по профессии?',            note: 'der Beruf — профессия; von Beruf — по профессии', audio: 'Was bist du von Beruf' },
+    { de: 'Was bist du von Beruf?',            ru: 'Кто ты по профессии?',            note: 'der Beruf — профессия; von Beruf — по профессии', audio: 'Was bist du von Beruf?' },
     { de: 'Ich bin Lehrer.',                   ru: 'Я учитель.',                      note: 'профессии — БЕЗ артикля: Ich bin Lehrer', audio: 'Ich bin Lehrer' },
     { de: 'Sie ist Ärztin.',                   ru: 'Она врач.',                       note: 'der Arzt → die Ärztin (женская форма на -in)', audio: 'Sie ist Ärztin' },
     { de: 'Er arbeitet als Koch.',             ru: 'Он работает поваром.',            note: 'arbeiten als — работать кем-либо', audio: 'Er arbeitet als Koch' },
-    { de: 'Wo arbeitest du?',                  ru: 'Где ты работаешь?',               note: 'wo — где', audio: 'Wo arbeitest du' },
+    { de: 'Wo arbeitest du?',                  ru: 'Где ты работаешь?',               note: 'wo — где', audio: 'Wo arbeitest du?' },
     { de: 'Ich arbeite in einem Büro.',        ru: 'Я работаю в офисе.',              note: 'das Büro — офис', audio: 'Ich arbeite in einem Büro' },
     { de: 'Mein Vater ist Ingenieur.',         ru: 'Мой папа — инженер.',             note: 'der Ingenieur — инженер', audio: 'Mein Vater ist Ingenieur' },
     { de: 'Meine Mutter ist Verkäuferin.',     ru: 'Моя мама — продавщица.',          note: 'der Verkäufer → die Verkäuferin', audio: 'Meine Mutter ist Verkäuferin' },

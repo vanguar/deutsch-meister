@@ -33,7 +33,7 @@ const LESSON_DATA = {
     { de: 'Alle Türen werden geschlossen.',             ru: 'Все двери закрываются.',                      note: 'Plural: werden (без Umlaut)', audio: 'Alle Türen werden geschlossen' },
     { de: 'Das Essen wird von ihm zubereitet.',         ru: 'Еда готовится им.',                           note: 'von + Dat. — исполнитель', audio: 'Das Essen wird von ihm zubereitet' },
     { de: 'Das Kind wurde von der Ärztin untersucht.', ru: 'Ребёнок был осмотрен врачом.',                note: 'Präteritum Passiv + von', audio: 'Das Kind wurde von der Ärztin untersucht' },
-    { de: 'Wann wird das Problem gelöst?',             ru: 'Когда будет решена проблема?',                note: 'вопрос в пассиве', audio: 'Wann wird das Problem gelöst' },
+    { de: 'Wann wird das Problem gelöst?',             ru: 'Когда будет решена проблема?',                note: 'вопрос в пассиве', audio: 'Wann wird das Problem gelöst?' },
     { de: 'Das darf nicht vergessen werden.',          ru: 'Об этом нельзя забывать.',                   note: 'darf nicht + werden — запрет', audio: 'Das darf nicht vergessen werden' },
     { de: 'Der Tisch ist gedeckt.',                    ru: 'Стол накрыт.',                               note: 'Zustandspassiv: sein + Partizip II (результат)', audio: 'Der Tisch ist gedeckt' },
     { de: 'Das Gebäude ist renoviert worden.',         ru: 'Здание было отремонтировано.',               note: 'Perfekt Passiv: ist + Partizip II + worden', audio: 'Das Gebäude ist renoviert worden' },

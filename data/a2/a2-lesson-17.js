@@ -19,21 +19,21 @@ const LESSON_DATA = {
 
   phrases: [
     { de: 'Gestern war ich zu Hause.',           ru: 'Вчера я был дома.',                note: 'war — был (Präteritum от sein)', audio: 'Gestern war ich zu Hause' },
-    { de: 'Wo warst du am Wochenende?',          ru: 'Где ты был на выходных?',          note: 'du → warst', audio: 'Wo warst du am Wochenende' },
+    { de: 'Wo warst du am Wochenende?',          ru: 'Где ты был на выходных?',          note: 'du → warst', audio: 'Wo warst du am Wochenende?' },
     { de: 'Wir waren im Kino.',                  ru: 'Мы были в кино.',                  note: 'wir → waren', audio: 'Wir waren im Kino' },
     { de: 'Der Film war langweilig.',            ru: 'Фильм был скучный.',               note: 'langweilig — скучный', audio: 'Der Film war langweilig' },
     { de: 'Ich hatte keine Zeit.',               ru: 'У меня не было времени.',          note: 'hatte — имел (Präteritum от haben)', audio: 'Ich hatte keine Zeit' },
-    { de: 'Hattest du gestern Stress?',          ru: 'У тебя вчера был стресс?',         note: 'du → hattest', audio: 'Hattest du gestern Stress' },
+    { de: 'Hattest du gestern Stress?',          ru: 'У тебя вчера был стресс?',         note: 'du → hattest', audio: 'Hattest du gestern Stress?' },
     { de: 'Wir hatten viel Spaß.',               ru: 'Нам было очень весело.',           note: 'Spaß haben — веселиться', audio: 'Wir hatten viel Spaß' },
     { de: 'Als Kind wollte ich Pilot werden.',   ru: 'В детстве я хотел стать пилотом.', note: 'wollte — хотел (Präteritum от wollen)', audio: 'Als Kind wollte ich Pilot werden' },
     { de: 'Ich konnte gestern nicht kommen.',    ru: 'Я вчера не мог прийти.',           note: 'konnte — мог (Präteritum от können)', audio: 'Ich konnte gestern nicht kommen' },
     { de: 'Er musste lange arbeiten.',           ru: 'Ему пришлось долго работать.',     note: 'musste — должен был', audio: 'Er musste lange arbeiten' },
     { de: 'Das Wetter war herrlich.',            ru: 'Погода была великолепная.',        note: 'herrlich — великолепный', audio: 'Das Wetter war herrlich' },
     { de: 'Es war einmal…',                      ru: 'Жили-были… (Однажды…)',            note: 'начало всех сказок', audio: 'Es war einmal' },
-    { de: 'Ich hatte Glück!',                    ru: 'Мне повезло!',                     note: 'Glück haben — везти', audio: 'Ich hatte Glück' },
+    { de: 'Ich hatte Glück!',                    ru: 'Мне повезло!',                     note: 'Glück haben — везти', audio: 'Ich hatte Glück!' },
     { de: 'Früher gab es hier einen Park.',      ru: 'Раньше здесь был парк.',           note: 'es gab — было (Präteritum от es gibt)', audio: 'Früher gab es hier einen Park' },
     { de: 'Wir durften nicht laut sein.',        ru: 'Нам нельзя было шуметь.',          note: 'durfte — имел разрешение', audio: 'Wir durften nicht laut sein' },
-    { de: 'Das war ein schöner Tag!',            ru: 'Это был прекрасный день!',         note: 'подводим итог дня', audio: 'Das war ein schöner Tag' }
+    { de: 'Das war ein schöner Tag!',            ru: 'Это был прекрасный день!',         note: 'подводим итог дня', audio: 'Das war ein schöner Tag!' }
   ],
 
   vocabulary: [

@@ -19,7 +19,7 @@ const LESSON_DATA = {
 
   phrases: [
     { de: 'Die im letzten Jahr gestiegenen Preise belasten viele Familien.', ru: 'Выросшие за последний год цены обременяют многие семьи.', note: 'урок 1: расширенный причастный оборот', audio: 'Die im letzten Jahr gestiegenen Preise belasten viele Familien' },
-    { de: 'Das ist doch mal eine gute Nachricht!',              ru: 'Вот это действительно хорошая новость!',            note: 'урок 2: частицы doch, mal', audio: 'Das ist doch mal eine gute Nachricht' },
+    { de: 'Das ist doch mal eine gute Nachricht!',              ru: 'Вот это действительно хорошая новость!',            note: 'урок 2: частицы doch, mal', audio: 'Das ist doch mal eine gute Nachricht!' },
     { de: 'Es regnete stark; dennoch fand das Konzert statt.',  ru: 'Шёл сильный дождь; тем не менее концерт состоялся.', note: 'урок 3: dennoch + урок 10: stattfinden', audio: 'Es regnete stark; dennoch fand das Konzert statt' },
     { de: 'Beim Lesen komplexer Texte hilft die Nominalisierung oft nicht — sie erschwert sie.', ru: 'При чтении сложных текстов номинализация часто не помогает — она их усложняет.', note: 'урок 4: beim Lesen = когда читаешь', audio: 'Beim Lesen komplexer Texte hilft die Nominalisierung oft nicht. Sie erschwert sie' },
     { de: 'In der vorliegenden Studie wird untersucht, wie sich Medien auf Jugendliche auswirken.', ru: 'В данном исследовании изучается, как медиа влияют на подростков.', note: 'урок 5: научный стиль + Passiv', audio: 'In der vorliegenden Studie wird untersucht, wie sich Medien auf Jugendliche auswirken' },
@@ -29,11 +29,11 @@ const LESSON_DATA = {
     { de: 'Sie dürfte die E-Mail noch nicht gelesen haben.',    ru: 'Она, вероятно, ещё не прочитала письмо.',           note: 'урок 9: dürfte + Infinitiv Perfekt', audio: 'Sie dürfte die E-Mail noch nicht gelesen haben' },
     { de: 'Der Film soll ausgezeichnet sein.',                  ru: 'Говорят, фильм превосходный.',                      note: 'урок 9: sollen = слухи', audio: 'Der Film soll ausgezeichnet sein' },
     { de: 'Wir müssen endlich eine Entscheidung treffen und das Projekt in Angriff nehmen.', ru: 'Мы должны наконец принять решение и взяться за проект.', note: 'урок 10: две Nomen-Verb-Verbindungen', audio: 'Wir müssen endlich eine Entscheidung treffen und das Projekt in Angriff nehmen' },
-    { de: 'Drück mir die Daumen — heute ist das Vorstellungsgespräch!', ru: 'Держи за меня кулачки — сегодня собеседование!', note: 'урок 11: идиома', audio: 'Drück mir die Daumen. Heute ist das Vorstellungsgespräch' },
-    { de: 'Könnten wir den Termin auf nächste Woche verschieben?', ru: 'Могли бы мы перенести встречу на следующую неделю?', note: 'урок 12: деловое общение', audio: 'Könnten wir den Termin auf nächste Woche verschieben' },
+    { de: 'Drück mir die Daumen — heute ist das Vorstellungsgespräch!', ru: 'Держи за меня кулачки — сегодня собеседование!', note: 'урок 11: идиома', audio: 'Drück mir die Daumen. Heute ist das Vorstellungsgespräch!' },
+    { de: 'Könnten wir den Termin auf nächste Woche verschieben?', ru: 'Могли бы мы перенести встречу на следующую неделю?', note: 'урок 12: деловое общение', audio: 'Könnten wir den Termin auf nächste Woche verschieben?' },
     { de: 'Der Ministerpräsident erklärte, man werde die Reform sorgfältig prüfen.', ru: 'Премьер-министр заявил, что реформу тщательно проверят.', note: 'урок 13: Konjunktiv I', audio: 'Der Ministerpräsident erklärte, man werde die Reform sorgfältig prüfen' },
     { de: 'Trotz aller Schwierigkeiten hast du durchgehalten.', ru: 'Несмотря на все трудности, ты выдержал.',           note: 'durchhalten — продержаться', audio: 'Trotz aller Schwierigkeiten hast du durchgehalten' },
-    { de: 'Herzlichen Glückwunsch: B2 ist geschafft — jetzt sprichst du fließend!', ru: 'Поздравляем: B2 позади — теперь ты говоришь свободно!', note: 'весь курс пройден!', audio: 'Herzlichen Glückwunsch: B2 ist geschafft. Jetzt sprichst du fließend' }
+    { de: 'Herzlichen Glückwunsch: B2 ist geschafft — jetzt sprichst du fließend!', ru: 'Поздравляем: B2 позади — теперь ты говоришь свободно!', note: 'весь курс пройден!', audio: 'Herzlichen Glückwunsch: B2 ist geschafft. Jetzt sprichst du fließend!' }
   ],
 
   vocabulary: [

@@ -25,15 +25,15 @@ const LESSON_DATA = {
     { de: 'Der Weg führt durch den Wald.',       ru: 'Дорога ведёт через лес.',          note: 'führen — вести; durch + Akk. — через', audio: 'Der Weg führt durch den Wald' },
     { de: 'Von hier hat man eine tolle Aussicht.', ru: 'Отсюда открывается отличный вид.', note: 'die Aussicht — вид', audio: 'Von hier hat man eine tolle Aussicht' },
     { de: 'Wir übernachten auf dem Campingplatz.', ru: 'Мы ночуем в кемпинге.',          note: 'übernachten — ночевать', audio: 'Wir übernachten auf dem Campingplatz' },
-    { de: 'Vergiss die Sonnencreme nicht!',      ru: 'Не забудь солнцезащитный крем!',   note: 'vergessen — забывать', audio: 'Vergiss die Sonnencreme nicht' },
+    { de: 'Vergiss die Sonnencreme nicht!',      ru: 'Не забудь солнцезащитный крем!',   note: 'vergessen — забывать', audio: 'Vergiss die Sonnencreme nicht!' },
     { de: 'Die frische Luft tut gut.',           ru: 'Свежий воздух идёт на пользу.',    note: 'die Luft — воздух; gut tun — идти на пользу', audio: 'Die frische Luft tut gut' },
     { de: 'Wir sammeln Pilze im Wald.',          ru: 'Мы собираем грибы в лесу.',        note: 'sammeln — собирать; der Pilz — гриб', audio: 'Wir sammeln Pilze im Wald' },
     { de: 'Der Fluss ist zum Schwimmen zu kalt.', ru: 'Река слишком холодная для купания.', note: 'der Fluss — река; zu kalt — слишком холодная', audio: 'Der Fluss ist zum Schwimmen zu kalt' },
     { de: 'Wir grillen im Garten.',              ru: 'Мы жарим гриль в саду.',           note: 'grillen — жарить на гриле', audio: 'Wir grillen im Garten' },
-    { de: 'Nimm feste Schuhe mit!',              ru: 'Возьми с собой крепкую обувь!',    note: 'mitnehmen — брать с собой', audio: 'Nimm feste Schuhe mit' },
+    { de: 'Nimm feste Schuhe mit!',              ru: 'Возьми с собой крепкую обувь!',    note: 'mitnehmen — брать с собой', audio: 'Nimm feste Schuhe mit!' },
     { de: 'Die Blumen blühen im Frühling.',      ru: 'Цветы цветут весной.',             note: 'blühen — цвести; die Blume — цветок', audio: 'Die Blumen blühen im Frühling' },
     { de: 'Wir beobachten die Vögel.',           ru: 'Мы наблюдаем за птицами.',         note: 'beobachten — наблюдать', audio: 'Wir beobachten die Vögel' },
-    { de: 'Bitte keinen Müll liegen lassen!',    ru: 'Пожалуйста, не оставляйте мусор!', note: 'der Müll — мусор', audio: 'Bitte keinen Müll liegen lassen' }
+    { de: 'Bitte keinen Müll liegen lassen!',    ru: 'Пожалуйста, не оставляйте мусор!', note: 'der Müll — мусор', audio: 'Bitte keinen Müll liegen lassen!' }
   ],
 
   vocabulary: [

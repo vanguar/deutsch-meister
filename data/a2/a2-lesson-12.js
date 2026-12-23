@@ -18,22 +18,22 @@ const LESSON_DATA = {
   },
 
   phrases: [
-    { de: 'Wie fühlst du dich?',                 ru: 'Как ты себя чувствуешь?',          note: 'sich fühlen — чувствовать себя (возвратный)', audio: 'Wie fühlst du dich' },
-    { de: 'Ich fühle mich großartig!',           ru: 'Я чувствую себя великолепно!',     note: 'großartig — великолепно', audio: 'Ich fühle mich großartig' },
+    { de: 'Wie fühlst du dich?',                 ru: 'Как ты себя чувствуешь?',          note: 'sich fühlen — чувствовать себя (возвратный)', audio: 'Wie fühlst du dich?' },
+    { de: 'Ich fühle mich großartig!',           ru: 'Я чувствую себя великолепно!',     note: 'großartig — великолепно', audio: 'Ich fühle mich großartig!' },
     { de: 'Ich bin heute sehr glücklich.',       ru: 'Я сегодня очень счастлив.',        note: 'glücklich — счастливый', audio: 'Ich bin heute sehr glücklich' },
-    { de: 'Warum bist du so traurig?',           ru: 'Почему ты такой грустный?',        note: 'traurig — грустный; warum — почему', audio: 'Warum bist du so traurig' },
+    { de: 'Warum bist du so traurig?',           ru: 'Почему ты такой грустный?',        note: 'traurig — грустный; warum — почему', audio: 'Warum bist du so traurig?' },
     { de: 'Ich habe schlechte Laune.',           ru: 'У меня плохое настроение.',        note: 'die Laune — настроение', audio: 'Ich habe schlechte Laune' },
-    { de: 'Mach dir keine Sorgen!',              ru: 'Не беспокойся!',                   note: 'sich Sorgen machen — беспокоиться', audio: 'Mach dir keine Sorgen' },
+    { de: 'Mach dir keine Sorgen!',              ru: 'Не беспокойся!',                   note: 'sich Sorgen machen — беспокоиться', audio: 'Mach dir keine Sorgen!' },
     { de: 'Ich bin ein bisschen nervös.',        ru: 'Я немного нервничаю.',             note: 'nervös — нервный', audio: 'Ich bin ein bisschen nervös' },
     { de: 'Er ärgert sich über den Stau.',       ru: 'Он злится из-за пробки.',          note: 'sich ärgern über + Akk. — злиться из-за', audio: 'Er ärgert sich über den Stau' },
     { de: 'Ich freue mich auf das Wochenende.',  ru: 'Я с нетерпением жду выходных.',    note: 'sich freuen auf — радоваться предстоящему', audio: 'Ich freue mich auf das Wochenende' },
     { de: 'Sie hat Angst vor Spinnen.',          ru: 'Она боится пауков.',               note: 'Angst haben vor + Dativ — бояться', audio: 'Sie hat Angst vor Spinnen' },
     { de: 'Das macht mich wütend.',              ru: 'Это меня злит.',                   note: 'wütend — разъярённый', audio: 'Das macht mich wütend' },
     { de: 'Ich bin müde und brauche eine Pause.', ru: 'Я устал, и мне нужен перерыв.',   note: 'die Pause — перерыв', audio: 'Ich bin müde und brauche eine Pause' },
-    { de: 'Beruhige dich!',                      ru: 'Успокойся!',                       note: 'sich beruhigen — успокаиваться', audio: 'Beruhige dich' },
+    { de: 'Beruhige dich!',                      ru: 'Успокойся!',                       note: 'sich beruhigen — успокаиваться', audio: 'Beruhige dich!' },
     { de: 'Ich bin stolz auf dich.',             ru: 'Я горжусь тобой.',                 note: 'stolz sein auf + Akk. — гордиться', audio: 'Ich bin stolz auf dich' },
     { de: 'Das überrascht mich.',                ru: 'Это меня удивляет.',               note: 'überraschen — удивлять', audio: 'Das überrascht mich' },
-    { de: 'Alles wird gut!',                     ru: 'Всё будет хорошо!',                note: 'фраза поддержки', audio: 'Alles wird gut' }
+    { de: 'Alles wird gut!',                     ru: 'Всё будет хорошо!',                note: 'фраза поддержки', audio: 'Alles wird gut!' }
   ],
 
   vocabulary: [
