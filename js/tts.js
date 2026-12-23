@@ -612,7 +612,9 @@ const TTS = (() => {
     // Фразы с подсветкой всегда идём через аудио-путь: там известна точная
     // длительность MP3, поэтому подсветка синхронна и в браузере, и в Telegram.
     // (speechSynthesis.onboundary ненадёжен — на многих голосах не срабатывает.)
-    if (inTelegram() || (spans && spans.length)) { speakAudio(text, spans, ses); return; }
+    // Без сети mp3 не придёт: в браузере говорит системный голос, без подсветки.
+    const highlight = spans && spans.length && navigator.onLine !== false;
+    if (inTelegram() || highlight) { speakAudio(text, spans, ses); return; }
 
     const bestVoice = pickBestVoice();
     if (hasSpeech() && bestVoice) {
