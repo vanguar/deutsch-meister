@@ -91,11 +91,25 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   assert.match(azure.ssml('v', 'a < b'), /<voice name="v">a &lt; b<\/voice>/);
   assert.throws(() => azure.client({}), /Нет AZURE/);
 
+  // The tag that slows the voice down is billed and counted too
+  assert.match(azure.ssml('v', 'Hallo', '-10%'), /<voice name="v"><prosody rate="-10%">Hallo<\/prosody><\/voice>/);
+  assert.equal(azure.billable('Hallo', '-10%'), 5 + '<prosody rate="-10%"></prosody>'.length);
+  w = world(0, [200]);
+  await w.client.speak({ voice: 'v', text: 'Hallo', rate: '-10%' }, w.ledger);
+  assert.equal(sent(w), azure.billable('Hallo', '-10%'));
+
+  const book = build.bookPlan();
+  assert.equal(book.chapters.length, 4);
+  assert.equal(book.files.length, 2 * book.chapters.flatMap(c => c.paragraphs.flat()).length, 'предложение — один файл');
+  assert.equal(new Set(book.files.map(f => f.file)).size, book.files.length);
+  assert.ok(book.files.some(f => f.text.length > 400), 'длинные предложения не режутся');
+
   // Plans never touch the network
   const realFetch = globalThis.fetch, out = [];
   globalThis.fetch = () => { throw new Error('план полез в сеть'); };
   await build.main(['--dry-run', 'a1'], s => out.push(s));
   await build.main(['--samples'], s => out.push(s));
+  await build.main(['--book'], s => out.push(s));
   globalThis.fetch = realFetch;
   assert.match(out.join('\n'), /Отправить: .*символов, \$/);
   await assert.rejects(build.main(['--sample']), /Не понимаю/);

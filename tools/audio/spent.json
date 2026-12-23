@@ -1,11 +1,17 @@
 {
- "sent": 6704,
+ "sent": 22986,
  "runs": [
   {
    "at": "2026-12-23T20:46:34.561Z",
    "what": "samples",
    "requests": 256,
    "chars": 6704
+  },
+  {
+   "at": "2026-12-23T20:56:22.329Z",
+   "what": "book bremer",
+   "requests": 90,
+   "chars": 16282
   }
  ]
 }
