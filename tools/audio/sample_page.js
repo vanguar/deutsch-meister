@@ -27,6 +27,7 @@ button.on{background:var(--on);border-color:var(--on);color:#fff}
 .card li button:hover{background:var(--bg)}.card li button.on{background:var(--on)}
 .pick{display:flex;gap:16px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}label{cursor:pointer}
 #book{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 20px;margin-top:12px;max-width:760px;font:19px/1.7 Georgia,serif}
+.bv{margin-top:10px}.bv b{min-width:84px}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on);font-weight:600}
 #book span{cursor:pointer;border-radius:4px;padding:2px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #book span:hover{text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:5px}
 #book span.on{background:var(--on);color:#fff;box-shadow:0 0 0 3px var(--on);text-decoration:none}
@@ -37,8 +38,10 @@ footer .row{max-width:1088px;margin:auto}#now{min-width:100px}
 <h1>Образцы голосов</h1>
 <p>Выбери один основной голос для уроков и не меньше трёх женских и трёх мужских для диалогов. Строку внизу скопируй в чат.</p>
 ${book ? `<h2>Книга «Die Bremer Stadtmusikanten»</h2>
-<div class="row"><select id="chapter" aria-label="Глава"></select><span class="row" id="bvoices" role="group" aria-label="Голос книги"></span><button id="play-b">▶ Глава подряд</button></div>
-<p style="margin-top:10px">Нажми на предложение, чтобы слушать с него. Голос можно менять на ходу.</p>
+<div class="row"><select id="chapter" aria-label="Глава"></select><button id="play-b">▶ Глава подряд</button><button id="take"></button></div>
+<div class="row bv" id="bf" role="group" aria-label="Женские голоса книги"><b>Женские</b></div>
+<div class="row bv" id="bm" role="group" aria-label="Мужские голоса книги"><b>Мужские</b></div>
+<p style="margin-top:10px">Нажми на предложение, чтобы слушать с него. Голос можно менять на ходу: предложение начнётся заново. Голоса «−10%» читают всю книгу, остальные только первую главу.</p>
 <div id="book" lang="de"></div>
 ` : ''}<h2>Одна фраза всеми голосами</h2>
 <div class="row"><select id="text" aria-label="Фраза"></select><button id="all-f">▶ Женские подряд</button><button id="all-m">▶ Мужские подряд</button></div>
@@ -47,7 +50,7 @@ ${book ? `<h2>Книга «Die Bremer Stadtmusikanten»</h2>
 <h2>Женские голоса</h2><div class="grid" id="f"></div>
 <h2>Мужские голоса</h2><div class="grid" id="m"></div>
 </main><footer><div class="row"><b id="now">Тишина</b><button id="stop">■ Стоп</button><input id="out" readonly aria-label="Мой выбор"><button id="copy">Скопировать</button></div></footer>
-${book ? book.voices.map(v => `<script src="book-${v}.js"></script>
+${book ? book.voices.map(v => `<script src="book-${v.key}.js"></script>
 `).join('') : ''}<script>
 const D=${data};
 const $=id=>document.getElementById(id),audio=new Audio();
@@ -86,11 +89,11 @@ $('stop').onclick=stop;
 function pick(){
   const m=document.querySelector('[name=main]:checked'),d=[...document.querySelectorAll('[name=dlg]:checked')].map(x=>by(x.value));
   const names=g=>d.filter(v=>v.g===g).map(v=>v.name).join(', ')||'—';
-  $('out').value=(D.book?'Книга: '+(bookVoice||'—')+'. ':'')+'Основной: '+(m?m.value:'—')+'. Женские: '+names('f')+'. Мужские: '+names('m')+'.';
+  $('out').value=(D.book?'Книга: женский '+(taken.f||'—')+', мужской '+(taken.m||'—')+'. ':'')+'Основной: '+(m?m.value:'—')+'. Женские: '+names('f')+'. Мужские: '+names('m')+'.';
 }
 /* Книга: каждое предложение — свой файл. Azure оставляет в конце до секунды
    тишины; отрезаем её и ставим свои паузы, после абзаца длиннее. */
-const GAP=.5,GAP_P=1;let bookVoice='',voice='',ctx=null;const cache=new Map();
+const GAP=.5,GAP_P=1;const taken={f:'',m:''};let voice=null,ctx=null;const cache=new Map();
 if(D.book){
   const spans=[];
   const load=async(name,text)=>{
@@ -107,26 +110,28 @@ if(D.book){
     stop();const mine=run;ctx=ctx||new AudioContext();ctx.resume();
     const list=[...spans];let when=0;
     for(;i<list.length;i++){
-      const s=await load(voice,list[i].text);if(mine!==run)return;
-      if(list[i+1])load(voice,list[i+1].text);
+      const s=await load(voice.key,list[i].text);if(mine!==run)return;
+      if(list[i+1])load(voice.key,list[i+1].text);
       const t=Math.max(when,ctx.currentTime+.02);
-      src=ctx.createBufferSource();src.buffer=s.buf;src.connect(ctx.destination);
+      src=ctx.createBufferSource();src.buffer=s.buf;const vol=ctx.createGain();vol.gain.value=10**(voice.db/20);src.connect(vol).connect(ctx.destination);
       const ended=new Promise(r=>src.onended=r);src.start(t,s.from,s.len);
-      setTimeout(()=>{if(mine!==run)return;at=i;light(list[i].el);$('now').textContent=voice;list[i].el.scrollIntoView({block:'nearest',behavior:'smooth'})},(t-ctx.currentTime)*1000);
+      setTimeout(()=>{if(mine!==run)return;at=i;light(list[i].el);$('now').textContent=voice.label;list[i].el.scrollIntoView({block:'nearest',behavior:'smooth'})},(t-ctx.currentTime)*1000);
       await ended;if(mine!==run)return;
       when=ctx.currentTime+(list[i].last?GAP_P:GAP);
     }
     stop();
   }
-  const show=n=>{stop();spans.length=0;$('book').textContent='';
+  const show=n=>{stop();for(const v of D.book.voices)v.b.disabled=n>=v.chapters;if(voice.b.disabled)set(D.book.voices.find(v=>v.g===voice.g&&!v.b.disabled));spans.length=0;$('book').textContent='';
     D.book.chapters[n].paragraphs.forEach(p=>{const e=el('p');e.style.cssText='margin:14px 0;color:inherit';
       p.forEach((text,j)=>{const s=el('span',text),i=spans.length;s.onclick=()=>read(i);spans.push({text,el:s,last:j===p.length-1});e.append(s,' ')});$('book').append(e)})};
   D.book.chapters.forEach((c,i)=>$('chapter').add(new Option((i+1)+'. '+c.title,i)));
   $('chapter').onchange=()=>show(+$('chapter').value);
-  const set=v=>{voice=v;for(const b of $('bvoices').children)b.setAttribute('aria-pressed',b.textContent===v),b.style.borderColor=b.textContent===v?'var(--on)':'',b.style.fontWeight=b.textContent===v?'700':''};
-  for(const v of D.book.voices){const b=el('button',v);b.onclick=()=>{const i=at;set(v);if(i>=0)read(i)};$('bvoices').append(b)}
-  const fs=el('span');fs.className='row';for(const v of D.book.voices){const l=el('label'),n=el('input');n.type='radio';n.name='bk';n.value=v;n.autocomplete='off';n.onchange=()=>{bookVoice=v;pick()};l.append(n,' Беру '+v);fs.append(l)}
-  $('play-b').after(fs);$('play-b').onclick=()=>read(0);
+  const paint=()=>{for(const v of D.book.voices)v.b.setAttribute('aria-pressed',v===voice),v.b.textContent=(taken[v.g]===v.label?'★ ':'')+v.label;
+    $('take').textContent=taken[voice.g]===voice.label?'★ Выбран: '+voice.label:'☆ Беру '+voice.label};
+  const set=v=>{voice=v;paint()};
+  for(const v of D.book.voices){v.b=el('button');v.b.onclick=()=>{const i=at;set(v);if(i>=0)read(i)};$('b'+v.g).append(v.b)}
+  $('take').onclick=()=>{taken[voice.g]=taken[voice.g]===voice.label?'':voice.label;paint();pick()};
+  $('play-b').onclick=()=>read(0);
   set(D.book.voices[0]);show(0);
 }
 $('copy').onclick=()=>{$('out').select();document.execCommand('copy');$('copy').textContent='Скопировано';setTimeout(()=>$('copy').textContent='Скопировать',1500)};

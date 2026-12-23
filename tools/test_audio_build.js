@@ -87,20 +87,31 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   assert.throws(() => spend.open('x', broken), /повреждён/);
   spend.read();
 
-  assert.equal(azure.billable('a & b'), 9);
-  assert.match(azure.ssml('v', 'a < b'), /<voice name="v">a &lt; b<\/voice>/);
+  assert.equal(azure.billable({ text: 'a & b' }), 9);
+  assert.match(azure.ssml({ voice: 'v', text: 'a < b' }), /<voice name="v">a &lt; b<\/voice>/);
   assert.throws(() => azure.client({}), /Нет AZURE/);
 
   // The tag that slows the voice down is billed and counted too
-  assert.match(azure.ssml('v', 'Hallo', '-10%'), /<voice name="v"><prosody rate="-10%">Hallo<\/prosody><\/voice>/);
-  assert.equal(azure.billable('Hallo', '-10%'), 5 + '<prosody rate="-10%"></prosody>'.length);
+  assert.match(azure.ssml({ voice: 'v', text: 'Hallo', rate: '-10%' }), /<voice name="v"><prosody rate="-10%">Hallo<\/prosody><\/voice>/);
+  assert.equal(azure.billable({ text: 'Hallo', rate: '-10%' }), 5 + '<prosody rate="-10%"></prosody>'.length);
   w = world(0, [200]);
   await w.client.speak({ voice: 'v', text: 'Hallo', rate: '-10%' }, w.ledger);
-  assert.equal(sent(w), azure.billable('Hallo', '-10%'));
+  assert.equal(sent(w), azure.billable({ text: 'Hallo', rate: '-10%' }));
+  assert.match(azure.ssml({ voice: 'v', text: 'Hallo', style: 'audiobook' }), /<mstts:express-as style="audiobook">Hallo<\/mstts:express-as>/);
+
+  // HD voices cost more; a run may have its own ceiling in dollars
+  const f = ledgerFile(100), hd = spend.open('hd', f, 0.001);
+  hd.charge(40, spend.USD_PER_MILLION_HD);
+  assert.throws(() => hd.charge(10, spend.USD_PER_MILLION_HD), /потолок/);
+  hd.close();
+  assert.equal(hd.run.usd, 0.00088);
+  assert.equal(spend.read(f).sent, 140);
+  assert.equal(spend.spentUsd(spend.read(f)).toFixed(5), (0.0015 + 0.00088).toFixed(5));
 
   const book = build.bookPlan();
   assert.equal(book.chapters.length, 4);
-  assert.equal(book.files.length, 2 * book.chapters.flatMap(c => c.paragraphs.flat()).length, 'предложение — один файл');
+  const size = n => book.chapters.slice(0, n).flatMap(c => c.paragraphs.flat()).length;
+  assert.equal(book.files.length, 2 * size(4) + 8 * size(1), 'предложение — один файл');
   assert.equal(new Set(book.files.map(f => f.file)).size, book.files.length);
   assert.ok(book.files.some(f => f.text.length > 400), 'длинные предложения не режутся');
 

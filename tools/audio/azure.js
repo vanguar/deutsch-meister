@@ -8,12 +8,17 @@ const ATTEMPTS = 4;
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
 const escapeXml = s => s.replace(/[&<>"']/g, c => ENTITIES[c]);
 // Azure bills everything inside the SSML except the <speak> and <voice> tags.
-// So the tag that slows a voice down («-10%») is paid for in every request.
-const inner = (text, rate) => (rate ? `<prosody rate="${escapeXml(rate)}">${escapeXml(text)}</prosody>` : escapeXml(text));
-const billable = (text, rate) => inner(text, rate).length;
-const ssml = (voice, text, rate) =>
-  '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de-DE">' +
-  `<voice name="${escapeXml(voice)}">${inner(text, rate)}</voice></speak>`;
+// So the tags of speed and style are paid for in every request.
+function inner({ text, rate, style }) {
+  let s = escapeXml(text);
+  if (rate) s = `<prosody rate="${escapeXml(rate)}">${s}</prosody>`;
+  if (style) s = `<mstts:express-as style="${escapeXml(style)}">${s}</mstts:express-as>`;
+  return s;
+}
+const billable = item => inner(item).length;
+const ssml = item =>
+  '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="de-DE">' +
+  `<voice name="${escapeXml(item.voice)}">${inner(item)}</voice></speak>`;
 
 function isMp3(b) {
   return b.length > 400 && (b.toString('latin1', 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0));
@@ -34,16 +39,16 @@ function client(env = process.env, fetchFn = fetch, sleep = ms => new Promise(r 
       return (await res.json()).filter(v => v.Locale === 'de-DE');
     },
 
-    // ledger.charge() runs before every attempt: a retry is counted as well.
-    async speak({ voice, text, rate }, ledger) {
+    // item: { voice, text, rate?, style?, price? }. ledger.charge() runs before every attempt: a retry is counted as well.
+    async speak(item, ledger) {
       for (let attempt = 1; ; attempt++) {
-        ledger.charge(billable(text, rate));
+        ledger.charge(billable(item), item.price);
         let why, wait = 0;
         try {
           const res = await fetchFn(`${base}/v1`, {
             method: 'POST',
-            body: ssml(voice, text, rate),
-            signal: AbortSignal.timeout(30000),
+            body: ssml(item),
+            signal: AbortSignal.timeout(120000),
             headers: {
               'Ocp-Apim-Subscription-Key': key,
               'Content-Type': 'application/ssml+xml',

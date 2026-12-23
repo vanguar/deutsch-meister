@@ -1,5 +1,5 @@
 {
- "sent": 22986,
+ "sent": 32162,
  "runs": [
   {
    "at": "2026-12-23T20:46:34.561Z",
@@ -12,6 +12,13 @@
    "what": "book bremer",
    "requests": 90,
    "chars": 16282
+  },
+  {
+   "at": "2026-12-23T21:06:03.746Z",
+   "what": "book bremer",
+   "requests": 64,
+   "chars": 9176,
+   "usd": 0.172836
   }
  ]
 }
