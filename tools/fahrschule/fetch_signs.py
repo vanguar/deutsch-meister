@@ -21,11 +21,12 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(BASE, 'tools'))
+import net  # noqa: E402
+
 OUT_DIR = os.path.join(BASE, 'data', 'fahrschule', 'signs')
 META = os.path.join(BASE, 'tools', 'fahrschule', 'signs.json')
 API = 'https://commons.wikimedia.org/w/api.php'
@@ -93,24 +94,12 @@ EXTERNAL = re.compile(r'(?:href|src)\s*=\s*["\']https?:', re.I)
 
 
 PAUSE = 1.5      # между запросами: Commons режет частые запросы (HTTP 429)
-TRIES = 6
 
 
 def get(url):
-    """GET с паузой и повторами: на 429/503 ждём Retry-After (или 5, 10, 20… с)."""
-    for k in range(TRIES):
-        time.sleep(PAUSE)
-        req = urllib.request.Request(url, headers={'User-Agent': UA})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or k == TRIES - 1:
-                raise
-            wait = int(e.headers.get('Retry-After') or 0) or 5 * 2 ** k
-            print(f'  Commons просит подождать ({e.code}), пауза {wait} с')
-            time.sleep(wait)
-    raise RuntimeError('недоступно: ' + url)
+    """GET с паузой; повторы и лимит трафика — в tools/net.py."""
+    time.sleep(PAUSE)
+    return net.get(url, UA)
 
 
 def strip_html(s):

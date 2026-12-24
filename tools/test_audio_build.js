@@ -50,18 +50,18 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   assert.equal(next.sent, 10, 'счёт продолжается между запусками');
   next.close();
 
-  w = world(0, [429, 'net', 503, 200]);
+  w = world(0, [429, 'net', 200]);
   await run(w, ['Hallo']);
-  assert.equal(sent(w), 20, 'повторы посчитаны');
-  assert.deepEqual(w.waits, [2000, 4000, 8000]);
+  assert.equal(sent(w), 15, 'повторы посчитаны');
+  assert.deepEqual(w.waits, [2000, 4000]);
   w = world(0, [reply(429, '', { 'retry-after': '30' }), 200]);
   await run(w, ['Hallo']);
   assert.deepEqual(w.waits, [30000], 'Retry-After соблюдается');
 
   w = world(0, [503]);
-  await assert.rejects(run(w, ['Hallo', 'Danke']), /попыток: 4/);
+  await assert.rejects(run(w, ['Hallo', 'Danke']), /попыток: 3/);
   assert.equal(w.onAir.length, azure.ATTEMPTS, 'после неудачи следующий текст не отправляется');
-  for (const [r, requests] of [[401, 1], [400, 1], ['net', 4]]) {
+  for (const [r, requests] of [[401, 1], [400, 1], ['net', 3]]) {
     w = world(0, [r]);
     await assert.rejects(run(w, ['Hallo']), e => !e.message.includes(KEY), 'ключ не попадает в ошибку');
     assert.equal(w.onAir.length, requests);

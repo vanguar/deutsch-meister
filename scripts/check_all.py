@@ -33,6 +33,7 @@ commands = [
     PY + ['tools/access/inject.py', '--check'],
     ['node', 'tools/test_access.js'],
     PY + ['scripts/test_audience_wording.py'],
+    PY + ['scripts/test_net.py'],
     PY + ['tools/fahrschule/test_build.py'],
     ['node', 'tools/test_audio_build.js'],
     ['node', 'tools/test_reader_audio.js'],

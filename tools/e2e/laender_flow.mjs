@@ -177,7 +177,7 @@ for (const lang of ['uk', 'ar']) {
   const pages = [await c.ev(`document.body.innerText`)];
   for (const land of READY) {
     await c.go(`${B}/laender.html#l=${land.id}`, 1000);
-    await waitFor(`!document.getElementById('ldLand').hidden && !!document.querySelector('.ld-fact')`, 20000);
+    await waitFor(`document.getElementById('ldLand')?.hidden === false && !!document.querySelector('.ld-fact')`, 20000);
     pages.push(await c.ev(`document.body.innerText`));
     const t = Object.values(land.texts)[0];
     await c.ev(`document.querySelector('[data-read="${t.id}"]').click()`);

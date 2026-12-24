@@ -26,9 +26,11 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
-import urllib.request
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(BASE, 'tools'))
+import net  # noqa: E402
+
 API = 'https://commons.wikimedia.org/w/api.php'
 IMG_DIR = os.path.join(BASE, 'data', 'dialogs', 'img')
 IMAGES = os.path.join(BASE, 'tools', 'dialogs', 'images.json')
@@ -38,15 +40,11 @@ FREE = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)? \d(\.\d)?( [a-z]{2,})?)$'
 
 def api(params):
     params = dict(params, format='json', formatversion='2')
-    req = urllib.request.Request(API + '?' + urllib.parse.urlencode(params), headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    return json.loads(net.get(API + '?' + urllib.parse.urlencode(params), UA))
 
 
 def fetch(url, path):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=60) as r, open(path, 'wb') as f:
-        f.write(r.read())
+    net.download(url, path, UA)
 
 
 def clean(s):
@@ -93,9 +91,7 @@ def ov_item(r):
 
 
 def ov_get_json(url):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    return json.loads(net.get(url, UA))
 
 
 def ov_search(query, n):

@@ -3,7 +3,8 @@
    never printed: errors carry a status and a cleaned message. */
 const FORMAT = 'audio-24khz-48kbitrate-mono-mp3';
 const RETRY = new Set([408, 429, 500, 502, 503, 504]);
-const ATTEMPTS = 4;
+const ATTEMPTS = 3;
+const MAX_BYTES = 500 * 1000 * 1000; // принято за один запуск
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
 const escapeXml = s => s.replace(/[&<>"']/g, c => ENTITIES[c]);
@@ -32,8 +33,10 @@ function client(env = process.env, fetchFn = fetch, sleep = ms => new Promise(r 
   const fail = text => Object.assign(
     new Error(text.split(key).join('***').replace(/\s+/g, ' ').trim().slice(0, 200)), { fatal: true });
 
+  let received = 0;
   async function attempts(count, send, take) {
     for (let attempt = 1; ; attempt++) {
+      if (received >= MAX_BYTES) throw fail('Лимит трафика за запуск: 500 МБ');
       count();
       let why, wait = 0;
       try {
@@ -79,6 +82,7 @@ function client(env = process.env, fetchFn = fetch, sleep = ms => new Promise(r 
         }
       }), async res => {
         const mp3 = Buffer.from(await res.arrayBuffer());
+        received += mp3.length;
         return isMp3(mp3) ? { value: mp3 } : { why: `ответ не похож на mp3 (${mp3.length} байт)` };
       });
     },
@@ -101,4 +105,4 @@ function client(env = process.env, fetchFn = fetch, sleep = ms => new Promise(r 
   };
 }
 
-module.exports = { client, billable, ssml, isMp3, FORMAT, ATTEMPTS };
+module.exports = { client, billable, ssml, isMp3, FORMAT, ATTEMPTS, MAX_BYTES };
