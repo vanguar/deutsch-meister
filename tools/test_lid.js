@@ -120,7 +120,7 @@ async function spokenBy(questions) {
     },
     fetch: url => Promise.resolve({ ok: true, json: () => Promise.resolve(/index/.test(url) ? index : { items: questions }) }),
     TTS: { clips: () => [],
-      stop() {}, preload() {},
+      stop() {}, preload() {}, preloadClips() {},
       speak(text, opts) { calls.push({ text, opts }); setImmediate(() => { opts.onStart(); opts.onEnd({ ok: true, reason: 'end' }); }); }
     }
   };

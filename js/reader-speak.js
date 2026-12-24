@@ -155,11 +155,12 @@ const ReaderSpeak = (() => {
       catch (e) { console.warn('[ReaderSpeak] onItem бросил исключение', e); }
     }
 
-    // Следующий кусок качаем, пока звучит этот (только аудио-путь, см.
-    // TTS.preload) — без паузы на сеть между репликами
+    // Следующие куски качаем, пока звучит этот, — без паузы на сеть между
+    // репликами. Готовых файлов берём несколько и после текущего, прежним
+    // голосом — один (только аудио-путь, см. TTS.preload).
     const next = state.q[state.k];
-    if (next && next.clips) TTS.preloadClip(next.clips[0].url);
-    else if (state.preload && next && typeof TTS.preload === 'function') {
+    TTS.preloadClips(state.q.slice(state.k - 1).filter(p => p.clips).map(p => p.clips[0].url));
+    if (state.preload && next && !next.clips && typeof TTS.preload === 'function') {
       try { TTS.preload(next.chunk); } catch (e) { /* не критично */ }
     }
 

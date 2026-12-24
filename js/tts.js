@@ -1,5 +1,5 @@
 const TTS = (() => {
-  const VERSION = 'v23';
+  const VERSION = 'v24';
   const PROXY = 'https://deutsch-meister-puce.vercel.app/api/tts';
 
   // Сколько ждём САМ звук до его начала: загрузку mp3 с прокси. Длина текста
@@ -7,6 +7,29 @@ const TTS = (() => {
   // на холодном прокси первый запрос доходил и за 3.4 с. Страховка из длины
   // текста эту фазу покрывать не должна (см. newSession).
   const NET_GRACE = 15000;
+
+  /* ── Плохая сеть ──
+     Есть немецкий голос на устройстве — тишину дольше DEVICE_WAIT не держим:
+     читает он, а mp3 докачивается и в следующий раз сыграет сам. После двух
+     опозданий подряд ждём только то, что уже скачано (READY_WAIT). Первая же
+     быстрая загрузка возвращает обычный порядок. Нет голоса (Telegram) —
+     заменить нечем: запасному mp3 нужна та же сеть, поэтому ждём CLIP_WAIT. */
+  const DEVICE_WAIT = 3000, READY_WAIT = 300, CLIP_WAIT = 8000, CLIP_ABORT = 30000;
+  let late = 0;   // опоздания и обрывы подряд
+  const poorNet = () => navigator.onLine === false || late > 0;
+
+  // Промис загрузки, но не дольше, чем есть смысл ждать
+  function inTime(loading) {
+    const wait = mode() !== 'speech' ? CLIP_WAIT : late > 1 ? READY_WAIT : DEVICE_WAIT;
+    return new Promise((ok, no) => {
+      const timer = setTimeout(() => { late++; no(new Error('late: ' + wait + ' ms')); }, wait);
+      loading.then(x => { clearTimeout(timer); ok(x); }, e => {
+        clearTimeout(timer);
+        if (e && e.net) late++;
+        no(e);
+      });
+    });
+  }
 
   let preferredVoice = null;
   let audio = null;
@@ -463,35 +486,52 @@ const TTS = (() => {
 
   /* ── Готовый mp3 (js/voice.js) ──
      Тот же договор, что у speak(): onEnd ровно один раз, stop() обрывает.
-     Файл не загрузился или не раскодировался — reason 'clip', и вызвавший
+     Файл не успел, не загрузился или не раскодировался — reason 'clip', и вызвавший
      сам решает, чем его заменить. gain — в децибелах, onProgress(секунды)
      идёт по часам звука, а не по таймеру: остановился звук — стоит и он. */
-  const CLIP_WAIT = 8000;
-  const clipBuffers = new Map();   // последние три: минута звука — это мегабайты
+  const AHEAD = 3;                 // сколько следующих файлов очереди качать заранее
+  const clipBuffers = new Map();   // последние шесть: минута звука — это мегабайты
+
+  // Обрыв сети (e.net) отличаем от потерянного файла: 503 отдаёт service
+  // worker, когда сеть не ответила. Зависший запрос бросаем, иначе повторное
+  // нажатие ждало бы его же.
+  function fetchClip(url) {
+    const t0 = Date.now(), abort = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = setTimeout(() => { if (abort) abort.abort(); }, CLIP_ABORT);
+    const lost = e => { throw Object.assign(new Error('clip: ' + (e && e.message)), { net: true }); };
+    return fetch(url, abort ? { signal: abort.signal } : undefined).then(r => {
+      if (r.status === 503) lost(new Error('HTTP 503'));
+      if (!r.ok) throw new Error('clip HTTP ' + r.status);
+      return r.arrayBuffer().catch(lost);
+    }, lost).then(
+      ab => { clearTimeout(timer); if (Date.now() - t0 < DEVICE_WAIT) late = 0; return ab; },
+      e => { clearTimeout(timer); throw e; });
+  }
 
   function loadClip(url) {
     const c = getCtx();
     if (!c) return Promise.reject(new Error('no AudioContext'));
     if (!clipBuffers.has(url)) {
-      const p = fetch(url)
-        .then(r => { if (!r.ok) throw new Error('clip HTTP ' + r.status); return r.arrayBuffer(); })
+      const p = fetchClip(url)
         .then(ab => new Promise((res, rej) => { c.decodeAudioData(ab, res, rej); }));
       p.catch(() => { if (clipBuffers.get(url) === p) clipBuffers.delete(url); });
       clipBuffers.set(url, p);
-      if (clipBuffers.size > 3) clipBuffers.delete(clipBuffers.keys().next().value);
+      if (clipBuffers.size > 6) clipBuffers.delete(clipBuffers.keys().next().value);
     }
     return clipBuffers.get(url);
   }
 
-  function preloadClip(url) { loadClip(url).catch(() => {}); }
+  // По одному и по порядку: на слабой сети ближайший файл важнее остальных
+  async function preloadClips(urls) {
+    for (const url of urls.slice(0, AHEAD + 1)) await loadClip(url).catch(() => {});
+  }
 
   function playClip(url, { gain = 0, spans = null, onStart = null, onEnd = null, onProgress = null } = {}) {
     stopCurrent();
     const ses = newSession('', onEnd, onStart);
     activeSession = ses;
     unlock();
-    const late = new Promise((_, rej) => setTimeout(() => rej(new Error('clip timeout')), CLIP_WAIT));
-    Promise.race([loadClip(url), late]).then(buf => {
+    inTime(loadClip(url)).then(buf => {
       if (ses.done) return;            // остановили, пока файл ехал
       const c = getCtx();
       if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
@@ -566,10 +606,9 @@ const TTS = (() => {
     const v = (window.speechSynthesis?.getVoices() || [])
       .filter(x => /^de([-_]|$)/i.test(x.lang || ''));
     if (!v.length) return [];
-    // Сетевые нейроголоса без интернета молчат — офлайн берём только
-    // локальные, чтобы не терять работавшую раньше офлайн-озвучку.
-    const offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
-    const pool = offline && v.some(x => x.localService) ? v.filter(x => x.localService) : v;
+    // Сетевые нейроголоса без интернета молчат, а на плохом опаздывают —
+    // берём только локальные, если они есть.
+    const pool = poorNet() && v.some(x => x.localService) ? v.filter(x => x.localService) : v;
     return pool.slice().sort((a, b) => voiceScore(b) - voiceScore(a));
   }
 
@@ -609,7 +648,7 @@ const TTS = (() => {
   function preload(text) {
     text = cleanText(text);
     const found = clips(text);
-    if (found.length) { preloadClip(found[0].url); return; }
+    if (found.length) { preloadClips([found[0].url]); return; }
     if (!text || mode() !== 'audio' || !getCtx()) return;
     loadBuffer(text).catch(() => {});
   }
@@ -698,24 +737,30 @@ const TTS = (() => {
     // Фразы с подсветкой всегда идём через аудио-путь: там известна точная
     // длительность MP3, поэтому подсветка синхронна и в браузере, и в Telegram.
     // (speechSynthesis.onboundary ненадёжен — на многих голосах не срабатывает.)
-    // Без сети mp3 не придёт: в браузере говорит системный голос, без подсветки.
-    const highlight = spans && spans.length && navigator.onLine !== false;
-    if (inTelegram() || highlight) { speakAudio(text, spans, ses); return; }
+    // Без сети или на плохой mp3 не дождаться: в браузере говорит системный
+    // голос, без подсветки.
+    const bestVoice = mode() === 'speech' ? pickBestVoice() : null;
+    const highlight = spans && spans.length && !poorNet();
+    if (!bestVoice) speakAudio(text, spans, ses);
+    else if (!highlight || !getCtx()) speakDevice();
+    else inTime(loadBuffer(text)).then(() => speakAudio(text, spans, ses),
+      () => { if (!ses.done) { if (poorNet()) speakDevice(); else speakAudio(text, spans, ses); } });
 
-    const bestVoice = pickBestVoice();
-    if (hasSpeech() && bestVoice) {
+    function speakDevice() {
       const u = new SpeechSynthesisUtterance(text);
       u.lang  = 'de-DE';
       u.rate  = rate;
       u.pitch = pitch;
       u.voice = findVoice(voiceName) || pickBestVoice() || preferredVoice || bestVoice;
+      ses.arm(NET_GRACE);
       // Сетевому голосу (Edge «Online (Natural)», «Google Deutsch») нужно
       // время на первый ответ сервера — не уходим на фолбэк раньше срока.
-      const waitStart = (u.voice && u.voice.localService === false) ? delay + 800 : delay;
+      // На плохой сети фолбэк (mp3) хуже медленного движка: ждём дольше.
+      const waitStart = Math.max(poorNet() ? 2500 : 0, (u.voice && u.voice.localService === false) ? delay + 800 : delay);
       let settled = false;
       let abandoned = false;   // ушли на аудио-путь: onend этой фразы не наш
       const fb = () => {
-        if (settled) return;
+        if (settled || ses.done) return;   // остановили раньше, чем голос начал
         settled = true;
         abandoned = true;
         try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -746,8 +791,6 @@ const TTS = (() => {
       activeUtterance = u;   // держим ссылку, пока говорит (см. выше)
       window.speechSynthesis.speak(u);
       setTimeout(fb, waitStart);
-    } else {
-      speakAudio(text, spans, ses);
     }
   }
 
@@ -763,7 +806,7 @@ const TTS = (() => {
   }
 
   function init() {
-    window.addEventListener('online', resetOfflineNotice);
+    window.addEventListener('online', () => { late = 0; resetOfflineNotice(); });
     if (navigator.onLine !== false) resetOfflineNotice();
     const g = () => unlock();
     document.addEventListener('touchend', g, { passive: true });
@@ -776,7 +819,7 @@ const TTS = (() => {
     }
   }
 
-  return { init, speak, speakPhrase, speakSlow, stop, preload, clips, playClip, preloadClip, mode, germanVoices, voiceGender, voiceScore, inTelegram };
+  return { init, speak, speakPhrase, speakSlow, stop, preload, clips, playClip, preloadClips, mode, germanVoices, voiceGender, voiceScore, inTelegram };
 })();
 
 TTS.init();

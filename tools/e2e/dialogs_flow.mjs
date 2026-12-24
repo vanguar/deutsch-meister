@@ -42,7 +42,7 @@ async function waitFor(expr, ms = 6000) {
 }
 
 // Заглушка озвучки: начало и конец разнесены по времени, журнал — window.__said
-const STUB = `(() => { window.__said = []; TTS.speak = (text, o) => { o = o || {};
+const STUB = `(() => { window.__said = []; TTS.clips = () => []; TTS.speak = (text, o) => { o = o || {};
   const rec = { text, voiceName: o.voiceName || null, pitch: o.pitch, detune: o.detune || 0, t: Date.now() };
   window.__said.push(rec);
   window.__sayStart = setTimeout(() => o.onStart?.(), 80);

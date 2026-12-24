@@ -118,7 +118,9 @@ const Voice = (() => {
     for (const list of open) {
       const voice = list.cast ? list.cast[who] : list.voice;
       const hash = voice && clipHash(voice, text), row = hash && list.clips[hash];
-      if (row) out.push({ url: clipUrl(hash, row[0]), gain: row[1], times: row[2] || null });
+      if (!row) continue;
+      const url = clipUrl(hash, row[0]);   // одно слово бывает в двух открытых списках
+      if (!out.some(c => c.url === url)) out.push({ url, gain: row[1], times: row[2] || null });
     }
     return out;
   }
