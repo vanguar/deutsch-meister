@@ -1,4 +1,4 @@
-const CACHE = 'deutsch-meister-v281';
+const CACHE = 'deutsch-meister-v282';
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
 const BASE = SCOPE_PATH === '' ? '' : SCOPE_PATH;
 
@@ -7,90 +7,90 @@ const STATIC = [
   BASE + '/',
   BASE + '/index.html',
   BASE + '/manifest.json',
-  BASE + '/css/base.css?v=281',
-  BASE + '/css/sidebar.css?v=281',
-  BASE + '/css/home.css?v=281',
-  BASE + '/css/lesson.css?v=281',
-  BASE + '/css/exercises.css?v=281',
-  BASE + '/js/i18n.js?v=281',
-  BASE + '/js/access.js?v=281',
-  BASE + '/i18n/uk/ui.js?v=281',
-  BASE + '/i18n/ar/ui.js?v=281',
-  BASE + '/js/tg-theme.js?v=281',
-  BASE + '/js/theme.js?v=281',
-  BASE + '/js/progress-model.js?v=281',
-  BASE + '/js/progress.js?v=281',
-  BASE + '/js/offline.js?v=281',
-  BASE + '/css/offline.css?v=281',
-  BASE + '/js/lesson-render.js?v=281',
+  BASE + '/css/base.css?v=282',
+  BASE + '/css/sidebar.css?v=282',
+  BASE + '/css/home.css?v=282',
+  BASE + '/css/lesson.css?v=282',
+  BASE + '/css/exercises.css?v=282',
+  BASE + '/js/i18n.js?v=282',
+  BASE + '/js/access.js?v=282',
+  BASE + '/i18n/uk/ui.js?v=282',
+  BASE + '/i18n/ar/ui.js?v=282',
+  BASE + '/js/tg-theme.js?v=282',
+  BASE + '/js/theme.js?v=282',
+  BASE + '/js/progress-model.js?v=282',
+  BASE + '/js/progress.js?v=282',
+  BASE + '/js/offline.js?v=282',
+  BASE + '/css/offline.css?v=282',
+  BASE + '/js/lesson-render.js?v=282',
   BASE + '/data/course/previews.json',
   BASE + '/i18n/uk/course/previews.json',
   BASE + '/i18n/ar/course/previews.json',
-  BASE + '/js/exercises.js?v=281',
-  BASE + '/js/flashcards.js?v=281',
-  BASE + '/js/tts.js?v=281',
-  BASE + '/js/telegram.js?v=281',
-  BASE + '/js/cloud-sync.js?v=281',
-  BASE + '/js/install-app.js?v=281',
-  BASE + '/js/support.js?v=281',
-  BASE + '/js/home.js?v=281',
-  BASE + '/js/vocab.js?v=281',
-  BASE + '/js/sw-register.js?v=281',
+  BASE + '/js/exercises.js?v=282',
+  BASE + '/js/flashcards.js?v=282',
+  BASE + '/js/tts.js?v=282',
+  BASE + '/js/telegram.js?v=282',
+  BASE + '/js/cloud-sync.js?v=282',
+  BASE + '/js/install-app.js?v=282',
+  BASE + '/js/support.js?v=282',
+  BASE + '/js/home.js?v=282',
+  BASE + '/js/vocab.js?v=282',
+  BASE + '/js/sw-register.js?v=282',
   // Читалка: оболочка библиотеки и её движок. Каталог книг — маленький
   // и нужен сразу, поэтому он в прекеше; ?v= у .json нет намеренно:
   // bump_version.py версионирует только .js/.css, а запросы всё равно
   // идут network-first, так что свежее приходит из сети.
   BASE + '/books.html',
   BASE + '/news.html',
-  BASE + '/css/reader.css?v=281',
-  BASE + '/js/image-reveal.js?v=281',
-  BASE + '/js/library.js?v=281',
-  BASE + '/js/reader.js?v=281',
-  BASE + '/js/tip-swipe.js?v=281',
-  BASE + '/js/reader-tip.js?v=281',
-  BASE + '/js/reader-gloss.js?v=281',
-  BASE + '/js/reader-words.js?v=281',
-  BASE + '/js/reader-speak.js?v=281',
-  BASE + '/js/voice.js?v=281',
-  BASE + '/js/reader-cards.js?v=281',
-  BASE + '/js/reader-dict.js?v=281',
-  BASE + '/css/news.css?v=281',
-  BASE + '/js/news.js?v=281',
+  BASE + '/css/reader.css?v=282',
+  BASE + '/js/image-reveal.js?v=282',
+  BASE + '/js/library.js?v=282',
+  BASE + '/js/reader.js?v=282',
+  BASE + '/js/tip-swipe.js?v=282',
+  BASE + '/js/reader-tip.js?v=282',
+  BASE + '/js/reader-gloss.js?v=282',
+  BASE + '/js/reader-words.js?v=282',
+  BASE + '/js/reader-speak.js?v=282',
+  BASE + '/js/voice.js?v=282',
+  BASE + '/js/reader-cards.js?v=282',
+  BASE + '/js/reader-dict.js?v=282',
+  BASE + '/css/news.css?v=282',
+  BASE + '/js/news.js?v=282',
   // Диалоги: оболочка, движок и оглавление; сами диалоги (data/dialogs/*.json)
   // и фото кладутся в кеш при первом открытии, как главы книг
   BASE + '/dialogs.html',
-  BASE + '/css/dialogs.css?v=281',
-  BASE + '/js/scenes.js?v=281',
-  BASE + '/js/dialogs.js?v=281',
+  BASE + '/css/dialogs.css?v=282',
+  BASE + '/js/scenes.js?v=282',
+  BASE + '/js/dialogs.js?v=282',
   // Автошкола: оболочка, движок и оглавление; уроки и знаки — при открытии
   BASE + '/fahrschule.html',
-  BASE + '/css/fahrschule.css?v=281',
-  BASE + '/js/fahrschule.js?v=281',
+  BASE + '/css/fahrschule.css?v=282',
+  BASE + '/js/fahrschule.js?v=282',
   // Земли Германии: оболочка, движок, витрина и карта; тексты — при открытии
   BASE + '/history.html',
-  BASE + '/css/history.css?v=281',
-  BASE + '/js/history.js?v=281',
+  BASE + '/css/history.css?v=282',
+  BASE + '/js/history.js?v=282',
   BASE + '/data/history/index.json',
-  BASE + '/js/reader-shell.js?v=281',
+  BASE + '/js/reader-shell.js?v=282',
   BASE + '/holidays.html',
-  BASE + '/css/holidays.css?v=281',
-  BASE + '/js/holidays.js?v=281',
+  BASE + '/css/holidays.css?v=282',
+  BASE + '/js/holidays.js?v=282',
   BASE + '/data/holidays/index.json',
   BASE + '/i18n/uk/holidays/index.json',
   BASE + '/i18n/ar/holidays/index.json',
   // Повторение слов: оболочка и движок; словарь — data/vocab/index.json ниже
   BASE + '/review.html',
-  BASE + '/css/review.css?v=281',
-  BASE + '/js/review.js?v=281',
-  BASE + '/js/review-page.js?v=281',
+  BASE + '/css/review.css?v=282',
+  BASE + '/js/review.js?v=282',
+  BASE + '/js/review-page.js?v=282',
   // Leben in Deutschland: оболочка, движок, оглавление; вопросы и картинки — при открытии
   BASE + '/lid.html',
-  BASE + '/css/lid.css?v=281',
-  BASE + '/js/lid.js?v=281',
+  BASE + '/css/lid.css?v=282',
+  BASE + '/js/lid.js?v=282',
   BASE + '/data/lid/index.json',
   BASE + '/laender.html',
-  BASE + '/css/laender.css?v=281',
-  BASE + '/js/laender.js?v=281',
+  BASE + '/css/laender.css?v=282',
+  BASE + '/js/laender.js?v=282',
   BASE + '/data/laender/lands.json',
   BASE + '/data/laender/map.json',
   BASE + '/data/books/index.json',
@@ -204,22 +204,29 @@ async function savePack(pack, rawUrls, progress) {
     const page = ownedUrl(pack.page), href = new URL(pack.href, self.registration.scope);
     ownedUrl(href.href);
     if (!urls.includes(page)) throw new Error('Missing page');
-    for (let i = 0; i < urls.length; i++) {
+    let next = 0, done = 0, failed = false;
+    // A book with speech is hundreds of small files: eight at a time
+    const worker = async () => { while (next < urls.length && !failed) await save(urls[next++]); };
+    const save = async raw => {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       let res;
-      try { res = await fetch(urls[i], { cache: 'reload', signal: controller.signal }); }
+      try { res = await fetch(raw, { cache: 'reload', signal: controller.signal }); }
       finally { clearTimeout(timer); }
       if (!res.ok || res.type === 'opaque') throw new Error('HTTP ' + res.status);
-      if (/\.css(?:\?|$)/.test(urls[i])) {
+      if (/\.css(?:\?|$)/.test(raw)) {
         const css = await res.clone().text();
         for (const m of css.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)) {
-          try { const url = ownedUrl(new URL(m[1], urls[i]).href); if (!urls.includes(url)) urls.push(url); } catch (_) { /* external font: use fallback */ }
+          try { const url = ownedUrl(new URL(m[1], raw).href); if (!urls.includes(url)) urls.push(url); } catch (_) { /* external font: use fallback */ }
         }
       }
-      await cache.put(urls[i], res);
-      progress({ done: i + 1, total: urls.length });
-    }
+      await cache.put(raw, res);
+      progress({ done: ++done, total: urls.length });
+    };
+    // Wait for every worker, so that nothing is written after a failure
+    const ends = await Promise.allSettled(Array.from({ length: 8 }, () => worker().catch(e => { failed = true; throw e; })));
+    const broken = ends.find(e => e.status === 'rejected');
+    if (broken) throw broken.reason;
     // Commit marker LAST. A failed/quota-exceeded download is never advertised.
     await cache.put(META, new Response(JSON.stringify({ id: pack.id, lang: ['ru', 'uk', 'ar'].includes(pack.lang) ? pack.lang : 'ru', voice: ['f', 'm'].includes(pack.voice) ? pack.voice : undefined, title: String(pack.title || pack.id), page, href: href.href, savedAt: Date.now(), count: urls.length }), { headers: { 'Content-Type': 'application/json' } }));
     for (const old of await packs()) if (old.meta.id === pack.id && old.key !== key) await caches.delete(old.key);

@@ -24,7 +24,7 @@ await size(360, 640);
 check('книга открылась', await open('bremer'));
 
 // Слов на странице столько же, сколько времён, в обоих видах текста
-const counts = `(()=>{const bad=[];for(const bs of document.querySelectorAll('.bs')){const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];const c=Voice.clips(s.de)[0];if(!c||c.times.length!==bs.querySelectorAll('.bw').length)bad.push(s.de)}return bad})()`;
+const counts = `(()=>{const bad=document.querySelector('.bs')?[]:['пустая страница'];for(const bs of document.querySelectorAll('.bs')){const s=Reader.state.chapter.paragraphs[bs.dataset.p].s[bs.dataset.s];const c=Voice.clips(s.de)[0];if(!c||c.times.length!==bs.querySelectorAll('.bw').length)bad.push(s.de)}return bad})()`;
 check('у каждого слова главы есть время', !(await b.ev(counts)).length, await b.ev(counts));
 await b.ev(`Reader.toggleInterlinear()`);
 check('и в подстрочнике', !(await b.ev(counts)).length, await b.ev(counts));
@@ -113,14 +113,16 @@ else {
   check('без сети играет скачанный голос', await until(`L.length&&L[L.length-1].t>0.2`) && await b.ev('!L.some(x=>x.say)'), await b.ev('[navigator.onLine,L]'));
   await b.ev('ReaderSpeak.stop()');
   await net(true);
+  await b.ev(`Voice.set('f')`);
 }
 
 // Другие книги и языки
-await open('kafka');
-await tap('#rdPrefsBtn'); await b.wait(300);
-check('у книги без озвучки строки «Голос» нет', await b.ev(`!document.querySelector('[data-pref=voice]')`));
-await tap('#rdSheetClose'); await b.ev('L.length=0'); await b.wait(300); await tap('#rdSpeakBtn');
-check('книга без озвучки читается прежним голосом', await until(`L[0]&&!!L[0].say`), await b.ev('L'));
+for (const id of ['kafka']) {
+  check(id + ': открылась', await open(id));
+  check(id + ': у каждого предложения есть звук и время слов', !(await b.ev(counts)).length, await b.ev(counts));
+}
+await b.wait(500); await b.ev('L.length=0'); await tap('#rdSpeakBtn');
+check('другая книга читается готовым голосом', await until(`L[0]&&L[0].t>0`), await b.ev('L'));
 await b.ev('ReaderSpeak.stop()');
 for (const [lang, word] of [['uk', 'Жіночий'], ['ar', 'نسائي']]) {
   await open('bremer', lang); await tap('#rdPrefsBtn'); await b.wait(500);

@@ -493,6 +493,7 @@
       .then(([ix, qs]) => {
         index = ix;
         items = qs.items || [];
+        if (typeof Voice !== 'undefined') Voice.use('lid/questions');
         byId = Object.fromEntries(items.map(q => [q.id, q]));
         land = getLand();
         fillLands();

@@ -245,7 +245,7 @@ const Fahrschule = (() => {
   // Фраза, которую можно озвучить и перевести целиком (кнопка
   // «Предложение» в тултипе): номер в sentences — data-s
   function sentence(t, tag, cls) {
-    const n = sentences.push({ de: t.de, tr: t.tr || '' }) - 1;
+    const n = sentences.push({ de: t.de, tr: t.tr || '', who: t.s }) - 1;
     return `<${tag} class="fs-s${cls ? ' ' + cls : ''}" data-s="${n}" lang="de" dir="ltr">${wordsHtml(t)}</${tag}>`;
   }
 
@@ -529,6 +529,9 @@ const Fahrschule = (() => {
     exam = null;
     sceneTr = trOn();
     const k = kindOf(u.kind);
+    // В диалоге у каждого свой голос, выбирать нечего
+    const talk = u.kind === 'dialog';
+    Voice.use([{ name: 'fahrschule/' + u.id, cast: false }].concat(talk ? { name: 'fahrschule/' + u.id + '-lines', cast: true } : []));
     // Заголовок урока — фраза 0 (сцены перерегистрируют свои фразы после неё)
     el.heading.innerHTML = `
       <div class="fs-hero-top">
@@ -537,7 +540,9 @@ const Fahrschule = (() => {
       </div>
       ${sentence({ de: u.title, tr: u.titleTr }, 'h1', 'fs-title')}
       <p class="fs-tr fs-title-tr" dir="auto">${esc(u.titleTr)}</p>
-      <p class="fs-intro">${esc(u.intro)}</p>`;
+      <p class="fs-intro">${esc(u.intro)}</p>
+      ${''}`;
+    Voice.mount(el.heading.querySelector('[data-voice-switch]'));
     document.title = u.title + ' | German Morning';
     if (u.kind === 'theory') el.body.innerHTML = theoryHtml(u);
     else if (u.kind === 'dialog') el.body.innerHTML = dialogHtml(u);
@@ -2291,7 +2296,7 @@ const Fahrschule = (() => {
   }
 
   function speakList(ns, key) {
-    run(ns.filter(n => sentences[n]).map(n => ({ text: sentences[n].de, n })), key);
+    run(ns.filter(n => sentences[n]).map(n => ({ text: sentences[n].de, who: sentences[n].who, n })), key);
   }
 
   function togglePlay(kind) {
@@ -2327,7 +2332,7 @@ const Fahrschule = (() => {
       bs: box,
       onAct: (act, info) => {
         if (act === 'speak-word') { ReaderTip.setSpeaking('word'); speak([info.word], 'tip'); }
-        else if (act === 'speak-sentence' && s) { ReaderTip.setSpeaking('sentence'); speak([s.de], 'tip'); }
+        else if (act === 'speak-sentence' && s) { ReaderTip.setSpeaking('sentence'); run([{ text: s.de, who: s.who }], 'tip'); }
       }
     });
     tipFor = opened ? w : null;
