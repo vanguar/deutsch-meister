@@ -609,10 +609,10 @@
   width: 100%;
   margin-top: 16px;
   padding: 15px;
-  background: linear-gradient(135deg, var(--accent2), #6cb2f0);
+  background: var(--accent2);
   border: none;
   border-radius: var(--r-full);
-  color: #fff;
+  color: var(--text-on-btn);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: .4px;

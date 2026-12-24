@@ -77,7 +77,7 @@ const PROG = {
 };
 await fresh(PROG);
 s = await J(SNAP);
-ok(/^(Доброе утро|Добрый день|Добрый вечер)$/.test(s.greet) && /^Guten (Morgen|Tag|Abend)!$/.test(s.greetDe), `приветствие по времени: ${s.greet} / ${s.greetDe}`);
+ok(/^(Доброе утро|Добрый день|Добрый вечер)$/.test(s.greet) && /^(Guten (Morgen|Tag|Abend)|Frohe Weihnachten)!$/.test(s.greetDe), `приветствие по времени: ${s.greet} / ${s.greetDe}`);
 ok(s.btn === 'Продолжить урок' && /lessons\/a1\/lesson-04\//.test(s.href), `«Продолжить урок» → ${s.href}`);
 ok(s.nowTitle === 'Семья' && s.nowNum === '04' && s.nowBg === 'Familie', `карточка: ${s.nowNum} ${s.nowTitle} (${s.nowBg})`);
 // шаги в порядке урока: теория (позади — упражнения уже сданы), пропуски ✓,

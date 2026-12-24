@@ -174,10 +174,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   min-height: 54px;
-  padding: 8px 12px 8px 9px;
+  padding: 8px 10px 8px 9px;
   border-radius: 14px;
   font-size: 13px;
   font-weight: 600;
@@ -223,9 +223,10 @@
 .side-action .sa-txt { flex: 1; min-width: 0; }
 .side-action .sa-title {
   display: block;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text);
+  letter-spacing: -.01em;
 }
 .side-action .sa-sub {
   display: block;

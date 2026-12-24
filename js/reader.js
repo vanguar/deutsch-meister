@@ -76,7 +76,7 @@ const Reader = (() => {
   // остаётся валидным, поэтому dm_reader_prefs из прошлых версий не ломается.
   const THEMES = ['system', 'sepia', 'light', 'dark'];
   const FONTS  = {
-    system: "'DM Sans', sans-serif",
+    system: 'var(--font-body)',
     serif:  "Georgia, 'Iowan Old Style', 'Times New Roman', serif"
   };
   // Какой русский показывать по кнопке 🌐 («перевод»). 'plain' — дословный построчный,

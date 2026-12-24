@@ -52,6 +52,7 @@ ok(await waitFor(HUB_READY, 20000), 'витрина: 16 земель на кар
 ok(await c.ev(`document.querySelectorAll('.ld-shape.is-soon').length === ${16 - READY.length} && document.querySelectorAll('.ld-card.is-soon').length === ${16 - READY.length}`),
   `неготовые земли серые: ${16 - READY.length}`);
 ok(await c.ev(`document.querySelectorAll('.ld-shape.is-ready').length === ${READY.length}`), `готовые на карте подсвечены: ${READY.length}`);
+ok(await c.ev(`(document.getElementById('ldLegendSoon').getClientRects().length > 0) === ${READY.length < 16}`), 'легенда «В разработке» — только пока есть неготовые');
 ok(await c.ev(`[...document.querySelectorAll('.ld-card')].slice(0, ${READY.length}).every(c => !c.classList.contains('is-soon'))`), 'готовые — в начале списка');
 ok(await c.ev(`[...document.querySelectorAll('.ld-card.is-soon')].every(c => /В разработке/.test(c.textContent))`), 'у неготовых — «В разработке»');
 ok(await c.ev(`[...document.querySelectorAll('.ld-flag')].every(i => i.complete && i.naturalWidth > 0)`) || await waitFor(`[...document.querySelectorAll('.ld-flag')].every(i => i.complete && i.naturalWidth > 0)`, 5000), 'флаги загрузились');

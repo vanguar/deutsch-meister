@@ -96,3 +96,6 @@ html[dir="rtl"] .rd-content .rd-p--verse[dir="rtl"] {
   padding-left: 0;
   padding-right: max(0px, calc((100% - 17em) / 2));
 }
+
+/* межбуквенный интервал рвёт арабскую вязь */
+html[dir="rtl"] .side-action .sa-title { letter-spacing: 0; }

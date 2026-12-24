@@ -26,7 +26,7 @@
 
 /* ── Значок уровня ── */
 .dlg-lv-badge {
-  font-family: 'DM Sans', system-ui, sans-serif; font-size: 18px !important; font-weight: 900;
+  font-family: var(--font-body); font-size: 18px !important; font-weight: 900;
   color: var(--text-on-btn); letter-spacing: .5px;
 }
 .dlg-lv-badge.lv-a1 { background: #1b8547; }
@@ -270,7 +270,7 @@ html[dir="rtl"] .dlg-pager { direction: rtl; }
 /* значок уровня у имени */
 .scn-lv {
   display: inline-block; margin-inline-start: 6px; padding: 1px 6px; border-radius: 6px;
-  font-family: "DM Sans", system-ui, sans-serif; font-size: 10px; font-weight: 800; line-height: 1.5;
+  font-family: var(--font-body); font-size: 10px; font-weight: 800; line-height: 1.5;
   letter-spacing: .3px; color: var(--text-on-btn); vertical-align: 1px;
 }
 .scn-lv.lv-a1 { background: #1b8547; }
@@ -287,7 +287,7 @@ html[dir="rtl"] .dlg-pager { direction: rtl; }
   flex: none; width: 30px; height: 30px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--who); color: #fff;
-  font-family: "DM Sans", system-ui, sans-serif; font-size: 14px; font-weight: 800; line-height: 1;
+  font-family: var(--font-body); font-size: 14px; font-weight: 800; line-height: 1;
 }
 
 /* состав сцены */

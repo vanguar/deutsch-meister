@@ -371,7 +371,7 @@
   --rd-accent-soft: color-mix(in srgb, var(--accent2-text) 16%, transparent);
   --rd-red:        var(--accent3);
 
-  --rd-font:    'DM Sans', sans-serif;
+  --rd-font:    var(--font-body);
   --rd-fs:      17px;
   --rd-lh:      1.75;
   --rd-pad-x:   22px;
@@ -551,7 +551,7 @@ body.rd-open { overflow: hidden; }
   justify-content: center;
   gap: .58em;
   color: var(--rd-muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: .66em;
   font-weight: 700;
   letter-spacing: .14em;
@@ -587,7 +587,7 @@ body.rd-open { overflow: hidden; }
 .rd-chapter-translation {
   margin: .5em 0 0;
   color: var(--rd-muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: .76em;
   line-height: 1.35;
 }
@@ -682,7 +682,7 @@ body.rd-open { overflow: hidden; }
   position: absolute;
   white-space: nowrap;
   color: var(--rd-muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: .62em;
   font-weight: 500;
   line-height: 1.15;
@@ -1781,7 +1781,7 @@ body.rd-open { overflow: hidden; }
   align-items: center;
   gap: .5em;
   color: var(--rd-accent);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: .66em;
   font-weight: 700;
   letter-spacing: .12em;
@@ -1811,7 +1811,7 @@ body.rd-open { overflow: hidden; }
   gap: .25em 1.2em;
   margin: .8em 0 0;
   color: var(--rd-muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: .68em;
   line-height: 1.4;
 }
@@ -1852,7 +1852,7 @@ body.rd-open { overflow: hidden; }
   margin: .5em auto 0;
   max-width: 60ch;
   color: var(--rd-muted);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: .7em;
   line-height: 1.4;
   text-align: left;
@@ -1898,7 +1898,7 @@ body.rd-open { overflow: hidden; }
 .rd-lightbox-cap {
   max-width: 720px;
   color: #d8d8e0;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.45;
 }

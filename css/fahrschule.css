@@ -45,7 +45,7 @@ html[dir="rtl"] .fs-page .ico.flip { transform: scaleX(-1); }
 .fs-page :is(a, button):focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }
 
 /* Русские заголовки — шрифтом текста (base.css даёт h1–h3 Playfair) */
-.fs-list-title, .fs-sec-title, .fs-quiz-cta { font-family: 'DM Sans', sans-serif; }
+.fs-list-title, .fs-sec-title, .fs-quiz-cta { font-family: var(--font-body); }
 
 /* Немецкие названия переносятся только между словами */
 .fs-topic-title, .fs-row-de, .fs-cont-de, .fs-title { overflow-wrap: break-word; hyphens: manual; }
@@ -423,7 +423,7 @@ html[dir="rtl"] .fs-tr { text-align: right; }
 .fs-blink { fill: #ffb000; animation: fs-blink 1s steps(2, jump-none) infinite; }
 @keyframes fs-blink { from { opacity: 1; } to { opacity: .15; } }
 .fs-badge circle { fill: #fff; stroke: rgba(0, 0, 0, .45); stroke-width: 1; }
-.fs-badge text { font: 800 12px 'DM Sans', system-ui, sans-serif; fill: #111; text-anchor: middle; }
+.fs-badge text { font: 800 12px var(--font-body); fill: #111; text-anchor: middle; }
 .fs-car.is-picked .fs-badge circle { fill: var(--accent2); stroke: #fff; stroke-width: 1.5; }
 .fs-car.is-picked .fs-badge text { fill: #fff; }
 .fs-badge { transition: opacity .25s ease; }
@@ -447,7 +447,7 @@ html[dir="rtl"] .fs-tr { text-align: right; }
 .fs-hazard.is-on { opacity: 1; }
 .fs-lab { opacity: 0; transition: opacity .3s ease; }
 .fs-lab.is-on { opacity: 1; }
-.fs-lab-text { font: 800 11px 'DM Sans', system-ui, sans-serif; fill: var(--text-strong); text-anchor: middle; }
+.fs-lab-text { font: 800 11px var(--font-body); fill: var(--text-strong); text-anchor: middle; }
 .fs-lab-text.is-r { fill: color-mix(in srgb, #e8c547 70%, var(--text-strong)); }
 .fs-lab-text.is-b { fill: color-mix(in srgb, #f06b6b 70%, var(--text-strong)); }
 .fs-bracket { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
@@ -512,7 +512,7 @@ html[dir="rtl"] .fs-tr { text-align: right; }
 .fs-actor.is-gone { opacity: 0; }
 .fs-taxi { fill: #1a1a1a; }
 .fs-badge-s rect { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
-.fs-badge-s text { font: 800 12px 'DM Sans', system-ui, sans-serif; fill: var(--text-strong); }
+.fs-badge-s text { font: 800 12px var(--font-body); fill: var(--text-strong); }
 .fs-zzz { font-size: 16px; }
 
 /* Техника: контрольные лампы и протектор (тема 9) */
@@ -555,7 +555,7 @@ html[dir="rtl"] .fs-tr { text-align: right; }
 /* Экономичная езда: тахометр, выхлоп, экозона (тема 13) */
 .fs-dial { fill: #1d2733; stroke: #8a929e; stroke-width: 2; }
 .fs-tick { stroke: #e9edf1; stroke-width: 2; }
-.fs-tick-n { font: 700 10px 'DM Sans', system-ui, sans-serif; fill: #e9edf1; text-anchor: middle; }
+.fs-tick-n { font: 700 10px var(--font-body); fill: #e9edf1; text-anchor: middle; }
 .fs-hub { fill: #e9edf1; }
 .fs-tacho-unit { fill: var(--text-muted); }
 .fs-needle path { fill: #ff5a3c; }
@@ -572,9 +572,9 @@ html[dir="rtl"] .fs-tr { text-align: right; }
 .fs-sticker.is-yellow circle { fill: #e8b923; }
 .fs-sticker.is-red circle { fill: #e0484f; }
 .fs-sticker.is-none circle { fill: var(--surface); stroke: var(--text-muted); stroke-dasharray: 3 2; }
-.fs-sticker text { font: 800 13px 'DM Sans', system-ui, sans-serif; fill: #fff; text-anchor: middle; }
+.fs-sticker text { font: 800 13px var(--font-body); fill: #fff; text-anchor: middle; }
 .fs-sticker path { stroke: #e0484f; stroke-width: 2; }
-.fs-pr { font: 800 16px 'DM Sans', system-ui, sans-serif; fill: #2f7fd8; text-anchor: middle; }
+.fs-pr { font: 800 16px var(--font-body); fill: #2f7fd8; text-anchor: middle; }
 @media (prefers-reduced-motion: reduce) { .is-exhaust .fs-puffs circle { animation: none; opacity: .6; } }
 
 /* ── Пробный экзамен (x-01) ── */
@@ -622,7 +622,7 @@ html[dir="rtl"] .fs-exam-tile .fs-row-chev { transform: scaleX(-1); }
 .fs-exam-result.is-fail { border-color: var(--wrong); }
 .fs-exam-result.is-pass .fs-result-big { color: var(--correct); }
 .fs-exam-result.is-fail .fs-result-big { color: var(--wrong); }
-.fs-exam-verdict { margin: 6px 0 0; font-family: 'DM Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--text-strong); }
+.fs-exam-verdict { margin: 6px 0 0; font-family: var(--font-body); font-size: 24px; font-weight: 800; color: var(--text-strong); }
 .fs-exam-result .fs-result-text { margin: 6px 0 4px; }
 .fs-exam-result .fs-quiz-go { background: var(--accent2); color: var(--text-on-btn); }
 .fs-exam-why { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-muted); text-align: center; }

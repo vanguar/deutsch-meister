@@ -3,7 +3,7 @@
    Deutsch Meister Course
    ═══════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
 
 /* ── Design Tokens — Dark (default) ── */
 :root {
@@ -79,6 +79,10 @@
 
 /* ── Spacing, Radius, Shadows, Transitions (theme-independent) ── */
 :root {
+  /* Основной шрифт приложения. Обязан содержать кириллицу: в DM Sans её
+     нет, и русский текст молча рисовался системным Arial. */
+  --font-body: 'Manrope', system-ui, sans-serif;
+
   --sp-xs:  4px;
   --sp-sm:  8px;
   --sp-md:  16px;
@@ -120,7 +124,7 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -268,8 +272,8 @@ h1, h2, h3 {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent2), #6cb2f0);
-  color: #fff;
+  background: var(--accent2);
+  color: var(--text-on-btn);
   box-shadow: var(--shadow-accent);
 }
 .btn-primary:hover {

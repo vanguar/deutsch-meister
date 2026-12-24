@@ -193,6 +193,26 @@ const Home = (() => {
     if (r.top > window.innerHeight * 0.7) window.scrollTo(0, window.scrollY + r.top - window.innerHeight / 3);
   }
 
+  /* ── Рождество: 24–26 декабря по Берлину ──
+     Немецкое приветствие, звезда в шапке и ссылка в праздничный календарь.
+     Включается и гаснет само; дату считает js/holidays.js. Ссылка — на
+     календарь, а не на статью: статья может быть платной. */
+  const CHRISTMAS = { '12-24': 'Heiligabend', '12-25': 'Erster Weihnachtstag', '12-26': 'Zweiter Weihnachtstag' };
+
+  function christmasDay() {
+    if (typeof HolidayDates === 'undefined') return '';
+    return CHRISTMAS[HolidayDates.key(HolidayDates.today()).slice(5)] || '';
+  }
+
+  function paintChristmas(feast) {
+    const note = $('xmasNote'), star = $('xmasStar');
+    if (!note || !star) return;
+    note.closest('.home-head').classList.toggle('is-xmas', !!feast);
+    note.toggleAttribute('hidden', !feast);
+    star.toggleAttribute('hidden', !feast);
+    setText($('xmasDay'), feast);
+  }
+
   /* ── всё, что зависит от прогресса ── */
   function render() {
     const all = cards();
@@ -212,7 +232,9 @@ const Home = (() => {
       : h < 18 ? ['Добрый день', 'Guten Tag!']
       : ['Добрый вечер', 'Guten Abend!'];
     setText($('greetSub'), greet[0]);
-    setText($('greetDe'), greet[1]);
+    const feast = christmasDay();
+    setText($('greetDe'), feast && started ? 'Frohe Weihnachten!' : greet[1]);
+    paintChristmas(feast);
 
     // карточка текущего урока
     if (card) {
@@ -252,9 +274,12 @@ const Home = (() => {
     setText($('xpNow'), xp % XP_PER_LEVEL);
     const fill = $('xpBar');
     if (fill) fill.style.width = Math.min((xp % XP_PER_LEVEL) / XP_PER_LEVEL * 100, 100) + '%';
+    // Первый заход progress.js уже считает днём серии. Пока человек ничего
+    // не сделал, показываем 0 — иначе «1 день подряд» спорит с «Начните сегодня»
+    if (!started && !xp && streak <= 1) streak = 0;
     setText($('streakNum'), streak);
     setText($('streakWord'), plural(streak, 'день подряд', 'дня подряд', 'дней подряд'));
-    setText($('streakHint'), started ? 'Зайдите и завтра' : 'Начните сегодня');
+    setText($('streakHint'), streak ? 'Зайдите и завтра' : 'Начните сегодня');
 
     // путь уроков
     all.forEach(c => {

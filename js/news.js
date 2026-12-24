@@ -13,7 +13,7 @@
 
    «Свежесть» — две разные отметки, чтобы было понятно с первого взгляда:
      🔥 Свежее — новости не больше FRESH_DAYS дней (по дате в источнике);
-     • НОВОЕ   — статью ещё не открывали на этом устройстве (dm_news_seen:<id>).
+     • НЕ ПРОЧИТАНО — статью ещё не открывали на этом устройстве (dm_news_seen:<id>).
    На витрине рубрика подсвечена, только пока в ней есть непрочитанное свежее.
    Zero dependencies.
    ═══════════════════════════════════════════════ */
@@ -153,7 +153,7 @@ const NewsFeed = (() => {
       </div>
       <div class="news-tile-foot">
         <span class="news-tile-count">${countHtml(list.length)}</span>
-        ${unread ? `<span class="news-tile-unread"><i aria-hidden="true"></i><span>${unread}</span> <span>${plural(unread, ['новая', 'новые', 'новых'])}</span></span>` : ''}
+        ${unread ? `<span class="news-tile-unread"><i aria-hidden="true"></i><span>${unread}</span> <span>не прочитано</span></span>` : ''}
         <span class="news-tile-go">Открыть →</span>
       </div>
     </a>`;
@@ -176,7 +176,7 @@ const NewsFeed = (() => {
       .filter(Boolean).join(' ');
     const badges = [
       fresh ? `<span class="nc-badge fresh">🔥 <span>${lead ? 'Самое свежее' : 'Свежее'}</span></span>` : '',
-      seen ? '' : '<span class="nc-badge unread"><i aria-hidden="true"></i><span>Новое</span></span>'
+      seen ? '' : '<span class="nc-badge unread"><i aria-hidden="true"></i><span>Не прочитано</span></span>'
     ].join('');
     return `<article class="${cls}" data-id="${esc(it.id)}">
       <a class="nc-link" href="#news=${encodeURIComponent(it.id)}" data-news="${esc(it.id)}">
@@ -390,7 +390,7 @@ const NewsFeed = (() => {
     load();
   }
 
-  // После закрытия ридера: отметка «Новое» и процент прочтения
+  // После закрытия ридера: отметка «Не прочитано» и процент прочтения
   function refresh() {
     if (loaded) render();
   }

@@ -204,6 +204,7 @@ const Laender = (() => {
     ImageReveal.show(el.list);
     el.list.setAttribute('aria-busy', 'false');
     const ready = lands.filter(l => l.ready);
+    el.legendSoon.hidden = ready.length === lands.length;
     el.done.innerHTML = `<span>Готово</span>: <b>${ready.length}</b> <span>из</span> <b>${lands.length}</b>`
       + ` · <span>прочитано</span>: <b>${ready.filter(isRead).length}</b>`;
   }
@@ -659,6 +660,7 @@ const Laender = (() => {
     el = {
       hub: $('ldHub'), land: $('ldLand'), landBody: $('ldLandBody'), levels: $('ldLevels'),
       map: $('ldMap'), pick: $('ldPick'), list: $('ldList'), done: $('ldDone'),
+      legendSoon: $('ldLegendSoon'),
       game: $('ldGame'), gameBtn: $('ldGameBtn')
     };
     if (!el.hub || !el.land) return;
