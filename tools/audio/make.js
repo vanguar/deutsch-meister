@@ -95,7 +95,10 @@ function wanted(all, stage) {
   return [...out.values()];
 }
 
+/* Recognition takes «Faustregel:» for the name of a speaker and leaves it out,
+   so a clip that was checked by its beginning is marked fine by hand. */
 function judge(c, s) {
+  if (s.fine) { s.bad = ''; return; }
   const heard = s.heard.map(w => w.text).join(' ');
   s.score = similar(c.say, heard);
   s.bad = s.score < enough(c.say) ? 'услышано: ' + heard : '';

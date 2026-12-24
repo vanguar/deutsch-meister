@@ -1,5 +1,5 @@
 {
- "sent": 709464,
+ "sent": 1121101,
  "runs": [
   {
    "at": "2026-12-23T20:46:34.561Z",
@@ -107,14 +107,63 @@
   {
    "at": "2026-12-23T23:57:51.739Z",
    "what": "stage 5",
-   "requests": 4287,
-   "chars": 129442,
-   "usd": 2.847724
+   "requests": 15803,
+   "chars": 539636,
+   "usd": 11.871992
+  },
+  {
+   "at": "2026-12-24T00:27:09.492Z",
+   "what": "try spellings",
+   "requests": 3,
+   "chars": 113,
+   "usd": 0.002486
+  },
+  {
+   "at": "2026-12-24T00:27:14.358Z",
+   "what": "try spellings",
+   "requests": 2,
+   "chars": 65,
+   "usd": 0.00143
+  },
+  {
+   "at": "2026-12-24T00:27:16.943Z",
+   "what": "try spellings",
+   "requests": 2,
+   "chars": 268,
+   "usd": 0.005896
+  },
+  {
+   "at": "2026-12-24T00:27:23.102Z",
+   "what": "try spellings",
+   "requests": 2,
+   "chars": 10,
+   "usd": 0.00022
+  },
+  {
+   "at": "2026-12-24T00:27:25.649Z",
+   "what": "try spellings",
+   "requests": 3,
+   "chars": 94,
+   "usd": 0.002068
+  },
+  {
+   "at": "2026-12-24T00:28:05.357Z",
+   "what": "stage 5",
+   "requests": 13,
+   "chars": 759,
+   "usd": 0.016698
+  },
+  {
+   "at": "2026-12-24T00:28:42.635Z",
+   "what": "stage 5",
+   "requests": 1,
+   "chars": 134,
+   "usd": 0.002948
   }
  ],
  "listen": {
-  "requests": 7577,
-  "seconds": 30126.048,
-  "usd": 3.012651
+  "requests": 12699,
+  "seconds": 51672.024,
+  "usd": 5.167293
  }
 }

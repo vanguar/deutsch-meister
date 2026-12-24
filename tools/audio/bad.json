@@ -60,18 +60,6 @@
   "score": 0.76
  },
  {
-  "voice": "Florian-HD",
-  "text": "Eins, zwei, drei! – Eh’ man’s gedacht,",
-  "why": "услышано: 1, 2, 3 im Monsre Dacht.",
-  "score": 0.8
- },
- {
-  "voice": "Florian-HD",
-  "text": "Mahl’ er das, so schnell er kann!«",
-  "why": "услышано: Weil er das so schnell er kann!",
-  "score": 0.875
- },
- {
   "voice": "Seraphina-HD",
   "text": "Dachte: »Wat geiht meck dat an?!« –",
   "why": "услышано: Dachte: \"Wat geit make dat an?\"",
@@ -80,9 +68,8 @@
  {
   "voice": "Florian-HD",
   "text": "Dachte: »Wat geiht meck dat an?!« –",
-  "why": "услышано: Dachte: \"What guide make that an?\"",
-  "score": 0.64,
-  "out": true
+  "why": "услышано: Dachte, wat geiht meck dat an?",
+  "score": 0.875
  },
  {
   "voice": "Seraphina-HD",
@@ -92,22 +79,30 @@
  },
  {
   "voice": "Seraphina-HD",
-  "text": "Dieser Kerl, sprach der Wirt, sprengte, ganz von Staub bedeckt, vor meinen Gasthof, und rief: »Herr Wirt!« und da ich frage: was gibt’s?",
-  "why": "услышано: \"Dieser Kerl,\" sprach der Wirt, sprengte, ganz von Staub bedeckt, vor meinen Gasthof und rief: \"Herr Wirt!\" \"Was gibt's?\"",
-  "score": 0.8725490196078431
+  "text": "2026 TG9",
+  "why": "слишком длинно: 2.37 с"
  },
  {
   "voice": "Seraphina-HD",
-  "text": "He!",
-  "why": "услышано: Hey.",
-  "score": 0.6666666666666667,
-  "out": true
+  "text": "2026 TP6",
+  "why": "слишком длинно: 2.63 с"
+ },
+ {
+  "voice": "Seraphina-HD",
+  "text": "Sein Maximum erreicht er in der Nacht vom 8. auf den 9. Oktober.",
+  "why": "услышано: Sein Maximum erreicht er in der Nacht vom 8. auf 9.10.",
+  "score": 0.8181818181818181
  },
  {
   "voice": "Florian-HD",
-  "text": "He!",
-  "why": "услышано: Hey.",
-  "score": 0.6666666666666667,
-  "out": true
+  "text": "Halb elf. Die Zeit wird auf die nächste halbe Stunde aufgerundet.",
+  "why": "услышано: 30 Uhr. Die Zeit wird auf die nächste halbe Stunde aufgerundet.",
+  "score": 0.8275862068965517
+ },
+ {
+  "voice": "Seraphina-HD",
+  "text": "Faustregel: Abstand in Metern ist gleich halber Tacho.",
+  "why": "услышано: Abstand in Metern ist gleich halber Tacho.",
+  "score": 0.7777777777777778
  }
 ]

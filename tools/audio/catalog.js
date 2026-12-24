@@ -22,8 +22,19 @@ const MAIN = { f: 'Seraphina-HD', m: 'Florian-HD' };
 const CAST = { f: ['Seraphina-HD', 'Harper-HD', 'Mia-HD'], m: ['Florian-HD', 'Grant-HD', 'Klaus-HD'] };
 // Spelling for the voice only, where it misreads a text: { voice: { text: spelling } }
 const SAY = {
-  // «spie» came out as English «spy»
-  'Florian-HD': { 'Aber die Katze verstand keinen Spaß, sprang ihm ins Gesicht, spie und kratzte.': 'Aber die Katze verstand keinen Spaß, sprang ihm ins Gesicht, spiee und kratzte.' },
+  'Seraphina-HD': {
+    y: 'Ypsilon', j: 'Jot',
+    // Left out «und da ich frage»
+    'Dieser Kerl, sprach der Wirt, sprengte, ganz von Staub bedeckt, vor meinen Gasthof, und rief: »Herr Wirt!« und da ich frage: was gibt’s?':
+      'Dieser Kerl, sprach der Wirt, sprengte, ganz von Staub bedeckt, vor meinen Gasthof, und rief: Herr Wirt, und da ich frage, was gibt’s?'
+  },
+  'Florian-HD': {
+    // «spie» came out as English «spy»
+    'Aber die Katze verstand keinen Spaß, sprang ihm ins Gesicht, spie und kratzte.': 'Aber die Katze verstand keinen Spaß, sprang ihm ins Gesicht, spiee und kratzte.',
+    'Eins, zwei, drei! – Eh’ man’s gedacht,': 'Eins, zwei, drei! – Eh mans gedacht,',
+    'Mahl’ er das, so schnell er kann!«': 'Mahle er das, so schnell er kann!',
+    'Dachte: »Wat geiht meck dat an?!« –': 'Dachte: »Watt geit meck datt an?!«'
+  },
   // This voice swallows a short first sentence
   'Mia-HD': { 'Tschüss! Danke!': 'Tschüss, danke!', 'Juhu! Mama, ich darf Eis essen!': 'Juhu, Mama! Ich darf Eis essen!' }
 };

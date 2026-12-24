@@ -75,6 +75,7 @@ function number(n) {
   if (n < 20) return ONES[n];
   if (n < 100) return (n % 10 ? ONES[n % 10] + 'und' : '') + TENS[Math.floor(n / 10)];
   if (n < 1000 || (n >= 1100 && n < 2000)) return number(Math.floor(n / 100)) + 'hundert' + (n % 100 ? number(n % 100) : '');
+  if (n >= 1e6 && n < 1e9) return (n < 2e6 ? 'eine Million' : number(Math.floor(n / 1e6)) + ' Millionen') + (n % 1e6 ? number(n % 1e6) : '');
   if (n < 1e6) return number(Math.floor(n / 1000)) + 'tausend' + (n % 1000 ? number(n % 1000) : '');
   return String(n);
 }
@@ -85,7 +86,7 @@ const ordinal = n => (({ 1: 'erste', 3: 'dritte', 7: 'siebte', 8: 'achte' })[n] 
 function readings(text) {
   const base = text.replace(/(\d)[. ](?=\d{3}\b)/g, '$1').replace(/%/g, ' prozent').replace(/km\/h/g, ' kilometer pro stunde')
     .replace(/(\d+),(\d\d) ?(?:€|Euro)/g, '$1 euro $2').replace(/€/g, ' euro').replace(/\+/g, ' plus ').replace(/CO₂/g, 'CO2')
-    .replace(/\bDr\./g, 'Doktor').replace(/(\d) ?cm\b/g, '$1 Zentimeter').replace(/(\d) ?km\b/g, '$1 Kilometer');
+    .replace(/\bDr\./g, 'Doktor').replace(/(\d) ?cm\b/g, '$1 Zentimeter').replace(/(\d) ?km\b/g, '$1 Kilometer').replace(/(\d) ?mm\b/g, '$1 Millimeter').replace(/ I\.$/, ' der Erste');
   const clock = half => t => t.replace(/\b(\d{1,2}):(\d\d)( Uhr)?/g, (_, h, m, uhr) => {
     h = Number(h); m = Number(m);
     if (half && m === 30) return 'halb ' + number(h % 12 + 1);

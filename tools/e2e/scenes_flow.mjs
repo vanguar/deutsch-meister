@@ -39,7 +39,7 @@ async function waitFor(expr, ms = 6000) {
   return false;
 }
 
-const STUB = `(() => { window.__said = []; TTS.speak = (text, o) => { o = o || {};
+const STUB = `(() => { window.__said = []; TTS.clips = () => []; TTS.speak = (text, o) => { o = o || {};
   window.__said.push({ text, voiceName: o.voiceName || null, detune: o.detune || 0 });
   window.__sayStart = setTimeout(() => o.onStart?.(), 30);
   window.__sayEnd = setTimeout(() => o.onEnd?.({ ok: true, reason: 'end' }), 90); };

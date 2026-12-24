@@ -541,7 +541,7 @@ const Fahrschule = (() => {
       ${sentence({ de: u.title, tr: u.titleTr }, 'h1', 'fs-title')}
       <p class="fs-tr fs-title-tr" dir="auto">${esc(u.titleTr)}</p>
       <p class="fs-intro">${esc(u.intro)}</p>
-      ${''}`;
+      ${talk ? '' : '<div data-voice-switch></div>'}`;
     Voice.mount(el.heading.querySelector('[data-voice-switch]'));
     document.title = u.title + ' | German Morning';
     if (u.kind === 'theory') el.body.innerHTML = theoryHtml(u);
