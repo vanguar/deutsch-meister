@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from content import EVENTS
+from content import EVENTS, FEASTS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -111,6 +111,7 @@ def artifacts():
             item = {
                 'id': item_id, 'kind': 'holiday', 'rule': date_rule(rule), 'title': title,
                 'titleRu': local_titles[index], 'region': locations[index], 'cover': '✦',
+                'art': FEASTS[slug][0],
                 'author': 'German Morning', 'level': 'B1', 'year': CHECKED[:4],
                 'chapters': 1, 'words': len(tokens), 'minutes': max(1, round(len(tokens) / 45)),
                 'source': sources[0]['name'], 'sourceUrl': sources[0]['url'],
@@ -139,13 +140,30 @@ def artifacts():
     return outputs
 
 
+def feasts():
+    """Days for the home page header. It is painted at once, so this is a script, not a request."""
+    slugs = [event[0] for event in EVENTS]
+    if set(slugs) != FEASTS.keys():
+        raise ValueError(f'FEASTS and EVENTS differ: {sorted(set(slugs) ^ FEASTS.keys())}')
+    drawn = re.findall(r'<symbol id="([a-z-]+)"', (ROOT / 'icons/holidays.svg').read_text(encoding='utf-8'))
+    if set(drawn) != {art for art, _ in FEASTS.values()}:
+        raise ValueError('icons/holidays.svg does not match the pictures in FEASTS')
+    # Two holidays can share a day (31 October): the day off comes first.
+    days = sorted(EVENTS, key=lambda event: 'не выходной' in event[3].split('|')[0])
+    rows = [{'id': slug, 'rule': date_rule(rule), 'title': titles.split('|')[0],
+             'art': FEASTS[slug][0], 'greet': FEASTS[slug][1]} for slug, rule, titles, *_ in days]
+    return ('/* Праздники для шапки главной (js/home.js). Собирает tools/holidays/build.py\n'
+            '   из tools/holidays/content.py — руками не править. */\nconst FEASTS = [\n'
+            + ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in rows) + '\n];\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='verify the committed reader data')
     args = parser.parse_args()
-    outputs = artifacts()
-    for path, data in outputs.items():
-        text = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    outputs = {path: json.dumps(data, ensure_ascii=False, indent=2) + '\n' for path, data in artifacts().items()}
+    outputs[ROOT / 'js/feasts.js'] = feasts()
+    for path, text in outputs.items():
         if args.check:
             if not path.exists() or path.read_text(encoding='utf-8') != text:
                 raise SystemExit(f'Outdated holiday data: {path.relative_to(ROOT)}')

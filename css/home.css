@@ -23,9 +23,6 @@
   --h-tabbar:   var(--surface);
   --h-streak:   #f3ab3c;
   --h-done-ink: #0d1f14;
-  --h-star-lit: #ffdf94;
-  --h-star-shade: #eda63a;
-  --h-star-glow: rgba(255,190,80,.5);
   --h-fresh-bg: rgba(243,171,60,.16);
   --h-fresh-ink: #ffc46b;   /* текст метки «Свежее» на оранжевой подложке */
   --h-ghost:    rgba(255,255,255,.035);
@@ -47,9 +44,6 @@
 [data-theme="light"] {
   --h-streak:   #b0530a;
   --h-done-ink: #ffffff;
-  --h-star-lit: #ffc85c;
-  --h-star-shade: #d98418;
-  --h-star-glow: rgba(217,132,24,.3);
   --h-fresh-bg: rgba(176,83,10,.12);
   --h-fresh-ink: #8a3c00;
   --h-ghost:    rgba(0,0,0,.035);
@@ -143,27 +137,27 @@ html[dir="rtl"] .ico.flip { transform: scaleX(-1); }
   color: var(--h-text); letter-spacing: -.01em;
   margin-top: 2px;
 }
-/* Рождество, 24–26 декабря: звезда справа от приветствия (js/home.js) */
-.home-head.is-xmas { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
-.is-xmas .greet { font-size: clamp(17px, 5.5vw, 23px); }
-.xmas-note {
+/* День праздника: картинка справа от приветствия (js/home.js paintFeast) */
+.home-head.is-feast { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+.is-feast .greet { font-size: clamp(17px, 5.5vw, 23px); }
+.feast-note {
   grid-column: 1; justify-self: start;
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 7px; min-height: 44px;
   color: var(--h-hint); font-size: 14px; text-decoration: none;
 }
-.xmas-note b { color: var(--h-streak); font-weight: 700; }
-.xmas-note:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 2px; border-radius: 8px; }
-.xmas-star {
+.feast-note b { flex-basis: 100%; color: var(--h-streak); font-weight: 700; }
+.feast-note:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 2px; border-radius: 8px; }
+.feast-art {
   grid-column: 2; grid-row: 1 / span 3; align-self: center;
   width: clamp(52px, 16vw, 64px); height: auto; overflow: visible;
-  filter: drop-shadow(0 0 9px var(--h-star-glow));
 }
-.xs-lit { fill: var(--h-star-lit); }
-.xs-shade { fill: var(--h-star-shade); }
+.feast-art.is-pair { width: clamp(84px, 26vw, 104px); }
+/* рождественская звезда светится */
+.feast-art[data-art="star"] { filter: drop-shadow(0 0 9px var(--fx-glow)); }
 @media (prefers-reduced-motion: no-preference) {
-  .xmas-star { animation: xmas-glow 5s ease-in-out infinite; }
+  .feast-art[data-art="star"] { animation: feast-glow 5s ease-in-out infinite; }
 }
-@keyframes xmas-glow { 50% { opacity: .78; } }
+@keyframes feast-glow { 50% { opacity: .78; } }
 .page-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   margin: 8px 2px 18px;

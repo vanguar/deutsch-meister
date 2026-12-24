@@ -915,3 +915,17 @@ body.tabbar-on #installBanner { bottom: calc(var(--tabbar-space) + 12px) !import
 body.tabbar-on .dm-toast,
 body.tabbar-on .ar-toast,
 body.tabbar-on .news-toast { bottom: calc(var(--tabbar-space) + 20px) !important; }
+
+/* ── Цвета картинок к праздникам (icons/holidays.svg) ── */
+:root {
+  --fx-gold: #ffdf94; --fx-gold2: #eda63a; --fx-green: #8fcf7a; --fx-green2: #4f9a55;
+  --fx-red: #ff8a7a; --fx-red2: #d9534a; --fx-blue: #8cc4ff; --fx-blue2: #4a8fd6;
+  --fx-paper: #fbf6ec; --fx-paper2: #cfc7b8; --fx-wood: #c79a6b; --fx-wood2: #6b4a30;
+  --fx-glow: rgba(255,190,80,.5);
+}
+[data-theme="light"] {
+  --fx-gold: #ffc85c; --fx-gold2: #d98418; --fx-green: #6fb45c; --fx-green2: #3b7f45;
+  --fx-red: #ee6a5c; --fx-red2: #bf3a34; --fx-blue: #6aaaf0; --fx-blue2: #2f6fb5;
+  --fx-paper: #e6dccb; --fx-paper2: #b5a88f; --fx-wood: #b98754; --fx-wood2: #5c3d26;
+  --fx-glow: rgba(217,132,24,.3);
+}

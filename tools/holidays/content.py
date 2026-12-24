@@ -380,3 +380,43 @@ Am selben Tag ist in Deutschland auch der Reformationstag.|В тот же ден
 Manche Gemeinden feiern deshalb am Abend eine Churchnight in der Kirche.|Поэтому некоторые общины вечером устраивают в церкви «Ночь в церкви».|Тому деякі громади ввечері влаштовують у церкві «Ніч у церкві».|لذلك تقيم بعض الأبرشيات مساءً «ليلة الكنيسة» في كنائسها.'''),
      ]),
 ]
+
+# Шапка главной в день праздника: картинка (icons/holidays.svg) и приветствие.
+# Без приветствия остаётся обычное «Guten Morgen!»: в дни памяти и там, где
+# поздравляют не всех (Muttertag, Internationaler Frauentag).
+FEASTS = {
+    'neujahr': ('clover', 'Frohes neues Jahr!'),
+    'dreikoenige': ('crown', ''),
+    'valentinstag': ('heart', ''),
+    'rosenmontag': ('jester', 'Helau und Alaaf!'),
+    'frauentag': ('tulip', ''),
+    'karfreitag': ('cross', ''),
+    'ostern': ('egg', 'Frohe Ostern!'),
+    'ostermontag': ('bunny', 'Frohe Ostern!'),
+    'tag-der-arbeit': ('maypole', ''),
+    'muttertag': ('herbs', ''),
+    'christi-himmelfahrt': ('ascension', ''),
+    'pfingstsonntag': ('peony', 'Frohe Pfingsten!'),
+    'pfingstmontag': ('birch', 'Frohe Pfingsten!'),
+    'fronleichnam': ('chalice', ''),
+    'bundesfeier': ('swiss-lantern', ''),
+    'augsburger-friedensfest': ('dove', ''),
+    'mariae-himmelfahrt': ('herbs', ''),
+    'weltkindertag': ('balloons', ''),
+    'deutsche-einheit-tag': ('gate', ''),
+    'erntedank': ('wheat', ''),
+    'nationalfeiertag-oesterreich': ('austria', ''),
+    'reformationstag': ('thesis', ''),
+    'halloween': ('pumpkin', ''),
+    'allerheiligen': ('grave-light', ''),
+    'martinstag': ('lantern', ''),
+    'volkstrauertag': ('wreath', ''),
+    'buss-und-bettag': ('candle', ''),
+    'totensonntag': ('candle', ''),
+    'erster-advent': ('advent', ''),
+    'nikolaus': ('boot', ''),
+    'heiligabend': ('star', 'Frohe Weihnachten!'),
+    'weihnachten': ('star', 'Frohe Weihnachten!'),
+    'zweiter-weihnachtstag': ('star', 'Frohe Weihnachten!'),
+    'silvester': ('fireworks', 'Guten Rutsch!'),
+}

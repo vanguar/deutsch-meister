@@ -193,24 +193,31 @@ const Home = (() => {
     if (r.top > window.innerHeight * 0.7) window.scrollTo(0, window.scrollY + r.top - window.innerHeight / 3);
   }
 
-  /* ── Рождество: 24–26 декабря по Берлину ──
-     Немецкое приветствие, звезда в шапке и ссылка в праздничный календарь.
-     Включается и гаснет само; дату считает js/holidays.js. Ссылка — на
-     календарь, а не на статью: статья может быть платной. */
-  const CHRISTMAS = { '12-24': 'Heiligabend', '12-25': 'Erster Weihnachtstag', '12-26': 'Zweiter Weihnachtstag' };
-
-  function christmasDay() {
-    if (typeof HolidayDates === 'undefined') return '';
-    return CHRISTMAS[HolidayDates.key(HolidayDates.today()).slice(5)] || '';
+  /* ── Праздник сегодня ──
+     Дни, картинки и приветствия — js/feasts.js, даты считает HolidayDates
+     (js/holidays.js, время Берлина). Совпали два праздника (31 октября) —
+     рядом и названия, и картинки. */
+  function feastsToday() {
+    if (typeof HolidayDates === 'undefined' || typeof FEASTS === 'undefined') return [];
+    const now = HolidayDates.today(), day = HolidayDates.key(now);
+    return FEASTS.filter(f => HolidayDates.key(HolidayDates.occurrence(f.rule, now.getUTCFullYear())) === day);
   }
 
-  function paintChristmas(feast) {
-    const note = $('xmasNote'), star = $('xmasStar');
-    if (!note || !star) return;
-    note.closest('.home-head').classList.toggle('is-xmas', !!feast);
-    note.toggleAttribute('hidden', !feast);
-    star.toggleAttribute('hidden', !feast);
-    setText($('xmasDay'), feast);
+  function paintFeast(feasts) {
+    const note = $('feastNote'), art = $('feastArt');
+    if (!note || !art) return;
+    const on = feasts.length > 0;
+    note.closest('.home-head').classList.toggle('is-feast', on);
+    note.toggleAttribute('hidden', !on);
+    art.toggleAttribute('hidden', !on);
+    setText($('feastDay'), feasts.map(f => f.title).join(' · '));
+    if (!on) return;
+    const names = feasts.map(f => f.art).join(' ');
+    if (art.dataset.art === names) return;
+    art.dataset.art = names;
+    art.setAttribute('viewBox', `0 0 ${64 * feasts.length} 64`);
+    art.classList.toggle('is-pair', feasts.length > 1);
+    art.innerHTML = feasts.map((f, i) => `<use href="icons/holidays.svg#${f.art}" x="${64 * i}" width="64" height="64"/>`).join('');
   }
 
   /* ── всё, что зависит от прогресса ── */
@@ -232,9 +239,9 @@ const Home = (() => {
       : h < 18 ? ['Добрый день', 'Guten Tag!']
       : ['Добрый вечер', 'Guten Abend!'];
     setText($('greetSub'), greet[0]);
-    const feast = christmasDay();
-    setText($('greetDe'), feast && started ? 'Frohe Weihnachten!' : greet[1]);
-    paintChristmas(feast);
+    const feasts = feastsToday();
+    setText($('greetDe'), started && feasts.find(f => f.greet)?.greet || greet[1]);
+    paintFeast(feasts);
 
     // карточка текущего урока
     if (card) {

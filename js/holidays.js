@@ -177,6 +177,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
       const group = byDate.get(iso);
       const target = group.length > 1 && group[0] === item ? ` id="holiday-list-${iso}"` : '';
       return `<li><a class="hd-event"${target} href="#holiday=${esc(item.id)}" data-holiday="${esc(item.id)}" data-date="${iso}">
+        ${item.art ? `<svg class="hd-event-art" viewBox="0 0 64 64" aria-hidden="true"><use href="icons/holidays.svg#${esc(item.art)}"/></svg>` : ''}
         <time datetime="${iso}">${esc(shortDate.format(when))}</time>
         <span><span class="hd-event-title">${esc(item.titleRu)}</span><span class="hd-event-place">${esc(item.region)}</span></span>
         <span class="hd-event-arrow" aria-hidden="true">→</span></a></li>`;

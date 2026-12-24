@@ -1,7 +1,9 @@
-// E2E: рождественская шапка главной (js/home.js paintChristmas) и правки
-// оформления: включается 24–26 декабря по Берлину и гаснет сама.
+// E2E: праздничная шапка главной (js/home.js paintFeast): каждый праздник
+// календаря включается в свой день по Берлину и гаснет сам.
 //   python -m http.server 8765   (из корня репо)
-//   node --experimental-websocket tools/e2e/christmas_flow.mjs
+//   node --experimental-websocket tools/e2e/feast_flow.mjs
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import { start } from './cdp.mjs';
 
 const B = process.env.BASE || 'http://127.0.0.1:8765';
@@ -29,11 +31,11 @@ async function open({ now, width = 390, theme = 'dark', lang = 'ru', started = t
   return J(`(() => {
     const q = id => document.getElementById(id), r = e => e.getBoundingClientRect();
     const vis = e => !!e && r(e).width > 0 && r(e).height > 0;
-    const star = q('xmasStar'), note = q('xmasNote'), de = q('greetDe');
+    const star = q('feastArt'), note = q('feastNote'), de = q('greetDe');
     const range = document.createRange(); range.selectNodeContents(de);
     const text = range.getBoundingClientRect(), s = r(star);
-    return { star: vis(star), note: vis(note), de: de.textContent, day: q('xmasDay').textContent, noteText: note.innerText,
-      href: note.getAttribute('href'), noteH: Math.round(r(note).height), lines: Math.round(text.height / parseFloat(getComputedStyle(de).lineHeight)),
+    return { star: vis(star), note: vis(note), de: de.textContent, day: q('feastDay').textContent, art: star.dataset.art, drawn: star.getBBox().width > 20, noteText: note.innerText,
+      href: note.getAttribute('href'), noteH: Math.round(r(note).height), chev: vis(note) && r(note.querySelector('svg')).top < r(note.querySelector('span')).bottom, lines: Math.round(text.height / parseFloat(getComputedStyle(de).lineHeight)),
       overlap: vis(star) && text.right > s.left && text.left < s.right && text.bottom > s.top && text.top < s.bottom,
       hscroll: document.documentElement.scrollWidth > innerWidth + 1,
       streak: q('streakNum').textContent, stat: q('statStreak').textContent };
@@ -57,13 +59,31 @@ for (const lang of ['ru', 'uk', 'ar']) for (const theme of ['dark', 'light']) fo
   s = await open({ now: '2026-12-26T10:00:00Z', lang, theme, width });
   ok(s.star && s.note && !s.overlap && !s.hscroll && s.lines === 1 && s.noteH >= 44, `${lang} ${theme} ${width}px`, s);
   if (lang !== 'ru') ok(!/Праздники/.test(s.noteText), `${lang}: подпись переведена`, s.noteText);
-  if (width !== 768) await c.shot(`xmas_${lang}_${theme}_${width}.png`);
+  if (width !== 768) await c.shot(`feast_${lang}_${theme}_${width}.png`);
 }
 
-console.log('4. Ссылка');
+console.log('4. Каждый праздник календаря в свой день');
+const H = createRequire(import.meta.url)('../../js/holidays.js');
+const FEASTS = new Function(readFileSync(new URL('../../js/feasts.js', import.meta.url), 'utf8') + ';return FEASTS')();
+const QUIET = ['karfreitag', 'allerheiligen', 'volkstrauertag', 'buss-und-bettag', 'totensonntag'];
+ok(FEASTS.length === 34, 'праздников 34', FEASTS.length);
+for (const f of FEASTS) {
+  const iso = H.key(H.occurrence(f.rule, 2027));
+  s = await open({ now: iso + 'T10:00:00Z', width: 320 });
+  const same = FEASTS.filter(x => H.key(H.occurrence(x.rule, 2027)) === iso);
+  ok(s.star && s.drawn && s.note && s.day === same.map(x => x.title).join(' · ') && s.art === same.map(x => x.art).join(' ') && s.chev && !s.overlap && !s.hscroll && s.lines === 1, `${iso} ${s.day} — ${s.art}, «${s.de}»`, s);
+  if (QUIET.includes(f.id)) ok(/^Gute/.test(s.de), 'день памяти: без поздравления', s.de);
+  await c.shot(`feast_${f.id}.png`);
+}
+s = await open({ now: '2027-10-31T10:00:00Z' });
+ok(s.day === 'Reformationstag · Halloween', 'совпали два праздника — выходной первым', s.day);
+
+console.log('5. Ссылка');
 ok(s.href === 'holidays.html', 'ведёт в календарь, открытый всем');
-await c.ev(`document.getElementById('xmasNote').click()`);
+await c.ev(`document.getElementById('feastNote').click()`);
 ok(await waitFor(`location.pathname.endsWith('/holidays.html') && document.querySelectorAll('.hd-days [data-holiday]').length > 0`), 'календарь открылся');
+ok(await waitFor(`[...document.querySelectorAll('.hd-event')].every(e => e.querySelector('.hd-event-art')?.getBBox().width > 20) && document.documentElement.scrollWidth <= innerWidth + 1`), 'в списке календаря у каждого праздника своя картинка');
+await c.shot('feast_calendar.png');
 
 const errs = c.errors();
 ok(errs.length === 0, 'нет ошибок JS', errs);
