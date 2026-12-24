@@ -5,6 +5,7 @@
   const DIRTY = 'dm_sync_dirty', LAST = 'dm_sync_last';
   let started = false, running = false, importing = false, timer = null, revision = 0, failures = 0;
   let state = 'local';
+  let merged = false;   // облачный снимок уже прочитан и влит в локальный
   const id = () => window.Telegram?.WebApp?.initData || '';
   const get = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const put = (k,v) => { try { localStorage.setItem(k,v); } catch (_) {} };
@@ -50,7 +51,7 @@
       const first = await call({});
       // права платного доступа приходят тем же ответом (js/access.js)
       if (first.access && window.Access) Access.ingest(first.access);
-      merge(first.data);
+      merge(first.data); merged = true;
       const rev = revision;
       const result = await call({ data: Progress.exportAll() });
       merge(result.data);
@@ -70,7 +71,11 @@
     if (!started) return;
     put(DIRTY, '1');
     // Beacon has no acknowledgement. Keep dirty until a successful foreground sync.
-    if (!running) call({ data: Progress.exportAll() }, true).catch(() => {});
+    if (running) return;
+    const data = Progress.exportAll();
+    // extra сервер не сливает, а заменяет: пока облачное не прочитано, не шлём
+    if (!merged) delete data.extra;
+    call({ data }, true).catch(() => {});
   }
   function init() {
     if (typeof Progress === 'undefined') return;

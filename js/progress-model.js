@@ -118,6 +118,27 @@ const ProgressModel = (() => {
     Object.keys(all).sort((i, j) => Number(j) - Number(i)).slice(0, 50).sort().forEach(k => { x[k] = all[k]; });
     return { q, x };
   }
-  return { global, status, vocab, driving, exam, review, lid };
+  // Остальное, что жалко потерять вместе с телефоном: scenes — роли и лучший
+  // счёт «Сцен» (dm_scn_done), news — открытые статьи (dm_news_seen:*),
+  // landQuiz и landGame — лучшие результаты земель, lidLand — своя земля.
+  // Сервер хранит это поле как есть, поэтому слияние — только здесь.
+  function extra(a = {}, b = {}) {
+    a = object(a); b = object(b);
+    const sa = object(a.scenes), sb = object(b.scenes), scenes = {};
+    union(Object.keys(sa), Object.keys(sb)).sort().forEach(k => {
+      const x = object(sa[k]), y = object(sb[k]), rec = {};
+      const roles = { ...object(x.roles), ...object(y.roles) };
+      if (Object.keys(roles).length) rec.roles = roles;
+      const quiz = [x.quiz, y.quiz].filter(Boolean).sort((i, j) => (parseInt(j, 10) || 0) - (parseInt(i, 10) || 0))[0];
+      if (quiz) rec.quiz = quiz;
+      scenes[k] = rec;
+    });
+    const out = { scenes, news: maxMap(a.news, b.news), landQuiz: maxMap(a.landQuiz, b.landQuiz),
+      landGame: Math.max(number(a.landGame), number(b.landGame)) };
+    const land = [a.lidLand, b.lidLand].find(v => /^[a-z]{2}$/.test(v || ''));
+    if (land) out.lidLand = land;
+    return out;
+  }
+  return { global, status, vocab, driving, exam, review, lid, extra };
 })();
 if (typeof module !== 'undefined') module.exports = ProgressModel;

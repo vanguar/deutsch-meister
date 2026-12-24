@@ -558,7 +558,30 @@ const Progress = (() => {
     out.drivingLast = _readJson('dm_fs_last_pos');
     out.review = ProgressModel.review(_readJson('dm_review') || {});
     out.lid = ProgressModel.lid(_readJson('dm_lid') || {});
+    out.extra = _loadExtra();
     return out;
+  }
+
+  /* ── Сцены, новости, земли: см. ProgressModel.extra ── */
+  function _loadExtra() {
+    const out = { scenes: _readJson('dm_scn_done') || {}, news: {}, landQuiz: {} };
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('dm_news_seen:')) out.news[k.slice('dm_news_seen:'.length)] = localStorage.getItem(k);
+        if (k.startsWith('dm_land_quiz:')) out.landQuiz[k.slice('dm_land_quiz:'.length)] = localStorage.getItem(k);
+      });
+      out.landGame = localStorage.getItem('dm_land_game');
+      out.lidLand = localStorage.getItem('dm_lid_land');
+    } catch {}
+    return ProgressModel.extra(out);
+  }
+
+  function _saveExtra(x) {
+    if (Object.keys(x.scenes).length) localStorage.setItem('dm_scn_done', JSON.stringify(x.scenes));
+    Object.entries(x.news).forEach(([id, ts]) => localStorage.setItem('dm_news_seen:' + id, String(ts)));
+    Object.entries(x.landQuiz).forEach(([id, n]) => localStorage.setItem('dm_land_quiz:' + id, String(n)));
+    if (x.landGame) localStorage.setItem('dm_land_game', String(x.landGame));
+    if (x.lidLand) localStorage.setItem('dm_lid_land', x.lidLand);
   }
 
   /* ── Читалка: позиции и сборники слов ──────────────────────────
@@ -740,6 +763,7 @@ const Progress = (() => {
       localStorage.setItem('dm_fs_exam', JSON.stringify(exam));
       localStorage.setItem('dm_review', JSON.stringify(review));
       localStorage.setItem('dm_lid', JSON.stringify(lid));
+      _saveExtra(ProgressModel.extra(_loadExtra(), cloud.extra));
       const last = _mergePos(_readJson('dm_fs_last_pos'), cloud.drivingLast);
       if (last) { localStorage.setItem('dm_fs_last_pos', JSON.stringify(last)); localStorage.setItem('dm_fs_last', last.id); }
     } catch {}

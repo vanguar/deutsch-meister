@@ -14,10 +14,23 @@ const Exercises = (() => {
   let score = { correct: 0, total: 0 };
   const results = new Map();
   const sessionKey = 'dm_exercise:' + (typeof LESSON_DATA !== 'undefined' ? LESSON_DATA.id : '');
-  const signature = JSON.stringify(typeof LESSON_DATA !== 'undefined' ? LESSON_DATA.exercises : {});
+  // Подпись — строение заданий, а не их текст: исправленная опечатка или
+  // перевод в новой версии приложения не должны стирать начатый урок.
+  const size = raw => (Array.isArray(raw) ? raw : raw?.items || raw?.sentences || []).length;
+  const shape = ex => JSON.stringify({
+    fill: size(ex?.fillBlanks), dict: size(ex?.dictation),
+    choice: normalizeMultipleChoice(ex?.multipleChoice).map(q => [q.options.length, q.correctIndex]),
+    match: normalizeMatching(ex?.matching).map(p => p.id)
+  });
+  const signature = shape(typeof LESSON_DATA !== 'undefined' ? LESSON_DATA.exercises : {});
   let session;
-  try { session = JSON.parse(localStorage.getItem(sessionKey) || 'null'); } catch (_) {}
-  if (!session || session.signature !== signature) session = { signature, answers: {}, order: {}, steps: {} };
+  try {
+    session = JSON.parse(localStorage.getItem(sessionKey) || 'null');
+    // До 2026-12-24 подписью были сами задания целиком
+    const old = session && JSON.parse(session.signature);
+    if (old && !('fill' in old)) session.signature = shape(old);
+  } catch (_) { session = null; }
+  if (!session || session.signature !== signature || !session.answers) session = { signature, answers: {}, order: {}, steps: {} };
   function saveSession() { try { localStorage.setItem(sessionKey, JSON.stringify(session)); } catch (_) {} }
   function award(n, task) { Progress.addXP(n, LESSON_DATA.id + ':' + task); }
   function shuffled(items) {
@@ -299,18 +312,35 @@ const Exercises = (() => {
       rightCol.appendChild(createMatchItem(pair.id, 'right', pair.ru));
     });
 
+    // Пары, собранные раньше: урок открыли снова
+    pairs.filter(pair => session.answers['match:' + pair.id]).forEach(pair => {
+      [...leftCol.children, ...rightCol.children].forEach(el => {
+        if (el.dataset.pairId === String(pair.id)) el.classList.add('matched');
+      });
+      matchedPairs++;
+      addResult(true, 'match:' + pair.id);
+    });
+    if (matchedPairs === totalPairs) finishMatch(totalPairs);
+
     function createMatchItem(pairId, side, text) {
       const el = document.createElement('div');
       el.className = 'match-item';
       el.tabIndex = 0; el.setAttribute('role', 'button');
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
-      el.dataset.pairId = pairId;
+      el.dataset.pairId = String(pairId);
       el.dataset.side   = side;
       el.textContent    = text;
 
       el.addEventListener('click', () => handleMatchClick(el, pairId, side, totalPairs));
       return el;
     }
+  }
+
+  function finishMatch(totalPairs) {
+    showBanner('matchResult', totalPairs, totalPairs);
+    // ✦ All pairs matched correctly — section done.
+    Progress.markSectionDone('match', 100);
+    retryButton(document.getElementById('matchResult'));
   }
 
   function handleMatchClick(el, pairId, side, totalPairs) {
@@ -349,16 +379,11 @@ const Exercises = (() => {
       prev.el.classList.add('matched');
       el.classList.add('matched');
       matchedPairs++;
-      addResult(true);
+      session.answers['match:' + pairId] = true; saveSession();
+      addResult(true, 'match:' + pairId);
       award(8, 'match:' + pairId);
 
-      if (matchedPairs === totalPairs) {
-        setTimeout(() => {
-          showBanner('matchResult', totalPairs, totalPairs);
-          // ✦ All pairs matched correctly — section done.
-          Progress.markSectionDone('match', 100);
-        }, 300);
-      }
+      if (matchedPairs === totalPairs) setTimeout(() => finishMatch(totalPairs), 300);
     } else {
       // Wrong pair
       prev.el.classList.add('wrong-match');
