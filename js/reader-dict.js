@@ -253,6 +253,7 @@ const ReaderDict = (() => {
         ReaderSpeak.word(rec.de);
       }
     });
+    if (typeof TTS !== 'undefined') TTS.warm(rec.de);
   }
 
   /* ── Статус ── */

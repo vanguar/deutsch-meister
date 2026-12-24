@@ -424,7 +424,7 @@ const Dialogs = (() => {
           <div class="dlg-de" lang="de" dir="ltr">${esc(ln.de)}</div>
           <div class="dlg-tr" dir="auto">${esc(ln.tr || '')}</div>
         </div>
-        <button class="dlg-say" type="button" data-say="${i}" aria-controls="dlgLine-${i}" title="Озвучить реплику" aria-label="Озвучить реплику">
+        <button class="dlg-say" type="button" data-say="${i}" data-speech="${esc(ln.de)}" data-speech-who="${esc(ln.s)}" aria-controls="dlgLine-${i}" title="Озвучить реплику" aria-label="Озвучить реплику">
           <svg class="dlg-icon dlg-say-scene" aria-hidden="true"><use href="#dlg-icon-${sceneIcon}"/></svg>
           <span class="speech-wave dlg-say-wave" aria-hidden="true"><span></span><span></span><span></span></span>
           <svg class="dlg-icon dlg-icon-solid dlg-say-badge" aria-hidden="true"><use href="#dlg-icon-play"/></svg>

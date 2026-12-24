@@ -271,7 +271,7 @@
     const tr = q.t || {};
     let h = `<div class="ld-qnum">${q.land ? `<span lang="de" dir="ltr">${esc((index.lands.find(x => x.id === q.land) || {}).name || '')}</span> · ` : ''}<span>Вопрос ${num(q)}</span></div>`;
     h += `<div class="ld-qrow"><p class="ld-q" lang="de" dir="ltr">${esc(q.q)}</p>` +
-      `<button type="button" class="ld-say" data-say="q" title="Послушать" aria-label="Послушать">${SPEAK}</button></div>`;
+      `<button type="button" class="ld-say" data-say="q" data-speech="${esc(q.q)}" title="Послушать" aria-label="Послушать">${SPEAK}</button></div>`;
     if (showTr && tr.q) h += `<p class="ld-q-tr" dir="auto">${esc(tr.q)}</p>`;
     if (q.img) {
       const credit = q.img === 'reichstag.jpg' ? creditOf('reichstag') : '';

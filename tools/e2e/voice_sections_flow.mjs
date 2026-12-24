@@ -12,13 +12,12 @@ await b.send('Page.addScriptToEvaluateOnNewDocument', { source: `window.NEW=0;wi
   const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){NEW++;return start.apply(this,a)};
   addEventListener('DOMContentLoaded',()=>{const s=TTS.speak;TTS.speak=(t,o)=>{if(o&&o.recorded===false)SAID.push(t);return s(t,o)}})` });
 const go = async (page, ready) => { await b.go(`${BASE}${page.replace('#', '?lang=ru&x=' + Date.now() + '#')}`, 300); const ok = await until(ready); await b.ev('Voice.ready()'); return ok; };
-const seen = `(()=>{const s=[...document.querySelectorAll('[data-voice=f]')].find(e=>e.getClientRects().length);if(!s)return false;const r=s.getBoundingClientRect();return r.height>=44&&r.right<=innerWidth&&r.left>=0})()`;
 const played = async (act, name) => { await b.ev('NEW=0;SAID=[]'); await b.ev(act); check(name, await until('NEW>0', 6000) && !(await b.ev('SAID.length')), await b.ev('[NEW,SAID]')); await b.ev('ReaderSpeak.stop()'); };
 
 for (const page of ['books', 'laender', 'history', 'holidays', 'news', 'lid', 'fahrschule']) {
-  await go(page + '.html#', `document.readyState==='complete'&&!!document.querySelector('[data-voice]')`);
+  await go(page + '.html#', `document.readyState==='complete'&&typeof Voice!=='undefined'`);
   await b.wait(500);
-  check(page + ': кнопка голоса на виду', await b.ev(seen));
+  check(page + ': переключателя голоса нет — он в профиле', await b.ev(`!document.querySelector('[data-voice]')`));
   await b.shot(`voice_${page}.png`);
 }
 const items = async f => (await (await fetch(BASE + f)).json());
@@ -43,7 +42,6 @@ check('LiD: у каждого вопроса есть звук', (await b.ev(`fe
 
 for (const [id, talk] of [['t-01', false], ['p-01', true], ['k-01', false]]) {
   await go(`fahrschule.html#u=${id}`, `!!document.querySelector('#fsHeading .fs-title')`);
-  check(id + (talk ? ': в диалоге кнопки нет' : ': кнопка на виду'), await b.ev(`!!document.querySelector('#fsHeading [data-voice]')`) === !talk);
   if (talk) check(id + ': у каждой реплики голос персонажа', await b.ev(`fetch('data/fahrschule/${id}.json').then(r=>r.json()).then(d=>d.lines.every(l=>Voice.clips(l.de,l.s).length)&&new Set(d.lines.map(l=>Voice.clips(l.de,l.s)[0].url)).size>1)`));
   if (await b.ev(`!!document.querySelector('.fs-say')`)) await played(`document.querySelector('.fs-say').click()`, id + ': фраза играет готовым голосом');
   if (await b.ev(`!!document.querySelector('.fs-avatar[data-say]')`)) await played(`document.querySelector('.fs-avatar[data-say]').click()`, id + ': реплика играет готовым голосом');

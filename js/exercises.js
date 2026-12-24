@@ -391,7 +391,7 @@ const Exercises = (() => {
       card.className = 'dictation-card';
       card.innerHTML = `
         <div class="dictation-top">
-          <button class="big-play-btn" title="Прослушать" data-text="${escapeHtml(item.audio || item.word)}">🔊</button>
+          <button class="big-play-btn" title="Прослушать" data-speech="${escapeHtml(item.audio || item.word)}">🔊</button>
           <div class="dictation-info">
             <span class="dictation-num">${unitLabel} ${i + 1} из ${words.length}</span><br>
             Нажмите 🔊 и напишите то, что услышали

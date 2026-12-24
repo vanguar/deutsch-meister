@@ -210,7 +210,12 @@ const ReaderCards = (() => {
       cards: deck,
       ids: IDS,
       showProgress: true,
-      onShow: card => { hush(); if (elCard) elCard.dataset.size = sizeOf(card); },
+      onShow: card => {
+        hush();
+        if (elCard) elCard.dataset.size = sizeOf(card);
+        const say = document.getElementById('rdCardSayFront');
+        if (say) say.dataset.speech = card.word;   // звук заранее, js/tts.js
+      },
       // Перевернул — слово звучит сразу; динамик нужен, чтобы повторить
       onFlip: (card, flipped) => { if (flipped) say(false); else hush(); },
       onGood: card => {

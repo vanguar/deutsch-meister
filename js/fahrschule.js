@@ -540,9 +540,7 @@ const Fahrschule = (() => {
       </div>
       ${sentence({ de: u.title, tr: u.titleTr }, 'h1', 'fs-title')}
       <p class="fs-tr fs-title-tr" dir="auto">${esc(u.titleTr)}</p>
-      <p class="fs-intro">${esc(u.intro)}</p>
-      ${talk ? '' : '<div data-voice-switch></div>'}`;
-    Voice.mount(el.heading.querySelector('[data-voice-switch]'));
+      <p class="fs-intro">${esc(u.intro)}</p>`;
     document.title = u.title + ' | German Morning';
     if (u.kind === 'theory') el.body.innerHTML = theoryHtml(u);
     else if (u.kind === 'dialog') el.body.innerHTML = dialogHtml(u);
@@ -580,9 +578,15 @@ const Fahrschule = (() => {
     <p class="fs-note">${icon('i-info')}<span>Нажмите на слово — перевод слова, на строку — перевод фразы. Кнопка с языком показывает или скрывает перевод всех фраз.</span></p>`;
   }
 
+  // Текст фразы для загрузки звука заранее (js/tts.js)
+  function speechAttrs(n) {
+    const s = sentences[n];
+    return s ? ` data-speech="${esc(s.de)}"${s.who ? ` data-speech-who="${esc(s.who)}"` : ''}` : '';
+  }
+
   // Озвучка строки. Пока звучит (сама или в «Слушать урок») — синяя, с паузой
   function sayBtn(n) {
-    return `<button class="dlg-say fs-say" type="button" data-say="${n}" title="Озвучить фразу" aria-label="Озвучить фразу">${icon('i-speaker', 'fs-say-on')}${icon('i-pause', 'fs-say-off')}</button>`;
+    return `<button class="dlg-say fs-say" type="button" data-say="${n}"${speechAttrs(n)} title="Озвучить фразу" aria-label="Озвучить фразу">${icon('i-speaker', 'fs-say-on')}${icon('i-pause', 'fs-say-off')}</button>`;
   }
 
   // Перевод ситуации сцены: ситуация, вопрос и варианты разом
@@ -971,7 +975,7 @@ const Fahrschule = (() => {
           ${sentence(ln, 'div', 'dlg-de fs-de')}
           <div class="dlg-tr fs-tr" dir="auto">${esc(ln.tr || '')}</div>
         </div>
-        <button class="dlg-say fs-avatar" type="button" data-say="${n}" aria-pressed="false"
+        <button class="dlg-say fs-avatar" type="button" data-say="${n}"${speechAttrs(n)} aria-pressed="false"
           title="Озвучить фразу" aria-label="Озвучить фразу" aria-describedby="fs-speaker-${n}">
           ${icon(instructor ? 'i-instructor' : 'i-student', 'fs-avatar-role')}
           <span class="ui-spinner" aria-hidden="true"></span>
@@ -2336,6 +2340,7 @@ const Fahrschule = (() => {
       }
     });
     tipFor = opened ? w : null;
+    if (opened) { if (s) TTS.warm(s.de, s.who); TTS.warm(w.textContent); }
   }
 
   function tipOpenFor(w) { return tipFor === w && ReaderTip.isOpen(); }

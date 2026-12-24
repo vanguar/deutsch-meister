@@ -371,9 +371,9 @@ a.read { text-decoration: none; }
   min-height: 42px; padding: 0 10px;
   color: var(--h-hint); font: inherit; font-size: 16px; font-weight: 700;
 }
-.seg button.on { background: var(--h-btn); color: var(--h-btn-text); }
+.seg button.on, .seg button[data-voice][aria-pressed="true"] { background: var(--h-btn); color: var(--h-btn-text); }
 .seg.small { border-radius: 12px; padding: 3px; background: var(--h-bg); }
-.seg.small button { min-height: 32px; font-size: 14px; border-radius: 9px; padding: 0 12px; }
+.seg.small button { min-height: 40px; font-size: 14px; border-radius: 9px; padding: 0 12px; }
 
 /* ── курс ── */
 .lvl-card {

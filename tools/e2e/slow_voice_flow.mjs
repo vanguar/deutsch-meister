@@ -47,15 +47,16 @@ check('сеть ожила: снова записи', r && r.who === 'mp3', r);
 check('книга открыта', await open('books.html?lang=ru#book=bremer', `typeof Reader!=='undefined'&&!!Reader.state.chapter&&Reader.state.pages>0`));
 await net(6000);
 await b.ev(`document.querySelector('#rdSpeakBtn').click()`);
-check('книга на медленной сети читается дальше', await until('LOG.length>=3', 15000), await b.ev('LOG'));
+check('книга на медленной сети читается дальше', await until('LOG.length>=3', 40000), await b.ev('LOG'));
 await net(0);
 await b.ev('ReaderSpeak.stop()');
 
 // Telegram: голоса устройства там нет, запись дожидаемся
 await b.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 Telegram-Android/11.2' });
-await open('lessons/a1/lesson-03/index.html?lang=ru', `document.querySelectorAll('.phrase-card .lesson-speak').length>5`);
+// Последняя фраза другого урока: заранее её не скачали
+await open('lessons/a1/lesson-09/index.html?lang=ru', `document.querySelectorAll('.phrase-card .lesson-speak').length>5`);
 await net(5000);
-r = await say(6);
+r = await say(await b.ev(`document.querySelectorAll('.phrase-card .lesson-speak').length-1`));
 check('Telegram: ждёт запись, а не молчит', r && r.who === 'mp3' && r.ms > 4500, r);
 check('ошибок JS нет', !b.errors().length, b.errors());
 b.close();

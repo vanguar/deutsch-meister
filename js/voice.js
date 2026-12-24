@@ -13,9 +13,9 @@
    он сам спрашивает Voice.clips(). Файлы делает tools/audio/make.js, он же
    берёт отсюда clipHash.
 
-   Выбор «Женский | Мужской» один на всё приложение (dm_voice). Кнопка —
-   элемент <div data-voice-switch></div> на странице раздела, в ридере она
-   в настройках «Aa».
+   Выбор «Женский | Мужской» один на всё приложение (dm_voice). Кнопки
+   [data-voice] — в профиле на главной; в ридере выбор есть и в его
+   настройках «Aa».
    ═══════════════════════════════════════════════════════ */
 
 const Voice = (() => {
@@ -97,6 +97,7 @@ const Voice = (() => {
     return Promise.allSettled(jobs).then(done => {
       if (mine !== names || g !== current()) return ready;
       open = done.filter(r => r.status === 'fulfilled').map(r => r.value);
+      if (inBrowser && open.length) document.dispatchEvent(new Event('voice-ready'));   // js/tts.js качает звук заранее
       return open.length > 0;
     });
   }
@@ -148,31 +149,15 @@ const Voice = (() => {
       b.setAttribute('aria-pressed', String(b.dataset.voice === current())));
   }
 
-  function mount(host) {
-    if (!host || host.firstChild) return;
-    host.classList.add('voice-switch');
-    host.innerHTML = '<span class="voice-switch-label">Голос</span>'
-      + '<span class="voice-switch-btns" role="group" aria-label="Голос">'
-      + '<button type="button" data-voice="f">Женский</button>'
-      + '<button type="button" data-voice="m">Мужской</button></span>';
-    paint();
-  }
-
   if (inBrowser) {
     document.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-voice]');
       if (b) set(b.dataset.voice);
     });
     const start = () => {
-      // Урок: свой список и кнопка под шапкой — во всех уроках одинаково
-      const meta = typeof LESSON_DATA !== 'undefined' && document.querySelector('.lesson-meta');
-      if (meta) {
-        use('lessons/' + LESSON_DATA.id);
-        const host = document.createElement('div');
-        host.dataset.voiceSwitch = '';
-        meta.after(host);
-      }
-      document.querySelectorAll('[data-voice-switch]').forEach(mount);
+      // Урок открывает свой список сам: в 68 оболочках звать Voice.use некому
+      if (typeof LESSON_DATA !== 'undefined' && document.querySelector('.lesson-meta')) use('lessons/' + LESSON_DATA.id);
+      paint();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     // Сеть пропала — самое время вспомнить про второй голос; выбор сменили
@@ -181,7 +166,7 @@ const Voice = (() => {
     window.addEventListener('storage', e => { if (e.key === KEY) { chosen = null; paint(); ready = load(); } });
   }
 
-  return { VOICES, clipHash, get: current, set, onChange, use, ready: () => ready, clips, files, wordAt, mount };
+  return { VOICES, clipHash, get: current, set, onChange, use, ready: () => ready, clips, files, wordAt };
 })();
 
 if (typeof module !== 'undefined') module.exports = Voice;

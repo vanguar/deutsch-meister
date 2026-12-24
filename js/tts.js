@@ -508,12 +508,29 @@ const TTS = (() => {
       e => { clearTimeout(timer); throw e; });
   }
 
+  // Скачанные файлы — сжатые, по несколько килобайт, поэтому их держим много
+  const FILES_KEPT = 150;
+  const clipFiles = new Map();   // адрес → промис ArrayBuffer
+
+  function clipFile(url) {
+    let p = clipFiles.get(url);
+    if (p) clipFiles.delete(url);          // спросили снова — переезжает в конец очереди на выброс
+    else {
+      p = fetchClip(url);
+      p.catch(() => { if (clipFiles.get(url) === p) clipFiles.delete(url); });
+    }
+    clipFiles.set(url, p);
+    if (clipFiles.size > FILES_KEPT) clipFiles.delete(clipFiles.keys().next().value);
+    return p;
+  }
+
   function loadClip(url) {
     const c = getCtx();
     if (!c) return Promise.reject(new Error('no AudioContext'));
     if (!clipBuffers.has(url)) {
-      const p = fetchClip(url)
-        .then(ab => new Promise((res, rej) => { c.decodeAudioData(ab, res, rej); }));
+      const p = clipFile(url)
+        // копия: decodeAudioData забирает буфер себе
+        .then(ab => new Promise((res, rej) => { c.decodeAudioData(ab.slice(0), res, rej); }));
       p.catch(() => { if (clipBuffers.get(url) === p) clipBuffers.delete(url); });
       clipBuffers.set(url, p);
       if (clipBuffers.size > 6) clipBuffers.delete(clipBuffers.keys().next().value);
@@ -531,7 +548,11 @@ const TTS = (() => {
     const ses = newSession('', onEnd, onStart);
     activeSession = ses;
     unlock();
-    inTime(loadClip(url)).then(buf => {
+    const loading = loadClip(url);
+    tapped++;
+    const free = () => { tapped--; pump(); };
+    loading.then(free, free);
+    inTime(loading).then(buf => {
       if (ses.done) return;            // остановили, пока файл ехал
       const c = getCtx();
       if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
@@ -560,6 +581,87 @@ const TTS = (() => {
       diag('clip failed: ' + (e && e.message));
       ses.finish(false, 'clip');
     });
+  }
+
+  /* ── Звук заранее ──
+     Чтобы динамик отвечал сразу, файлы качаются до нажатия. Текст кнопки
+     лежит в её data-speech (в диалоге ещё data-speech-who), больше страницам
+     делать ничего не нужно. Сначала то, что на экране, — от последней
+     нажатой кнопки к дальним, вниз раньше, чем вверх; потом несколько
+     следующих за экраном; потом отдельные слова (data-speech-minor).
+     Прокрутили, нажали, сменили экран — очередь строится заново. Нажатие
+     всегда важнее: пока грузится его файл, новые фоновые не начинаются. */
+  const AHEAD_NEXT = 8, AHEAD_MAX = 40, AHEAD_WEAK = 4, AHEAD_JOBS = 2;
+  const missing = new Set();     // файла нет на сервере — заново не просим
+  let queue = [], jobs = 0, tapped = 0, touched = null, scanTimer = null;
+
+  function pump() {
+    while (jobs < AHEAD_JOBS && !tapped && queue.length) {
+      const url = queue.shift();
+      if (clipFiles.has(url) || missing.has(url)) continue;
+      jobs++;
+      clipFile(url).catch(e => {
+        if (e && e.net) queue = [];        // сети нет — не долбим, начнём со следующего действия
+        else missing.add(url);
+      }).then(() => { jobs--; pump(); });
+    }
+  }
+
+  // Кнопки по важности; скрытые (другая вкладка, свёрнутый блок) не в счёт
+  function speechAhead(weak) {
+    const all = [...document.querySelectorAll('[data-speech]')]
+      .map(el => ({ el, r: el.getBoundingClientRect() })).filter(x => x.r.width && x.r.height);
+    const seen = x => x.r.bottom > 0 && x.r.top < innerHeight && x.r.right > 0 && x.r.left < innerWidth;
+    const main = all.filter(x => !('speechMinor' in x.el.dataset));
+    let from = main.findIndex(x => x.el === touched && seen(x));
+    if (from < 0) from = main.findIndex(seen);
+    if (from < 0) from = main.findIndex(x => x.r.top >= 0);
+    const far = i => (i >= from ? i - from : (from - i) * 2);
+    const near = main.map((x, i) => ({ el: x.el, on: seen(x), i })).sort((a, b) => far(a.i) - far(b.i));
+    const next = near.filter(x => !x.on && from >= 0 && x.i > from).slice(0, AHEAD_NEXT);
+    const minor = weak ? [] : all.filter(x => 'speechMinor' in x.el.dataset && seen(x));
+    return [...near.filter(x => x.on), ...next, ...minor].slice(0, weak ? AHEAD_WEAK : AHEAD_MAX).map(x => x.el);
+  }
+
+  function scan() {
+    if (document.hidden || navigator.onLine === false) return;
+    const net = navigator.connection || {};
+    const weak = poorNet() || net.saveData || /2g/.test(net.effectiveType || '');
+    queue = speechAhead(weak).map(el => clips(el.dataset.speech, el.dataset.speechWho)[0])
+      .filter(Boolean).map(c => c.url);
+    pump();
+  }
+
+  function scanSoon() {
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(scan, 150);
+  }
+
+  // Звук, который вот-вот попросят, а кнопки на странице нет: первым в очередь
+  function warm(text, who) {
+    if (typeof Voice === 'undefined') return;
+    Voice.ready().then(() => {
+      const found = clips(text, who);
+      if (found.length) { queue.unshift(found[0].url); pump(); }
+    });
+  }
+
+  function initAhead() {
+    if (typeof MutationObserver !== 'function' || !document.body) return;
+    // Палец лёг на кнопку: файл пойдёт в расшифровку, не дожидаясь click
+    document.addEventListener('pointerdown', e => {
+      const el = e.target.closest && e.target.closest('[data-speech]');
+      if (!el) return;
+      touched = el;
+      const found = clips(el.dataset.speech, el.dataset.speechWho);
+      if (found.length) loadClip(found[0].url).catch(() => {});
+    }, { passive: true });
+    ['click', 'keyup', 'voice-ready', 'visibilitychange'].forEach(t => document.addEventListener(t, scanSoon));
+    document.addEventListener('scroll', scanSoon, { passive: true, capture: true });
+    ['resize', 'online'].forEach(t => window.addEventListener(t, scanSoon));
+    new MutationObserver(scanSoon).observe(document.body,
+      { subtree: true, childList: true, attributes: true, attributeFilter: ['data-speech', 'hidden'] });
+    scanSoon();
   }
 
   // Готовый звук текста; who — кто говорит (в диалоге)
@@ -817,9 +919,11 @@ const TTS = (() => {
       window.speechSynthesis.onvoiceschanged = update;
       update();
     }
+    // Не load: его держат чужие медленные адреса (шрифты, telegram.org)
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAhead); else initAhead();
   }
 
-  return { init, speak, speakPhrase, speakSlow, stop, preload, clips, playClip, preloadClips, mode, germanVoices, voiceGender, voiceScore, inTelegram };
+  return { init, speak, speakPhrase, speakSlow, stop, preload, warm, clips, playClip, preloadClips, mode, germanVoices, voiceGender, voiceScore, inTelegram };
 })();
 
 TTS.init();

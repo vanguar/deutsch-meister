@@ -116,7 +116,7 @@ const Vocab = (() => {
         `</span>` +
       `</button>` +
       `<a class="v-lesson${showLevel ? ' lv' : ''}" href="${sourceHref(it)}" dir="${it.news ? 'auto' : 'ltr'}">${tag}</a>` +
-      `<button type="button" class="v-btn v-say" data-act="say" aria-label="Озвучить" title="Озвучить">${SVG_SAY}</button>` +
+      `<button type="button" class="v-btn v-say" data-act="say" data-speech="${esc(it.de)}" aria-label="Озвучить" title="Озвучить">${SVG_SAY}</button>` +
       `<button type="button" class="v-btn v-know" data-act="know" aria-pressed="${isKnown}" aria-label="Знаю" title="Знаю">${SVG_OK}</button>` +
       `</li>`;
   }

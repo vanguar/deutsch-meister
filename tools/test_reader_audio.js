@@ -35,7 +35,7 @@ function boot(files = {}, recorded = () => [], userAgent = 'Chrome') {
     speechSynthesis: { getVoices: () => voices, cancel() {}, speak(u) { log.spoken.push(u.text); setTimeout(() => { u.onstart(); u.onend(); }, 1); } },
     SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
     AudioContext: Ctx, Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} removeEventListener() {} },
-    fetch: async url => { log.fetch.push(url); await sleep(files[url] === 'slow' ? 60 : files[url] > 0 ? files[url] : 2); if (files[url] === 'cut') throw new TypeError('Failed to fetch'); return { ok: files[url] !== 'missing', status: 404, arrayBuffer: async () => ({ url }) }; },
+    fetch: async url => { log.fetch.push(url); await sleep(files[url] === 'slow' ? 60 : files[url] > 0 ? files[url] : 2); if (files[url] === 'cut') throw new TypeError('Failed to fetch'); return { ok: files[url] !== 'missing', status: 404, arrayBuffer: async () => ({ url, slice: () => ({ url }) }) }; },
     setTimeout, clearTimeout, setInterval, clearInterval, isFinite, encodeURIComponent
   };
   w.Voice = { clips: recorded };

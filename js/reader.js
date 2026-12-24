@@ -682,6 +682,9 @@ const Reader = (() => {
 
     paint();
     savePos();
+    // «🔊 дальше» начнёт с этого предложения
+    const first = speakReady() && !st.fullTranslation && !ReaderSpeak.isPlaying() && sentencesFrom(st.page)[0];
+    if (first) TTS.warm(sentenceDeOf(first.el));
   }
 
   /* ── Панели ── */
@@ -1243,7 +1246,13 @@ const Reader = (() => {
       onAct: tipAct
     });
     // Тап, который тултип закрыл, «не знаю» не значит — n не растёт
-    if (opened) collectWord(el);
+    if (opened) {
+      collectWord(el);
+      if (speakReady()) {                     // кнопки 🔊 в подсказке ответят сразу
+        if (bs) TTS.warm(sentenceDeOf(bs));
+        TTS.warm(el.textContent);
+      }
+    }
   }
 
   /* ── Сборник слов: тап = «не знаю» ── */

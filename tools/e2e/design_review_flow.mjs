@@ -41,8 +41,9 @@ await c.shot('dr-vocab-dark.png');
 
 // ── Навигация урока на телефоне ──
 // Вместо плавающей ☰ и выезжающего меню — нижняя панель, как на главной
+await c.ev(`scrollTo({ top: 0, behavior: 'instant' })`); await c.wait(500);
 const nav = await c.ev(`(() => {
-  const bar = document.querySelector('.lesson-tabbar'), r = bar && bar.getBoundingClientRect();
+  const bar = document.querySelector('.app-tabbar'), r = bar && bar.getBoundingClientRect();
   return JSON.stringify({ bar: !!bar && getComputedStyle(bar).display !== 'none' && Math.round(r.bottom) === innerHeight,
     fab: getComputedStyle(document.querySelector('.sidebar-mobile-toggle')).display,
     side: getComputedStyle(document.getElementById('sidebar')).display,
@@ -55,7 +56,7 @@ ok(n.fab === 'none' && n.side === 'none', `☰ и боковое меню на �
 ok(n.tabs.join() === 'Главная>../../../index.html,Курс>../../../index.html#course,Словарь>../../../index.html#dict,Профиль>../../../index.html#more', 'вкладки ведут на главную, курс, словарь и профиль: ' + n.tabs.join(' | '));
 ok(n.on === 'Курс', 'в уроке подсвечен «Курс»');
 await c.ev(`scrollTo(0, document.documentElement.scrollHeight)`); await c.wait(400);
-const last = await c.ev(`(() => { const bar = document.querySelector('.lesson-tabbar').getBoundingClientRect().top;
+const last = await c.ev(`(() => { const bar = document.querySelector('.app-tabbar').getBoundingClientRect().top;
   const els = [...document.querySelectorAll('.lesson-content > *')].filter(e => e.offsetHeight); const b = els[els.length - 1].getBoundingClientRect().bottom; return Math.round(bar - b); })()`);
 ok(last >= 0, `конец урока не уходит под панель (зазор ${last}px)`);
 await c.shot('dr-lesson-tabbar.png');
@@ -65,7 +66,7 @@ await c.go(B + '/lessons/a1/lesson-05/index.html?lang=ru', 2000);
 // десктоп: меню колонкой слева, панели нет
 await c.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
 await c.wait(300);
-const desk = JSON.parse(await c.ev(`JSON.stringify({ bar: getComputedStyle(document.querySelector('.lesson-tabbar')).display, side: document.getElementById('sidebar').getBoundingClientRect().width })`));
+const desk = JSON.parse(await c.ev(`JSON.stringify({ bar: getComputedStyle(document.querySelector('.app-tabbar')).display, side: document.getElementById('sidebar').getBoundingClientRect().width })`));
 ok(desk.bar === 'none' && desk.side > 200, `десктоп: меню слева (${desk.side}px), нижней панели нет`);
 await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await c.go(B + '/lessons/a1/lesson-05/index.html?lang=ru', 2000);

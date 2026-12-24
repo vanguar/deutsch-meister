@@ -20,17 +20,22 @@ const has = (text, who) => `Voice.clips(${JSON.stringify(text)},${JSON.stringify
 const played = async (act, name) => { await b.ev('NEW=0'); await b.ev(act); check(name, await until('NEW>0', 5000) && !(await b.ev('OLD.length')) && mp3().length > 0, [await b.ev('[NEW,OLD]'), mp3().length]); await b.ev('TTS.stop();OLD.length=0'); };
 const pressed = `document.querySelector('[data-voice][aria-pressed=true]').dataset.voice`;
 
-await go('lessons/a1/lesson-01/index.html?lang=ru#', `typeof Voice!=='undefined'&&!!document.querySelector('.lesson-header [data-voice]')`);
+await go('lessons/a1/lesson-01/index.html?lang=ru#', `typeof Voice!=='undefined'&&!!document.querySelector('.lesson-speak')`);
 await b.ev('Voice.ready()');
 check('урок: загружен только свой список, женский', JSON.stringify(lists()) === '["lessons/a1-01-f.json"]', lists());
-check('урок: кнопка видна, 44 px, выбран женский', await b.ev(`(()=>{const r=document.querySelector('[data-voice=f]').getBoundingClientRect();return r.height>=44&&${pressed}==='f'&&r.right<=innerWidth})()`));
+check('урок: переключателя голоса нет — он в профиле', await b.ev(`!document.querySelector('[data-voice]')`));
 const missing = `[...document.querySelectorAll('[data-speech]')].map(e=>e.dataset.speech).filter(t=>t&&!Voice.clips(t.replace(/\\s+/g,' ').trim()).length)`;
 check('урок: у каждой кнопки есть звук', !(await b.ev(missing)).length, await b.ev(missing));
 check('урок: у каждого диктанта есть звук', await b.ev(`(()=>{const d=LESSON_DATA.exercises.dictation;return (Array.isArray(d)?d.map(i=>i.audio||i.word):d.sentences).every(t=>Voice.clips(t).length)})()`));
 await played(`document.querySelector('.lesson-speak').click()`, 'урок: фраза играет готовым голосом');
 await b.shot('voice_lesson.png');
-await b.ev(`document.querySelector('[data-voice=m]').click()`); await b.ev('Voice.ready()');
-check('урок: сменили на мужской', lists().includes('lessons/a1-01-m.json') && await b.ev(`${pressed}==='m'`), lists());
+await go('index.html?lang=ru#more', `!!document.querySelector('[data-tab="more"]:not([hidden]) [data-voice][aria-pressed=true]')`);
+check('профиль: кнопки на виду, выбран женский', await b.ev(`(()=>{const r=document.querySelector('[data-voice=m]').getBoundingClientRect();return r.height>=40&&${pressed}==='f'&&r.right<=innerWidth&&r.left>=0})()`));
+await b.ev(`document.querySelector('[data-voice=m]').click()`);
+check('профиль: выбран мужской', await b.ev(`${pressed}==='m'&&Voice.get()==='m'`));
+await b.shot('voice_profile.png');
+await go('lessons/a1/lesson-01/index.html?lang=ru#', `!!document.querySelector('.lesson-speak')`); await b.ev('Voice.ready()');
+check('урок: сменили на мужской', lists().includes('lessons/a1-01-m.json'), lists());
 await played(`document.querySelector('.lesson-speak').click()`, 'урок: мужской играет');
 
 await go('index.html?lang=ru#dict', `!!document.querySelector('#vocabList .v-item')`);
@@ -61,9 +66,9 @@ check('нет файла — прежний голос', old);
 await b.send('Network.setBlockedURLs', { urls: [] });
 
 for (const [lang, word] of [['uk', 'Жіночий'], ['ar', 'نسائي']]) {
-  await go(`lessons/a1/lesson-01/index.html?lang=${lang}#`, `!!document.querySelector('[data-voice=f]')`);
-  check('подписи ' + lang, (await b.ev(`document.querySelector('[data-voice=f]').textContent`)).includes(word), await b.ev(`document.querySelector('.voice-switch').textContent`));
-  await b.shot(`voice_lesson_${lang}.png`);
+  await go(`index.html?lang=${lang}#more`, `!!document.querySelector('[data-tab="more"]:not([hidden]) [data-voice=f]')`);
+  check('подписи ' + lang, (await b.ev(`document.querySelector('[data-voice=f]').textContent`)).includes(word), await b.ev(`document.querySelector('[data-voice=f]').parentNode.textContent`));
+  await b.shot(`voice_profile_${lang}.png`);
 }
 if (await b.ev('isSecureContext')) {
   await go('lessons/a1/lesson-01/index.html?lang=ru#', `!!document.querySelector('.offline-button')`);
