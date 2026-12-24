@@ -1,103 +1,306 @@
 {
   "version": 1,
   "w": {
+    "aber": "aber",
+    "abseits": "abseits",
+    "alle": "alle/alles",
+    "allem": "alle/alles",
+    "als": "als",
+    "alten": "alt",
     "am": "an",
     "amerikanischen": "amerikanisch",
     "an": "an",
+    "anderen": "ander",
+    "angebaut": "anbauen",
     "angenommen": "annehmen",
     "anhand": "anhand",
+    "apfelwein": "Apfelwein",
+    "arbeiteten": "arbeiten",
+    "arbeitsort": "Arbeitsort",
+    "aufgaben": "Aufgabe",
     "aufgenommen": "aufnehmen",
+    "aus": "aus",
+    "ausstellung": "Ausstellung",
     "außergewöhnlich": "außergewöhnlich",
+    "bau": "Bau (стройка)",
     "bedeutenden": "bedeutend",
     "beide": "beide",
     "beieinanderliegen": "beieinanderliegen",
+    "bekannt": "bekannt",
+    "bembel": "Bembel",
+    "bereits": "bereits",
+    "bergstraße": "Bergstraße",
+    "besatzungszone": "Besatzungszone",
+    "beschließt": "beschließen",
+    "besiedelt": "besiedelt",
     "bestimmt": "bestimmen",
+    "besuchten": "besuchen",
+    "bis": "bis",
+    "brüder": "Bruder",
+    "bundesländer": "Bundesland",
     "bundesrepublik": "Bundesrepublik",
+    "dagegen": "dagegen",
+    "damals": "damals",
+    "damit": "damit",
+    "das": "der/die/das",
     "dem": "der/die/das",
+    "demokratisch": "demokratisch",
+    "demokratische": "demokratisch",
+    "den": "der/die/das",
     "der": "der/die/das",
+    "des": "der/die/das",
+    "deutlich": "deutlich",
+    "deutschen": "deutsch",
+    "deutschland": "Deutschland",
+    "deutschlands": "Deutschland (страна)",
+    "dialekte": "Dialekt",
     "die": "der/die/das",
     "dieser": "dieser",
+    "documenta": "documenta",
     "dort": "dort",
     "durch": "durch",
+    "ebbelwoi": "Ebbelwoi",
+    "ebenso": "ebenso",
+    "ein": "ein/eine",
     "eine": "ein/eine",
     "einem": "ein/eine",
+    "einwohner": "Einwohner",
     "entdeckt": "entdecken",
     "entwickelte": "entwickeln",
+    "er": "er",
     "erhaltene": "erhalten (сохранение)",
+    "erhielt": "erhalten",
+    "erste": "erste",
+    "ersten": "erste",
+    "erstes": "erste",
     "europäische": "europäisch",
     "euroraum": "Euroraum",
+    "fahrzeugbau": "Fahrzeugbau",
+    "fand": "stattfinden",
     "finanzplatz": "Finanzplatz",
+    "flughafen": "Flughafen",
     "folgt": "folgen",
     "fossilien": "Fossil",
     "frankfurt": "Frankfurt",
+    "frankfurter": "Frankfurter",
+    "französischen": "französisch",
+    "frische": "frisch",
     "funde": "Fund",
     "fundstätte": "Fundstätte",
+    "fünf": "fünf",
     "für": "für",
+    "ganz": "ganz",
+    "gebiet": "Gebiet",
+    "gebiete": "Gebiet",
     "gebildet": "bilden",
+    "geboren": "geboren",
+    "gegenden": "Gegend",
+    "gegründet": "gründen",
+    "gehören": "gehören",
+    "gehört": "gehören",
     "gelangt": "gelangen",
     "geldpolitik": "Geldpolitik",
+    "genannt": "nennen",
+    "geripptem": "gerippt",
+    "gesetze": "Gesetz",
+    "geteilt": "teilen",
+    "gewählt": "wählen",
+    "gewählte": "wählen",
+    "geöffnet": "öffnen",
+    "glas": "Glas",
     "grenze": "Grenze",
+    "grimm": "Grimm",
     "groß-hessen": "Groß-Hessen",
+    "großen": "groß",
+    "großstädten": "Großstadt",
     "grube": "Grube",
+    "größte": "groß",
+    "grüne": "grün",
     "gut": "gut",
+    "hanau": "Hanau",
     "hat": "haben",
     "hauptstadt": "Hauptstadt",
     "hessen": "Hessen",
+    "hessischen": "hessisch",
+    "heute": "heute",
+    "heutigen": "heutig",
     "hilft": "helfen",
+    "hochschule": "Hochschule",
+    "hochschulen": "Hochschule",
+    "hören": "hören",
+    "ihn": "er",
     "ihren": "ihr (её, их)",
     "im": "in",
     "in": "in",
+    "inzwischen": "inzwischen",
     "ist": "sein",
+    "jahr": "Jahr",
+    "jahre": "Jahr",
     "jahren": "Jahr",
+    "jedem": "jeder",
+    "kam": "kommen",
+    "kassel": "Kassel",
+    "kontrolliert": "kontrollieren",
+    "krug": "Krug",
+    "kräuter": "Kraut",
+    "kunst": "Kunst",
+    "küche": "Küche",
+    "land": "Land (земля)",
+    "landes": "Land (земля)",
     "landeshauptstädte": "Landeshauptstadt",
+    "landespolitik": "Landespolitik",
+    "landtag": "Landtag",
+    "lebt": "leben",
     "lebten": "leben",
+    "liegt": "liegen",
+    "lokomotiven": "Lokomotive",
+    "ländern": "Land (земля)",
     "lässt": "lassen",
     "main": "Main",
     "mainz": "Mainz",
+    "mal": "Mal",
+    "man": "man",
+    "marburg": "Marburg",
+    "mehr": "mehr",
+    "mehrere": "mehrere",
+    "menschen": "Mensch",
     "messel": "Messel",
     "militärregierung": "Militärregierung",
     "millionen": "Million",
+    "mit": "mit",
+    "mitte": "Mitte",
+    "mittelgebirge": "Mittelgebirge",
+    "moderne": "modern",
+    "moderner": "modern",
+    "muster": "Muster",
     "nach": "nach",
     "nahe": "nahe",
     "name": "Name",
+    "nationalsozialismus": "Nationalsozialismus",
+    "nationalversammlung": "Nationalversammlung",
+    "neue": "neu",
+    "nicht": "nicht",
+    "noch": "noch",
+    "nordhessen": "Nordhessen",
+    "nur": "nur",
     "obwohl": "obwohl",
+    "odenwald": "Odenwald",
     "oder": "oder",
     "oktober": "Oktober",
     "osten": "Osten",
+    "parlament": "Parlament",
+    "paulskirche": "Paulskirche",
     "pflanzen": "Pflanze",
+    "polizei": "Polizei",
+    "prägen": "prägen",
+    "regierung": "Regierung",
+    "region": "Region",
+    "regionalen": "regional",
     "rhein": "Rhein",
+    "rhein-main-gebiet": "Rhein-Main-Gebiet",
+    "rheingau": "Rheingau",
     "rheinland-pfalz": "Rheinland-Pfalz",
+    "rheins": "Rhein",
+    "rhön": "Rhön",
+    "rolle": "Rolle",
+    "rund": "rund",
+    "schule": "Schule",
+    "schulen": "Schule",
+    "sehr": "sehr",
+    "seinen": "sein (его, свой)",
+    "selten": "selten",
     "september": "September",
+    "serviert": "servieren",
     "sich": "sich",
     "sie": "sie",
+    "sieben": "sieben",
     "sind": "sein",
     "sitz": "Sitz",
     "so": "so",
+    "sollte": "sollen",
+    "soße": "Soße",
+    "spielen": "spielen",
+    "staaten": "Staat",
     "stadt": "Stadt",
+    "statt": "stattfinden",
+    "studierten": "studieren",
     "städte": "Stadt",
+    "süden": "Süden",
+    "tage": {
+      "l": "Tag",
+      "old": "в обороте in einem Tage — старый дательный с -e; сегодня an einem Tag. В «drei Tage Regenwetter» это обычное мн. ч."
+    },
+    "tagte": "tagen",
+    "taunus": "Taunus",
+    "teil": "Teil",
     "tiere": "Tier",
+    "ton": "Ton",
+    "traditionell": "traditionell",
     "und": "und",
     "unesco-welterbeliste": "Welterbeliste",
+    "ungleich": "ungleich",
+    "universität": "Universität",
     "unterscheiden": "unterscheiden",
     "untersuchen": "untersuchen",
     "verfassung": "Verfassung",
     "verläuft": "verlaufen",
+    "verwendet": "verwenden",
+    "viele": "viel",
     "vielen": "viel",
     "volksabstimmung": "Volksabstimmung",
     "von": "von",
     "vor": "vor",
+    "war": "sein",
+    "weil": "weil",
+    "wein": "Wein",
     "welche": "welcher",
     "wer": "wer",
+    "westlich": "westlich",
+    "wichtig": "wichtig",
+    "wichtige": "wichtig",
+    "wichtigsten": "wichtig",
+    "wie": "wie",
     "wiesbaden": "Wiesbaden",
+    "wird": "werden",
     "wurde": "werden",
     "wurden": "werden",
+    "während": "während",
+    "wälder": "Wald",
+    "zeigen": "zeigen",
+    "zeit": "Zeit",
     "zentralbank": "Zentralbank",
     "zu": "zu",
+    "zugezogen": "zuziehen",
+    "zugänglich": "zugänglich",
+    "zum": "zu",
     "zur": "zu",
     "zuständig": "zuständig",
-    "zwischen": "zwischen"
+    "zwar": "zwar",
+    "zwischen": "zwischen",
+    "älteste": "alt"
   },
   "l": {
+    "aber": {
+      "ru": "но, однако",
+      "pos": "союз"
+    },
+    "abseits": {
+      "ru": "в стороне от",
+      "pos": "нареч."
+    },
+    "alle/alles": {
+      "ru": "все; всё",
+      "pos": "мест."
+    },
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
+    },
+    "alt": {
+      "ru": "старый",
+      "pos": "прил.",
+      "forms": "alt · älter · am ältesten"
+    },
     "amerikanisch": {
       "ru": "американский",
       "pos": "прил."
@@ -106,6 +309,15 @@
       "ru": "у, к, на",
       "pos": "предл.",
       "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "anbauen": {
+      "ru": "выращивать (растения)",
+      "pos": "гл.",
+      "forms": "baute an · hat angebaut"
+    },
+    "ander": {
+      "pos": "прил.",
+      "ru": "другой, иной"
     },
     "anhand": {
       "ru": "на основании, с помощью",
@@ -116,14 +328,56 @@
       "pos": "гл.",
       "forms": "nahm an · hat angenommen"
     },
+    "Apfelwein": {
+      "ru": "яблочное вино",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Apfelweine"
+    },
+    "arbeiten": {
+      "ru": "работать",
+      "pos": "гл.",
+      "forms": "arbeitete · hat gearbeitet",
+      "note": "daran arbeiten, etwas zu tun — добиваться чего-л."
+    },
+    "Arbeitsort": {
+      "ru": "место работы",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Arbeitsorte"
+    },
+    "Aufgabe": {
+      "ru": "задача, задание",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Aufgaben"
+    },
     "aufnehmen": {
       "ru": "снимать (на камеру); принимать",
       "pos": "гл.",
       "forms": "nahm auf · hat aufgenommen"
     },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "Ausstellung": {
+      "ru": "выставка",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Ausstellungen"
+    },
     "außergewöhnlich": {
       "ru": "необычный, исключительный",
       "pos": "прил."
+    },
+    "Bau (стройка)": {
+      "ru": "строительство; постройка",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Bauten",
+      "note": "der Bau der Mauer — строительство стены"
     },
     "bedeutend": {
       "ru": "значительный, важный",
@@ -139,15 +393,71 @@
       "pos": "гл.",
       "forms": "lag beieinander · hat beieinandergelegen"
     },
+    "bekannt": {
+      "ru": "известный, знакомый",
+      "pos": "прил."
+    },
+    "Bembel": {
+      "ru": "гессенский глиняный кувшин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Bembel"
+    },
+    "bereits": {
+      "pos": "нареч.",
+      "ru": "уже"
+    },
+    "Bergstraße": {
+      "ru": "Бергштрассе (край у подножия Оденвальда)",
+      "pos": "геогр."
+    },
+    "Besatzungszone": {
+      "ru": "зона оккупации",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Besatzungszonen"
+    },
+    "beschließen": {
+      "ru": "решать, постановлять",
+      "pos": "гл.",
+      "forms": "beschloss · hat beschlossen"
+    },
+    "besiedelt": {
+      "ru": "заселённый",
+      "pos": "прил.",
+      "forms": "besiedelt · dünner besiedelt · am dünnsten besiedelt",
+      "note": "dünn besiedelt — малонаселённый"
+    },
     "bestimmen": {
       "ru": "определять; предназначать",
       "pos": "гл.",
       "forms": "bestimmte · hat bestimmt"
     },
+    "besuchen": {
+      "ru": "посещать, навещать",
+      "pos": "гл.",
+      "forms": "besuchte · hat besucht"
+    },
     "bilden": {
       "ru": "образовывать",
       "pos": "гл.",
       "forms": "bildete · hat gebildet"
+    },
+    "bis": {
+      "ru": "до; пока не",
+      "pos": "союз"
+    },
+    "Bruder": {
+      "ru": "брат",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Brüder"
+    },
+    "Bundesland": {
+      "ru": "федеральная земля",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Bundesländer"
     },
     "Bundesrepublik": {
       "ru": "федеративная республика",
@@ -156,14 +466,56 @@
       "pl": "die Bundesrepubliken",
       "note": "die Bundesrepublik Deutschland — ФРГ"
     },
+    "dagegen": {
+      "ru": "напротив, зато",
+      "pos": "нареч."
+    },
+    "damals": {
+      "ru": "тогда, в то время",
+      "pos": "нареч."
+    },
+    "damit": {
+      "ru": "чтобы; тем самым",
+      "pos": "союз"
+    },
+    "demokratisch": {
+      "ru": "демократический",
+      "pos": "прил."
+    },
     "der/die/das": {
       "ru": "определённый артикль",
       "pos": "артикль",
       "note": "Тж. относительное местоимение «который»"
     },
+    "deutlich": {
+      "ru": "отчётливый, внятный",
+      "pos": "прил."
+    },
+    "deutsch": {
+      "ru": "немецкий",
+      "pos": "прил."
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Deutschland (страна)": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Dialekt": {
+      "ru": "диалект",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Dialekte"
+    },
     "dieser": {
       "ru": "этот, эта, это",
       "pos": "мест."
+    },
+    "documenta": {
+      "ru": "documenta (выставка современного искусства)",
+      "pos": "имя собств."
     },
     "dort": {
       "ru": "там",
@@ -173,10 +525,27 @@
       "ru": "через, сквозь, из-за",
       "pos": "предл."
     },
+    "Ebbelwoi": {
+      "ru": "яблочное вино (на гессенском диалекте)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "ebenso": {
+      "ru": "так же",
+      "pos": "нареч.",
+      "note": "ebenso wenig — так же мало"
+    },
     "ein/eine": {
       "ru": "неопределённый артикль",
       "pos": "артикль",
       "note": "einer — «один, некто»"
+    },
+    "Einwohner": {
+      "ru": "житель",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Einwohner"
     },
     "entdecken": {
       "ru": "обнаруживать",
@@ -189,9 +558,23 @@
       "forms": "entwickelte · hat entwickelt",
       "note": "sich entwickeln — развиваться"
     },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "erhalten": {
+      "ru": "получать",
+      "pos": "гл.",
+      "forms": "erhielt · hat erhalten"
+    },
     "erhalten (сохранение)": {
       "ru": "сохранившийся",
       "pos": "прил."
+    },
+    "erste": {
+      "ru": "первый",
+      "pos": "числ."
     },
     "europäisch": {
       "ru": "европейский",
@@ -203,11 +586,23 @@
       "art": "der",
       "pl": null
     },
+    "Fahrzeugbau": {
+      "ru": "производство транспортных средств",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
     "Finanzplatz": {
       "ru": "финансовый узел",
       "pos": "сущ.",
       "art": "der",
       "pl": "die Finanzplätze"
+    },
+    "Flughafen": {
+      "ru": "аэропорт",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Flughäfen"
     },
     "folgen": {
       "ru": "следовать; слушаться",
@@ -224,6 +619,18 @@
       "ru": "Франкфурт",
       "pos": "геогр."
     },
+    "Frankfurter": {
+      "ru": "франкфуртский (не склоняется)",
+      "pos": "прил."
+    },
+    "französisch": {
+      "ru": "французский",
+      "pos": "прил."
+    },
+    "frisch": {
+      "ru": "свежий",
+      "pos": "прил."
+    },
     "Fund": {
       "ru": "находка",
       "pos": "сущ.",
@@ -236,9 +643,40 @@
       "art": "die",
       "pl": "die Fundstätten"
     },
+    "fünf": {
+      "ru": "пять",
+      "pos": "числ."
+    },
     "für": {
       "ru": "для, за",
       "pos": "предл."
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
+    },
+    "Gebiet": {
+      "ru": "территория, область",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gebiete"
+    },
+    "geboren": {
+      "ru": "рождённый",
+      "pos": "прил.",
+      "note": "wurde 1774 geboren — родился в 1774 году"
+    },
+    "Gegend": {
+      "ru": "местность, сторона",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gegenden"
+    },
+    "gehören": {
+      "ru": "принадлежать, относиться",
+      "pos": "гл.",
+      "forms": "gehörte · hat gehört",
+      "note": "zu etwas gehören — относиться к чему-то, входить в"
     },
     "gelangen": {
       "ru": "добираться, попадать",
@@ -251,21 +689,62 @@
       "art": "die",
       "pl": null
     },
+    "gerippt": {
+      "ru": "рифлёный",
+      "pos": "прил."
+    },
+    "Gesetz": {
+      "ru": "закон",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gesetze"
+    },
+    "Glas": {
+      "ru": "стакан; стекло",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gläser"
+    },
     "Grenze": {
       "ru": "граница",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Grenzen"
     },
+    "Grimm": {
+      "ru": "Гримм",
+      "pos": "имя собств.",
+      "note": "die Brüder Grimm — братья Гримм"
+    },
+    "groß": {
+      "ru": "большой",
+      "pos": "прил.",
+      "forms": "groß · größer · am größten"
+    },
     "Groß-Hessen": {
       "ru": "Большой Гессен",
       "pos": "геогр."
+    },
+    "Großstadt": {
+      "ru": "крупный город (более 100 000 жителей)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Großstädte"
     },
     "Grube": {
       "ru": "карьер, яма",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Gruben"
+    },
+    "grün": {
+      "ru": "зелёный",
+      "pos": "прил."
+    },
+    "gründen": {
+      "ru": "основывать",
+      "pos": "гл.",
+      "forms": "gründete · hat gegründet"
     },
     "gut": {
       "ru": "хороший, добрый",
@@ -277,6 +756,10 @@
       "ru": "иметь; вспомог. глагол",
       "pos": "гл.",
       "forms": "hatte · hat gehabt"
+    },
+    "Hanau": {
+      "ru": "Ханау",
+      "pos": "геогр."
     },
     "Hauptstadt": {
       "ru": "столица",
@@ -293,6 +776,29 @@
       "ru": "Гессен",
       "pos": "геогр."
     },
+    "hessisch": {
+      "ru": "гессенский",
+      "pos": "прил."
+    },
+    "heute": {
+      "ru": "сегодня",
+      "pos": "нареч."
+    },
+    "heutig": {
+      "ru": "нынешний, сегодняшний",
+      "pos": "прил."
+    },
+    "Hochschule": {
+      "ru": "высшее учебное заведение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Hochschulen"
+    },
+    "hören": {
+      "ru": "слышать",
+      "pos": "гл.",
+      "forms": "hörte · hat gehört"
+    },
     "ihr (её, их)": {
       "ru": "её; их",
       "pos": "мест."
@@ -301,17 +807,84 @@
       "ru": "в (im = in dem, ins = in das)",
       "pos": "предл."
     },
+    "inzwischen": {
+      "ru": "тем временем; теперь уже",
+      "pos": "нареч."
+    },
     "Jahr": {
       "ru": "год",
       "pos": "сущ.",
       "art": "das",
       "pl": "die Jahre"
     },
+    "jeder": {
+      "ru": "каждый",
+      "pos": "мест."
+    },
+    "Kassel": {
+      "ru": "Кассель",
+      "pos": "геогр."
+    },
+    "kommen": {
+      "ru": "приходить, приезжать",
+      "pos": "гл.",
+      "forms": "kam · ist gekommen"
+    },
+    "kontrollieren": {
+      "ru": "контролировать",
+      "pos": "гл.",
+      "forms": "kontrolliert, kontrollierte, hat kontrolliert"
+    },
+    "Kraut": {
+      "ru": "трава, зелень",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kräuter",
+      "note": "frische Kräuter — свежая зелень"
+    },
+    "Krug": {
+      "ru": "кружка, кувшин",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Krüge"
+    },
+    "Kunst": {
+      "ru": "искусство, умение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Künste",
+      "note": "in geheimen Künsten — в тайных искусствах"
+    },
+    "Küche": {
+      "ru": "кухня",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Küchen"
+    },
+    "Land (земля)": {
+      "ru": "земля (федеральная); страна",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Länder",
+      "note": "Bundesland — федеральная земля; in anderen Ländern — в других землях"
+    },
     "Landeshauptstadt": {
       "ru": "столица земли",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Landeshauptstädte"
+    },
+    "Landespolitik": {
+      "ru": "политика федеральной земли",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Landtag": {
+      "ru": "ландтаг (парламент земли)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Landtage"
     },
     "lassen": {
       "ru": "позволять, велеть; оставлять",
@@ -323,6 +896,17 @@
       "pos": "гл.",
       "forms": "lebte · hat gelebt"
     },
+    "liegen": {
+      "ru": "лежать",
+      "pos": "гл.",
+      "forms": "lag · hat gelegen"
+    },
+    "Lokomotive": {
+      "ru": "локомотив",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Lokomotiven"
+    },
     "Main": {
       "ru": "Майн (река)",
       "pos": "геогр."
@@ -330,6 +914,37 @@
     "Mainz": {
       "ru": "Майнц",
       "pos": "геогр."
+    },
+    "Mal": {
+      "ru": "раз",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Male",
+      "note": "zu wiederholten Malen — неоднократно"
+    },
+    "man": {
+      "ru": "неопределённое «кто-то, люди, мы»",
+      "pos": "мест."
+    },
+    "Marburg": {
+      "ru": "Марбург",
+      "pos": "геогр."
+    },
+    "mehr": {
+      "ru": "больше",
+      "pos": "нареч.",
+      "note": "В nicht/kein … mehr — больше не. Формально компаратив от viel"
+    },
+    "mehrere": {
+      "pos": "мест.",
+      "ru": "несколько"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
     },
     "Messel": {
       "ru": "Мессель",
@@ -347,6 +962,33 @@
       "art": "die",
       "pl": "die Millionen"
     },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "Mitte": {
+      "art": "die",
+      "pl": null,
+      "pos": "сущ.",
+      "ru": "середина"
+    },
+    "Mittelgebirge": {
+      "ru": "средневысотные горы",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Mittelgebirge"
+    },
+    "modern": {
+      "ru": "современный",
+      "pos": "прил."
+    },
+    "Muster": {
+      "ru": "образец, узор; закономерность",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Muster"
+    },
     "nach": {
       "ru": "в, на, после, по",
       "pos": "предл."
@@ -362,9 +1004,50 @@
       "pl": "die Namen",
       "decl": "des Namens · dem/den Namen (особое склонение)"
     },
+    "Nationalsozialismus": {
+      "ru": "национал-социализм",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Nationalversammlung": {
+      "ru": "национальное собрание",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Nationalversammlungen"
+    },
+    "nennen": {
+      "ru": "называть",
+      "pos": "гл.",
+      "forms": "nannte · hat genannt"
+    },
+    "neu": {
+      "ru": "новый",
+      "pos": "прил."
+    },
+    "nicht": {
+      "ru": "не",
+      "pos": "частица"
+    },
+    "noch": {
+      "ru": "ещё",
+      "pos": "нареч."
+    },
+    "Nordhessen": {
+      "ru": "Северный Гессен",
+      "pos": "геогр."
+    },
+    "nur": {
+      "ru": "только, лишь",
+      "pos": "частица"
+    },
     "obwohl": {
       "ru": "хотя",
       "pos": "союз"
+    },
+    "Odenwald": {
+      "ru": "Оденвальд (горы)",
+      "pos": "геогр."
     },
     "oder": {
       "ru": "или",
@@ -382,30 +1065,117 @@
       "art": "der",
       "pl": null
     },
+    "Parlament": {
+      "ru": "парламент",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Parlamente"
+    },
+    "Paulskirche": {
+      "ru": "церковь Святого Павла во Франкфурте",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
     "Pflanze": {
       "ru": "растение",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Pflanzen"
     },
+    "Polizei": {
+      "ru": "полиция",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "prägen": {
+      "ru": "определять облик, формировать",
+      "pos": "гл.",
+      "forms": "prägte · hat geprägt"
+    },
+    "Regierung": {
+      "ru": "правительство",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Regierungen"
+    },
+    "Region": {
+      "ru": "регион",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Regionen"
+    },
+    "regional": {
+      "ru": "региональный",
+      "pos": "прил.",
+      "note": "Regional- oder Minderheitensprachen — региональные языки или языки меньшинств"
+    },
     "Rhein": {
       "ru": "Рейн (река)",
+      "pos": "геогр."
+    },
+    "Rhein-Main-Gebiet": {
+      "ru": "регион Рейн — Майн",
+      "pos": "геогр."
+    },
+    "Rheingau": {
+      "ru": "Рейнгау (винодельческий край)",
       "pos": "геогр."
     },
     "Rheinland-Pfalz": {
       "ru": "Рейнланд-Пфальц",
       "pos": "геогр."
     },
+    "Rhön": {
+      "ru": "Рён (горы)",
+      "pos": "геогр."
+    },
+    "Rolle": {
+      "ru": "роль",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Rollen",
+      "note": "eine große Rolle spielen — играть большую роль"
+    },
+    "rund": {
+      "ru": "около, примерно; круглый",
+      "pos": "нареч./прил.",
+      "note": "rund 550.000 — около 550 000"
+    },
+    "Schule": {
+      "ru": "школа",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Schulen"
+    },
+    "sehr": {
+      "pos": "нареч.",
+      "ru": "очень"
+    },
     "sein": {
       "ru": "быть; вспомог. глагол",
       "pos": "гл.",
       "forms": "war · ist gewesen"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
+    "selten": {
+      "ru": "редкий",
+      "pos": "прил."
     },
     "September": {
       "ru": "сентябрь",
       "pos": "сущ.",
       "art": "der",
       "pl": "die September"
+    },
+    "servieren": {
+      "ru": "подавать (еду)",
+      "pos": "гл.",
+      "forms": "servierte · hat serviert"
     },
     "sich": {
       "ru": "себя, себе",
@@ -415,6 +1185,10 @@
     "sie": {
       "ru": "она; они; Вы",
       "pos": "мест."
+    },
+    "sieben": {
+      "ru": "семь",
+      "pos": "числ."
     },
     "Sitz": {
       "ru": "штаб-квартира; место",
@@ -427,11 +1201,77 @@
       "ru": "так; такой; то (в главном предложении)",
       "pos": "нареч."
     },
+    "sollen": {
+      "ru": "быть должным, следует",
+      "pos": "гл.",
+      "forms": "sollte · hat gesollt"
+    },
+    "Soße": {
+      "ru": "соус",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Soßen"
+    },
+    "spielen": {
+      "ru": "играть",
+      "pos": "гл.",
+      "forms": "spielte · hat gespielt"
+    },
+    "Staat": {
+      "ru": "государство",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Staaten"
+    },
     "Stadt": {
       "ru": "город",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Städte"
+    },
+    "stattfinden": {
+      "ru": "иметь место, быть",
+      "pos": "гл.",
+      "forms": "fand statt · hat stattgefunden",
+      "note": "ein Zusammenhang findet statt — связь существует"
+    },
+    "studieren": {
+      "ru": "учиться в вузе",
+      "pos": "гл.",
+      "forms": "studierte · hat studiert"
+    },
+    "Süden": {
+      "ru": "юг",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Tag": {
+      "ru": "день",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tage"
+    },
+    "tagen": {
+      "ru": "заседать",
+      "pos": "гл.",
+      "forms": "tagte · hat getagt"
+    },
+    "Taunus": {
+      "ru": "Таунус (горы)",
+      "pos": "геогр."
+    },
+    "Teil": {
+      "ru": "часть; доля",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Teile",
+      "note": "sein Teil haben — получить своё"
+    },
+    "teilen": {
+      "ru": "делить",
+      "pos": "гл.",
+      "forms": "teilte · hat geteilt"
     },
     "Tier": {
       "ru": "животное, зверь",
@@ -439,9 +1279,30 @@
       "art": "das",
       "pl": "die Tiere"
     },
+    "Ton": {
+      "ru": "глина; звук, тон",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tone / die Töne",
+      "note": "der Ton (глина) — мн. die Tone; der Ton (звук) — мн. die Töne"
+    },
+    "traditionell": {
+      "ru": "традиционный",
+      "pos": "прил."
+    },
     "und": {
       "ru": "и, а",
       "pos": "союз"
+    },
+    "ungleich": {
+      "ru": "неравный, неравномерный",
+      "pos": "прил."
+    },
+    "Universität": {
+      "ru": "университет",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Universitäten"
     },
     "unterscheiden": {
       "ru": "различать",
@@ -464,6 +1325,11 @@
       "pos": "гл.",
       "forms": "verlief · ist verlaufen"
     },
+    "verwenden": {
+      "ru": "употреблять, тратить",
+      "pos": "гл.",
+      "forms": "verwendete · hat verwendet"
+    },
     "viel": {
       "ru": "много, многое",
       "pos": "мест."
@@ -481,6 +1347,22 @@
     "vor": {
       "ru": "перед, до; от (страха)",
       "pos": "предл."
+    },
+    "Wald": {
+      "ru": "лес",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Wälder"
+    },
+    "weil": {
+      "ru": "потому что",
+      "pos": "союз"
+    },
+    "Wein": {
+      "ru": "вино",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Weine"
     },
     "welcher": {
       "ru": "который; какой",
@@ -502,9 +1384,41 @@
       "forms": "wurde · ist geworden",
       "note": "Вспомогательный глагол будущего времени и пассива"
     },
+    "westlich": {
+      "ru": "западный; к западу от",
+      "pos": "прил."
+    },
+    "wichtig": {
+      "ru": "важный",
+      "pos": "прил."
+    },
+    "wie": {
+      "ru": "как; какой",
+      "pos": "союз"
+    },
     "Wiesbaden": {
       "ru": "Висбаден",
       "pos": "геогр."
+    },
+    "wählen": {
+      "ru": "выбирать",
+      "pos": "гл.",
+      "forms": "wählte · hat gewählt"
+    },
+    "während": {
+      "pos": "предлог",
+      "ru": "в течение, во время"
+    },
+    "zeigen": {
+      "ru": "показывать; sich zeigen — появиться",
+      "pos": "гл.",
+      "forms": "zeigte · hat gezeigt"
+    },
+    "Zeit": {
+      "ru": "время",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Zeiten"
     },
     "Zentralbank": {
       "ru": "центральный банк",
@@ -517,13 +1431,32 @@
       "pos": "предл.",
       "note": "zur = zu der, zum = zu dem"
     },
+    "zugänglich": {
+      "ru": "доступный",
+      "pos": "прил."
+    },
     "zuständig": {
       "ru": "ответственный, ведающий",
       "pos": "прил."
     },
+    "zuziehen": {
+      "ru": "переезжать сюда (на жительство)",
+      "pos": "гл.",
+      "forms": "zog zu · ist zugezogen"
+    },
+    "zwar": {
+      "ru": "правда, хотя и",
+      "pos": "частица"
+    },
     "zwischen": {
       "pos": "предл.",
       "ru": "между"
+    },
+    "öffnen": {
+      "ru": "открывать",
+      "pos": "гл.",
+      "forms": "öffnete · hat geöffnet",
+      "note": "sich öffnen — открываться, раскрываться"
     }
   }
 }

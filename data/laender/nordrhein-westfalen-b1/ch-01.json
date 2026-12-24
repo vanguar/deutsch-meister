@@ -12,6 +12,20 @@
           "g": {}
         },
         {
+          "de": "Es hat rund 18 Millionen Einwohner, mehr als jedes andere Bundesland.",
+          "ru": "Там около 18 миллионов жителей — больше, чем в любой другой федеральной земле.",
+          "g": {}
+        },
+        {
+          "de": "Viele sagen kurz NRW.",
+          "ru": "Многие говорят коротко — NRW.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
           "de": "Der Rhein fließt durch Köln und Düsseldorf.",
           "ru": "Рейн протекает через Кёльн и Дюссельдорф.",
           "g": {}
@@ -19,6 +33,32 @@
         {
           "de": "Düsseldorf ist die Hauptstadt des Landes.",
           "ru": "Дюссельдорф — столица земли.",
+          "g": {}
+        },
+        {
+          "de": "Die größte Stadt ist aber Köln.",
+          "ru": "Но самый большой город — Кёльн.",
+          "g": {}
+        },
+        {
+          "de": "Im Westen grenzt das Land an die Niederlande und an Belgien.",
+          "ru": "На западе земля граничит с Нидерландами и Бельгией.",
+          "g": {
+            "2+5": "граничит с"
+          }
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Neben den Großstädten gibt es auch ruhige Regionen.",
+          "ru": "Кроме больших городов есть и спокойные края.",
+          "g": {}
+        },
+        {
+          "de": "Im Sauerland und in der Eifel kann man gut wandern.",
+          "ru": "В Зауэрланде и Айфеле хорошо ходить в походы.",
           "g": {}
         }
       ]

@@ -1,26 +1,54 @@
 {
   "id": "ch-02",
-  "title": "Frankfurt am Main",
-  "titleRu": "Франкфурт-на-Майне",
-  "icon": "🏦",
+  "title": "Berge, Wälder und Seen",
+  "titleRu": "Горы, леса и озёра",
+  "icon": "🌳",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Der Main fließt durch Frankfurt.",
-          "ru": "Майн протекает через Франкфурт.",
+          "de": "In Hessen gibt es viel Wald und viele kleine Gebirge.",
+          "ru": "В Гессене много лесов и небольших гор.",
           "g": {}
         },
         {
-          "de": "Die Stadt ist ein wichtiges Finanzzentrum.",
-          "ru": "Город является крупным финансовым центром.",
+          "de": "Der höchste Berg heißt Wasserkuppe und ist etwa 950 Meter hoch.",
+          "ru": "Самая высокая гора называется Вассеркуппе, её высота — около 950 метров.",
           "g": {}
         },
         {
-          "de": "Hier hat die Europäische Zentralbank ihren Sitz.",
-          "ru": "Здесь находится Европейский центральный банк.",
+          "de": "Er liegt im Osten, in der Rhön.",
+          "ru": "Она находится на востоке, в горах Рён.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Der größte See ist der Edersee.",
+          "ru": "Самое большое озеро — Эдерзе.",
+          "g": {}
+        },
+        {
+          "de": "Dort kann man im Sommer baden und wandern.",
+          "ru": "Летом там можно купаться и ходить в походы.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "In der Grube Messel fand man viele Fossilien.",
+          "ru": "В карьере Мессель нашли много ископаемых остатков.",
+          "g": {}
+        },
+        {
+          "de": "Heute gehört die Grube zum UNESCO-Welterbe.",
+          "ru": "Сегодня карьер входит в список всемирного наследия UNESCO.",
           "g": {
-            "1+6": "имеет штаб-квартиру"
+            "1+4": "входит в"
           }
         }
       ]

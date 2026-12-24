@@ -2,73 +2,203 @@
   "version": 1,
   "w": {
     "alb": "Alb",
+    "alemannisch": "Alemannisch",
+    "alle": "alle/alles",
+    "als": "als",
+    "alt": "alt",
+    "alte": "alt",
     "alten": "alt",
+    "am": "an",
+    "anders": "anders",
+    "arbeitet": "arbeiten",
+    "auch": "auch",
     "auf": "auf",
+    "august": "August",
     "aus": "aus",
+    "auto": "Auto",
     "automobilbau": "Automobilbau",
     "autos": "Auto",
     "baden": "Baden",
     "baden-württemberg": "Baden-Württemberg",
+    "bayern": "Bayern",
+    "beginnt": "beginnen",
+    "bei": "bei",
+    "beide": "beide",
+    "beispiel": "Beispiel",
+    "bekanntes": "bekannt",
+    "benz": "Benz",
+    "berg": "Berg",
+    "berge": "Berg",
+    "bertha": "Bertha",
+    "bildet": "bilden",
     "bodensee": "Bodensee",
     "bundesland": "Bundesland",
+    "danach": "danach",
     "das": "der/die/das",
     "dem": "der/die/das",
+    "den": "der/die/das",
     "der": "der/die/das",
     "des": "der/die/das",
     "deutschlands": "Deutschland (страна)",
+    "dialekte": "Dialekt",
     "die": "der/die/das",
+    "diesen": "dieser",
+    "donau": "Donau",
     "dort": "dort",
+    "drei": "drei",
+    "durch": "durch",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
+    "einem": "ein/eine",
+    "einwohner": "Einwohner",
     "eiszeit": "Eiszeit",
+    "elf": "elf",
     "entstand": "entstehen",
+    "er": "er",
     "es": "es",
+    "etwa": "etwa",
     "etwas": "etwas",
+    "fahrt": "Fahrt",
     "fand": "stattfinden",
+    "fastnacht": "Fastnacht",
+    "februar": "Februar",
+    "feiern": "feiern",
+    "feldberg": "Feldberg",
     "figuren": "Figur",
+    "fleisch": "Fleisch",
+    "fließt": "fließen",
     "flöten": "Flöte",
+    "flüsse": "Fluss",
+    "flüssen": "Fluss",
+    "frankreich": "Frankreich",
+    "fuhr": "fahren",
     "funden": "Fund",
+    "füllt": "füllen",
+    "fünf": "fünf",
     "für": "für",
     "gab": "geben",
+    "ganz": "ganz",
     "gehören": "gehören",
+    "gemüse": "Gemüse",
+    "gerichte": "Gericht (блюдо)",
     "geschichte": "Geschichte",
+    "gesetze": "Gesetz",
     "gibt": "geben",
+    "grenze": "Grenze",
+    "große": "groß",
+    "gründete": "gründen",
+    "haben": "haben",
     "hauptstadt": "Hauptstadt",
+    "heidelberg": "Heidelberg",
+    "hier": "hier",
+    "hoch": "hoch",
+    "hochdeutsch": "Hochdeutsch",
+    "hohen": "hoch",
+    "holz": "Holz",
+    "hundert": "hundert",
+    "höchste": "hoch",
     "höhlen": "Höhle",
+    "hört": "hören",
+    "ihn": "er",
+    "ihren": "ihr (её, их)",
+    "ihres": "ihr (её, их)",
     "im": "in",
     "in": "in",
     "ist": "sein",
+    "jahr": "Jahr",
+    "jahre": "Jahr",
     "kann": "können",
+    "kilometer": "Kilometer",
+    "kirche": "Kirche",
+    "kirchturm": "Kirchturm",
+    "klingen": "klingen",
     "kunstwerke": "Kunstwerk",
+    "land": "Land (земля)",
     "landes": "Land (земля)",
+    "landtag": "Landtag",
+    "lange": "lang",
+    "leben": "leben",
     "lernen": "lernen",
+    "liegen": "liegen",
     "liegt": "liegen",
     "länder": "Land (земля)",
+    "macht": "machen",
+    "machte": "machen",
     "man": "man",
+    "mannes": "Mann",
+    "mannheim": "Mannheim",
+    "masken": "Maske",
+    "maultaschen": "Maultasche",
+    "mehr": "mehr",
     "mehrere": "mehrere",
+    "menschen": "Mensch",
     "mercedes-benz": "Mercedes-Benz",
+    "meter": "Meter",
+    "millionen": "Million",
+    "misst": "messen",
     "mit": "mit",
+    "mitte": "Mitte",
     "museum": "Museum",
     "nach": "nach",
+    "neckar": "Neckar",
     "neue": "neu",
+    "nordrhein-westfalen": "Nordrhein-Westfalen",
+    "nur": "nur",
+    "oder": "oder",
+    "oft": "oft",
+    "orte": "Ort",
+    "osten": "Osten",
+    "pforzheim": "Pforzheim",
+    "polizei": "Polizei",
+    "rhein": "Rhein",
+    "schloss": "Schloss",
     "schlossen": "schließen",
+    "schulen": "Schule",
     "schwarzwald": "Schwarzwald",
+    "schweiz": "Schweiz",
+    "schwäbisch": "Schwäbisch",
     "schwäbischen": "schwäbisch",
+    "see": "See",
     "sehr": "sehr",
     "sich": "sich",
+    "sie": "sie",
+    "sind": "sein",
     "so": "so",
+    "sprachen": "Sprache",
+    "spätzle": "Spätzle",
+    "steht": "stehen",
     "stuttgart": "Stuttgart",
+    "söhnen": "Sohn",
     "süden": "Süden",
     "südwesten": "Südwesten",
+    "teig": "Teig",
+    "turm": "Turm",
+    "typische": "typisch",
+    "ulm": "Ulm",
     "und": "und",
     "unesco-welterbe": "UNESCO-Welterbe",
+    "universität": "Universität",
+    "viele": "viel",
+    "von": "von",
+    "war": "sein",
+    "waren": "sein",
+    "weinberge": "Weinberg",
+    "welt": "Welt",
     "weltkrieg": "Weltkrieg",
     "westen": "Westen",
     "wichtig": "wichtig",
     "wirtschaft": "Wirtschaft",
+    "wählen": "wählen",
+    "wälder": "Wald",
     "württemberg-baden": "Württemberg-Baden",
     "württemberg-hohenzollern": "Württemberg-Hohenzollern",
+    "zu": "zu",
     "zum": "zu",
     "zusammen": "zusammen",
+    "zwei": "zwei",
     "zweiten": "zweite",
+    "zwischen": "zwischen",
+    "österreich": "Österreich",
     "über": "über"
   },
   "l": {
@@ -76,15 +206,54 @@
       "ru": "Альб (здесь: Швабский Альб)",
       "pos": "геогр."
     },
+    "Alemannisch": {
+      "ru": "алеманнский диалект",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "alle/alles": {
+      "ru": "все; всё",
+      "pos": "мест."
+    },
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
+    },
     "alt": {
       "ru": "старый",
       "pos": "прил.",
       "forms": "alt · älter · am ältesten"
     },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "anders": {
+      "ru": "иначе, по-другому",
+      "pos": "нареч."
+    },
+    "arbeiten": {
+      "ru": "работать",
+      "pos": "гл.",
+      "forms": "arbeitete · hat gearbeitet",
+      "note": "daran arbeiten, etwas zu tun — добиваться чего-л."
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
     "auf": {
       "ru": "на, в",
       "pos": "предл.",
       "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "August": {
+      "ru": "август",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
     },
     "aus": {
       "ru": "из",
@@ -111,6 +280,53 @@
       "ru": "Баден-Вюртемберг",
       "pos": "геогр."
     },
+    "Bayern": {
+      "ru": "Бавария",
+      "pos": "геогр."
+    },
+    "beginnen": {
+      "ru": "начинать, начинаться",
+      "pos": "гл.",
+      "forms": "begann · hat begonnen"
+    },
+    "bei": {
+      "ru": "у, при, возле",
+      "pos": "предл."
+    },
+    "beide": {
+      "ru": "оба",
+      "pos": "мест."
+    },
+    "Beispiel": {
+      "ru": "пример",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Beispiele",
+      "note": "zum Beispiel — например"
+    },
+    "bekannt": {
+      "ru": "известный, знакомый",
+      "pos": "прил."
+    },
+    "Benz": {
+      "ru": "Бенц",
+      "pos": "имя собств."
+    },
+    "Berg": {
+      "ru": "гора",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Berge"
+    },
+    "Bertha": {
+      "ru": "Берта",
+      "pos": "имя собств."
+    },
+    "bilden": {
+      "ru": "образовывать",
+      "pos": "гл.",
+      "forms": "bildete · hat gebildet"
+    },
     "Bodensee": {
       "ru": "Боденское озеро",
       "pos": "геогр."
@@ -121,6 +337,10 @@
       "art": "das",
       "pl": "die Bundesländer"
     },
+    "danach": {
+      "ru": "затем, после этого",
+      "pos": "нареч."
+    },
     "der/die/das": {
       "ru": "определённый артикль",
       "pos": "артикль",
@@ -130,9 +350,42 @@
       "ru": "Германия",
       "pos": "геогр."
     },
+    "Dialekt": {
+      "ru": "диалект",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Dialekte"
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "Donau": {
+      "ru": "Дунай",
+      "pos": "геогр."
+    },
     "dort": {
       "ru": "там",
       "pos": "нареч."
+    },
+    "drei": {
+      "ru": "три",
+      "pos": "числ."
+    },
+    "durch": {
+      "ru": "через, сквозь, из-за",
+      "pos": "предл."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "Einwohner": {
+      "ru": "житель",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Einwohner"
     },
     "Eiszeit": {
       "ru": "ледниковый период",
@@ -140,18 +393,65 @@
       "art": "die",
       "pl": "die Eiszeiten"
     },
+    "elf": {
+      "ru": "одиннадцать",
+      "pos": "числ."
+    },
     "entstehen": {
       "ru": "возникать",
       "pos": "гл.",
       "forms": "entstand · ist entstanden"
     },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
     "es": {
       "ru": "оно; это",
       "pos": "мест."
     },
+    "etwa": {
+      "ru": "примерно, около",
+      "pos": "нареч."
+    },
     "etwas": {
       "ru": "что-то, нечто; немного",
       "pos": "мест."
+    },
+    "fahren": {
+      "ru": "ехать",
+      "pos": "гл.",
+      "forms": "fuhr · ist gefahren",
+      "note": "in die Höhe fahren — подскочить"
+    },
+    "Fahrt": {
+      "ru": "поездка",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Fahrten"
+    },
+    "Fastnacht": {
+      "ru": "Фастнахт (карнавал перед постом)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Februar": {
+      "ru": "февраль",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null,
+      "note": "am 28. Februar — 28 февраля"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "Feldberg": {
+      "ru": "Фельдберг (гора)",
+      "pos": "геогр."
     },
     "Figur": {
       "ru": "фигура, фигурка",
@@ -159,11 +459,32 @@
       "art": "die",
       "pl": "die Figuren"
     },
+    "Fleisch": {
+      "ru": "мясо",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "fließen": {
+      "ru": "течь",
+      "pos": "гл.",
+      "forms": "floss · ist geflossen"
+    },
+    "Fluss": {
+      "ru": "река",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Flüsse"
+    },
     "Flöte": {
       "ru": "флейта",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Flöten"
+    },
+    "Frankreich": {
+      "ru": "Франция",
+      "pos": "геогр."
     },
     "Fund": {
       "ru": "находка",
@@ -171,9 +492,22 @@
       "art": "der",
       "pl": "die Funde"
     },
+    "füllen": {
+      "ru": "наполнять",
+      "pos": "гл.",
+      "forms": "füllte · hat gefüllt"
+    },
+    "fünf": {
+      "ru": "пять",
+      "pos": "числ."
+    },
     "für": {
       "ru": "для, за",
       "pos": "предл."
+    },
+    "ganz": {
+      "ru": "весь, целый; совсем",
+      "pos": "прил."
     },
     "geben": {
       "ru": "давать",
@@ -186,11 +520,50 @@
       "forms": "gehörte · hat gehört",
       "note": "zu etwas gehören — относиться к чему-то, входить в"
     },
+    "Gemüse": {
+      "ru": "овощи",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Gericht (блюдо)": {
+      "ru": "блюдо",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gerichte"
+    },
     "Geschichte": {
       "ru": "история",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Geschichten"
+    },
+    "Gesetz": {
+      "ru": "закон",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gesetze"
+    },
+    "Grenze": {
+      "ru": "граница",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Grenzen"
+    },
+    "groß": {
+      "ru": "большой",
+      "pos": "прил.",
+      "forms": "groß · größer · am größten"
+    },
+    "gründen": {
+      "ru": "основывать",
+      "pos": "гл.",
+      "forms": "gründete · hat gegründet"
+    },
+    "haben": {
+      "ru": "иметь; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "hatte · hat gehabt"
     },
     "Hauptstadt": {
       "ru": "столица",
@@ -198,15 +571,82 @@
       "art": "die",
       "pl": "die Hauptstädte"
     },
+    "Heidelberg": {
+      "ru": "Гейдельберг",
+      "pos": "геогр."
+    },
+    "hier": {
+      "ru": "здесь",
+      "pos": "нареч."
+    },
+    "hoch": {
+      "ru": "высокий",
+      "pos": "прил.",
+      "forms": "hoch · höher · am höchsten"
+    },
+    "Hochdeutsch": {
+      "ru": "литературный немецкий язык",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Holz": {
+      "ru": "дерево (материал), дрова",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Hölzer"
+    },
+    "hundert": {
+      "ru": "сто",
+      "pos": "числ."
+    },
     "Höhle": {
       "ru": "пещера",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Höhlen"
     },
+    "hören": {
+      "ru": "слышать",
+      "pos": "гл.",
+      "forms": "hörte · hat gehört"
+    },
+    "ihr (её, их)": {
+      "ru": "её; их",
+      "pos": "мест."
+    },
     "in": {
       "ru": "в (im = in dem, ins = in das)",
       "pos": "предл."
+    },
+    "Jahr": {
+      "ru": "год",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "Kilometer": {
+      "ru": "километр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kilometer"
+    },
+    "Kirche": {
+      "ru": "церковь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kirchen"
+    },
+    "Kirchturm": {
+      "ru": "церковная колокольня",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kirchtürme"
+    },
+    "klingen": {
+      "ru": "звучать",
+      "pos": "гл.",
+      "forms": "klang · hat geklungen"
     },
     "Kunstwerk": {
       "ru": "произведение искусства",
@@ -226,6 +666,22 @@
       "pl": "die Länder",
       "note": "Bundesland — федеральная земля; in anderen Ländern — в других землях"
     },
+    "Landtag": {
+      "ru": "ландтаг (парламент земли)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Landtage"
+    },
+    "lang": {
+      "ru": "длинный, долгий",
+      "pos": "прил.",
+      "forms": "lang · länger · am längsten"
+    },
+    "leben": {
+      "ru": "жить",
+      "pos": "гл.",
+      "forms": "lebte · hat gelebt"
+    },
     "lernen": {
       "ru": "учиться",
       "pos": "гл.",
@@ -236,22 +692,86 @@
       "pos": "гл.",
       "forms": "lag · hat gelegen"
     },
+    "machen": {
+      "ru": "делать",
+      "pos": "гл.",
+      "forms": "machte · hat gemacht",
+      "note": "sich auf den Weg machen — отправиться в путь"
+    },
     "man": {
       "ru": "неопределённое «кто-то, люди, мы»",
       "pos": "мест."
+    },
+    "Mann": {
+      "ru": "мужчина, человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Männer"
+    },
+    "Mannheim": {
+      "ru": "Мангейм",
+      "pos": "геогр."
+    },
+    "Maske": {
+      "ru": "маска",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Masken"
+    },
+    "Maultasche": {
+      "ru": "маульташе (швабская клёцка с начинкой)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Maultaschen"
+    },
+    "mehr": {
+      "ru": "больше",
+      "pos": "нареч.",
+      "note": "В nicht/kein … mehr — больше не. Формально компаратив от viel"
     },
     "mehrere": {
       "pos": "мест.",
       "ru": "несколько"
     },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
     "Mercedes-Benz": {
       "ru": "Mercedes-Benz",
       "pos": "имя собств."
+    },
+    "messen": {
+      "ru": "измерять",
+      "pos": "гл.",
+      "forms": "maß · hat gemessen"
+    },
+    "Meter": {
+      "ru": "метр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Meter",
+      "note": "in 30 Metern Tiefe — на глубине 30 метров"
+    },
+    "Million": {
+      "ru": "миллион",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Millionen"
     },
     "mit": {
       "ru": "с",
       "pos": "предл.",
       "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "Mitte": {
+      "art": "die",
+      "pl": null,
+      "pos": "сущ.",
+      "ru": "середина"
     },
     "Museum": {
       "ru": "музей",
@@ -263,22 +783,97 @@
       "ru": "в, на, после, по",
       "pos": "предл."
     },
+    "Neckar": {
+      "ru": "Неккар (река)",
+      "pos": "геогр."
+    },
     "neu": {
       "ru": "новый",
       "pos": "прил."
+    },
+    "Nordrhein-Westfalen": {
+      "ru": "Северный Рейн — Вестфалия",
+      "pos": "геогр."
+    },
+    "nur": {
+      "ru": "только, лишь",
+      "pos": "частица"
+    },
+    "oder": {
+      "ru": "или",
+      "pos": "союз"
+    },
+    "oft": {
+      "ru": "часто",
+      "pos": "нареч."
+    },
+    "Ort": {
+      "ru": "место; селение",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Orte"
+    },
+    "Osten": {
+      "ru": "восток",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Pforzheim": {
+      "ru": "Пфорцхайм",
+      "pos": "геогр."
+    },
+    "Polizei": {
+      "ru": "полиция",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Rhein": {
+      "ru": "Рейн (река)",
+      "pos": "геогр."
     },
     "schließen": {
       "ru": "закрывать, запирать",
       "pos": "гл.",
       "forms": "schloss · hat geschlossen"
     },
+    "Schloss": {
+      "art": "das",
+      "pl": "die Schlösser",
+      "pos": "сущ.",
+      "ru": "замок (строение)"
+    },
+    "Schule": {
+      "ru": "школа",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Schulen"
+    },
     "Schwarzwald": {
       "ru": "Шварцвальд",
+      "pos": "геогр."
+    },
+    "Schweiz": {
+      "ru": "Швейцария",
       "pos": "геогр."
     },
     "schwäbisch": {
       "ru": "швабский",
       "pos": "прил."
+    },
+    "Schwäbisch": {
+      "ru": "швабский диалект",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "See": {
+      "ru": "озеро",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Seen",
+      "note": "der See — озеро; die See — море"
     },
     "sehr": {
       "pos": "нареч.",
@@ -294,15 +889,42 @@
       "pos": "мест.",
       "note": "Возвратное местоимение, часть возвратного глагола: sich auf den Weg machen, sich setzen, sich legen, sich nähern, sich gefallen lassen, sich getrauen, sich umsehen"
     },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
     "so": {
       "ru": "так; такой; то (в главном предложении)",
       "pos": "нареч."
+    },
+    "Sohn": {
+      "art": "der",
+      "pl": "die Söhne",
+      "pos": "сущ.",
+      "ru": "сын"
+    },
+    "Sprache": {
+      "art": "die",
+      "pl": "die Sprachen",
+      "pos": "сущ.",
+      "ru": "язык, речь"
+    },
+    "Spätzle": {
+      "ru": "шпецле (домашняя лапша)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Spätzle"
     },
     "stattfinden": {
       "ru": "иметь место, быть",
       "pos": "гл.",
       "forms": "fand statt · hat stattgefunden",
       "note": "ein Zusammenhang findet statt — связь существует"
+    },
+    "stehen": {
+      "ru": "стоять",
+      "pos": "гл.",
+      "forms": "stand · hat gestanden"
     },
     "Stuttgart": {
       "ru": "Штутгарт (столица Баден-Вюртемберга)",
@@ -321,6 +943,26 @@
       "pl": null,
       "note": "im Südwesten Chinas — на юго-западе Китая"
     },
+    "Teig": {
+      "ru": "тесто",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Teige"
+    },
+    "Turm": {
+      "ru": "башня",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Türme"
+    },
+    "typisch": {
+      "ru": "типичный",
+      "pos": "прил."
+    },
+    "Ulm": {
+      "ru": "Ульм",
+      "pos": "геогр."
+    },
     "und": {
       "ru": "и, а",
       "pos": "союз"
@@ -330,6 +972,38 @@
       "pos": "сущ.",
       "art": "das",
       "pl": null
+    },
+    "Universität": {
+      "ru": "университет",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Universitäten"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
+    "von": {
+      "ru": "от, из, о (vom = von dem)",
+      "pos": "предл."
+    },
+    "Wald": {
+      "ru": "лес",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Wälder"
+    },
+    "Weinberg": {
+      "ru": "виноградник",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Weinberge"
+    },
+    "Welt": {
+      "art": "die",
+      "pl": "die Welten",
+      "pos": "сущ.",
+      "ru": "мир, свет"
     },
     "Weltkrieg": {
       "ru": "мировая война",
@@ -354,6 +1028,11 @@
       "art": "die",
       "pl": "die Wirtschaften"
     },
+    "wählen": {
+      "ru": "выбирать",
+      "pos": "гл.",
+      "forms": "wählte · hat gewählt"
+    },
     "Württemberg-Baden": {
       "ru": "Вюртемберг-Баден",
       "pos": "геогр."
@@ -371,10 +1050,22 @@
       "ru": "вместе",
       "pos": "нареч."
     },
+    "zwei": {
+      "ru": "два",
+      "pos": "числ."
+    },
     "zweite": {
       "ru": "второй",
       "pos": "числ.",
       "note": "zum zweiten Mal — во второй раз"
+    },
+    "zwischen": {
+      "pos": "предл.",
+      "ru": "между"
+    },
+    "Österreich": {
+      "ru": "Австрия",
+      "pos": "геогр."
     },
     "über": {
       "ru": "над, через, о",

@@ -7,6 +7,27 @@
     {
       "s": [
         {
+          "de": "Früher gab es auf diesem Gebiet mehrere kleine Staaten.",
+          "ru": "Раньше на этой территории было несколько небольших государств.",
+          "g": {}
+        },
+        {
+          "de": "Im Jahr 1848 kam in Frankfurt ein Parlament für ganz Deutschland zusammen.",
+          "ru": "В 1848 году во Франкфурте собрался парламент всей Германии.",
+          "g": {
+            "2+10": "собрался"
+          }
+        },
+        {
+          "de": "Es arbeitete in der Paulskirche.",
+          "ru": "Он работал в церкви Святого Павла.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
           "de": "Nach dem Zweiten Weltkrieg entstand das Land Groß-Hessen.",
           "ru": "После Второй мировой войны появилась земля Большой Гессен.",
           "g": {}
@@ -22,6 +43,11 @@
           "g": {
             "2+8": "проголосовали"
           }
+        },
+        {
+          "de": "Später bekam das Land seinen heutigen Namen: Hessen.",
+          "ru": "Позже земля получила своё нынешнее название — Гессен.",
+          "g": {}
         }
       ]
     }

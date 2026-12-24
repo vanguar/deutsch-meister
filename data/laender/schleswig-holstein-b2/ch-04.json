@@ -1,27 +1,41 @@
 {
   "id": "ch-04",
-  "title": "Minderheiten im Grenzland",
-  "titleRu": "Меньшинства в приграничье",
-  "icon": "🤝",
+  "title": "Eine Abkürzung für Schiffe",
+  "titleRu": "Короткий путь для судов",
+  "icon": "🚢",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Die Bonn-Kopenhagener Erklärungen von 1955 verbesserten die Lage der Minderheiten auf beiden Seiten der deutsch-dänischen Grenze.",
-          "ru": "Боннско-Копенгагенские декларации 1955 года улучшили положение меньшинств по обе стороны немецко-датской границы.",
+          "de": "Wer den Nord-Ostsee-Kanal nutzt, muss nicht um die Halbinsel Jütland fahren.",
+          "ru": "Судам, которые идут по Кильскому каналу, не нужно огибать полуостров Ютландия.",
           "g": {}
         },
         {
-          "de": "Jeder Mensch darf selbst entscheiden, ob er sich zu einer nationalen Minderheit bekennt.",
-          "ru": "Каждый человек вправе сам решать, относит ли он себя к национальному меньшинству.",
+          "de": "Bei Brunsbüttel erreicht der Kanal die Elbe, die weiter in die Nordsee fließt.",
+          "ru": "У Брунсбюттеля канал выходит в Эльбу, которая далее впадает в Северное море.",
           "g": {}
         },
         {
-          "de": "Der Schutz von Minderheiten ist heute in der Landesverfassung verankert.",
-          "ru": "Сегодня защита меньшинств закреплена в конституции земли.",
+          "de": "Auf der anderen Seite mündet er bei Kiel in die Ostsee.",
+          "ru": "На другом конце он выходит в Балтийское море у Киля.",
           "g": {
-            "4+9": "закреплена"
+            "4+8": "выходит в"
           }
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Der 98 Kilometer lange Kanal wurde 1895 eröffnet und gilt als die meistbefahrene künstliche Wasserstraße für Seeschiffe.",
+          "ru": "Канал длиной 98 километров открыли в 1895 году; он считается самым загруженным искусственным водным путём для морских судов.",
+          "g": {}
+        },
+        {
+          "de": "Neben der Schifffahrt leben viele Orte vom Tourismus, und auf dem flachen Land drehen sich zahlreiche Windräder.",
+          "ru": "Кроме судоходства, многие места живут туризмом, а на равнине крутятся многочисленные ветряки.",
+          "g": {}
         }
       ]
     }

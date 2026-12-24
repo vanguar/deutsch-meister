@@ -1,7 +1,7 @@
 {
   "id": "ch-01",
-  "title": "Wiesbaden und der Rhein",
-  "titleRu": "Висбаден и Рейн",
+  "title": "Hessen im Überblick",
+  "titleRu": "Гессен коротко",
   "icon": "🗺️",
   "paragraphs": [
     {
@@ -12,6 +12,22 @@
           "g": {}
         },
         {
+          "de": "Rund 6,3 Millionen Menschen leben hier.",
+          "ru": "Здесь живут около 6,3 миллиона человек.",
+          "g": {}
+        },
+        {
+          "de": "Hessen grenzt an sechs andere Bundesländer.",
+          "ru": "Гессен граничит с шестью другими федеральными землями.",
+          "g": {
+            "1+2": "граничит с"
+          }
+        }
+      ]
+    },
+    {
+      "s": [
+        {
           "de": "Die Landeshauptstadt Wiesbaden liegt am Rhein.",
           "ru": "Столица земли Висбаден находится на Рейне.",
           "g": {}
@@ -19,6 +35,25 @@
         {
           "de": "Auf der anderen Seite des Flusses liegt Mainz, die Hauptstadt von Rheinland-Pfalz.",
           "ru": "На другом берегу реки находится Майнц, столица Рейнланд-Пфальца.",
+          "g": {}
+        },
+        {
+          "de": "Die größte Stadt des Landes ist aber nicht Wiesbaden, sondern Frankfurt am Main.",
+          "ru": "Но самый большой город земли — не Висбаден, а Франкфурт-на-Майне.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Weitere große Städte sind Kassel, Darmstadt und Offenbach.",
+          "ru": "Другие большие города — Кассель, Дармштадт и Оффенбах.",
+          "g": {}
+        },
+        {
+          "de": "Die meisten Menschen wohnen im Süden, in der Region um Frankfurt.",
+          "ru": "Большинство людей живёт на юге, в районе Франкфурта.",
           "g": {}
         }
       ]

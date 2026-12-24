@@ -2,111 +2,257 @@
   "version": 1,
   "w": {
     "als": "als",
+    "alten": "alt",
+    "alter": "alt",
     "altstadt": "Altstadt",
+    "am": "an",
     "an": "an",
+    "andere": "ander",
     "anderen": "ander",
+    "anderes": "ander",
     "auch": "auch",
     "auf": "auf",
     "aus": "aus",
+    "außer": "außer",
     "bedeutenden": "bedeutend",
+    "bedeutendsten": "bedeutend",
+    "beendete": "beenden",
     "bei": "bei",
     "beiden": "beide",
+    "beim": "bei",
     "bekennt": "sich bekennen",
+    "besonderheit": "Besonderheit",
+    "besucher": "Besucher",
+    "bete": "Bete",
+    "bewohnt": "bewohnen",
+    "biikebrennen": "Biikebrennen",
+    "bis": "bis",
     "bonn-kopenhagener": "Bonn-Kopenhagener",
+    "brei": "Brei",
     "brunsbüttel": "Brunsbüttel",
     "bundesland": "Bundesland",
+    "danach": "danach",
+    "danewerk": "Danewerk",
     "darf": "dürfen",
     "das": "der/die/das",
     "dem": "der/die/das",
     "den": "der/die/das",
+    "denen": "der/die/das",
     "der": "der/die/das",
     "des": "der/die/das",
     "deutsch-dänischen": "deutsch-dänisch",
     "deutsche": "deutsch",
     "die": "der/die/das",
     "diese": "dieser",
+    "dort": "dort",
+    "drehen": "sich drehen",
+    "dänisch": "dänisch",
+    "dänische": "dänisch",
+    "dänischen": "dänisch",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
     "einem": "ein/eine",
     "einer": "ein/eine",
     "einzige": "einzig",
     "elbe": "Elbe",
     "entscheiden": "entscheiden",
+    "entstand": "entstehen",
+    "entzündet": "entzünden",
     "er": "er",
+    "erbe": "Erbe",
     "erinnern": "erinnern",
     "erklärungen": "Erklärung (декларация)",
     "erreicht": "erreichen",
+    "eröffnet": "eröffnen",
+    "es": "es",
+    "etwa": "etwa",
+    "europäischen": "europäisch",
     "fahren": "fahren",
+    "februar": "Februar",
+    "feuer": "Feuer",
+    "flachen": "flach",
+    "fleisch": "Fleisch",
     "fließt": "fließen",
+    "friesischen": "friesisch",
+    "fünf-prozent-hürde": "Fünf-Prozent-Hürde",
+    "für": "für",
+    "gebiet": "Gebiet",
+    "gegend": "Gegend",
     "gehört": "gehören",
-    "geschäfte": "Geschäft",
+    "gepökeltem": "gepökelt",
+    "geschäfte": "Geschäft (дело)",
+    "geschützt": "schützen",
+    "gesprochen": "sprechen",
+    "gilt": "gelten",
+    "grenzbefestigung": "Grenzbefestigung",
     "grenze": "Grenze",
+    "große": "groß",
+    "haithabu": "Haithabu",
     "halbinsel": "Halbinsel",
+    "halligen": "Hallig",
+    "handelsplätze": "Handelsplatz",
     "handelszentrum": "Handelszentrum",
     "hanse": "Hanse",
+    "herrschaft": "Herrschaft",
+    "hervorging": "hervorgehen",
     "heute": "heute",
+    "heutige": "heutig",
     "historische": "historisch",
+    "hochdeutsch": "Hochdeutsch",
+    "holstein": "Holstein",
     "holstentor": "Holstentor",
     "häfen": "Hafen",
+    "häuser": "Haus",
+    "hügel": "Hügel",
+    "ihn": "er",
     "ihre": "ihr (её, их)",
+    "im": "in",
     "in": "in",
     "ist": "sein",
+    "jahrhunderte": "Jahrhundert",
     "jeder": "jeder",
+    "juni": "Juni",
     "jütland": "Jütland",
     "kanal": "Kanal",
+    "kartoffeln": "Kartoffel",
     "kiel": "Kiel",
+    "kieler": "Kieler",
+    "kilometer": "Kilometer",
+    "krieg": "Krieg",
+    "könig": "König",
+    "künstliche": "künstlich",
+    "labskaus": "Labskaus",
     "lage": "Lage",
+    "land": "Land (земля)",
     "landes": "Land (земля)",
     "landesverfassung": "Landesverfassung",
     "landschaft": "Landschaft",
+    "lange": "lang",
+    "leben": "leben",
+    "liegen": "liegen",
     "liegt": "liegen",
+    "ländern": "Land (земля)",
     "lübeck": "Lübeck",
+    "lübecker": "Lübecker",
+    "marzipan": "Marzipan",
     "meeren": "Meer",
+    "mehrere": "mehrere",
+    "meistbefahrene": "meistbefahren",
     "mensch": "Mensch",
+    "menschen": "Mensch",
+    "million": "Million",
+    "millionen": "Million",
     "minderheit": "Minderheit",
     "minderheiten": "Minderheit",
+    "mit": "mit",
     "muss": "müssen",
     "mündet": "münden",
+    "müssen": "müssen",
+    "name": "Name",
     "nationalen": "national",
+    "neben": "neben",
     "nicht": "nicht",
+    "noch": "noch",
     "nord-ostsee-kanal": "Nord-Ostsee-Kanal",
+    "nordfriesisch": "Nordfriesisch",
+    "nordfriesischen": "Nordfriesisch",
+    "nordfriesland": "Nordfriesland",
     "nordsee": "Nordsee",
+    "nur": "nur",
     "nutzt": "nutzen",
     "ob": "ob",
     "organisierte": "organisieren",
+    "orte": "Ort",
     "ostküste": "Ostküste",
     "ostsee": "Ostsee",
+    "partei": "Partei",
+    "parteien": "Partei",
+    "plattdeutsch": "Plattdeutsch",
+    "preußische": "preußisch",
+    "provinz": "Provinz",
     "prägt": "prägen",
+    "ragen": "ragen",
+    "regierte": "regieren",
+    "romani": "Romani",
+    "roter": "rot",
+    "schifffahrt": "Schifffahrt",
     "schiffsverkehr": "Schiffsverkehr",
+    "schleswig": "Schleswig",
     "schleswig-holstein": "Schleswig-Holstein",
     "schutz": "Schutz",
+    "seeschiffe": "Seeschiff",
+    "segelschiffe": "Segelschiff",
+    "segler": "Segler",
     "seit": "seit",
     "seite": "Seite",
     "seiten": "Seite",
     "selbst": "selbst",
     "sich": "sich",
+    "sie": "sie",
+    "sieben": "sieben",
+    "siedlung": "Siedlung",
+    "sind": "sein",
     "sowohl": "sowohl",
+    "ssw": "SSW",
+    "stammt": "stammen",
+    "stehen": "stehen",
+    "sturmfluten": "Sturmflut",
+    "ständig": "ständig",
+    "süßer": "süß",
+    "tourismus": "Tourismus",
     "um": "um",
     "und": "und",
+    "unesco": "UNESCO",
+    "union": "Union",
     "verankert": "verankern",
     "verbesserten": "verbessern",
+    "verkauft": "verkaufen",
+    "viele": "viel",
+    "vielen": "viel",
+    "vom": "von",
     "von": "von",
+    "wahlen": "Wahl (выборы)",
+    "warften": "Warft",
+    "was": "was",
+    "wasser": "Wasser",
+    "wasserstraße": "Wasserstraße",
+    "watt": "Watt",
     "wattenmeer": "Wattenmeer",
     "weiter": "weit",
+    "welterbe": "Welterbe",
     "weltkulturerbe": "Weltkulturerbe",
     "wer": "wer",
+    "werden": "werden",
     "westküste": "Westküste",
+    "wikingerzeit": "Wikingerzeit",
+    "windräder": "Windrad",
+    "wird": "werden",
+    "woche": "Woche",
     "wurde": "werden",
     "während": "während",
+    "zahlreiche": "zahlreich",
+    "zehn": "zehn",
     "zeit": "Zeit",
+    "zieht": "anziehen (привлекать)",
     "zu": "zu",
     "zum": "zu",
     "zur": "zu",
+    "zusammen": "zusammen",
     "zwischen": "zwischen",
-    "öffnet": "öffnen"
+    "zählt": "zählen zu",
+    "öffnet": "öffnen",
+    "über": "über",
+    "überwinden": "überwinden"
   },
   "l": {
     "als": {
       "ru": "когда; как; чем",
       "pos": "союз"
+    },
+    "alt": {
+      "ru": "старый",
+      "pos": "прил.",
+      "forms": "alt · älter · am ältesten"
     },
     "Altstadt": {
       "ru": "старый город, исторический центр",
@@ -123,6 +269,11 @@
       "pos": "прил.",
       "ru": "другой, иной"
     },
+    "anziehen (привлекать)": {
+      "ru": "привлекать",
+      "pos": "гл.",
+      "forms": "zog an · hat angezogen"
+    },
     "auch": {
       "ru": "тоже, также; даже",
       "pos": "частица"
@@ -137,10 +288,19 @@
       "pos": "предл.",
       "note": "Тж. отделяемая приставка: auslöschen «погасить»"
     },
+    "außer": {
+      "pos": "предлог",
+      "ru": "кроме, вне"
+    },
     "bedeutend": {
       "ru": "значительный, важный",
       "pos": "прил.",
       "note": "die bedeutendsten Städte — важнейшие города"
+    },
+    "beenden": {
+      "ru": "заканчивать, прекращать",
+      "pos": "гл.",
+      "forms": "beendete · hat beendet"
     },
     "bei": {
       "ru": "у, при, возле",
@@ -150,9 +310,48 @@
       "ru": "оба",
       "pos": "мест."
     },
+    "Besonderheit": {
+      "ru": "особенность",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Besonderheiten"
+    },
+    "Besucher": {
+      "ru": "посетитель, гость",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Besucher"
+    },
+    "Bete": {
+      "ru": "свёкла (Rote Bete)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Beten"
+    },
+    "bewohnen": {
+      "ru": "обитать, жить в",
+      "pos": "гл.",
+      "forms": "bewohnte · hat bewohnt"
+    },
+    "Biikebrennen": {
+      "ru": "биикебреннен (праздник костров 21 февраля)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "bis": {
+      "ru": "до; пока не",
+      "pos": "союз"
+    },
     "Bonn-Kopenhagener": {
       "ru": "боннско-копенгагенский",
       "pos": "прил."
+    },
+    "Brei": {
+      "ru": "каша; жидкое тесто",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Breie"
     },
     "Brunsbüttel": {
       "ru": "Брунсбюттель",
@@ -163,6 +362,14 @@
       "pos": "сущ.",
       "art": "das",
       "pl": "die Bundesländer"
+    },
+    "danach": {
+      "ru": "затем, после этого",
+      "pos": "нареч."
+    },
+    "Danewerk": {
+      "ru": "Даневерк (укрепление)",
+      "pos": "геогр."
     },
     "der/die/das": {
       "ru": "определённый артикль",
@@ -180,6 +387,14 @@
     "dieser": {
       "ru": "этот, эта, это",
       "pos": "мест."
+    },
+    "dort": {
+      "ru": "там",
+      "pos": "нареч."
+    },
+    "dänisch": {
+      "ru": "датский, датский язык",
+      "pos": "прил."
     },
     "dürfen": {
       "ru": "сметь, иметь право",
@@ -204,10 +419,26 @@
       "pos": "гл.",
       "forms": "entschied · hat entschieden"
     },
+    "entstehen": {
+      "ru": "возникать",
+      "pos": "гл.",
+      "forms": "entstand · ist entstanden"
+    },
+    "entzünden": {
+      "ru": "зажигать",
+      "pos": "гл.",
+      "forms": "entzündete · hat entzündet"
+    },
     "er": {
       "ru": "он",
       "pos": "мест.",
       "note": "ihn — его, ihm — ему"
+    },
+    "Erbe": {
+      "ru": "наследие",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
     },
     "erinnern": {
       "ru": "напоминать",
@@ -225,16 +456,82 @@
       "pos": "гл.",
       "forms": "erreichte · hat erreicht"
     },
+    "eröffnen": {
+      "ru": "открывать (счёт, магазин)",
+      "pos": "гл.",
+      "forms": "eröffnete · hat eröffnet"
+    },
+    "es": {
+      "ru": "оно; это",
+      "pos": "мест."
+    },
+    "etwa": {
+      "ru": "примерно, около",
+      "pos": "нареч."
+    },
+    "europäisch": {
+      "ru": "европейский",
+      "pos": "прил."
+    },
     "fahren": {
       "ru": "ехать",
       "pos": "гл.",
       "forms": "fuhr · ist gefahren",
       "note": "in die Höhe fahren — подскочить"
     },
+    "Februar": {
+      "ru": "февраль",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null,
+      "note": "am 28. Februar — 28 февраля"
+    },
+    "Feuer": {
+      "ru": "огонь",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feuer"
+    },
+    "flach": {
+      "ru": "плоский, равнинный",
+      "pos": "прил."
+    },
+    "Fleisch": {
+      "ru": "мясо",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
     "fließen": {
       "ru": "течь",
       "pos": "гл.",
       "forms": "floss · ist geflossen"
+    },
+    "friesisch": {
+      "ru": "фризский",
+      "pos": "прил."
+    },
+    "Fünf-Prozent-Hürde": {
+      "ru": "пятипроцентный барьер",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Fünf-Prozent-Hürden"
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "Gebiet": {
+      "ru": "территория, область",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gebiete"
+    },
+    "Gegend": {
+      "ru": "местность, сторона",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gegenden"
     },
     "gehören": {
       "ru": "принадлежать, относиться",
@@ -242,11 +539,27 @@
       "forms": "gehörte · hat gehört",
       "note": "zu etwas gehören — относиться к чему-то, входить в"
     },
-    "Geschäft": {
-      "ru": "магазин; дело",
+    "gelten": {
+      "ru": "считаться; быть действительным",
+      "pos": "гл.",
+      "forms": "galt · hat gegolten",
+      "note": "als … gelten — считаться кем-то"
+    },
+    "gepökelt": {
+      "ru": "засоленный (о мясе)",
+      "pos": "прил."
+    },
+    "Geschäft (дело)": {
+      "ru": "дело, бизнес",
       "pos": "сущ.",
       "art": "das",
       "pl": "die Geschäfte"
+    },
+    "Grenzbefestigung": {
+      "ru": "пограничное укрепление",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Grenzbefestigungen"
     },
     "Grenze": {
       "ru": "граница",
@@ -254,17 +567,38 @@
       "art": "die",
       "pl": "die Grenzen"
     },
+    "groß": {
+      "ru": "большой",
+      "pos": "прил.",
+      "forms": "groß · größer · am größten"
+    },
     "Hafen": {
       "ru": "порт, гавань",
       "pos": "сущ.",
       "art": "der",
       "pl": "die Häfen"
     },
+    "Haithabu": {
+      "ru": "Хайтхабу (поселение викингов)",
+      "pos": "геогр."
+    },
     "Halbinsel": {
       "ru": "полуостров",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Halbinseln"
+    },
+    "Hallig": {
+      "ru": "халлиг (низкий островок в Северном море)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Halligen"
+    },
+    "Handelsplatz": {
+      "ru": "торговое место",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Handelsplätze"
     },
     "Handelszentrum": {
       "ru": "торговый центр (город)",
@@ -278,17 +612,55 @@
       "art": "die",
       "pl": null
     },
+    "Haus": {
+      "ru": "дом",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Häuser"
+    },
+    "Herrschaft": {
+      "ru": "власть, господство",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Herrschaften"
+    },
+    "hervorgehen": {
+      "ru": "происходить, вытекать (из чего-л.)",
+      "pos": "гл.",
+      "forms": "ging hervor · ist hervorgegangen",
+      "note": "у Клейста причастие согласовано по-своему: hervorgehender вместо hervorgehenden"
+    },
     "heute": {
       "ru": "сегодня",
       "pos": "нареч."
+    },
+    "heutig": {
+      "ru": "нынешний, сегодняшний",
+      "pos": "прил."
     },
     "historisch": {
       "ru": "исторический",
       "pos": "прил."
     },
+    "Hochdeutsch": {
+      "ru": "литературный немецкий язык",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Holstein": {
+      "ru": "Гольштейн",
+      "pos": "геогр."
+    },
     "Holstentor": {
       "ru": "ворота Хольстентор",
       "pos": "имя собств."
+    },
+    "Hügel": {
+      "ru": "холм",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Hügel"
     },
     "ihr (её, их)": {
       "ru": "её; их",
@@ -298,9 +670,21 @@
       "ru": "в (im = in dem, ins = in das)",
       "pos": "предл."
     },
+    "Jahrhundert": {
+      "ru": "век, столетие",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Jahrhunderte"
+    },
     "jeder": {
       "ru": "каждый",
       "pos": "мест."
+    },
+    "Juni": {
+      "ru": "июнь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
     },
     "Jütland": {
       "ru": "Ютландия",
@@ -312,9 +696,48 @@
       "art": "der",
       "pl": "die Kanäle"
     },
+    "Kartoffel": {
+      "ru": "картофель",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kartoffeln"
+    },
     "Kiel": {
       "ru": "Киль",
       "pos": "геогр."
+    },
+    "Kieler": {
+      "ru": "кильский",
+      "pos": "прил."
+    },
+    "Kilometer": {
+      "ru": "километр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kilometer"
+    },
+    "Krieg": {
+      "ru": "война",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kriege"
+    },
+    "König": {
+      "ru": "король",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Könige"
+    },
+    "künstlich": {
+      "ru": "искусственный",
+      "pos": "прил.",
+      "note": "künstliche Intelligenz — искусственный интеллект"
+    },
+    "Labskaus": {
+      "ru": "лабскаус (блюдо моряков)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
     },
     "Lage": {
       "art": "die",
@@ -342,6 +765,16 @@
       "art": "die",
       "pl": "die Landschaften"
     },
+    "lang": {
+      "ru": "длинный, долгий",
+      "pos": "прил.",
+      "forms": "lang · länger · am längsten"
+    },
+    "leben": {
+      "ru": "жить",
+      "pos": "гл.",
+      "forms": "lebte · hat gelebt"
+    },
     "liegen": {
       "ru": "лежать",
       "pos": "гл.",
@@ -351,11 +784,29 @@
       "ru": "Любек",
       "pos": "геогр."
     },
+    "Lübecker": {
+      "ru": "любекский",
+      "pos": "прил."
+    },
+    "Marzipan": {
+      "ru": "марципан",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
     "Meer": {
       "ru": "море",
       "pos": "сущ.",
       "art": "das",
       "pl": "die Meere"
+    },
+    "mehrere": {
+      "pos": "мест.",
+      "ru": "несколько"
+    },
+    "meistbefahren": {
+      "ru": "самый загруженный (о пути)",
+      "pos": "прил."
     },
     "Mensch": {
       "ru": "человек",
@@ -364,12 +815,23 @@
       "pl": "die Menschen",
       "decl": "n-Deklination: des Menschen · dem/den Menschen"
     },
+    "Million": {
+      "ru": "миллион",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Millionen"
+    },
     "Minderheit": {
       "ru": "меньшинство",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Minderheiten",
       "note": "Minderheitensprache — язык меньшинства"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
     },
     "münden": {
       "ru": "впадать (о реке)",
@@ -382,21 +844,50 @@
       "pos": "гл.",
       "forms": "musste · hat gemusst"
     },
+    "Name": {
+      "ru": "имя",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (особое склонение)"
+    },
     "national": {
       "ru": "национальный",
       "pos": "прил."
+    },
+    "neben": {
+      "pos": "предл.",
+      "ru": "рядом с, возле"
     },
     "nicht": {
       "ru": "не",
       "pos": "частица"
     },
+    "noch": {
+      "ru": "ещё",
+      "pos": "нареч."
+    },
     "Nord-Ostsee-Kanal": {
       "ru": "Кильский канал",
+      "pos": "геогр."
+    },
+    "Nordfriesisch": {
+      "ru": "севернофризский язык",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Nordfriesland": {
+      "ru": "Северная Фризия",
       "pos": "геогр."
     },
     "Nordsee": {
       "ru": "Северное море",
       "pos": "геогр."
+    },
+    "nur": {
+      "ru": "только, лишь",
+      "pos": "частица"
     },
     "nutzen": {
       "ru": "использовать",
@@ -412,6 +903,12 @@
       "pos": "гл.",
       "forms": "organisierte · hat organisiert"
     },
+    "Ort": {
+      "ru": "место; селение",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Orte"
+    },
     "Ostküste": {
       "ru": "восточное побережье",
       "pos": "сущ.",
@@ -422,16 +919,69 @@
       "ru": "Балтийское море",
       "pos": "геогр."
     },
+    "Partei": {
+      "ru": "партия",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Parteien"
+    },
+    "Plattdeutsch": {
+      "ru": "платтдойч, нижненемецкий",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "preußisch": {
+      "ru": "прусский",
+      "pos": "прил."
+    },
+    "Provinz": {
+      "ru": "провинция",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Provinzen"
+    },
     "prägen": {
       "ru": "определять облик, формировать",
       "pos": "гл.",
       "forms": "prägte · hat geprägt"
+    },
+    "ragen": {
+      "ru": "возвышаться, торчать",
+      "pos": "гл.",
+      "forms": "ragte · hat geragt"
+    },
+    "regieren": {
+      "ru": "править, управлять",
+      "pos": "гл.",
+      "forms": "regierte · hat regiert"
+    },
+    "Romani": {
+      "ru": "романи (язык рома)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "rot": {
+      "ru": "красный",
+      "pos": "прил.",
+      "note": "der Rote Planet — Красная планета (Марс)"
+    },
+    "Schifffahrt": {
+      "ru": "судоходство",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
     },
     "Schiffsverkehr": {
       "ru": "движение судов",
       "pos": "сущ.",
       "art": "der",
       "pl": null
+    },
+    "Schleswig": {
+      "ru": "Шлезвиг",
+      "pos": "геогр."
     },
     "Schleswig-Holstein": {
       "ru": "Шлезвиг-Гольштейн",
@@ -443,6 +993,29 @@
       "art": "der",
       "pl": null,
       "note": "zu seinem Schutz — ради его защиты"
+    },
+    "schützen": {
+      "ru": "защищать",
+      "pos": "гл.",
+      "forms": "schützte · hat geschützt"
+    },
+    "Seeschiff": {
+      "ru": "морское судно",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Seeschiffe"
+    },
+    "Segelschiff": {
+      "ru": "парусник",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Segelschiffe"
+    },
+    "Segler": {
+      "ru": "яхтсмен",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Segler"
     },
     "sein": {
       "ru": "быть; вспомог. глагол",
@@ -473,10 +1046,71 @@
       "pos": "гл.",
       "forms": "bekannte sich · hat sich bekannt"
     },
+    "sich drehen": {
+      "ru": "вращаться",
+      "pos": "гл.",
+      "forms": "drehte sich · hat sich gedreht",
+      "note": "sich um etwas drehen — вращаться вокруг чего-то, быть посвящённым чему-то"
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "sieben": {
+      "ru": "семь",
+      "pos": "числ."
+    },
+    "Siedlung": {
+      "ru": "посёлок, жилой комплекс",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Siedlungen"
+    },
     "sowohl": {
       "ru": "как … так и",
       "pos": "союз",
       "note": "sowohl … wie (auch) — как …, так и"
+    },
+    "sprechen": {
+      "ru": "говорить, сказать",
+      "pos": "гл.",
+      "forms": "sprach · hat gesprochen",
+      "old": "здесь sprach в значении «сказал» — книжно и устарело; в совр. речи sagte"
+    },
+    "SSW": {
+      "ru": "партия датского и фризского меньшинств",
+      "pos": "сокр.",
+      "note": "Südschleswigscher Wählerverband"
+    },
+    "stammen": {
+      "ru": "происходить",
+      "pos": "гл.",
+      "forms": "stammte · hat gestammt"
+    },
+    "stehen": {
+      "ru": "стоять",
+      "pos": "гл.",
+      "forms": "stand · hat gestanden"
+    },
+    "Sturmflut": {
+      "ru": "штормовой нагон воды, наводнение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Sturmfluten"
+    },
+    "ständig": {
+      "ru": "постоянный",
+      "pos": "прил."
+    },
+    "süß": {
+      "ru": "сладкий",
+      "pos": "прил."
+    },
+    "Tourismus": {
+      "ru": "туризм",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
     },
     "um": {
       "ru": "вокруг, в (о времени)",
@@ -486,6 +1120,17 @@
     "und": {
       "ru": "и, а",
       "pos": "союз"
+    },
+    "UNESCO": {
+      "ru": "ЮНЕСКО",
+      "pos": "имя собств."
+    },
+    "Union": {
+      "ru": "союз",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Unionen",
+      "note": "die Europäische Union — Европейский союз"
     },
     "verankern": {
       "ru": "закреплять",
@@ -497,9 +1142,53 @@
       "pos": "гл.",
       "forms": "verbesserte · hat verbessert"
     },
+    "verkaufen": {
+      "ru": "продавать",
+      "pos": "гл.",
+      "forms": "verkaufte · hat verkauft"
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
     "von": {
       "ru": "от, из, о (vom = von dem)",
       "pos": "предл."
+    },
+    "Wahl (выборы)": {
+      "ru": "выборы; выбор",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Wahlen",
+      "note": "die Wahl zum Kongress — выборы в Конгресс"
+    },
+    "Warft": {
+      "ru": "варфт (насыпной холм с домом)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Warften"
+    },
+    "was": {
+      "ru": "что; что-нибудь",
+      "pos": "мест."
+    },
+    "Wasser": {
+      "ru": "вода",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Wasser"
+    },
+    "Wasserstraße": {
+      "ru": "водный путь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Wasserstraßen"
+    },
+    "Watt": {
+      "ru": "приливная отмель",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Watten"
     },
     "Wattenmeer": {
       "ru": "Ваттовое море",
@@ -510,6 +1199,12 @@
       "pos": "прил.",
       "forms": "weit · weiter · am weitesten",
       "note": "weiter — дальше, далее; von weitem — издали"
+    },
+    "Welterbe": {
+      "ru": "всемирное наследие",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
     },
     "Weltkulturerbe": {
       "ru": "всемирное культурное наследие",
@@ -533,9 +1228,35 @@
       "art": "die",
       "pl": "die Westküsten"
     },
+    "Wikingerzeit": {
+      "ru": "эпоха викингов",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Windrad": {
+      "ru": "ветряк, ветрогенератор",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Windräder"
+    },
+    "Woche": {
+      "ru": "неделя",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Wochen"
+    },
     "während": {
       "pos": "предлог",
       "ru": "в течение, во время"
+    },
+    "zahlreich": {
+      "ru": "многочисленный",
+      "pos": "прил."
+    },
+    "zehn": {
+      "ru": "десять",
+      "pos": "числ."
     },
     "Zeit": {
       "ru": "время",
@@ -548,15 +1269,33 @@
       "pos": "предл.",
       "note": "zur = zu der, zum = zu dem"
     },
+    "zusammen": {
+      "ru": "вместе",
+      "pos": "нареч."
+    },
     "zwischen": {
       "pos": "предл.",
       "ru": "между"
+    },
+    "zählen zu": {
+      "ru": "относиться к, входить в",
+      "pos": "гл.",
+      "forms": "zählte · hat gezählt"
     },
     "öffnen": {
       "ru": "открывать",
       "pos": "гл.",
       "forms": "öffnete · hat geöffnet",
       "note": "sich öffnen — открываться, раскрываться"
+    },
+    "über": {
+      "ru": "над, через, о",
+      "pos": "предл."
+    },
+    "überwinden": {
+      "ru": "преодолевать",
+      "pos": "гл.",
+      "forms": "überwand · hat überwunden"
     }
   }
 }

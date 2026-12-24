@@ -1,24 +1,43 @@
 {
   "id": "ch-02",
-  "title": "Ein Land seit 1946",
-  "titleRu": "Земля с 1946 года",
-  "icon": "📜",
+  "title": "Wälder und Vulkane",
+  "titleRu": "Леса и вулканы",
+  "icon": "🌋",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Rheinland-Pfalz entstand 1946 in der französischen Besatzungszone.",
-          "ru": "Рейнланд-Пфальц появился в 1946 году во французской зоне оккупации.",
+          "de": "Mehr als 40 Prozent des Landes sind Wald.",
+          "ru": "Более 40 процентов территории земли занимает лес.",
           "g": {}
         },
         {
-          "de": "Nach dem Krieg war Mainz stark zerstört.",
-          "ru": "После войны Майнц был сильно разрушен.",
+          "de": "Besonders groß ist der Pfälzerwald im Süden.",
+          "ru": "Особенно велик Пфальцский лес на юге.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "In der Eifel gab es früher viele Vulkane.",
+          "ru": "В Айфеле раньше было много вулканов.",
           "g": {}
         },
         {
-          "de": "Deshalb arbeiteten die Landesregierung und der Landtag zuerst in Koblenz.",
-          "ru": "Поэтому правительство и ландтаг сначала работали в Кобленце.",
+          "de": "Heute findet man dort runde Seen.",
+          "ru": "Сегодня там можно увидеть круглые озёра.",
+          "g": {}
+        },
+        {
+          "de": "Der größte ist der Laacher See.",
+          "ru": "Самое большое — Лаахское озеро.",
+          "g": {}
+        },
+        {
+          "de": "Der höchste Berg des Landes ist der Erbeskopf mit 816 Metern.",
+          "ru": "Самая высокая гора земли — Эрбескопф, 816 метров.",
           "g": {}
         }
       ]

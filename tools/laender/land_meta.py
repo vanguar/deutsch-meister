@@ -564,7 +564,7 @@ READY["niedersachsen"] = {
     ],
     "source": "Портал Нижней Саксонии, администрация национального парка, город Ганновер и Volkswagen",
     "sourceUrl": "https://www.niedersachsen.de/startseite/land_leute/die_geschichte/geschichte_des_landes_niedersachsen/themen_ereignisse/-19880.html",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {
@@ -639,7 +639,7 @@ READY["schleswig-holstein"] = {
     ],
     "source": "Правительство Шлезвиг-Гольштейна и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://www.schleswig-holstein.de/DE/landesregierung/themen/kultur/landesgeschichte",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {
@@ -714,7 +714,7 @@ READY["nordrhein-westfalen"] = {
     ],
     "source": "Ландтаг Северного Рейна — Вестфалии и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://www.landtag.nrw.de/home/der-landtag/geschichte-des-landtags/zur-geschichte-des-landes-nrw/zeitleiste-zur-landesgeschich-1.html",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {
@@ -789,7 +789,7 @@ READY["hessen"] = {
     ],
     "source": "Правительство Гессена, Европейский центральный банк и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://hbc.hessen.de/Wissen/Geschichte-des-Landes/Aufbauzeit-nach-dem-zweiten-Weltkrieg",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {
@@ -864,7 +864,7 @@ READY["rheinland-pfalz"] = {
     ],
     "source": "Архив земли Рейнланд-Пфальц, город Кобленц, Mosellandtouristik и UNESCO",
     "sourceUrl": "https://lav.rlp.de/geschichte-entdecken/landesgeschichte/land-rheinland-pfalz",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {
@@ -939,7 +939,7 @@ READY["saarland"] = {
     ],
     "source": "Правительство Саара, город Саарбрюккен, музей Фёльклингенского завода и UNESCO",
     "sourceUrl": "https://www.saarland.de/stk/DE/service/publikationen/_documents/Die_Geschichte_des_Saarlandes.pdf?__blob=publicationFile&v=13",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {
@@ -1014,7 +1014,7 @@ READY["baden-wuerttemberg"] = {
     ],
     "source": "Правительство Баден-Вюртемберга, город Штутгарт и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://www.baden-wuerttemberg.de/de/unser-land/geschichte/entstehung-des-suedweststaats",
-    "checked": "2026-11-08",
+    "checked": "2026-12-24",
     "figs": {},
     "quiz": [
         {

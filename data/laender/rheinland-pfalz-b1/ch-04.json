@@ -1,24 +1,38 @@
 {
   "id": "ch-04",
-  "title": "Burgen und ein Dom",
-  "titleRu": "Замки и собор",
-  "icon": "🏰",
+  "title": "Ein Land seit 1946",
+  "titleRu": "Земля с 1946 года",
+  "icon": "📜",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Am Mittelrhein stehen viele Burgen über dem Fluss.",
-          "ru": "На Среднем Рейне над рекой стоит много замков.",
+          "de": "Rheinland-Pfalz entstand 1946 in der französischen Besatzungszone.",
+          "ru": "Рейнланд-Пфальц появился в 1946 году во французской зоне оккупации.",
           "g": {}
         },
         {
-          "de": "In Speyer steht ein großer romanischer Dom.",
-          "ru": "В Шпайере стоит большой романский собор.",
+          "de": "Nach dem Krieg war Mainz stark zerstört.",
+          "ru": "После войны Майнц был сильно разрушен.",
           "g": {}
         },
         {
-          "de": "Der Dom und das Obere Mittelrheintal gehören zum UNESCO-Welterbe.",
-          "ru": "Собор и долина Верхнего Среднего Рейна входят в список всемирного наследия UNESCO.",
+          "de": "Deshalb arbeiteten die Landesregierung und der Landtag zuerst in Koblenz.",
+          "ru": "Поэтому правительство и ландтаг сначала работали в Кобленце.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Heute arbeitet der Landtag in Mainz.",
+          "ru": "Сегодня ландтаг работает в Майнце.",
+          "g": {}
+        },
+        {
+          "de": "Alle fünf Jahre wählen die Menschen ein neues Parlament.",
+          "ru": "Каждые пять лет жители выбирают новый парламент.",
           "g": {}
         }
       ]

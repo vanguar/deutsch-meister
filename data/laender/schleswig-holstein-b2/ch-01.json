@@ -25,6 +25,22 @@
           "g": {}
         }
       ]
+    },
+    {
+      "s": [
+        {
+          "de": "Im Watt der Nordsee liegen zehn Halligen, von denen sieben ständig bewohnt sind.",
+          "ru": "На ваттах Северного моря лежат десять халлигов, семь из них постоянно обитаемы.",
+          "g": {}
+        },
+        {
+          "de": "Bei Sturmfluten ragen dort nur noch die Warften aus dem Wasser, künstliche Hügel, auf denen die Häuser stehen.",
+          "ru": "При штормовых приливах из воды там торчат только варфты — искусственные холмы, на которых стоят дома.",
+          "g": {
+            "2+8": "возвышаются над"
+          }
+        }
+      ]
     }
   ]
 }

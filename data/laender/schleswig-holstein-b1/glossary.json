@@ -1,69 +1,211 @@
 {
   "version": 1,
   "w": {
+    "alle": "alle/alles",
     "als": "als",
     "altstadt": "Altstadt",
+    "am": "an",
     "an": "an",
     "anderen": "ander",
+    "arbeit": "Arbeit",
+    "arbeitet": "arbeiten",
     "auch": "auch",
+    "auf": "auf",
+    "aus": "aus",
+    "bei": "bei",
+    "bekannte": "bekannt",
+    "berg": "Berg",
+    "berge": "Berg",
+    "besuchen": "besuchen",
+    "biikebrennen": "Biikebrennen",
     "bis": "bis",
     "brunsbüttel": "Brunsbüttel",
+    "bundesland": "Bundesland",
+    "dafür": "dafür",
+    "danach": "danach",
     "das": "der/die/das",
+    "dem": "der/die/das",
     "den": "der/die/das",
+    "denn": "denn",
     "der": "der/die/das",
+    "des": "der/die/das",
+    "deshalb": "deshalb",
     "deutschlands": "Deutschland (страна)",
     "die": "der/die/das",
+    "dieses": "dieser",
+    "dort": "dort",
+    "drei": "drei",
     "durch": "durch",
     "dänemark": "Dänemark",
     "dänisch": "dänisch",
     "dänische": "dänisch",
+    "dänischen": "dänisch",
+    "ebbe": "Ebbe",
     "ein": "ein/eine",
     "eine": "ein/eine",
     "einem": "ein/eine",
+    "entstand": "entstehen",
+    "er": "er",
+    "es": "es",
+    "essen": "essen",
+    "familien": "Familie",
+    "fast": "fast",
+    "februar": "Februar",
+    "feiert": "feiern",
+    "fest": "Fest",
+    "feuer": "Feuer",
+    "flut": "Flut",
+    "föhr": "Föhr",
     "führt": "führen",
+    "fünf": "fünf",
+    "gab": "geben",
     "ganz": "ganz",
+    "ganze": "ganz",
+    "geben": "geben",
+    "gebiet": "Gebiet",
+    "gehen": "gehen",
     "gehört": "gehören",
+    "gehörte": "gehören / hören",
     "geschützt": "schützen",
     "gesprochen": "sprechen",
+    "gewählt": "wählen",
+    "gibt": "geben",
     "grenzt": "grenzen",
-    "handel": "Handel",
+    "große": "groß",
+    "grünkohl": "Grünkohl",
+    "haithabu": "Haithabu",
+    "hallig": "Hallig",
+    "halligen": "Hallig",
+    "handel": "Handel (торговля)",
+    "handelsstadt": "Handelsstadt",
     "hanse": "Hanse",
     "hauptstadt": "Hauptstadt",
+    "heißt": "heißen",
+    "heute": "heute",
+    "heutige": "heutig",
+    "hier": "hier",
+    "hoch": "hoch",
+    "hotels": "Hotel",
+    "häfen": "Hafen",
+    "häuser": "Haus",
+    "höchste": "hoch",
+    "hügeln": "Hügel",
+    "ihre": "ihr (её, их)",
     "im": "in",
     "in": "in",
+    "inseln": "Insel",
     "ist": "sein",
+    "jahr": "Jahr",
+    "jahre": "Jahr",
+    "jahren": "Jahr",
+    "jedes": "jeder",
+    "juni": "Juni",
     "kanal": "Kanal",
+    "kann": "können",
     "kiel": "Kiel",
+    "kieler": "Kieler",
+    "kilometer": "Kilometer",
+    "kleine": "klein",
+    "kleinen": "klein",
+    "kommt": "kommen",
+    "könig": "König",
     "kürzer": "kurz",
     "land": "Land (земля)",
+    "landes": "Land (земля)",
+    "landtag": "Landtag",
+    "lang": "lang",
+    "lange": "lang",
+    "leben": "leben",
     "lebt": "leben",
+    "lebten": "leben",
+    "leute": "Leute",
+    "liegen": "liegen",
     "liegt": "liegen",
     "lübeck": "Lübeck",
+    "machen": "machen",
+    "macht": "machen",
+    "man": "man",
+    "mandeln": "Mandel",
+    "marzipan": "Marzipan",
     "meer": "Meer",
+    "meeresboden": "Meeresboden",
+    "mehr": "mehr",
+    "menschen": "Mensch",
+    "meter": "Meter",
+    "millionen": "Million",
     "minderheit": "Minderheit",
     "minderheitensprachen": "Minderheitensprache",
+    "mit": "mit",
+    "museum": "Museum",
+    "nach": "nach",
+    "nationalpark": "Nationalpark",
+    "nicht": "nicht",
     "nord-ostsee-kanal": "Nord-Ostsee-Kanal",
     "norden": "Norden",
     "nordfriesisch": "Nordfriesisch",
+    "nordfriesland": "Nordfriesland",
     "nordsee": "Nordsee",
+    "nur": "nur",
+    "oft": "oft",
     "osten": "Osten",
     "ostsee": "Ostsee",
+    "parlament": "Parlament",
+    "plattdeutsch": "Plattdeutsch",
+    "restaurants": "Restaurant",
     "schleswig-holstein": "Schleswig-Holstein",
+    "segelschiffen": "Segelschiff",
+    "sommer": "Sommer",
+    "später": "später",
+    "starker": "stark",
+    "stehen": "stehen",
+    "steht": "stehen",
+    "strom": "Strom",
+    "stränden": "Strand",
     "städte": "Stadt",
+    "sylt": "Sylt",
+    "süßigkeit": "Süßigkeit",
+    "tausend": "tausend",
     "und": "und",
     "unesco-welterbe": "UNESCO-Welterbe",
-    "verband": "verbinden",
+    "unter": "unter",
+    "urlaub": "Urlaub",
+    "verband": "verbinden (соединять)",
+    "verkauften": "verkaufen",
+    "verstehen": "verstehen",
+    "viele": "viel",
+    "vielen": "viel",
     "von": "von",
+    "vor": "vor",
     "war": "sein",
+    "waren": "sein",
+    "wasser": "Wasser",
+    "wattenmeer": "Wattenmeer",
     "weg": "Weg",
+    "weht": "wehen",
+    "weltkrieg": "Weltkrieg",
     "werden": "werden",
     "westen": "Westen",
+    "westküste": "Westküste",
+    "wichtig": "wichtig",
     "wichtiges": "wichtig",
+    "wie": "wie",
+    "wikinger": "Wikinger",
+    "wind": "Wind",
     "wird": "werden",
+    "woche": "Woche",
+    "zehn": "zehn",
     "zentrum": "Zentrum",
-    "zum": "zu"
+    "zucker": "Zucker",
+    "zum": "zu",
+    "zusammen": "zusammen",
+    "zweiten": "zweite",
+    "über": "über"
   },
   "l": {
+    "alle/alles": {
+      "ru": "все; всё",
+      "pos": "мест."
+    },
     "als": {
       "ru": "когда; как; чем",
       "pos": "союз"
@@ -83,9 +225,56 @@
       "pos": "прил.",
       "ru": "другой, иной"
     },
+    "Arbeit": {
+      "ru": "работа",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Arbeiten"
+    },
+    "arbeiten": {
+      "ru": "работать",
+      "pos": "гл.",
+      "forms": "arbeitete · hat gearbeitet",
+      "note": "daran arbeiten, etwas zu tun — добиваться чего-л."
+    },
     "auch": {
       "ru": "тоже, также; даже",
       "pos": "частица"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "bei": {
+      "ru": "у, при, возле",
+      "pos": "предл."
+    },
+    "bekannt": {
+      "ru": "известный, знакомый",
+      "pos": "прил."
+    },
+    "Berg": {
+      "ru": "гора",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Berge"
+    },
+    "besuchen": {
+      "ru": "посещать, навещать",
+      "pos": "гл.",
+      "forms": "besuchte · hat besucht"
+    },
+    "Biikebrennen": {
+      "ru": "биикебреннен (праздник костров 21 февраля)",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
     },
     "bis": {
       "ru": "до; пока не",
@@ -95,14 +284,49 @@
       "ru": "Брунсбюттель",
       "pos": "геогр."
     },
+    "Bundesland": {
+      "ru": "федеральная земля",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Bundesländer"
+    },
+    "dafür": {
+      "ru": "за это, для этого",
+      "pos": "нареч.",
+      "note": "dafür sorgen, dass … — позаботиться, чтобы …"
+    },
+    "danach": {
+      "ru": "затем, после этого",
+      "pos": "нареч."
+    },
+    "denn": {
+      "ru": "ведь, так как",
+      "pos": "союз"
+    },
     "der/die/das": {
       "ru": "определённый артикль",
       "pos": "артикль",
       "note": "Тж. относительное местоимение «который»"
     },
+    "deshalb": {
+      "ru": "поэтому",
+      "pos": "нареч."
+    },
     "Deutschland (страна)": {
       "ru": "Германия",
       "pos": "геогр."
+    },
+    "dieser": {
+      "ru": "этот, эта, это",
+      "pos": "мест."
+    },
+    "dort": {
+      "ru": "там",
+      "pos": "нареч."
+    },
+    "drei": {
+      "ru": "три",
+      "pos": "числ."
     },
     "durch": {
       "ru": "через, сквозь, из-за",
@@ -116,10 +340,80 @@
       "ru": "датский, датский язык",
       "pos": "прил."
     },
+    "Ebbe": {
+      "ru": "отлив",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
     "ein/eine": {
       "ru": "неопределённый артикль",
       "pos": "артикль",
       "note": "einer — «один, некто»"
+    },
+    "entstehen": {
+      "ru": "возникать",
+      "pos": "гл.",
+      "forms": "entstand · ist entstanden"
+    },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "es": {
+      "ru": "оно; это",
+      "pos": "мест."
+    },
+    "essen": {
+      "ru": "есть, кушать",
+      "pos": "гл.",
+      "forms": "aß · hat gegessen",
+      "note": "das Essen — еда"
+    },
+    "Familie": {
+      "ru": "семья; семейство (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "fast": {
+      "ru": "почти",
+      "pos": "нареч."
+    },
+    "Februar": {
+      "ru": "февраль",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null,
+      "note": "am 28. Februar — 28 февраля"
+    },
+    "feiern": {
+      "ru": "праздновать",
+      "pos": "гл.",
+      "forms": "feierte · hat gefeiert"
+    },
+    "Fest": {
+      "ru": "праздник",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feste"
+    },
+    "Feuer": {
+      "ru": "огонь",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feuer"
+    },
+    "Flut": {
+      "ru": "прилив",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Fluten"
+    },
+    "Föhr": {
+      "ru": "Фёр (остров)",
+      "pos": "геогр."
     },
     "führen": {
       "ru": "вести",
@@ -127,9 +421,29 @@
       "forms": "führte · hat geführt",
       "note": "einen Beweis führen — привести доказательство"
     },
+    "fünf": {
+      "ru": "пять",
+      "pos": "числ."
+    },
     "ganz": {
       "ru": "весь, целый; совсем",
       "pos": "прил."
+    },
+    "geben": {
+      "ru": "давать",
+      "pos": "гл.",
+      "forms": "gab · hat gegeben"
+    },
+    "Gebiet": {
+      "ru": "территория, область",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gebiete"
+    },
+    "gehen": {
+      "ru": "идти, ходить",
+      "pos": "гл.",
+      "forms": "ging · ist gegangen"
     },
     "gehören": {
       "ru": "принадлежать, относиться",
@@ -137,18 +451,56 @@
       "forms": "gehörte · hat gehört",
       "note": "zu etwas gehören — относиться к чему-то, входить в"
     },
+    "gehören / hören": {
+      "ru": "принадлежать; слышать",
+      "pos": "гл.",
+      "forms": "gehörte · hat gehört; hörte · hat gehört",
+      "note": "gehört — и форма gehören «принадлежать», и Partizip II от hören: haben wir gehört"
+    },
     "grenzen": {
       "ru": "граничить",
       "pos": "гл.",
       "forms": "grenzte · hat gegrenzt",
       "note": "an etwas (A) grenzen — граничить с чем-то"
     },
-    "Handel": {
-      "art": "der",
-      "note": "an dem Handel war ihm viel gelegen — сделка была ему очень нужна",
-      "pl": null,
+    "groß": {
+      "ru": "большой",
+      "pos": "прил.",
+      "forms": "groß · größer · am größten"
+    },
+    "Grünkohl": {
+      "ru": "листовая капуста, кале",
       "pos": "сущ.",
-      "ru": "сделка; торговля"
+      "art": "der",
+      "pl": null
+    },
+    "Hafen": {
+      "ru": "порт, гавань",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Häfen"
+    },
+    "Haithabu": {
+      "ru": "Хайтхабу (поселение викингов)",
+      "pos": "геогр."
+    },
+    "Hallig": {
+      "ru": "халлиг (низкий островок в Северном море)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Halligen"
+    },
+    "Handel (торговля)": {
+      "ru": "торговля",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Handelsstadt": {
+      "ru": "торговый город",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Handelsstädte"
     },
     "Hanse": {
       "ru": "Ганза (торговый союз городов)",
@@ -162,9 +514,75 @@
       "art": "die",
       "pl": "die Hauptstädte"
     },
+    "Haus": {
+      "ru": "дом",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Häuser"
+    },
+    "heißen": {
+      "ru": "называться; велеть",
+      "pos": "гл.",
+      "forms": "hieß · hat geheißen"
+    },
+    "heute": {
+      "ru": "сегодня",
+      "pos": "нареч."
+    },
+    "heutig": {
+      "ru": "нынешний, сегодняшний",
+      "pos": "прил."
+    },
+    "hier": {
+      "ru": "здесь",
+      "pos": "нареч."
+    },
+    "hoch": {
+      "ru": "высокий",
+      "pos": "прил.",
+      "forms": "hoch · höher · am höchsten"
+    },
+    "Hotel": {
+      "ru": "отель",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Hotels"
+    },
+    "Hügel": {
+      "ru": "холм",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Hügel"
+    },
+    "ihr (её, их)": {
+      "ru": "её; их",
+      "pos": "мест."
+    },
     "in": {
       "ru": "в (im = in dem, ins = in das)",
       "pos": "предл."
+    },
+    "Insel": {
+      "ru": "остров",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Inseln"
+    },
+    "Jahr": {
+      "ru": "год",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "jeder": {
+      "ru": "каждый",
+      "pos": "мест."
+    },
+    "Juni": {
+      "ru": "июнь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
     },
     "Kanal": {
       "ru": "канал",
@@ -176,9 +594,39 @@
       "ru": "Киль",
       "pos": "геогр."
     },
+    "Kieler": {
+      "ru": "кильский",
+      "pos": "прил."
+    },
+    "Kilometer": {
+      "ru": "километр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kilometer"
+    },
+    "klein": {
+      "ru": "маленький",
+      "pos": "прил."
+    },
+    "kommen": {
+      "ru": "приходить, приезжать",
+      "pos": "гл.",
+      "forms": "kam · ist gekommen"
+    },
     "kurz": {
       "ru": "короткий",
       "pos": "прил."
+    },
+    "König": {
+      "ru": "король",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Könige"
+    },
+    "können": {
+      "ru": "мочь, уметь",
+      "pos": "гл.",
+      "forms": "konnte · hat gekonnt"
     },
     "Land (земля)": {
       "ru": "земля (федеральная); страна",
@@ -187,10 +635,28 @@
       "pl": "die Länder",
       "note": "Bundesland — федеральная земля; in anderen Ländern — в других землях"
     },
+    "Landtag": {
+      "ru": "ландтаг (парламент земли)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Landtage"
+    },
+    "lang": {
+      "ru": "длинный, долгий",
+      "pos": "прил.",
+      "forms": "lang · länger · am längsten"
+    },
     "leben": {
       "ru": "жить",
       "pos": "гл.",
       "forms": "lebte · hat gelebt"
+    },
+    "Leute": {
+      "ru": "люди",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Leute",
+      "note": "только мн. ч."
     },
     "liegen": {
       "ru": "лежать",
@@ -201,11 +667,64 @@
       "ru": "Любек",
       "pos": "геогр."
     },
+    "machen": {
+      "ru": "делать",
+      "pos": "гл.",
+      "forms": "machte · hat gemacht",
+      "note": "sich auf den Weg machen — отправиться в путь"
+    },
+    "man": {
+      "ru": "неопределённое «кто-то, люди, мы»",
+      "pos": "мест."
+    },
+    "Mandel": {
+      "ru": "миндаль, миндальный орех",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Mandeln"
+    },
+    "Marzipan": {
+      "ru": "марципан",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
     "Meer": {
       "ru": "море",
       "pos": "сущ.",
       "art": "das",
       "pl": "die Meere"
+    },
+    "Meeresboden": {
+      "ru": "морское дно",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "mehr": {
+      "ru": "больше",
+      "pos": "нареч.",
+      "note": "В nicht/kein … mehr — больше не. Формально компаратив от viel"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Meter": {
+      "ru": "метр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Meter",
+      "note": "in 30 Metern Tiefe — на глубине 30 метров"
+    },
+    "Million": {
+      "ru": "миллион",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Millionen"
     },
     "Minderheit": {
       "ru": "меньшинство",
@@ -219,6 +738,31 @@
       "pos": "сущ.",
       "art": "die",
       "pl": "die Minderheitensprachen"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "Museum": {
+      "ru": "музей",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Museen"
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "Nationalpark": {
+      "ru": "национальный парк",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Nationalparks"
+    },
+    "nicht": {
+      "ru": "не",
+      "pos": "частица"
     },
     "Nord-Ostsee-Kanal": {
       "ru": "Кильский канал",
@@ -236,9 +780,21 @@
       "art": "das",
       "pl": null
     },
+    "Nordfriesland": {
+      "ru": "Северная Фризия",
+      "pos": "геогр."
+    },
     "Nordsee": {
       "ru": "Северное море",
       "pos": "геогр."
+    },
+    "nur": {
+      "ru": "только, лишь",
+      "pos": "частица"
+    },
+    "oft": {
+      "ru": "часто",
+      "pos": "нареч."
     },
     "Osten": {
       "ru": "восток",
@@ -250,6 +806,24 @@
       "ru": "Балтийское море",
       "pos": "геогр."
     },
+    "Parlament": {
+      "ru": "парламент",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Parlamente"
+    },
+    "Plattdeutsch": {
+      "ru": "платтдойч, нижненемецкий",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Restaurant": {
+      "ru": "ресторан",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Restaurants"
+    },
     "Schleswig-Holstein": {
       "ru": "Шлезвиг-Гольштейн",
       "pos": "геогр."
@@ -259,10 +833,22 @@
       "pos": "гл.",
       "forms": "schützte · hat geschützt"
     },
+    "Segelschiff": {
+      "ru": "парусник",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Segelschiffe"
+    },
     "sein": {
       "ru": "быть; вспомог. глагол",
       "pos": "гл.",
       "forms": "war · ist gewesen"
+    },
+    "Sommer": {
+      "ru": "лето",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sommer"
     },
     "sprechen": {
       "ru": "говорить, сказать",
@@ -270,11 +856,51 @@
       "forms": "sprach · hat gesprochen",
       "old": "здесь sprach в значении «сказал» — книжно и устарело; в совр. речи sagte"
     },
+    "später": {
+      "ru": "позже, потом",
+      "pos": "нареч."
+    },
     "Stadt": {
       "ru": "город",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Städte"
+    },
+    "stark": {
+      "ru": "сильный",
+      "pos": "прил.",
+      "forms": "stark · stärker · am stärksten"
+    },
+    "stehen": {
+      "ru": "стоять",
+      "pos": "гл.",
+      "forms": "stand · hat gestanden"
+    },
+    "Strand": {
+      "ru": "пляж",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Strände"
+    },
+    "Strom": {
+      "ru": "электроэнергия; ток",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Sylt": {
+      "ru": "Зильт (остров)",
+      "pos": "геогр."
+    },
+    "Süßigkeit": {
+      "ru": "сладость",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Süßigkeiten"
+    },
+    "tausend": {
+      "ru": "тысяча",
+      "pos": "числ."
     },
     "und": {
       "ru": "и, а",
@@ -286,21 +912,71 @@
       "art": "das",
       "pl": null
     },
-    "verbinden": {
-      "ru": "перевязывать (рану); соединять",
+    "unter": {
+      "ru": "под, среди",
+      "pos": "предл."
+    },
+    "Urlaub": {
+      "ru": "отпуск",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Urlaube"
+    },
+    "verbinden (соединять)": {
+      "ru": "соединять, связывать",
       "pos": "гл.",
-      "forms": "verband · hat verbunden",
-      "note": "sich verbinden lassen — дать себя перевязать"
+      "forms": "verband · hat verbunden"
+    },
+    "verkaufen": {
+      "ru": "продавать",
+      "pos": "гл.",
+      "forms": "verkaufte · hat verkauft"
+    },
+    "verstehen": {
+      "ru": "понимать",
+      "pos": "гл.",
+      "forms": "verstand · hat verstanden",
+      "note": "sich verstehen auf — знать толк в чём-л."
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
     },
     "von": {
       "ru": "от, из, о (vom = von dem)",
       "pos": "предл."
+    },
+    "vor": {
+      "ru": "перед, до; от (страха)",
+      "pos": "предл."
+    },
+    "Wasser": {
+      "ru": "вода",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Wasser"
+    },
+    "Wattenmeer": {
+      "ru": "Ваттовое море",
+      "pos": "геогр."
     },
     "Weg": {
       "ru": "путь, дорога",
       "pos": "сущ.",
       "art": "der",
       "pl": "die Wege"
+    },
+    "wehen": {
+      "ru": "дуть, веять",
+      "pos": "гл.",
+      "forms": "wehte · hat geweht"
+    },
+    "Weltkrieg": {
+      "ru": "мировая война",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Weltkriege",
+      "note": "der Zweite Weltkrieg — Вторая мировая война"
     },
     "werden": {
       "ru": "становиться",
@@ -314,9 +990,46 @@
       "art": "der",
       "pl": null
     },
+    "Westküste": {
+      "ru": "западное побережье",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Westküsten"
+    },
     "wichtig": {
       "ru": "важный",
       "pos": "прил."
+    },
+    "wie": {
+      "ru": "как; какой",
+      "pos": "союз"
+    },
+    "Wikinger": {
+      "ru": "викинг",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Wikinger"
+    },
+    "Wind": {
+      "ru": "ветер",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Winde"
+    },
+    "Woche": {
+      "ru": "неделя",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Wochen"
+    },
+    "wählen": {
+      "ru": "выбирать",
+      "pos": "гл.",
+      "forms": "wählte · hat gewählt"
+    },
+    "zehn": {
+      "ru": "десять",
+      "pos": "числ."
     },
     "Zentrum": {
       "ru": "центр",
@@ -328,6 +1041,25 @@
       "ru": "к, в; слишком",
       "pos": "предл.",
       "note": "zur = zu der, zum = zu dem"
+    },
+    "Zucker": {
+      "ru": "сахар",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "zusammen": {
+      "ru": "вместе",
+      "pos": "нареч."
+    },
+    "zweite": {
+      "ru": "второй",
+      "pos": "числ.",
+      "note": "zum zweiten Mal — во второй раз"
+    },
+    "über": {
+      "ru": "над, через, о",
+      "pos": "предл."
     }
   }
 }

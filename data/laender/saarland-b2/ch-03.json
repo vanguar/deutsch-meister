@@ -1,25 +1,31 @@
 {
   "id": "ch-03",
-  "title": "Die Saar in der Landschaft",
-  "titleRu": "Саар в ландшафте",
-  "icon": "🌊",
+  "title": "Zwischen Deutschland und Frankreich",
+  "titleRu": "Между Германией и Францией",
+  "icon": "📜",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Bei Mettlach windet sich die Saar in einer weiten Schleife durch die bewaldete Landschaft.",
-          "ru": "У Метлаха Саар извивается широкой петлёй среди лесов.",
+          "de": "Nach dem Ersten Weltkrieg wurde das Saargebiet 1920 von Deutschland getrennt und vom Völkerbund verwaltet.",
+          "ru": "После Первой мировой войны, в 1920 году, Саарскую область отделили от Германии, и ею управляла Лига Наций.",
           "g": {}
         },
         {
-          "de": "Wer zur Cloef geht, kann die Form der Schleife von oben erkennen.",
-          "ru": "Со смотровой площадки Клёф форму петли видно сверху.",
+          "de": "1935 stimmten rund 90 Prozent der Bevölkerung für die Rückkehr zu Deutschland, das bereits von den Nationalsozialisten regiert wurde.",
+          "ru": "В 1935 году около 90 процентов населения проголосовало за возвращение в Германию, где уже правили национал-социалисты.",
           "g": {}
-        },
+        }
+      ]
+    },
+    {
+      "s": [
         {
-          "de": "Der Aussichtspunkt liegt bei Orscholz, einem Ortsteil von Mettlach.",
-          "ru": "Смотровая площадка находится у Оршольца, части общины Метлах.",
-          "g": {}
+          "de": "Nach dem Zweiten Weltkrieg bekam das Land eine eigene Verfassung und Regierung, blieb aber wirtschaftlich eng mit Frankreich verbunden.",
+          "ru": "После Второй мировой войны земля получила собственные конституцию и правительство, но экономически осталась тесно связана с Францией.",
+          "g": {
+            "12+18": "осталась связана"
+          }
         }
       ]
     }

@@ -1,26 +1,38 @@
 {
   "id": "ch-02",
-  "title": "Drei Länder werden eins",
-  "titleRu": "Три земли объединяются",
-  "icon": "📜",
+  "title": "Rhein, Neckar und Donau",
+  "titleRu": "Рейн, Неккар и Дунай",
+  "icon": "🏞️",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Nach dem Zweiten Weltkrieg gab es im Südwesten mehrere Länder.",
-          "ru": "После Второй мировой войны на юго-западе существовало несколько земель.",
+          "de": "Drei große Flüsse sind für das Land wichtig.",
+          "ru": "Для земли важны три большие реки.",
           "g": {}
         },
         {
-          "de": "Baden, Württemberg-Baden und Württemberg-Hohenzollern schlossen sich 1952 zusammen.",
-          "ru": "Баден, Вюртемберг-Баден и Вюртемберг-Гогенцоллерн объединились в 1952 году.",
-          "g": {
-            "4+6": "объединились"
-          }
+          "de": "Der Rhein bildet im Westen die Grenze zu Frankreich.",
+          "ru": "Рейн на западе образует границу с Францией.",
+          "g": {}
         },
         {
-          "de": "So entstand das neue Bundesland Baden-Württemberg.",
-          "ru": "Так возникла новая федеральная земля Баден-Вюртемберг.",
+          "de": "Der Neckar fließt durch die Mitte des Landes und bei Mannheim in den Rhein.",
+          "ru": "Неккар течёт через центр земли и у Мангейма впадает в Рейн.",
+          "g": {}
+        },
+        {
+          "de": "Die Donau beginnt im Schwarzwald und fließt nach Osten.",
+          "ru": "Дунай начинается в Шварцвальде и течёт на восток.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Zwischen diesen Flüssen liegen Berge, Wälder und Weinberge.",
+          "ru": "Между этими реками лежат горы, леса и виноградники.",
           "g": {}
         }
       ]

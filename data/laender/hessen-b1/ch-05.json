@@ -1,0 +1,53 @@
+{
+  "id": "ch-05",
+  "title": "Frankfurt am Main",
+  "titleRu": "Франкфурт-на-Майне",
+  "icon": "🏦",
+  "paragraphs": [
+    {
+      "s": [
+        {
+          "de": "Der Main fließt durch Frankfurt.",
+          "ru": "Майн протекает через Франкфурт.",
+          "g": {}
+        },
+        {
+          "de": "Die Stadt ist ein wichtiges Finanzzentrum.",
+          "ru": "Город является крупным финансовым центром.",
+          "g": {}
+        },
+        {
+          "de": "Hier hat die Europäische Zentralbank ihren Sitz.",
+          "ru": "Здесь находится Европейский центральный банк.",
+          "g": {
+            "1+6": "имеет штаб-квартиру"
+          }
+        },
+        {
+          "de": "In der Mitte der Stadt stehen viele Hochhäuser.",
+          "ru": "В центре города стоит много высотных зданий.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Vor der Stadt liegt der größte Flughafen Deutschlands.",
+          "ru": "Недалеко от города находится самый большой аэропорт Германии.",
+          "g": {}
+        },
+        {
+          "de": "Dort arbeiten sehr viele Menschen aus der ganzen Region.",
+          "ru": "Там работает очень много людей со всего региона.",
+          "g": {}
+        },
+        {
+          "de": "In anderen Städten von Hessen baut man Autos, Maschinen und Lokomotiven.",
+          "ru": "В других городах Гессена выпускают автомобили, станки и локомотивы.",
+          "g": {}
+        }
+      ]
+    }
+  ]
+}

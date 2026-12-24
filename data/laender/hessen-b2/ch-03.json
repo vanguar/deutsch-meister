@@ -1,9 +1,28 @@
 {
   "id": "ch-03",
-  "title": "Von Groß-Hessen zur Verfassung",
-  "titleRu": "От Большого Гессена к конституции",
-  "icon": "🗳️",
+  "title": "Von der Paulskirche nach Groß-Hessen",
+  "titleRu": "От церкви Святого Павла к Большому Гессену",
+  "icon": "📜",
   "paragraphs": [
+    {
+      "s": [
+        {
+          "de": "In der Frankfurter Paulskirche tagte von 1848 bis 1849 die Nationalversammlung.",
+          "ru": "Во франкфуртской церкви Святого Павла с 1848 по 1849 год заседало Национальное собрание.",
+          "g": {}
+        },
+        {
+          "de": "Sie war das erste demokratisch gewählte Parlament für ganz Deutschland.",
+          "ru": "Это был первый демократически избранный парламент всей Германии.",
+          "g": {}
+        },
+        {
+          "de": "Das Gebiet des heutigen Landes war damals noch in mehrere Staaten geteilt.",
+          "ru": "Территория нынешней земли тогда была ещё разделена на несколько государств.",
+          "g": {}
+        }
+      ]
+    },
     {
       "s": [
         {
@@ -17,8 +36,8 @@
           "g": {}
         },
         {
-          "de": "Die Verfassung wurde 1946 durch eine Volksabstimmung angenommen.",
-          "ru": "Конституцию приняли в 1946 году на референдуме.",
+          "de": "Ein Teil der alten hessischen Gebiete westlich des Rheins kam zur französischen Besatzungszone und gehört heute zu Rheinland-Pfalz.",
+          "ru": "Часть старых гессенских территорий к западу от Рейна отошла к французской зоне оккупации и сегодня относится к Рейнланд-Пфальцу.",
           "g": {}
         }
       ]

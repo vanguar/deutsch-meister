@@ -1,23 +1,67 @@
-"""rheinland-pfalz: тексты B1/B2. Сверено 2026-11-08.
+"""rheinland-pfalz: тексты B1/B2. Сверено 2026-11-08, дополнено 2026-12-24.
 https://lav.rlp.de/geschichte-entdecken/landesgeschichte/land-rheinland-pfalz
 https://lav.rlp.de/geschichte-entdecken/praesentationen/75-jahre-rheinland-pfalz
 https://www.koblenz.de/strukturierte-daten/veranstaltungsorte/deutsches-eck/
 https://www.visitmosel.de/article/factsheet-mosel
 https://whc.unesco.org/en/list/1066/
 https://whc.unesco.org/en/list/168/
+https://de.wikipedia.org/wiki/Rheinland-Pfalz
+https://de.wikipedia.org/wiki/Porta_Nigra
+https://de.wikipedia.org/wiki/Johannes_Gutenberg
+https://de.wikipedia.org/wiki/Hambacher_Fest
+https://de.wikipedia.org/wiki/BASF
+https://de.wikipedia.org/wiki/Loreley
+https://de.wikipedia.org/wiki/Pfälzisch
+https://de.wikipedia.org/wiki/Pfälzer_Saumagen
 """
 
 TEXTS = {
     "rheinland-pfalz-b1": [
     ("Mainz und Koblenz", "Майнц и Кобленц", "🏛️", [
+        [("Rheinland-Pfalz liegt im Südwesten von Deutschland.",
+          "Рейнланд-Пфальц находится на юго-западе Германии.", {}),
+         ("Etwa 4,1 Millionen Menschen leben hier.",
+          "Здесь живут около 4,1 миллиона человек.", {}),
+         ("Das Land hat drei Nachbarn im Ausland: Frankreich, Luxemburg und Belgien.",
+          "У земли три зарубежных соседа: Франция, Люксембург и Бельгия.", {})],
         [("Mainz ist die Hauptstadt von Rheinland-Pfalz.",
           "Майнц — столица Рейнланд-Пфальца.", {}),
          ("Die Stadt liegt am Rhein.",
           "Город находится на Рейне.", {}),
          ("Weiter nördlich liegt Koblenz, wo die Mosel in den Rhein mündet.",
-          "Севернее лежит Кобленц, где Мозель впадает в Рейн.", {"mündet":"впадает"}),
+          "Севернее лежит Кобленц, где Мозель впадает в Рейн.", {"mündet": "впадает"}),
          ("Diesen Ort nennt man das Deutsche Eck.",
           "Это место называют Немецким углом.", {})],
+    ]),
+    ("Wälder und Vulkane", "Леса и вулканы", "🌋", [
+        [("Mehr als 40 Prozent des Landes sind Wald.",
+          "Более 40 процентов территории земли занимает лес.", {}),
+         ("Besonders groß ist der Pfälzerwald im Süden.",
+          "Особенно велик Пфальцский лес на юге.", {})],
+        [("In der Eifel gab es früher viele Vulkane.",
+          "В Айфеле раньше было много вулканов.", {}),
+         ("Heute findet man dort runde Seen.",
+          "Сегодня там можно увидеть круглые озёра.", {}),
+         ("Der größte ist der Laacher See.",
+          "Самое большое — Лаахское озеро.", {}),
+         ("Der höchste Berg des Landes ist der Erbeskopf mit 816 Metern.",
+          "Самая высокая гора земли — Эрбескопф, 816 метров.", {})],
+    ]),
+    ("Die Römer in Trier", "Римляне в Трире", "🏺", [
+        [("Vor fast 2000 Jahren lebten Römer in Trier.",
+          "Почти 2000 лет назад в Трире жили римляне.", {}),
+         ("Sie bauten dort eine Brücke, ein Theater und große Bäder.",
+          "Они построили там мост, театр и большие термы.", {}),
+         ("Das Stadttor Porta Nigra steht noch heute.",
+          "Городские ворота Порта-Нигра стоят и сегодня.", {}),
+         ("Der Name bedeutet „Schwarzes Tor“.",
+          "Это название означает «Чёрные ворота».", {})],
+        [("Viele Jahrhunderte später lebte in Mainz Johannes Gutenberg.",
+          "Много веков спустя в Майнце жил Иоганн Гутенберг.", {}),
+         ("Er druckte um 1450 Bücher mit Buchstaben aus Metall.",
+          "Около 1450 года он печатал книги металлическими буквами.", {}),
+         ("So konnte man viel schneller Bücher machen als mit der Hand.",
+          "Так можно было делать книги гораздо быстрее, чем вручную.", {})],
     ]),
     ("Ein Land seit 1946", "Земля с 1946 года", "📜", [
         [("Rheinland-Pfalz entstand 1946 in der französischen Besatzungszone.",
@@ -26,6 +70,10 @@ TEXTS = {
           "После войны Майнц был сильно разрушен.", {}),
          ("Deshalb arbeiteten die Landesregierung und der Landtag zuerst in Koblenz.",
           "Поэтому правительство и ландтаг сначала работали в Кобленце.", {})],
+        [("Heute arbeitet der Landtag in Mainz.",
+          "Сегодня ландтаг работает в Майнце.", {}),
+         ("Alle fünf Jahre wählen die Menschen ein neues Parlament.",
+          "Каждые пять лет жители выбирают новый парламент.", {})],
     ]),
     ("Wein an der Mosel", "Вино на Мозеле", "🍇", [
         [("An der Mosel gibt es viele Weinberge.",
@@ -33,7 +81,13 @@ TEXTS = {
          ("Einige Weinberge liegen an steilen Hängen.",
           "Некоторые виноградники находятся на крутых склонах.", {}),
          ("Eine bekannte Rebsorte der Region ist der Riesling.",
-          "Известный сорт винограда этого региона — рислинг.", {})],
+          "Известный сорт винограда этого региона — рислинг.", {}),
+         ("Der meiste deutsche Wein kommt aus Rheinland-Pfalz.",
+          "Больше всего немецкого вина делают в Рейнланд-Пфальце.", {})],
+        [("Die Stadt Ludwigshafen lebt dagegen von der Industrie.",
+          "А город Людвигсхафен живёт промышленностью.", {}),
+         ("Dort hat die BASF ihren Sitz, eine der größten Chemiefirmen der Welt.",
+          "Там находится BASF — одна из крупнейших химических компаний мира.", {})],
     ]),
     ("Burgen und ein Dom", "Замки и собор", "🏰", [
         [("Am Mittelrhein stehen viele Burgen über dem Fluss.",
@@ -42,16 +96,66 @@ TEXTS = {
           "В Шпайере стоит большой романский собор.", {}),
          ("Der Dom und das Obere Mittelrheintal gehören zum UNESCO-Welterbe.",
           "Собор и долина Верхнего Среднего Рейна входят в список всемирного наследия UNESCO.", {})],
+        [("Ein bekannter Felsen am Rhein heißt Loreley.",
+          "Известная скала на Рейне называется Лорелей.", {}),
+         ("In einem Gedicht von Heinrich Heine sitzt dort eine schöne Frau und singt.",
+          "В стихотворении Генриха Гейне там сидит красивая женщина и поёт.", {}),
+         ("Ein Mann auf einem kleinen Schiff sieht nur sie und nicht die Gefahr.",
+          "Мужчина на маленьком судне видит только её и не видит опасности.", {})],
+    ]),
+    ("Dialekte und Feste", "Диалекты и праздники", "🎉", [
+        [("Im Süden spricht man Pfälzisch, an der Mosel einen anderen Dialekt.",
+          "На юге говорят на пфальцском диалекте, на Мозеле — на другом.", {}),
+         ("In Mainz feiert man im Winter die Fastnacht mit einem großen Umzug.",
+          "В Майнце зимой празднуют Фастнахт с большим шествием.", {})],
+        [("Ein bekanntes Gericht ist der Pfälzer Saumagen.",
+          "Известное блюдо — пфальцский заумаген.", {}),
+         ("Er besteht aus Fleisch und Kartoffeln.",
+          "Он состоит из мяса и картофеля.", {}),
+         ("Dazu isst man oft Sauerkraut und Brot.",
+          "К нему часто едят квашеную капусту и хлеб.", {})],
     ]),
     ],
     "rheinland-pfalz-b2": [
+    ("Wald, Wein und Vulkane", "Лес, вино и вулканы", "🌋", [
+        [("Mit einem Waldanteil von über 40 Prozent gehört Rheinland-Pfalz zu den waldreichsten Bundesländern.",
+          "Леса занимают более 40 процентов территории: Рейнланд-Пфальц — одна из самых лесистых федеральных земель.", {}),
+         ("Der Pfälzerwald bildet zusammen mit den Nordvogesen in Frankreich ein grenzüberschreitendes Schutzgebiet.",
+          "Пфальцский лес вместе с Северными Вогезами во Франции образует трансграничную охраняемую территорию.", {})],
+        [("In der Eifel erinnern die Maare, kreisrunde Seen vulkanischen Ursprungs, an die Kräfte im Inneren der Erde.",
+          "В Айфеле о силах земных недр напоминают маары — круглые озёра вулканического происхождения.", {}),
+         ("Der Laacher See, der größte See des Landes, füllt den Krater eines alten Vulkans.",
+          "Лаахское озеро, самое большое в земле, заполняет кратер старого вулкана.", {})],
+    ]),
+    ("Von den Römern bis Gutenberg", "От римлян до Гутенберга", "🏺", [
+        [("Trier war in der Römerzeit die Hauptstadt einer Provinz.",
+          "В римскую эпоху Трир был столицей провинции.", {}),
+         ("Die Porta Nigra, deren Bau im Jahr 170 begann, ist das am besten erhaltene römische Stadttor Deutschlands.",
+          "Порта-Нигра, которую начали строить в 170 году, — лучше всего сохранившиеся римские городские ворота Германии.", {})],
+        [("In Mainz entwickelte Johannes Gutenberg im 15. Jahrhundert den Buchdruck mit beweglichen Buchstaben aus Metall.",
+          "В Майнце в XV веке Иоганн Гутенберг создал книгопечатание с подвижными металлическими литерами.", {}),
+         ("Bücher mussten nun nicht mehr von Hand abgeschrieben werden, und Wissen verbreitete sich viel schneller.",
+          "Книги больше не нужно было переписывать от руки, и знания распространялись гораздо быстрее.", {})],
+    ]),
+    ("Das Hambacher Fest", "Гамбахский праздник", "🚩", [
+        [("Im Mai 1832 zogen Zehntausende Menschen zum Hambacher Schloss in der Pfalz.",
+          "В мае 1832 года десятки тысяч людей пришли к Гамбахскому замку в Пфальце.", {}),
+         ("Sie forderten Freiheit, Bürgerrechte und die Einheit Deutschlands.",
+          "Они требовали свободы, гражданских прав и единства Германии.", {}),
+         ("Deshalb gilt das Schloss bis heute als Symbol der deutschen Demokratie.",
+          "Поэтому замок и сегодня считается символом немецкой демократии.", {})],
+    ]),
     ("Warum Koblenz zuerst wichtig war", "Почему сначала важную роль играл Кобленц", "📜", [
-        [("Als das Land 1946 gegründet wurde, war Mainz bereits als Hauptstadt vorgesehen.",
+        [("Das neue Land wurde aus Gebieten gebildet, die vorher zu verschiedenen Staaten gehört hatten.",
+          "Новую землю образовали из территорий, которые прежде принадлежали разным государствам.", {}),
+         ("Als das Land 1946 gegründet wurde, war Mainz bereits als Hauptstadt vorgesehen.",
           "При основании земли в 1946 году столицей уже назначили Майнц.", {}),
          ("Weil Mainz im Krieg stark beschädigt worden war, diente Koblenz vorübergehend als Regierungssitz.",
           "Поскольку Майнц сильно пострадал в войну, Кобленц временно стал местом работы правительства.", {}),
          ("1951 zogen Regierung und Landtag nach Mainz um.",
-          "В 1951 году правительство и ландтаг переехали в Майнц.", {"zogen+um":"переехали"})],
+          "В 1951 году правительство и ландтаг переехали в Майнц.", {"zogen+um": "переехали"})],
+        [("Über die Verfassung stimmte die Bevölkerung im Mai 1947 ab; nur 53 Prozent waren dafür.",
+          "По конституции население голосовало в мае 1947 года: «за» было лишь 53 процента.", {"stimmte+ab": "голосовало"})],
     ]),
     ("Eine Landschaft am Fluss", "Ландшафт вдоль реки", "🏞️", [
         [("Das Obere Mittelrheintal erstreckt sich von Bingen und Rüdesheim bis nach Koblenz.",
@@ -59,23 +163,35 @@ TEXTS = {
          ("Die Burgen an den Hängen erinnern an die Bedeutung des Rheins als Verkehrsweg.",
           "Замки на склонах напоминают о значении Рейна как транспортного пути.", {}),
          ("Die UNESCO nahm das Tal 2002 in die Welterbeliste auf.",
-          "В 2002 году UNESCO включила долину в список всемирного наследия.", {"nahm+auf":"включила"})],
+          "В 2002 году UNESCO включила долину в список всемирного наследия.", {"nahm+auf": "включила"})],
+        [("Der Dom zu Speyer gehört zu den bedeutenden Bauten der Romanik.",
+          "Шпайерский собор — один из значительных памятников романской архитектуры.", {}),
+         ("Seine Geschichte reicht bis ins 11. Jahrhundert zurück.",
+          "Его история восходит к XI веку.", {"reicht+zurück": "восходит"}),
+         ("Im Dom wurden mehrere Herrscher des Heiligen Römischen Reiches bestattet.",
+          "В соборе похоронено несколько правителей Священной Римской империи.", {})],
     ]),
-    ("Weinbau am Hang", "Виноградарство на склонах", "🍇", [
+    ("Weinbau und Chemie", "Виноделие и химия", "🍇", [
         [("An der Mosel werden Reben auch auf sehr steilen Flächen angebaut.",
           "В долине Мозеля виноград выращивают в том числе на очень крутых участках.", {}),
          ("Solche Lagen prägen das Landschaftsbild, erschweren aber die Arbeit im Weinberg.",
           "Такие участки определяют облик местности, но усложняют работу на виноградниках.", {}),
          ("Für viele Weine aus der Region wird Riesling verwendet.",
-          "Многие вина региона делают из рислинга.", {})],
+          "Многие вина региона делают из рислинга.", {}),
+         ("Rund 70 Prozent des deutschen Weins werden in den sechs Weinbaugebieten des Landes erzeugt.",
+          "Около 70 процентов немецкого вина производят в шести винодельческих районах земли.", {})],
+        [("Der größte Arbeitgeber ist jedoch ein Chemiekonzern: die BASF in Ludwigshafen, die 1865 gegründet wurde.",
+          "Но крупнейший работодатель — химический концерн: BASF в Людвигсхафене, основанный в 1865 году.", {}),
+         ("Ein erheblicher Teil der Waren aus Rheinland-Pfalz wird ins Ausland verkauft.",
+          "Значительную часть товаров из Рейнланд-Пфальца продают за границу.", {})],
     ]),
-    ("Romanische Baukunst in Speyer", "Романская архитектура в Шпайере", "⛪", [
-        [("Der Dom zu Speyer gehört zu den bedeutenden Bauten der Romanik.",
-          "Шпайерский собор — один из значительных памятников романской архитектуры.", {}),
-         ("Seine Geschichte reicht bis ins 11. Jahrhundert zurück.",
-          "Его история восходит к XI веку.", {"reicht+zurück":"восходит"}),
-         ("Im Dom wurden mehrere Herrscher des Heiligen Römischen Reiches bestattet.",
-          "В соборе похоронено несколько правителей Священной Римской империи.", {})],
+    ("Pfälzisch in Amerika", "Пфальцский диалект в Америке", "🗣️", [
+        [("Durch das Land verläuft eine Dialektgrenze: Im Norden und Westen spricht man Moselfränkisch, im Süden Pfälzisch.",
+          "Через землю проходит граница диалектов: на севере и западе говорят на мозельско-франкском, на юге — на пфальцском.", {}),
+         ("Auswanderer brachten das Pfälzische sogar nach Nordamerika.",
+          "Переселенцы привезли пфальцский диалект даже в Северную Америку.", {}),
+         ("Bei den Amischen in Pennsylvania wird bis heute ein Dialekt gesprochen, der daraus entstanden ist.",
+          "Амиши в Пенсильвании до сих пор говорят на диалекте, который из него возник.", {})],
     ]),
     ],
 }

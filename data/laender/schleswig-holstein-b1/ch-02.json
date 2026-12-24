@@ -1,24 +1,43 @@
 {
   "id": "ch-02",
-  "title": "Kiel und der Kanal",
-  "titleRu": "Киль и канал",
-  "icon": "⚓",
+  "title": "Inseln und Halligen",
+  "titleRu": "Острова и халлиги",
+  "icon": "🏝️",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Kiel ist die Hauptstadt und liegt an der Ostsee.",
-          "ru": "Киль — столица земли на Балтийском море.",
+          "de": "Vor der Westküste liegen Inseln wie Sylt und Föhr.",
+          "ru": "У западного побережья лежат острова, например Зильт и Фёр.",
           "g": {}
         },
         {
-          "de": "Von Kiel bis Brunsbüttel führt der Nord-Ostsee-Kanal.",
-          "ru": "От Киля до Брунсбюттеля проходит Кильский канал.",
+          "de": "Es gibt dort auch zehn ganz kleine Inseln, die Halligen.",
+          "ru": "Там есть и десять совсем маленьких островов — халлиги.",
           "g": {}
         },
         {
-          "de": "Durch den Kanal ist der Weg von einem Meer zum anderen kürzer.",
-          "ru": "Благодаря каналу путь из одного моря в другое короче.",
+          "de": "Bei starker Flut steht fast die ganze Hallig unter Wasser.",
+          "ru": "При сильном приливе почти весь халлиг уходит под воду.",
+          "g": {}
+        },
+        {
+          "de": "Deshalb stehen die Häuser auf kleinen Hügeln.",
+          "ru": "Поэтому дома стоят на небольших холмах.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Das Wattenmeer an der Nordsee ist ein Nationalpark.",
+          "ru": "Ваттовое море на Северном море — национальный парк.",
+          "g": {}
+        },
+        {
+          "de": "Bei Ebbe kann man dort über den Meeresboden gehen.",
+          "ru": "Во время отлива там можно ходить по морскому дну.",
           "g": {}
         }
       ]

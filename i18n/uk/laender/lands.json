@@ -55,7 +55,7 @@
    ],
    "source": "Уряд Баден-Вюртембергу, місто Штутгарт і Центр всесвітньої спадщини UNESCO",
    "sourceUrl": "https://www.baden-wuerttemberg.de/de/unser-land/geschichte/entstehung-des-suedweststaats",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Яке місто є столицею Баден-Вюртембергу?",
@@ -101,14 +101,19 @@
    "texts": {
     "b1": {
      "id": "baden-wuerttemberg-b1",
-     "chapters": 4,
-     "words": 95,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 331,
+     "minutes": 3,
      "toc": [
       {
        "title": "Im Südwesten",
        "titleRu": "На південному заході",
        "icon": "🗺️"
+      },
+      {
+       "title": "Rhein, Neckar und Donau",
+       "titleRu": "Рейн, Неккар і Дунай",
+       "icon": "🏞️"
       },
       {
        "title": "Drei Länder werden eins",
@@ -121,17 +126,27 @@
        "icon": "🚗"
       },
       {
+       "title": "Alte Städte",
+       "titleRu": "Старі міста",
+       "icon": "🏰"
+      },
+      {
        "title": "Kunst aus der Eiszeit",
        "titleRu": "Мистецтво льодовикового періоду",
        "icon": "🪈"
+      },
+      {
+       "title": "Sprache, Essen und Feste",
+       "titleRu": "Мова, їжа та свята",
+       "icon": "🍽️"
       }
      ]
     },
     "b2": {
      "id": "baden-wuerttemberg-b2",
-     "chapters": 4,
-     "words": 148,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 372,
+     "minutes": 3,
      "toc": [
       {
        "title": "Landschaften zwischen Rhein und Bodensee",
@@ -149,9 +164,24 @@
        "icon": "🛠️"
       },
       {
+       "title": "Die Fahrt der Bertha Benz",
+       "titleRu": "Поїздка Берти Бенц",
+       "icon": "🚗"
+      },
+      {
        "title": "Was die Höhlen bewahren",
        "titleRu": "Що зберегли печери",
        "icon": "🦴"
+      },
+      {
+       "title": "Heidelberg und Ulm",
+       "titleRu": "Гейдельберг і Ульм",
+       "icon": "🏰"
+      },
+      {
+       "title": "Schwäbisch, Alemannisch und Fastnacht",
+       "titleRu": "Швабський, алеманський і Фастнахт",
+       "icon": "🎭"
       }
      ]
     }
@@ -1272,7 +1302,7 @@
    ],
    "source": "Уряд Гессену, Європейський центральний банк і Центр всесвітньої спадщини UNESCO",
    "sourceUrl": "https://hbc.hessen.de/Wissen/Geschichte-des-Landes/Aufbauzeit-nach-dem-zweiten-Weltkrieg",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Яке місто є столицею Гессену?",
@@ -1318,19 +1348,19 @@
    "texts": {
     "b1": {
      "id": "hessen-b1",
-     "chapters": 4,
-     "words": 84,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 391,
+     "minutes": 4,
      "toc": [
       {
-       "title": "Wiesbaden und der Rhein",
-       "titleRu": "Вісбаден і Рейн",
+       "title": "Hessen im Überblick",
+       "titleRu": "Гессен коротко",
        "icon": "🗺️"
       },
       {
-       "title": "Frankfurt am Main",
-       "titleRu": "Франкфурт-на-Майні",
-       "icon": "🏦"
+       "title": "Berge, Wälder und Seen",
+       "titleRu": "Гори, ліси та озера",
+       "icon": "🌳"
       },
       {
        "title": "Ein neues Land nach dem Krieg",
@@ -1338,17 +1368,32 @@
        "icon": "📜"
       },
       {
-       "title": "Ein Park und alte Fossilien",
-       "titleRu": "Парк і давні скам’янілості",
-       "icon": "🏞️"
+       "title": "Der Landtag in Wiesbaden",
+       "titleRu": "Ландтаг у Вісбадені",
+       "icon": "🏛️"
+      },
+      {
+       "title": "Frankfurt am Main",
+       "titleRu": "Франкфурт-на-Майні",
+       "icon": "🏦"
+      },
+      {
+       "title": "Märchen und Kunst",
+       "titleRu": "Казки та мистецтво",
+       "icon": "📖"
+      },
+      {
+       "title": "Sprache und Essen",
+       "titleRu": "Мова та їжа",
+       "icon": "🍏"
       }
      ]
     },
     "b2": {
      "id": "hessen-b2",
-     "chapters": 4,
-     "words": 132,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 462,
+     "minutes": 4,
      "toc": [
       {
        "title": "Zwei Hauptstädte am selben Fluss",
@@ -1356,19 +1401,34 @@
        "icon": "🧭"
       },
       {
+       "title": "Was die Grube Messel erzählt",
+       "titleRu": "Про що розповідає кар’єр Мессель",
+       "icon": "🦴"
+      },
+      {
+       "title": "Von der Paulskirche nach Groß-Hessen",
+       "titleRu": "Від церкви Святого Павла до Великого Гессену",
+       "icon": "📜"
+      },
+      {
+       "title": "Verfassung und Landtag",
+       "titleRu": "Конституція та ландтаг",
+       "icon": "🗳️"
+      },
+      {
        "title": "Frankfurt als Finanzplatz",
        "titleRu": "Франкфурт як фінансовий центр",
        "icon": "💶"
       },
       {
-       "title": "Von Groß-Hessen zur Verfassung",
-       "titleRu": "Від Великого Гессену до конституції",
-       "icon": "🗳️"
+       "title": "Grimm, Marburg und die documenta",
+       "titleRu": "Грімм, Марбург і documenta",
+       "icon": "🎨"
       },
       {
-       "title": "Was die Grube Messel erzählt",
-       "titleRu": "Про що розповідає кар’єр Мессель",
-       "icon": "🦴"
+       "title": "Dialekt und Apfelwein",
+       "titleRu": "Діалект і яблучне вино",
+       "icon": "🍏"
       }
      ]
     }
@@ -1626,7 +1686,7 @@
    ],
    "source": "Портал Нижньої Саксонії, адміністрація національного парку, місто Ганновер і Volkswagen",
    "sourceUrl": "https://www.niedersachsen.de/startseite/land_leute/die_geschichte/geschichte_des_landes_niedersachsen/themen_ereignisse/-19880.html",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Яке місто є столицею Нижньої Саксонії?",
@@ -1672,9 +1732,9 @@
    "texts": {
     "b1": {
      "id": "niedersachsen-b1",
-     "chapters": 4,
-     "words": 137,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 384,
+     "minutes": 3,
      "toc": [
       {
        "title": "Von der Küste bis zum Harz",
@@ -1695,14 +1755,29 @@
        "title": "Hannover und Wolfsburg",
        "titleRu": "Ганновер і Вольфсбург",
        "icon": "🏭"
+      },
+      {
+       "title": "Felder und Wind",
+       "titleRu": "Поля та вітер",
+       "icon": "🌾"
+      },
+      {
+       "title": "Sprache, Tee und Grünkohl",
+       "titleRu": "Мова, чай і кучерява капуста",
+       "icon": "🫖"
+      },
+      {
+       "title": "Eine alte Geschichte aus Hameln",
+       "titleRu": "Старовинна історія з Гамельна",
+       "icon": "🐀"
       }
      ]
     },
     "b2": {
      "id": "niedersachsen-b2",
-     "chapters": 4,
-     "words": 180,
-     "minutes": 2,
+     "chapters": 7,
+     "words": 448,
+     "minutes": 4,
      "toc": [
       {
        "title": "Landschaften und Landwirtschaft",
@@ -1723,6 +1798,21 @@
        "title": "Barockgarten und Industriestandort",
        "titleRu": "Бароковий сад і промисловий центр",
        "icon": "🏭"
+      },
+      {
+       "title": "Messe, Häfen und Windkraft",
+       "titleRu": "Ярмарок, порти та вітроенергетика",
+       "icon": "🌬️"
+      },
+      {
+       "title": "Plattdeutsch und Saterfriesisch",
+       "titleRu": "Нижньонімецька та сатерфризька",
+       "icon": "🗣️"
+      },
+      {
+       "title": "Teekultur und Sagen",
+       "titleRu": "Чайна культура та легенди",
+       "icon": "🫖"
       }
      ]
     }
@@ -1762,7 +1852,7 @@
    ],
    "source": "Ландтаг Північного Рейну — Вестфалії й Центр всесвітньої спадщини UNESCO",
    "sourceUrl": "https://www.landtag.nrw.de/home/der-landtag/geschichte-des-landtags/zur-geschichte-des-landes-nrw/zeitleiste-zur-landesgeschich-1.html",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Яке місто є столицею Північного Рейну — Вестфалії?",
@@ -1808,9 +1898,9 @@
    "texts": {
     "b1": {
      "id": "nordrhein-westfalen-b1",
-     "chapters": 4,
-     "words": 80,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 345,
+     "minutes": 3,
      "toc": [
       {
        "title": "Städte am Rhein",
@@ -1823,6 +1913,11 @@
        "icon": "📜"
       },
       {
+       "title": "Der Landtag am Rhein",
+       "titleRu": "Ландтаг на Рейні",
+       "icon": "🏛️"
+      },
+      {
        "title": "Das Ruhrgebiet",
        "titleRu": "Рурська область",
        "icon": "⛏️"
@@ -1831,15 +1926,30 @@
        "title": "Der Kölner Dom",
        "titleRu": "Кельнський собор",
        "icon": "⛪"
+      },
+      {
+       "title": "Karneval im Rheinland",
+       "titleRu": "Карнавал у Рейнланді",
+       "icon": "🎭"
+      },
+      {
+       "title": "Sprache und Küche",
+       "titleRu": "Мова та кухня",
+       "icon": "🍞"
       }
      ]
     },
     "b2": {
      "id": "nordrhein-westfalen-b2",
-     "chapters": 4,
-     "words": 134,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 414,
+     "minutes": 4,
      "toc": [
+      {
+       "title": "Zwischen Großstadt und Mittelgebirge",
+       "titleRu": "Між мегаполісом і горами",
+       "icon": "🧭"
+      },
       {
        "title": "Von der Besatzungszone zum Land",
        "titleRu": "Від окупаційної зони до федеральної землі",
@@ -1859,6 +1969,16 @@
        "title": "Ein Bau über Jahrhunderte",
        "titleRu": "Будівництво завдовжки в століття",
        "icon": "🧱"
+      },
+      {
+       "title": "Rheinland und Westfalen",
+       "titleRu": "Рейнланд і Вестфалія",
+       "icon": "🎭"
+      },
+      {
+       "title": "Dialekte, Bier und Brot",
+       "titleRu": "Діалекти, пиво та хліб",
+       "icon": "🍞"
       }
      ]
     }
@@ -1898,7 +2018,7 @@
    ],
    "source": "Архів землі Рейнланд-Пфальц, місто Кобленц, Mosellandtouristik та UNESCO",
    "sourceUrl": "https://lav.rlp.de/geschichte-entdecken/landesgeschichte/land-rheinland-pfalz",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Яке місто є столицею Рейнланд-Пфальцу?",
@@ -1944,14 +2064,24 @@
    "texts": {
     "b1": {
      "id": "rheinland-pfalz-b1",
-     "chapters": 4,
-     "words": 97,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 337,
+     "minutes": 3,
      "toc": [
       {
        "title": "Mainz und Koblenz",
        "titleRu": "Майнц і Кобленц",
        "icon": "🏛️"
+      },
+      {
+       "title": "Wälder und Vulkane",
+       "titleRu": "Ліси та вулкани",
+       "icon": "🌋"
+      },
+      {
+       "title": "Die Römer in Trier",
+       "titleRu": "Римляни в Трірі",
+       "icon": "🏺"
       },
       {
        "title": "Ein Land seit 1946",
@@ -1967,15 +2097,35 @@
        "title": "Burgen und ein Dom",
        "titleRu": "Замки й собор",
        "icon": "🏰"
+      },
+      {
+       "title": "Dialekte und Feste",
+       "titleRu": "Діалекти та свята",
+       "icon": "🎉"
       }
      ]
     },
     "b2": {
      "id": "rheinland-pfalz-b2",
-     "chapters": 4,
-     "words": 124,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 366,
+     "minutes": 3,
      "toc": [
+      {
+       "title": "Wald, Wein und Vulkane",
+       "titleRu": "Ліс, вино та вулкани",
+       "icon": "🌋"
+      },
+      {
+       "title": "Von den Römern bis Gutenberg",
+       "titleRu": "Від римлян до Гутенберга",
+       "icon": "🏺"
+      },
+      {
+       "title": "Das Hambacher Fest",
+       "titleRu": "Гамбахське свято",
+       "icon": "🚩"
+      },
       {
        "title": "Warum Koblenz zuerst wichtig war",
        "titleRu": "Чому спочатку важливу роль відігравав Кобленц",
@@ -1987,14 +2137,14 @@
        "icon": "🏞️"
       },
       {
-       "title": "Weinbau am Hang",
-       "titleRu": "Виноградарство на схилах",
+       "title": "Weinbau und Chemie",
+       "titleRu": "Виноробство та хімія",
        "icon": "🍇"
       },
       {
-       "title": "Romanische Baukunst in Speyer",
-       "titleRu": "Романська архітектура у Шпаєрі",
-       "icon": "⛪"
+       "title": "Pfälzisch in Amerika",
+       "titleRu": "Пфальцський діалект в Америці",
+       "icon": "🗣️"
       }
      ]
     }
@@ -2034,7 +2184,7 @@
    ],
    "source": "Уряд Саару, місто Саарбрюкен, Фельклінгенський металургійний комплекс і UNESCO",
    "sourceUrl": "https://www.saarland.de/stk/DE/service/publikationen/_documents/Die_Geschichte_des_Saarlandes.pdf?__blob=publicationFile&v=13",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Які країни межують із Сааром?",
@@ -2080,9 +2230,9 @@
    "texts": {
     "b1": {
      "id": "saarland-b1",
-     "chapters": 4,
-     "words": 86,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 338,
+     "minutes": 3,
      "toc": [
       {
        "title": "Im Südwesten Deutschlands",
@@ -2090,37 +2240,47 @@
        "icon": "🗺️"
       },
       {
+       "title": "Eine Schleife im Fluss",
+       "titleRu": "Петля річки",
+       "icon": "🌳"
+      },
+      {
        "title": "Ein Teil der Bundesrepublik",
        "titleRu": "У складі ФРН",
        "icon": "📜"
       },
       {
-       "title": "Die Völklinger Hütte",
-       "titleRu": "Фельклінгенський завод",
+       "title": "Der Landtag in Saarbrücken",
+       "titleRu": "Ландтаг у Саарбрюккені",
+       "icon": "🏛️"
+      },
+      {
+       "title": "Kohle, Stahl und Computer",
+       "titleRu": "Вугілля, сталь і комп’ютери",
        "icon": "🏭"
       },
       {
-       "title": "Eine Schleife im Fluss",
-       "titleRu": "Петля річки",
-       "icon": "🌳"
+       "title": "Französisch gleich nebenan",
+       "titleRu": "Французька зовсім поруч",
+       "icon": "🥐"
+      },
+      {
+       "title": "Essen wie im Saarland",
+       "titleRu": "Їжа по-саарськи",
+       "icon": "🥔"
       }
      ]
     },
     "b2": {
      "id": "saarland-b2",
-     "chapters": 4,
-     "words": 142,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 402,
+     "minutes": 4,
      "toc": [
       {
-       "title": "Vom Saarstatut zum Beitritt",
-       "titleRu": "Від Саарського статуту до приєднання",
-       "icon": "🗳️"
-      },
-      {
-       "title": "Vom Erz zum Roheisen",
-       "titleRu": "Від руди до чавуну",
-       "icon": "🔥"
+       "title": "Klein, aber eigenständig",
+       "titleRu": "Маленький, але самостійний",
+       "icon": "🧭"
       },
       {
        "title": "Die Saar in der Landschaft",
@@ -2128,9 +2288,29 @@
        "icon": "🌊"
       },
       {
+       "title": "Zwischen Deutschland und Frankreich",
+       "titleRu": "Між Німеччиною та Францією",
+       "icon": "📜"
+      },
+      {
+       "title": "Vom Saarstatut zum Beitritt",
+       "titleRu": "Від Саарського статуту до приєднання",
+       "icon": "🗳️"
+      },
+      {
+       "title": "Vom Erz zur Informatik",
+       "titleRu": "Від руди до інформатики",
+       "icon": "🔥"
+      },
+      {
        "title": "Zusammenarbeit über die Grenze",
        "titleRu": "Співпраця через кордон",
        "icon": "🤝"
+      },
+      {
+       "title": "Dat oder das?",
+       "titleRu": "Dat чи das?",
+       "icon": "🥔"
       }
      ]
     }
@@ -2546,7 +2726,7 @@
    ],
    "source": "Уряд Шлезвіг-Гольштейну й Центр всесвітньої спадщини UNESCO",
    "sourceUrl": "https://www.schleswig-holstein.de/DE/landesregierung/themen/kultur/landesgeschichte",
-   "checked": "2026-11-08",
+   "checked": "2026-12-24",
    "quiz": [
     {
      "q": "Яке місто є столицею Шлезвіг-Гольштейну?",
@@ -2592,14 +2772,24 @@
    "texts": {
     "b1": {
      "id": "schleswig-holstein-b1",
-     "chapters": 4,
-     "words": 90,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 314,
+     "minutes": 3,
      "toc": [
       {
        "title": "Zwischen zwei Meeren",
        "titleRu": "Між двома морями",
        "icon": "🌊"
+      },
+      {
+       "title": "Inseln und Halligen",
+       "titleRu": "Острови та галіги",
+       "icon": "🏝️"
+      },
+      {
+       "title": "Wikinger, Dänen und Deutsche",
+       "titleRu": "Вікінги, данці та німці",
+       "icon": "📜"
       },
       {
        "title": "Kiel und der Kanal",
@@ -2612,17 +2802,22 @@
        "icon": "🏰"
       },
       {
-       "title": "Sprachen an der Grenze",
-       "titleRu": "Мови біля кордону",
+       "title": "Arbeit an der Küste",
+       "titleRu": "Робота на узбережжі",
+       "icon": "⛵"
+      },
+      {
+       "title": "Sprachen und Bräuche",
+       "titleRu": "Мови та звичаї",
        "icon": "🗣️"
       }
      ]
     },
     "b2": {
      "id": "schleswig-holstein-b2",
-     "chapters": 4,
-     "words": 148,
-     "minutes": 1,
+     "chapters": 7,
+     "words": 392,
+     "minutes": 4,
      "toc": [
       {
        "title": "Eine Lage, zwei Küsten",
@@ -2630,9 +2825,9 @@
        "icon": "🧭"
       },
       {
-       "title": "Eine Abkürzung für Schiffe",
-       "titleRu": "Короткий шлях для суден",
-       "icon": "🚢"
+       "title": "Von Haithabu bis 1946",
+       "titleRu": "Від Гайтабу до 1946 року",
+       "icon": "📜"
       },
       {
        "title": "Handel und Stadtbild",
@@ -2640,9 +2835,24 @@
        "icon": "🧱"
       },
       {
+       "title": "Eine Abkürzung für Schiffe",
+       "titleRu": "Короткий шлях для суден",
+       "icon": "🚢"
+      },
+      {
        "title": "Minderheiten im Grenzland",
        "titleRu": "Меншини в прикордонні",
        "icon": "🤝"
+      },
+      {
+       "title": "Ein Land mit vielen Sprachen",
+       "titleRu": "Земля багатьох мов",
+       "icon": "🗣️"
+      },
+      {
+       "title": "Feuer, Segel und Labskaus",
+       "titleRu": "Вогнища, вітрила та лабскаус",
+       "icon": "🔥"
       }
      ]
     }

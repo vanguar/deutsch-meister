@@ -1,26 +1,38 @@
 {
   "id": "ch-04",
-  "title": "Was die Grube Messel erzählt",
-  "titleRu": "О чём рассказывает карьер Мессель",
-  "icon": "🦴",
+  "title": "Verfassung und Landtag",
+  "titleRu": "Конституция и ландтаг",
+  "icon": "🗳️",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Die Grube Messel ist eine Fundstätte, in der außergewöhnlich gut erhaltene Fossilien entdeckt wurden.",
-          "ru": "Карьер Мессель — место, где обнаружили исключительно хорошо сохранившиеся окаменелости.",
+          "de": "Die Verfassung wurde 1946 durch eine Volksabstimmung angenommen.",
+          "ru": "Конституцию приняли в 1946 году на референдуме.",
           "g": {}
         },
         {
-          "de": "Anhand dieser Funde lässt sich untersuchen, welche Tiere und Pflanzen vor vielen Millionen Jahren dort lebten.",
-          "ru": "По этим находкам можно изучать, какие животные и растения жили там много миллионов лет назад.",
-          "g": {
-            "0": "на основании"
-          }
+          "de": "Damit erhielt Hessen als erstes der heutigen Bundesländer eine neue demokratische Verfassung.",
+          "ru": "Так Гессен первым из нынешних федеральных земель получил новую демократическую конституцию.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Der Landtag wird alle fünf Jahre gewählt und hat seinen Sitz in Wiesbaden.",
+          "ru": "Ландтаг избирают каждые пять лет, он находится в Висбадене.",
+          "g": {}
         },
         {
-          "de": "Die Fundstätte wurde 1995 in die UNESCO-Welterbeliste aufgenommen.",
-          "ru": "В 1995 году это место внесли в список всемирного наследия UNESCO.",
+          "de": "Er beschließt die Gesetze des Landes und kontrolliert die Regierung.",
+          "ru": "Он принимает законы земли и контролирует правительство.",
+          "g": {}
+        },
+        {
+          "de": "Wie in den anderen Ländern gehören Schulen, Hochschulen und Polizei zu den wichtigsten Aufgaben der Landespolitik.",
+          "ru": "Как и в других землях, школы, вузы и полиция относятся к важнейшим задачам земельной политики.",
           "g": {}
         }
       ]

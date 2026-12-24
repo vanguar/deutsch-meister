@@ -1,26 +1,38 @@
 {
   "id": "ch-03",
-  "title": "Die Völklinger Hütte",
-  "titleRu": "Фёльклингенский завод",
-  "icon": "🏭",
+  "title": "Ein Teil der Bundesrepublik",
+  "titleRu": "В составе ФРГ",
+  "icon": "📜",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "In Völklingen steht ein altes Eisenwerk.",
-          "ru": "В Фёльклингене находится старый металлургический завод.",
+          "de": "Nach dem Zweiten Weltkrieg hatte das Saarland enge Beziehungen zu Frankreich.",
+          "ru": "После Второй мировой войны у Саара были тесные связи с Францией.",
           "g": {}
         },
         {
-          "de": "Dort stellte man in Hochöfen Roheisen her.",
-          "ru": "Там в доменных печах выплавляли чугун.",
-          "g": {
-            "1+6": "производили"
-          }
+          "de": "Damals hatte es sogar eine eigene Mannschaft bei den Olympischen Spielen 1952.",
+          "ru": "Тогда у него даже была своя команда на Олимпийских играх 1952 года.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "1955 gab es eine Abstimmung über die Zukunft des Saarlandes.",
+          "ru": "В 1955 году прошло голосование о будущем Саара.",
+          "g": {}
         },
         {
-          "de": "Heute gehört das Werk zum UNESCO-Welterbe.",
-          "ru": "Сегодня завод входит в список всемирного наследия UNESCO.",
+          "de": "Etwa zwei Drittel der Menschen sagten Nein zu dem Plan der Politiker.",
+          "ru": "Около двух третей людей сказали «нет» плану политиков.",
+          "g": {}
+        },
+        {
+          "de": "Seit 1957 gehört das Saarland zur Bundesrepublik Deutschland.",
+          "ru": "С 1957 года Саар входит в состав Федеративной Республики Германия.",
           "g": {}
         }
       ]

@@ -1,24 +1,28 @@
 {
   "id": "ch-04",
-  "title": "Was die Höhlen bewahren",
-  "titleRu": "Что сохранили пещеры",
-  "icon": "🦴",
+  "title": "Die Fahrt der Bertha Benz",
+  "titleRu": "Поездка Берты Бенц",
+  "icon": "🚗",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "In sechs Höhlen der Schwäbischen Alb wurden Spuren früher Kunst und Musik entdeckt.",
-          "ru": "В шести пещерах Швабского Альба обнаружили свидетельства раннего искусства и музыки.",
-          "g": {}
+          "de": "Als der Motorwagen von Carl Benz kaum Käufer fand, machte seine Frau Bertha auf ihn aufmerksam.",
+          "ru": "Когда моторный экипаж Карла Бенца почти не находил покупателей, внимание к нему привлекла его жена Берта.",
+          "g": {
+            "9+15": "привлекла внимание"
+          }
         },
         {
-          "de": "Zu den Funden gehören Tierfiguren und Flöten, die aus Knochen oder Elfenbein gefertigt wurden.",
-          "ru": "Среди находок — фигурки животных и флейты, изготовленные из кости или бивня.",
-          "g": {}
+          "de": "Im August 1888 fuhr sie die 106 Kilometer von Mannheim nach Pforzheim, und drei Tage später kehrte sie auf einer anderen Strecke zurück.",
+          "ru": "В августе 1888 года она проехала 106 километров от Мангейма до Пфорцхайма, а через три дня вернулась другой дорогой.",
+          "g": {
+            "14+20": "вернулась"
+          }
         },
         {
-          "de": "Die Fundorte wurden 2017 in die Welterbeliste aufgenommen.",
-          "ru": "Места находок внесли в список всемирного наследия в 2017 году.",
+          "de": "Heute erinnert eine Ferienstraße an diese Reise.",
+          "ru": "Сегодня об этой поездке напоминает туристический маршрут.",
           "g": {}
         }
       ]

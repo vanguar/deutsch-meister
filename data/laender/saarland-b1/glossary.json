@@ -1,83 +1,225 @@
 {
   "version": 1,
   "w": {
+    "abend": "Abend",
     "abstimmung": "Abstimmung",
+    "alle": "alle/alles",
     "altes": "alt",
+    "am": "an",
     "an": "an",
+    "arbeiten": "arbeiten",
+    "arbeitet": "arbeiten",
+    "arbeiteten": "arbeiten",
+    "auch": "auch",
+    "auf": "auf",
+    "aus": "aus",
     "aussichtspunkt": "Aussichtspunkt",
+    "autoteile": "Autoteil",
+    "bahn": "Bahn",
     "bei": "bei",
+    "bekannt": "bekannt",
+    "beliebt": "beliebt",
+    "berge": "Berg",
+    "bergwerk": "Bergwerk",
+    "berlin": "Berlin",
+    "bewegt": "bewegen",
     "beziehungen": "Beziehung",
+    "bis": "bis",
     "bogen": "Bogen",
+    "bremen": "Bremen",
+    "brät": "braten",
+    "bundesland": "Bundesland",
     "bundesrepublik": "Bundesrepublik",
+    "computertechnik": "Computertechnik",
+    "damals": "damals",
     "das": "der/die/das",
     "dem": "der/die/das",
     "den": "der/die/das",
     "der": "der/die/das",
     "des": "der/die/das",
+    "deutsch": "Deutsch",
     "deutschland": "Deutschland",
     "deutschlands": "Deutschland (страна)",
+    "dialekt": "Dialekt",
     "die": "der/die/das",
     "diese": "dieser",
     "dort": "dort",
+    "drittel": "Drittel",
+    "eigene": "eigen (свой)",
+    "eigenes": "eigen",
     "ein": "ein/eine",
     "eine": "ein/eine",
     "einem": "ein/eine",
     "einen": "ein/eine",
+    "einfach": "einfach",
     "eisenwerk": "Eisenwerk",
     "enge": "eng",
+    "erde": "Erde",
     "es": "es",
+    "etwa": "etwa",
+    "fahren": "fahren",
+    "familien": "Familie",
+    "fast": "fast",
+    "feuer": "Feuer",
+    "fleisch": "Fleisch",
+    "fläche": "Fläche",
     "frankreich": "Frankreich",
+    "französisch": "Französisch",
+    "früher": "früher",
+    "fuß": "Fuß",
+    "fährt": "fahren",
+    "fünf": "fünf",
+    "für": "für",
     "gab": "geben",
+    "garten": "Garten",
     "gehört": "gehören",
+    "gemüse": "Gemüse",
+    "gern": "gern",
+    "geschlossen": "schließen",
+    "gesetze": "Gesetz",
+    "gibt": "geben",
+    "grenze": "Grenze",
     "grenzt": "grenzen",
+    "grill": "Grill",
     "großen": "groß",
+    "größte": "groß",
     "gut": "gut",
+    "haben": "haben",
+    "haltestellen": "Haltestelle",
+    "hamburg": "Hamburg",
+    "hat": "haben",
     "hatte": "haben",
     "hauptstadt": "Hauptstadt",
+    "hause": {
+      "l": "Haus",
+      "old": "старый дательный с -e (im Hause, in dem Hause); сегодня im Haus. Внимание: nach Hause и zu Hause — живая норма"
+    },
     "heißt": "heißen",
     "her": "her",
     "heute": "heute",
+    "hoch": "hoch",
     "hochöfen": "Hochofen",
+    "holten": "holen",
+    "hängt": "hängen",
+    "hört": "hören",
+    "ihn": "er",
     "im": "in",
     "in": "in",
+    "informatik": "Informatik",
+    "ist": "sein",
+    "jahre": "Jahr",
     "kann": "können",
+    "kartoffeln": "Kartoffel",
+    "ketten": "Kette",
+    "kinder": "Kind",
+    "kleinere": "klein",
+    "kleines": "klein",
+    "kocht": "kochen",
+    "kohle": "Kohle",
+    "küche": "Küche",
+    "land": "Land (земля)",
+    "landes": "Land (земля)",
+    "landtag": "Landtag",
+    "lange": "lang",
+    "leben": "leben",
+    "lernen": "lernen",
+    "letzte": "letzt",
+    "liegen": "liegen",
     "liegt": "liegen",
     "luxemburg": "Luxemburg",
+    "lyoner": "Lyoner",
+    "machen": "machen",
     "macht": "machen",
     "man": "man",
+    "manche": "manch",
+    "mannschaft": "Mannschaft",
+    "menschen": "Mensch",
+    "meter": "Meter",
     "mettlach": "Mettlach",
+    "million": "Million",
+    "mit": "mit",
     "nach": "nach",
+    "nein": "nein",
+    "nennen": "nennen",
+    "neuen": "neu",
+    "nicht": "nicht",
+    "norden": "Norden",
+    "nur": "nur",
+    "olympischen": "olympisch",
+    "parlament": "Parlament",
+    "pfanne": "Pfanne",
+    "plan": "Plan",
+    "platt": "Platt",
+    "politiker": "Politiker",
     "roheisen": "Roheisen",
     "saar": "Saar",
     "saarbrücken": "Saarbrücken",
     "saarland": "Saarland",
     "saarlandes": "Saarland",
     "saarschleife": "Saarschleife",
+    "sagten": "sagen",
+    "schule": "Schule",
     "sehen": "sehen",
+    "sehr": "sehr",
     "seit": "seit",
+    "sich": "sich",
+    "sie": "sie",
+    "sind": "sein",
+    "sogar": "sogar",
+    "sommer": "Sommer",
+    "spielen": "spielen",
+    "sprechen": "sprechen",
+    "stadt": "Stadt",
+    "stahl": "Stahl",
+    "stehen": "stehen",
     "steht": "stehen",
     "stelle": "Stelle",
     "stellte": "anstellen",
+    "städte": "Stadt",
     "südwesten": "Südwesten",
+    "tiefe": "Tiefe",
+    "touren": "Tour",
     "und": "und",
     "unesco-welterbe": "UNESCO-Welterbe",
+    "ungefähr": "ungefähr",
+    "universität": "Universität",
+    "unter": "unter",
+    "viele": "viel",
     "von": "von",
     "völklingen": "Völklingen",
+    "wald": "Wald",
+    "weit": "weit",
     "weltkrieg": "Weltkrieg",
     "werk": "Werk (завод)",
+    "wichtig": "wichtig",
+    "wieder": "wieder",
+    "wurde": "werden",
+    "wurst": "Wurst",
+    "wählen": "wählen",
     "zu": "zu",
     "zukunft": "Zukunft",
     "zum": "zu",
     "zur": "zu",
+    "zwei": "zwei",
     "zweiten": "zweite",
     "über": "über"
   },
   "l": {
+    "Abend": {
+      "ru": "вечер",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Abende"
+    },
     "Abstimmung": {
       "ru": "голосование",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Abstimmungen"
+    },
+    "alle/alles": {
+      "ru": "все; всё",
+      "pos": "мест."
     },
     "alt": {
       "ru": "старый",
@@ -95,21 +237,87 @@
       "forms": "stellte an · hat angestellt",
       "note": "Betrachtungen anstellen — предаваться размышлениям"
     },
+    "arbeiten": {
+      "ru": "работать",
+      "pos": "гл.",
+      "forms": "arbeitete · hat gearbeitet",
+      "note": "daran arbeiten, etwas zu tun — добиваться чего-л."
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
     "Aussichtspunkt": {
       "ru": "смотровая площадка",
       "pos": "сущ.",
       "art": "der",
       "pl": "die Aussichtspunkte"
     },
+    "Autoteil": {
+      "ru": "автодеталь",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Autoteile"
+    },
+    "Bahn": {
+      "ru": "железная дорога; поезд, трамвай",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Bahnen"
+    },
     "bei": {
       "ru": "у, при, возле",
       "pos": "предл."
+    },
+    "bekannt": {
+      "ru": "известный, знакомый",
+      "pos": "прил."
+    },
+    "beliebt": {
+      "ru": "популярный, любимый",
+      "pos": "прил."
+    },
+    "Berg": {
+      "ru": "гора",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Berge"
+    },
+    "Bergwerk": {
+      "ru": "шахта, рудник",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Bergwerke"
+    },
+    "Berlin": {
+      "ru": "Берлин",
+      "pos": "геогр."
+    },
+    "bewegen": {
+      "ru": "двигать",
+      "pos": "гл.",
+      "forms": "bewegte · hat bewegt",
+      "note": "sich bewegen — двигаться"
     },
     "Beziehung": {
       "ru": "отношение, связь",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Beziehungen"
+    },
+    "bis": {
+      "ru": "до; пока не",
+      "pos": "союз"
     },
     "Bogen": {
       "ru": "дуга",
@@ -118,6 +326,21 @@
       "pl": "die Bögen",
       "note": "также «лук» (оружие) и «лист бумаги»"
     },
+    "braten": {
+      "ru": "жарить",
+      "pos": "гл.",
+      "forms": "briet · hat gebraten"
+    },
+    "Bremen": {
+      "ru": "Бремен (город на севере Германии)",
+      "pos": "геогр."
+    },
+    "Bundesland": {
+      "ru": "федеральная земля",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Bundesländer"
+    },
     "Bundesrepublik": {
       "ru": "федеративная республика",
       "pos": "сущ.",
@@ -125,10 +348,27 @@
       "pl": "die Bundesrepubliken",
       "note": "die Bundesrepublik Deutschland — ФРГ"
     },
+    "Computertechnik": {
+      "ru": "компьютерная техника",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "damals": {
+      "ru": "тогда, в то время",
+      "pos": "нареч."
+    },
     "der/die/das": {
       "ru": "определённый артикль",
       "pos": "артикль",
       "note": "Тж. относительное местоимение «который»"
+    },
+    "Deutsch": {
+      "ru": "немецкий язык",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null,
+      "note": "auf Deutsch — по-немецки; Deutsch verstehen — понимать по-немецки"
     },
     "Deutschland": {
       "ru": "Германия",
@@ -138,6 +378,12 @@
       "ru": "Германия",
       "pos": "геогр."
     },
+    "Dialekt": {
+      "ru": "диалект",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Dialekte"
+    },
     "dieser": {
       "ru": "этот, эта, это",
       "pos": "мест."
@@ -146,10 +392,28 @@
       "ru": "там",
       "pos": "нареч."
     },
+    "Drittel": {
+      "ru": "треть",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Drittel"
+    },
+    "eigen": {
+      "ru": "собственный",
+      "pos": "прил."
+    },
+    "eigen (свой)": {
+      "ru": "собственный, свой",
+      "pos": "прил."
+    },
     "ein/eine": {
       "ru": "неопределённый артикль",
       "pos": "артикль",
       "note": "einer — «один, некто»"
+    },
+    "einfach": {
+      "ru": "просто; простой",
+      "pos": "прил."
     },
     "Eisenwerk": {
       "ru": "металлургический завод",
@@ -161,13 +425,93 @@
       "ru": "тесный, узкий; тесно",
       "pos": "прил."
     },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "Erde": {
+      "ru": "Земля (планета); земля, почва",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
     "es": {
       "ru": "оно; это",
       "pos": "мест."
     },
+    "etwa": {
+      "ru": "примерно, около",
+      "pos": "нареч."
+    },
+    "fahren": {
+      "ru": "ехать",
+      "pos": "гл.",
+      "forms": "fuhr · ist gefahren",
+      "note": "in die Höhe fahren — подскочить"
+    },
+    "Familie": {
+      "ru": "семья; семейство (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Familien"
+    },
+    "fast": {
+      "ru": "почти",
+      "pos": "нареч."
+    },
+    "Feuer": {
+      "ru": "огонь",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Feuer"
+    },
+    "Fleisch": {
+      "ru": "мясо",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Fläche": {
+      "ru": "поверхность, площадка",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Flächen"
+    },
     "Frankreich": {
       "ru": "Франция",
       "pos": "геогр."
+    },
+    "Französisch": {
+      "ru": "французский язык",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "früher": {
+      "ru": "раньше, прежде",
+      "pos": "нареч."
+    },
+    "Fuß": {
+      "art": "der",
+      "note": "am Fuße der Alpen — у подножия Альп; как мера длины мн. ч. не меняется: 50 Fuß",
+      "pl": "die Füße",
+      "pos": "сущ.",
+      "ru": "нога, подножие; фут"
+    },
+    "fünf": {
+      "ru": "пять",
+      "pos": "числ."
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "Garten": {
+      "ru": "сад",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gärten"
     },
     "geben": {
       "ru": "давать",
@@ -180,11 +524,41 @@
       "forms": "gehörte · hat gehört",
       "note": "zu etwas gehören — относиться к чему-то, входить в"
     },
+    "Gemüse": {
+      "ru": "овощи",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "gern": {
+      "ru": "охотно",
+      "pos": "нареч.",
+      "forms": "gern · lieber · am liebsten",
+      "note": "lieber — охотнее, лучше"
+    },
+    "Gesetz": {
+      "ru": "закон",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Gesetze"
+    },
+    "Grenze": {
+      "ru": "граница",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Grenzen"
+    },
     "grenzen": {
       "ru": "граничить",
       "pos": "гл.",
       "forms": "grenzte · hat gegrenzt",
       "note": "an etwas (A) grenzen — граничить с чем-то"
+    },
+    "Grill": {
+      "ru": "гриль",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Grills"
     },
     "groß": {
       "ru": "большой",
@@ -202,11 +576,27 @@
       "pos": "гл.",
       "forms": "hatte · hat gehabt"
     },
+    "Haltestelle": {
+      "ru": "остановка",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Haltestellen"
+    },
+    "Hamburg": {
+      "ru": "Гамбург",
+      "pos": "геогр."
+    },
     "Hauptstadt": {
       "ru": "столица",
       "pos": "сущ.",
       "art": "die",
       "pl": "die Hauptstädte"
+    },
+    "Haus": {
+      "ru": "дом",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Häuser"
     },
     "heißen": {
       "ru": "называться; велеть",
@@ -221,20 +611,125 @@
       "ru": "сегодня",
       "pos": "нареч."
     },
+    "hoch": {
+      "ru": "высокий",
+      "pos": "прил.",
+      "forms": "hoch · höher · am höchsten"
+    },
     "Hochofen": {
       "ru": "доменная печь",
       "pos": "сущ.",
       "art": "der",
       "pl": "die Hochöfen"
     },
+    "holen": {
+      "ru": "принести, достать",
+      "pos": "гл.",
+      "forms": "holte · hat geholt"
+    },
+    "hängen": {
+      "ru": "висеть",
+      "pos": "гл.",
+      "forms": "hing · hat gehangen",
+      "note": "переходное hängen «вешать» слабое: hängte · hat gehängt"
+    },
+    "hören": {
+      "ru": "слышать",
+      "pos": "гл.",
+      "forms": "hörte · hat gehört"
+    },
     "in": {
       "ru": "в (im = in dem, ins = in das)",
       "pos": "предл."
+    },
+    "Informatik": {
+      "ru": "информатика",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Jahr": {
+      "ru": "год",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "Kartoffel": {
+      "ru": "картофель",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kartoffeln"
+    },
+    "Kette": {
+      "ru": "цепь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Ketten",
+      "note": "von der Kette loslassen — спустить с цепи"
+    },
+    "Kind": {
+      "ru": "ребёнок",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Kinder"
+    },
+    "klein": {
+      "ru": "маленький",
+      "pos": "прил."
+    },
+    "kochen": {
+      "ru": "варить; вариться",
+      "pos": "гл.",
+      "forms": "kochte · hat gekocht"
+    },
+    "Kohle": {
+      "ru": "уголь",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Kohlen"
     },
     "können": {
       "ru": "мочь, уметь",
       "pos": "гл.",
       "forms": "konnte · hat gekonnt"
+    },
+    "Küche": {
+      "ru": "кухня",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Küchen"
+    },
+    "Land (земля)": {
+      "ru": "земля (федеральная); страна",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Länder",
+      "note": "Bundesland — федеральная земля; in anderen Ländern — в других землях"
+    },
+    "Landtag": {
+      "ru": "ландтаг (парламент земли)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Landtage"
+    },
+    "lang": {
+      "ru": "длинный, долгий",
+      "pos": "прил.",
+      "forms": "lang · länger · am längsten"
+    },
+    "leben": {
+      "ru": "жить",
+      "pos": "гл.",
+      "forms": "lebte · hat gelebt"
+    },
+    "lernen": {
+      "ru": "учиться",
+      "pos": "гл.",
+      "forms": "lernte · hat gelernt"
+    },
+    "letzt": {
+      "ru": "последний",
+      "pos": "числ."
     },
     "liegen": {
       "ru": "лежать",
@@ -244,6 +739,12 @@
     "Luxemburg": {
       "ru": "Люксембург",
       "pos": "геогр."
+    },
+    "Lyoner": {
+      "ru": "лионер (варёная колбаса)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Lyoner"
     },
     "machen": {
       "ru": "делать",
@@ -255,13 +756,110 @@
       "ru": "неопределённое «кто-то, люди, мы»",
       "pos": "мест."
     },
+    "manch": {
+      "ru": "некоторый",
+      "pos": "мест.",
+      "note": "manche — некоторые"
+    },
+    "Mannschaft": {
+      "ru": "команда",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Mannschaften"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Meter": {
+      "ru": "метр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Meter",
+      "note": "in 30 Metern Tiefe — на глубине 30 метров"
+    },
     "Mettlach": {
       "ru": "Метлах",
       "pos": "геогр."
     },
+    "Million": {
+      "ru": "миллион",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Millionen"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
     "nach": {
       "ru": "в, на, после, по",
       "pos": "предл."
+    },
+    "nein": {
+      "ru": "нет",
+      "pos": "частица"
+    },
+    "nennen": {
+      "ru": "называть",
+      "pos": "гл.",
+      "forms": "nannte · hat genannt"
+    },
+    "neu": {
+      "ru": "новый",
+      "pos": "прил."
+    },
+    "nicht": {
+      "ru": "не",
+      "pos": "частица"
+    },
+    "Norden": {
+      "ru": "север",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "nur": {
+      "ru": "только, лишь",
+      "pos": "частица"
+    },
+    "olympisch": {
+      "ru": "олимпийский",
+      "pos": "прил."
+    },
+    "Parlament": {
+      "ru": "парламент",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Parlamente"
+    },
+    "Pfanne": {
+      "ru": "сковорода",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Pfannen"
+    },
+    "Plan": {
+      "ru": "план",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Pläne"
+    },
+    "Platt": {
+      "ru": "«платт», нижненемецкий говор",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null
+    },
+    "Politiker": {
+      "ru": "политик",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Politiker"
     },
     "Roheisen": {
       "ru": "чугун",
@@ -285,14 +883,81 @@
       "ru": "петля Саара",
       "pos": "геогр."
     },
+    "sagen": {
+      "ru": "говорить, сказать",
+      "pos": "гл.",
+      "forms": "sagte · hat gesagt"
+    },
+    "schließen": {
+      "ru": "закрывать, запирать",
+      "pos": "гл.",
+      "forms": "schloss · hat geschlossen"
+    },
+    "Schule": {
+      "ru": "школа",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Schulen"
+    },
     "sehen": {
       "ru": "видеть",
       "pos": "гл.",
       "forms": "sah · hat gesehen"
     },
+    "sehr": {
+      "pos": "нареч.",
+      "ru": "очень"
+    },
+    "sein": {
+      "ru": "быть; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "war · ist gewesen"
+    },
     "seit": {
       "ru": "с (какого-то времени)",
       "pos": "предл."
+    },
+    "sich": {
+      "ru": "себя, себе",
+      "pos": "мест.",
+      "note": "Возвратное местоимение, часть возвратного глагола: sich auf den Weg machen, sich setzen, sich legen, sich nähern, sich gefallen lassen, sich getrauen, sich umsehen"
+    },
+    "sie": {
+      "ru": "она; они; Вы",
+      "pos": "мест."
+    },
+    "sogar": {
+      "ru": "даже",
+      "pos": "частица"
+    },
+    "Sommer": {
+      "ru": "лето",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Sommer"
+    },
+    "spielen": {
+      "ru": "играть",
+      "pos": "гл.",
+      "forms": "spielte · hat gespielt"
+    },
+    "sprechen": {
+      "ru": "говорить, сказать",
+      "pos": "гл.",
+      "forms": "sprach · hat gesprochen",
+      "old": "здесь sprach в значении «сказал» — книжно и устарело; в совр. речи sagte"
+    },
+    "Stadt": {
+      "ru": "город",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Städte"
+    },
+    "Stahl": {
+      "ru": "сталь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Stähle"
     },
     "stehen": {
       "ru": "стоять",
@@ -313,6 +978,18 @@
       "pl": null,
       "note": "im Südwesten Chinas — на юго-западе Китая"
     },
+    "Tiefe": {
+      "ru": "глубина",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Tiefen"
+    },
+    "Tour": {
+      "ru": "поход, маршрут",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Touren"
+    },
     "und": {
       "ru": "и, а",
       "pos": "союз"
@@ -323,6 +1000,24 @@
       "art": "das",
       "pl": null
     },
+    "ungefähr": {
+      "ru": "примерно",
+      "pos": "нареч."
+    },
+    "Universität": {
+      "ru": "университет",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Universitäten"
+    },
+    "unter": {
+      "ru": "под, среди",
+      "pos": "предл."
+    },
+    "viel": {
+      "ru": "много, многое",
+      "pos": "мест."
+    },
     "von": {
       "ru": "от, из, о (vom = von dem)",
       "pos": "предл."
@@ -331,6 +1026,18 @@
       "ru": "Фёльклинген",
       "pos": "геогр."
     },
+    "Wald": {
+      "ru": "лес",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Wälder"
+    },
+    "weit": {
+      "ru": "далёкий, далеко",
+      "pos": "прил.",
+      "forms": "weit · weiter · am weitesten",
+      "note": "weiter — дальше, далее; von weitem — издали"
+    },
     "Weltkrieg": {
       "ru": "мировая война",
       "pos": "сущ.",
@@ -338,11 +1045,36 @@
       "pl": "die Weltkriege",
       "note": "der Zweite Weltkrieg — Вторая мировая война"
     },
+    "werden": {
+      "ru": "становиться",
+      "pos": "гл.",
+      "forms": "wurde · ist geworden",
+      "note": "Вспомогательный глагол будущего времени и пассива"
+    },
     "Werk (завод)": {
       "ru": "завод",
       "pos": "сущ.",
       "art": "das",
       "pl": "die Werke"
+    },
+    "wichtig": {
+      "ru": "важный",
+      "pos": "прил."
+    },
+    "wieder": {
+      "ru": "снова",
+      "pos": "нареч."
+    },
+    "Wurst": {
+      "ru": "колбаса",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Würste"
+    },
+    "wählen": {
+      "ru": "выбирать",
+      "pos": "гл.",
+      "forms": "wählte · hat gewählt"
     },
     "zu": {
       "ru": "к, в; слишком",
@@ -354,6 +1086,10 @@
       "pos": "сущ.",
       "art": "die",
       "pl": null
+    },
+    "zwei": {
+      "ru": "два",
+      "pos": "числ."
     },
     "zweite": {
       "ru": "второй",

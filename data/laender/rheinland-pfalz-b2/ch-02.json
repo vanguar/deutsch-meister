@@ -1,27 +1,34 @@
 {
   "id": "ch-02",
-  "title": "Eine Landschaft am Fluss",
-  "titleRu": "Ландшафт вдоль реки",
-  "icon": "🏞️",
+  "title": "Von den Römern bis Gutenberg",
+  "titleRu": "От римлян до Гутенберга",
+  "icon": "🏺",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Das Obere Mittelrheintal erstreckt sich von Bingen und Rüdesheim bis nach Koblenz.",
-          "ru": "Долина Верхнего Среднего Рейна тянется от Бингена и Рюдесхайма до Кобленца.",
+          "de": "Trier war in der Römerzeit die Hauptstadt einer Provinz.",
+          "ru": "В римскую эпоху Трир был столицей провинции.",
           "g": {}
         },
         {
-          "de": "Die Burgen an den Hängen erinnern an die Bedeutung des Rheins als Verkehrsweg.",
-          "ru": "Замки на склонах напоминают о значении Рейна как транспортного пути.",
+          "de": "Die Porta Nigra, deren Bau im Jahr 170 begann, ist das am besten erhaltene römische Stadttor Deutschlands.",
+          "ru": "Порта-Нигра, которую начали строить в 170 году, — лучше всего сохранившиеся римские городские ворота Германии.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "In Mainz entwickelte Johannes Gutenberg im 15. Jahrhundert den Buchdruck mit beweglichen Buchstaben aus Metall.",
+          "ru": "В Майнце в XV веке Иоганн Гутенберг создал книгопечатание с подвижными металлическими литерами.",
           "g": {}
         },
         {
-          "de": "Die UNESCO nahm das Tal 2002 in die Welterbeliste auf.",
-          "ru": "В 2002 году UNESCO включила долину в список всемирного наследия.",
-          "g": {
-            "2+8": "включила"
-          }
+          "de": "Bücher mussten nun nicht mehr von Hand abgeschrieben werden, und Wissen verbreitete sich viel schneller.",
+          "ru": "Книги больше не нужно было переписывать от руки, и знания распространялись гораздо быстрее.",
+          "g": {}
         }
       ]
     }

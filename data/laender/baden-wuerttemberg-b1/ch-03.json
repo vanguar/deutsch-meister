@@ -1,24 +1,45 @@
 {
   "id": "ch-03",
-  "title": "Stuttgart und das Auto",
-  "titleRu": "Штутгарт и автомобиль",
-  "icon": "🚗",
+  "title": "Drei Länder werden eins",
+  "titleRu": "Три земли объединяются",
+  "icon": "📜",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Stuttgart ist die Hauptstadt des Landes.",
-          "ru": "Штутгарт — столица земли.",
+          "de": "Nach dem Zweiten Weltkrieg gab es im Südwesten mehrere Länder.",
+          "ru": "После Второй мировой войны на юго-западе существовало несколько земель.",
           "g": {}
         },
         {
-          "de": "Der Automobilbau ist für die Wirtschaft des Landes wichtig.",
-          "ru": "Автомобилестроение важно для экономики земли.",
+          "de": "Baden, Württemberg-Baden und Württemberg-Hohenzollern schlossen sich 1952 zusammen.",
+          "ru": "Баден, Вюртемберг-Баден и Вюртемберг-Гогенцоллерн объединились в 1952 году.",
+          "g": {
+            "4+6": "объединились"
+          }
+        },
+        {
+          "de": "So entstand das neue Bundesland Baden-Württemberg.",
+          "ru": "Так возникла новая федеральная земля Баден-Вюртемберг.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Der Landtag des Landes arbeitet in Stuttgart.",
+          "ru": "Ландтаг земли работает в Штутгарте.",
           "g": {}
         },
         {
-          "de": "In Stuttgart kann man im Mercedes-Benz Museum etwas über die Geschichte des Autos lernen.",
-          "ru": "В штутгартском музее Mercedes-Benz можно узнать об истории автомобиля.",
+          "de": "Die Menschen wählen ihn alle fünf Jahre.",
+          "ru": "Жители выбирают его каждые пять лет.",
+          "g": {}
+        },
+        {
+          "de": "Er macht zum Beispiel Gesetze für Schulen und für die Polizei.",
+          "ru": "Он принимает, например, законы о школах и о полиции.",
           "g": {}
         }
       ]

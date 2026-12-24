@@ -1,9 +1,17 @@
-"""baden-wuerttemberg: тексты B1/B2. Сверено 2026-11-08.
+"""baden-wuerttemberg: тексты B1/B2. Сверено 2026-11-08, дополнено 2026-12-24.
 https://www.baden-wuerttemberg.de/de/unser-land/geschichte/entstehung-des-suedweststaats
 https://www.baden-wuerttemberg.de/de/unser-land/land-und-leute/geografie/
 https://wm.baden-wuerttemberg.de/de/wirtschaft/wirtschaftsstandort-bw/wirtschaftsstruktur
 https://www.stuttgart.de/tourismus/sehenswuerdigkeiten/mercedes-benz-museum
 https://whc.unesco.org/en/list/1527/
+https://de.wikipedia.org/wiki/Baden-Württemberg
+https://de.wikipedia.org/wiki/Landtag_von_Baden-Württemberg
+https://de.wikipedia.org/wiki/Bodensee
+https://de.wikipedia.org/wiki/Bertha_Benz
+https://de.wikipedia.org/wiki/Ruprecht-Karls-Universität_Heidelberg
+https://de.wikipedia.org/wiki/Ulmer_Münster
+https://de.wikipedia.org/wiki/Schwäbisch-alemannische_Fastnacht
+https://de.wikipedia.org/wiki/Maultasche
 """
 
 TEXTS = {
@@ -11,18 +19,46 @@ TEXTS = {
     ("Im Südwesten", "На юго-западе", "🗺️", [
         [("Baden-Württemberg liegt im Südwesten Deutschlands.",
           "Баден-Вюртемберг расположен на юго-западе Германии.", {}),
-         ("Im Westen liegt der Schwarzwald.",
+         ("Mehr als elf Millionen Menschen leben hier.",
+          "Здесь живут больше одиннадцати миллионов человек.", {}),
+         ("Nur Bayern und Nordrhein-Westfalen haben mehr Einwohner.",
+          "Больше жителей только в Баварии и Северном Рейне — Вестфалии.", {})],
+        [("Im Westen liegt der Schwarzwald.",
           "На западе находится Шварцвальд.", {}),
+         ("Dort liegt der höchste Berg des Landes, der Feldberg.",
+          "Там находится самая высокая гора земли — Фельдберг.", {}),
+         ("Er ist 1493 Meter hoch.",
+          "Её высота — 1493 метра.", {}),
          ("Im Süden liegt der Bodensee.",
-          "На юге находится Боденское озеро.", {})],
+          "На юге находится Боденское озеро.", {}),
+         ("Am See liegen auch Österreich und die Schweiz.",
+          "На озере расположены также Австрия и Швейцария.", {})],
+    ]),
+    ("Rhein, Neckar und Donau", "Рейн, Неккар и Дунай", "🏞️", [
+        [("Drei große Flüsse sind für das Land wichtig.",
+          "Для земли важны три большие реки.", {}),
+         ("Der Rhein bildet im Westen die Grenze zu Frankreich.",
+          "Рейн на западе образует границу с Францией.", {}),
+         ("Der Neckar fließt durch die Mitte des Landes und bei Mannheim in den Rhein.",
+          "Неккар течёт через центр земли и у Мангейма впадает в Рейн.", {}),
+         ("Die Donau beginnt im Schwarzwald und fließt nach Osten.",
+          "Дунай начинается в Шварцвальде и течёт на восток.", {})],
+        [("Zwischen diesen Flüssen liegen Berge, Wälder und Weinberge.",
+          "Между этими реками лежат горы, леса и виноградники.", {})],
     ]),
     ("Drei Länder werden eins", "Три земли объединяются", "📜", [
         [("Nach dem Zweiten Weltkrieg gab es im Südwesten mehrere Länder.",
           "После Второй мировой войны на юго-западе существовало несколько земель.", {}),
          ("Baden, Württemberg-Baden und Württemberg-Hohenzollern schlossen sich 1952 zusammen.",
-          "Баден, Вюртемберг-Баден и Вюртемберг-Гогенцоллерн объединились в 1952 году.", {"schlossen+zusammen":"объединились"}),
+          "Баден, Вюртемберг-Баден и Вюртемберг-Гогенцоллерн объединились в 1952 году.", {"schlossen+zusammen": "объединились"}),
          ("So entstand das neue Bundesland Baden-Württemberg.",
           "Так возникла новая федеральная земля Баден-Вюртемберг.", {})],
+        [("Der Landtag des Landes arbeitet in Stuttgart.",
+          "Ландтаг земли работает в Штутгарте.", {}),
+         ("Die Menschen wählen ihn alle fünf Jahre.",
+          "Жители выбирают его каждые пять лет.", {}),
+         ("Er macht zum Beispiel Gesetze für Schulen und für die Polizei.",
+          "Он принимает, например, законы о школах и о полиции.", {})],
     ]),
     ("Stuttgart und das Auto", "Штутгарт и автомобиль", "🚗", [
         [("Stuttgart ist die Hauptstadt des Landes.",
@@ -31,14 +67,48 @@ TEXTS = {
           "Автомобилестроение важно для экономики земли.", {}),
          ("In Stuttgart kann man im Mercedes-Benz Museum etwas über die Geschichte des Autos lernen.",
           "В штутгартском музее Mercedes-Benz можно узнать об истории автомобиля.", {})],
+        [("Im August 1888 machte Bertha Benz mit ihren zwei Söhnen eine lange Fahrt.",
+          "В августе 1888 года Берта Бенц с двумя сыновьями отправилась в долгую поездку.", {}),
+         ("Sie fuhr mit dem Auto ihres Mannes von Mannheim nach Pforzheim.",
+          "Она поехала на автомобиле мужа из Мангейма в Пфорцхайм.", {}),
+         ("Das waren mehr als hundert Kilometer.",
+          "Это было больше ста километров.", {}),
+         ("Danach sprachen alle über das neue Auto.",
+          "После этого все заговорили о новом автомобиле.", {})],
+    ]),
+    ("Alte Städte", "Старые города", "🏰", [
+        [("In Heidelberg gibt es ein bekanntes Schloss und eine sehr alte Universität.",
+          "В Гейдельберге есть известный замок и очень старый университет.", {}),
+         ("Man gründete sie im Jahr 1386.",
+          "Его основали в 1386 году.", {})],
+        [("In Ulm steht eine Kirche mit einem sehr hohen Turm.",
+          "В Ульме стоит церковь с очень высокой башней.", {}),
+         ("Er misst mehr als 161 Meter.",
+          "Её высота — больше 161 метра.", {}),
+         ("Lange war er der höchste Kirchturm der Welt.",
+          "Долгое время это была самая высокая церковная башня мира.", {})],
     ]),
     ("Kunst aus der Eiszeit", "Искусство ледникового периода", "🪈", [
         [("Auf der Schwäbischen Alb gibt es Höhlen mit sehr alten Funden.",
           "На Швабском Альбе есть пещеры с очень древними находками.", {}),
          ("Dort fand man Figuren und Flöten aus der Eiszeit.",
           "Там нашли фигурки и флейты ледникового периода.", {}),
+         ("Sie sind etwa 40.000 Jahre alt.",
+          "Им около 40 000 лет.", {}),
          ("Die Höhlen und die Kunstwerke gehören zum UNESCO-Welterbe.",
           "Пещеры и произведения искусства входят в список всемирного наследия UNESCO.", {})],
+    ]),
+    ("Sprache, Essen und Feste", "Язык, еда и праздники", "🍽️", [
+        [("In Stuttgart hört man oft Schwäbisch, im Süden von Baden Alemannisch.",
+          "В Штутгарте часто слышен швабский диалект, а на юге Бадена — алеманнский.", {}),
+         ("Beide Dialekte klingen ganz anders als Hochdeutsch.",
+          "Оба диалекта звучат совсем не так, как литературный немецкий.", {})],
+        [("Typische Gerichte sind Spätzle und Maultaschen.",
+          "Типичные блюда — шпецле и маульташен.", {}),
+         ("Maultaschen macht man aus Teig und füllt sie mit Fleisch oder Gemüse.",
+          "Маульташен делают из теста и начиняют мясом или овощами.", {}),
+         ("Im Februar feiern viele Orte Fastnacht mit alten Masken aus Holz.",
+          "В феврале во многих местах празднуют Фастнахт со старинными деревянными масками.", {})],
     ]),
     ],
     "baden-wuerttemberg-b2": [
@@ -49,22 +119,42 @@ TEXTS = {
           "Между Шварцвальдом и восточной границей земли лежит Швабский Альб.", {}),
          ("Der Rhein bildet im Westen über weite Strecken die Grenze zu Frankreich.",
           "На западе Рейн на значительном протяжении образует границу с Францией.", {})],
+        [("Der Feldberg im Schwarzwald ist mit 1493 Metern der höchste Berg der deutschen Mittelgebirge.",
+          "Фельдберг в Шварцвальде высотой 1493 метра — самая высокая гора немецких средневысотных гор.", {}),
+         ("Den Bodensee teilt sich das Land mit Bayern, Österreich und der Schweiz; er versorgt mehrere Millionen Menschen mit Trinkwasser.",
+          "Боденское озеро земля делит с Баварией, Австрией и Швейцарией; оно снабжает питьевой водой несколько миллионов человек.", {})],
     ]),
     ("Die Abstimmung von 1951", "Голосование 1951 года", "🗳️", [
         [("1951 stimmte die Bevölkerung über die Bildung eines gemeinsamen Landes ab.",
           "В 1951 году жители голосовали по вопросу образования единой земли.", {}),
          ("In drei der vier Abstimmungsbezirke sprach sich die Mehrheit für die Vereinigung aus.",
-          "В трёх из четырёх округов большинство высказалось за объединение.", {"sprach+aus":"высказалось"}),
+          "В трёх из четырёх округов большинство высказалось за объединение.", {"sprach+aus": "высказалось"}),
          ("Obwohl die Mehrheit in Südbaden dagegen stimmte, wurde das neue Land im April 1952 gegründet.",
           "Хотя большинство в Южном Бадене проголосовало против, в апреле 1952 года новую землю основали.", {})],
+        [("Der Streit war damit nicht beendet, denn viele Badener fühlten sich übergangen.",
+          "На этом спор не закончился: многие баденцы чувствовали, что с их мнением не посчитались.", {}),
+         ("Der Landtag in Stuttgart wird heute alle fünf Jahre gewählt.",
+          "Сегодня ландтаг в Штутгарте избирают каждые пять лет.", {})],
     ]),
     ("Fahrzeuge und Maschinen", "Автомобили и машины", "🛠️", [
         [("Neben dem Fahrzeugbau gehört der Maschinenbau zu den prägenden Branchen des Landes.",
           "Наряду с производством автомобилей машиностроение относится к ключевым отраслям земли.", {}),
          ("Große Hersteller und spezialisierte Zulieferer arbeiten in diesen Branchen zusammen.",
           "В этих отраслях сотрудничают крупные производители и специализированные поставщики.", {}),
-         ("Das Museum in Stuttgart zeigt, wie sich das Auto im Laufe der Zeit verändert hat.",
+         ("Kein anderes Bundesland exportierte 2023 mehr Waren.",
+          "В 2023 году ни одна другая федеральная земля не вывозила больше товаров.", {}),
+         ("Gemessen an der Einwohnerzahl werden hier auch die meisten Patente angemeldet.",
+          "По отношению к числу жителей здесь регистрируют и больше всего патентов.", {})],
+        [("Das Museum in Stuttgart zeigt, wie sich das Auto im Laufe der Zeit verändert hat.",
           "Музей в Штутгарте показывает, как автомобиль менялся со временем.", {})],
+    ]),
+    ("Die Fahrt der Bertha Benz", "Поездка Берты Бенц", "🚗", [
+        [("Als der Motorwagen von Carl Benz kaum Käufer fand, machte seine Frau Bertha auf ihn aufmerksam.",
+          "Когда моторный экипаж Карла Бенца почти не находил покупателей, внимание к нему привлекла его жена Берта.", {"machte+aufmerksam": "привлекла внимание"}),
+         ("Im August 1888 fuhr sie die 106 Kilometer von Mannheim nach Pforzheim, und drei Tage später kehrte sie auf einer anderen Strecke zurück.",
+          "В августе 1888 года она проехала 106 километров от Мангейма до Пфорцхайма, а через три дня вернулась другой дорогой.", {"kehrte+zurück": "вернулась"}),
+         ("Heute erinnert eine Ferienstraße an diese Reise.",
+          "Сегодня об этой поездке напоминает туристический маршрут.", {})],
     ]),
     ("Was die Höhlen bewahren", "Что сохранили пещеры", "🦴", [
         [("In sechs Höhlen der Schwäbischen Alb wurden Spuren früher Kunst und Musik entdeckt.",
@@ -73,6 +163,26 @@ TEXTS = {
           "Среди находок — фигурки животных и флейты, изготовленные из кости или бивня.", {}),
          ("Die Fundorte wurden 2017 in die Welterbeliste aufgenommen.",
           "Места находок внесли в список всемирного наследия в 2017 году.", {})],
+    ]),
+    ("Heidelberg und Ulm", "Гейдельберг и Ульм", "🏰", [
+        [("Die Universität Heidelberg wurde 1386 gegründet und gilt als die älteste Universität Deutschlands.",
+          "Гейдельбергский университет основан в 1386 году и считается старейшим в Германии.", {}),
+         ("Das Heidelberger Schloss wurde dagegen Ende des 17. Jahrhunderts von französischen Truppen zerstört und blieb eine Ruine.",
+          "А Гейдельбергский замок в конце XVII века разрушили французские войска, и он остался руиной.", {})],
+        [("Der Turm des Ulmer Münsters, der 1890 vollendet wurde, ist gut 161 Meter hoch.",
+          "Башня Ульмского собора, завершённая в 1890 году, имеет высоту чуть больше 161 метра.", {}),
+         ("Erst 2025 wurde er von einem Turm der Sagrada Família in Barcelona übertroffen.",
+          "Лишь в 2025 году её превзошла башня Саграда-Фамилия в Барселоне.", {})],
+    ]),
+    ("Schwäbisch, Alemannisch und Fastnacht", "Швабский, алеманнский и Фастнахт", "🎭", [
+        [("Im Land werden schwäbische, alemannische und im Norden fränkische Dialekte gesprochen.",
+          "В земле говорят на швабских, алеманнских, а на севере — на франкских диалектах.", {}),
+         ("Bei der traditionellen Fastnacht tragen die Narren Masken, die meist aus Holz geschnitzt sind.",
+          "На традиционном Фастнахте ряженые носят маски, чаще всего вырезанные из дерева.", {}),
+         ("Anders als beim Karneval wechselt man sein Kostüm nicht jedes Jahr, sondern behält es über lange Zeit.",
+          "В отличие от карнавала костюм не меняют каждый год, а носят долгое время.", {})],
+        [("Zur schwäbischen Küche gehören die Maultaschen, deren Name seit 2009 in der Europäischen Union geschützt ist.",
+          "К швабской кухне относятся маульташен, название которых с 2009 года охраняется в Европейском союзе.", {})],
     ]),
     ],
 }

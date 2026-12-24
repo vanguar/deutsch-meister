@@ -1,9 +1,18 @@
-"""schleswig-holstein: тексты B1/B2. Сверено 2026-11-08.
+"""schleswig-holstein: тексты B1/B2. Сверено 2026-11-08, дополнено 2026-12-24.
 https://www.schleswig-holstein.de/DE/landesregierung/themen/kultur/landesgeschichte
 https://www.schleswig-holstein.de/DE/landesregierung/themen/kueste-wasser-meer
 https://www.schleswig-holstein.de/DE/landesregierung/themen/verkehr-infrastruktur/nord-ostsee-kanal
 https://www.schleswig-holstein.de/DE/fachinhalte/M/minderheiten/minderheiten_geschichte?nn=123bc88f-f546-4734-833f-9bccc8ae0280
 https://whc.unesco.org/en/list/272/
+https://de.wikipedia.org/wiki/Schleswig-Holstein
+https://de.wikipedia.org/wiki/Hallig
+https://de.wikipedia.org/wiki/Haithabu
+https://de.wikipedia.org/wiki/Nord-Ostsee-Kanal
+https://de.wikipedia.org/wiki/Südschleswigscher_Wählerverband
+https://de.wikipedia.org/wiki/Lübecker_Marzipan
+https://de.wikipedia.org/wiki/Kieler_Woche
+https://de.wikipedia.org/wiki/Biikebrennen
+https://de.wikipedia.org/wiki/Labskaus
 """
 
 TEXTS = {
@@ -14,13 +23,51 @@ TEXTS = {
          ("Im Westen liegt die Nordsee, im Osten die Ostsee.",
           "На западе находится Северное море, на востоке — Балтийское.", {}),
          ("Im Norden grenzt das Land an Dänemark.",
-          "На севере земля граничит с Данией.", {"grenzt+an":"граничит с"})],
+          "На севере земля граничит с Данией.", {"grenzt+an": "граничит с"})],
+        [("Fast drei Millionen Menschen leben hier.",
+          "Здесь живут почти три миллиона человек.", {}),
+         ("Große Berge gibt es nicht: Der höchste Berg ist nur 168 Meter hoch.",
+          "Больших гор нет: самая высокая гора — всего 168 метров.", {}),
+         ("Dafür weht oft ein starker Wind.",
+          "Зато часто дует сильный ветер.", {})],
+    ]),
+    ("Inseln und Halligen", "Острова и халлиги", "🏝️", [
+        [("Vor der Westküste liegen Inseln wie Sylt und Föhr.",
+          "У западного побережья лежат острова, например Зильт и Фёр.", {}),
+         ("Es gibt dort auch zehn ganz kleine Inseln, die Halligen.",
+          "Там есть и десять совсем маленьких островов — халлиги.", {}),
+         ("Bei starker Flut steht fast die ganze Hallig unter Wasser.",
+          "При сильном приливе почти весь халлиг уходит под воду.", {}),
+         ("Deshalb stehen die Häuser auf kleinen Hügeln.",
+          "Поэтому дома стоят на небольших холмах.", {})],
+        [("Das Wattenmeer an der Nordsee ist ein Nationalpark.",
+          "Ваттовое море на Северном море — национальный парк.", {}),
+         ("Bei Ebbe kann man dort über den Meeresboden gehen.",
+          "Во время отлива там можно ходить по морскому дну.", {})],
+    ]),
+    ("Wikinger, Dänen und Deutsche", "Викинги, датчане и немцы", "📜", [
+        [("Vor mehr als tausend Jahren gab es hier eine große Handelsstadt: Haithabu.",
+          "Больше тысячи лет назад здесь был большой торговый город — Хайтхабу.", {}),
+         ("Dort lebten Wikinger und verkauften ihre Waren.",
+          "Там жили викинги и продавали свои товары.", {}),
+         ("Heute kann man in Haithabu ein Museum besuchen.",
+          "Сегодня в Хайтхабу можно посетить музей.", {})],
+        [("Später gehörte das Gebiet lange zum dänischen König.",
+          "Позже эта территория долго принадлежала датскому королю.", {}),
+         ("Das heutige Bundesland entstand nach dem Zweiten Weltkrieg, im Jahr 1946.",
+          "Нынешняя федеральная земля возникла после Второй мировой войны, в 1946 году.", {})],
     ]),
     ("Kiel und der Kanal", "Киль и канал", "⚓", [
         [("Kiel ist die Hauptstadt und liegt an der Ostsee.",
           "Киль — столица земли на Балтийском море.", {}),
-         ("Von Kiel bis Brunsbüttel führt der Nord-Ostsee-Kanal.",
+         ("In Kiel arbeitet auch der Landtag, das Parlament des Landes.",
+          "В Киле работает и ландтаг — парламент земли.", {}),
+         ("Er wird alle fünf Jahre gewählt.",
+          "Его выбирают каждые пять лет.", {})],
+        [("Von Kiel bis Brunsbüttel führt der Nord-Ostsee-Kanal.",
           "От Киля до Брунсбюттеля проходит Кильский канал.", {}),
+         ("Er ist 98 Kilometer lang.",
+          "Его длина — 98 километров.", {}),
          ("Durch den Kanal ist der Weg von einem Meer zum anderen kürzer.",
           "Благодаря каналу путь из одного моря в другое короче.", {})],
     ]),
@@ -31,32 +78,60 @@ TEXTS = {
           "Ганза связывала города торговлей.", {}),
          ("Die Altstadt von Lübeck gehört zum UNESCO-Welterbe.",
           "Старый город Любека входит в список всемирного наследия UNESCO.", {})],
+        [("Aus Lübeck kommt auch eine bekannte Süßigkeit: Marzipan.",
+          "Из Любека происходит и известная сладость — марципан.", {}),
+         ("Man macht es aus Mandeln und Zucker.",
+          "Его делают из миндаля и сахара.", {})],
     ]),
-    ("Sprachen an der Grenze", "Языки у границы", "🗣️", [
+    ("Arbeit an der Küste", "Работа на побережье", "⛵", [
+        [("Im Sommer machen viele Leute Urlaub an den Stränden der Nordsee und der Ostsee.",
+          "Летом многие отдыхают на пляжах Северного и Балтийского морей.", {}),
+         ("Hotels, Restaurants und Häfen geben vielen Menschen Arbeit.",
+          "Отели, рестораны и порты дают работу многим людям.", {})],
+        [("Auch der Wind ist wichtig, denn er macht Strom.",
+          "Важен и ветер, ведь он даёт электричество.", {}),
+         ("Jedes Jahr im Juni feiert Kiel die Kieler Woche mit vielen Segelschiffen.",
+          "Каждый год в июне Киль празднует Кильскую неделю с множеством парусников.", {})],
+    ]),
+    ("Sprachen und Bräuche", "Языки и обычаи", "🗣️", [
         [("In Schleswig-Holstein lebt eine dänische Minderheit.",
           "В Шлезвиг-Гольштейне живёт датское меньшинство.", {}),
          ("Auch Nordfriesisch wird im Land gesprochen.",
           "В земле также говорят на севернофризском языке.", {}),
          ("Dänisch und Nordfriesisch werden als Minderheitensprachen geschützt.",
-          "Датский и севернофризский охраняются как языки меньшинств.", {})],
+          "Датский и севернофризский охраняются как языки меньшинств.", {}),
+         ("Viele Menschen verstehen auch Plattdeutsch.",
+          "Многие понимают и нижненемецкий.", {})],
+        [("Am 21. Februar machen die Menschen in Nordfriesland große Feuer.",
+          "21 февраля жители Северной Фризии разводят большие костры.", {}),
+         ("Dieses Fest heißt Biikebrennen.",
+          "Этот праздник называется «биикебреннен».", {}),
+         ("Danach essen viele Familien zusammen Grünkohl.",
+          "После этого многие семьи вместе едят кудрявую капусту.", {})],
     ]),
     ],
     "schleswig-holstein-b2": [
     ("Eine Lage, zwei Küsten", "Одна земля, два побережья", "🧭", [
         [("Schleswig-Holstein ist das einzige deutsche Bundesland, das sowohl an der Nordsee als auch an der Ostsee liegt.",
-          "Шлезвиг-Гольштейн — единственная немецкая земля, которая выходит и к Северному, и к Балтийскому морю.", {"sowohl+als auch":"как …, так и …"}),
+          "Шлезвиг-Гольштейн — единственная немецкая земля, которая выходит и к Северному, и к Балтийскому морю.", {"sowohl+als auch": "как …, так и …"}),
          ("Während an der Westküste das Wattenmeer die Landschaft prägt, öffnet sich die Ostküste zur Ostsee.",
           "На западе ландшафт определяет Ваттовое море, а восточное побережье выходит к Балтийскому морю.", {}),
          ("Die Lage zwischen den Meeren prägt die Häfen und den Schiffsverkehr des Landes.",
           "Положение между морями определяет развитие портов и судоходства земли.", {})],
+        [("Im Watt der Nordsee liegen zehn Halligen, von denen sieben ständig bewohnt sind.",
+          "На ваттах Северного моря лежат десять халлигов, семь из них постоянно обитаемы.", {}),
+         ("Bei Sturmfluten ragen dort nur noch die Warften aus dem Wasser, künstliche Hügel, auf denen die Häuser stehen.",
+          "При штормовых приливах из воды там торчат только варфты — искусственные холмы, на которых стоят дома.", {"ragen+aus#1": "возвышаются над"})],
     ]),
-    ("Eine Abkürzung für Schiffe", "Короткий путь для судов", "🚢", [
-        [("Wer den Nord-Ostsee-Kanal nutzt, muss nicht um die Halbinsel Jütland fahren.",
-          "Судам, которые идут по Кильскому каналу, не нужно огибать полуостров Ютландия.", {}),
-         ("Bei Brunsbüttel erreicht der Kanal die Elbe, die weiter in die Nordsee fließt.",
-          "У Брунсбюттеля канал выходит в Эльбу, которая далее впадает в Северное море.", {}),
-         ("Auf der anderen Seite mündet er bei Kiel in die Ostsee.",
-          "На другом конце он выходит в Балтийское море у Киля.", {"mündet+in":"выходит в"})],
+    ("Von Haithabu bis 1946", "От Хайтхабу до 1946 года", "📜", [
+        [("Um 770 entstand bei Schleswig die Siedlung Haithabu, einer der bedeutendsten Handelsplätze der Wikingerzeit.",
+          "Около 770 года близ Шлезвига возникло поселение Хайтхабу — одно из важнейших торговых мест эпохи викингов.", {}),
+         ("Seit 2018 zählt sie zusammen mit dem Danewerk, einer alten Grenzbefestigung, zum Welterbe der UNESCO.",
+          "С 2018 года оно вместе с Даневерком, старым пограничным укреплением, входит в список всемирного наследия UNESCO.", {})],
+        [("Über Jahrhunderte regierte der dänische König auch in Schleswig und Holstein, bis 1864 ein Krieg diese Herrschaft beendete.",
+          "Веками датский король правил и в Шлезвиге, и в Гольштейне, пока в 1864 году война не положила конец этой власти.", {}),
+         ("Danach wurde das Gebiet eine preußische Provinz, aus der 1946 das heutige Land hervorging.",
+          "Затем территория стала прусской провинцией, из которой в 1946 году и возникла нынешняя земля.", {})],
     ]),
     ("Handel und Stadtbild", "Торговля и облик города", "🧱", [
         [("Lübeck wurde zu einem bedeutenden Handelszentrum, von dem aus die Hanse ihre Geschäfte organisierte.",
@@ -65,6 +140,22 @@ TEXTS = {
           "Исторический центр и ворота Хольстентор напоминают о той эпохе.", {}),
          ("Seit 1987 gehört die Altstadt zum Weltkulturerbe.",
           "С 1987 года старый город входит в список всемирного культурного наследия.", {})],
+        [("Süßer ist ein anderes Erbe: Als „Lübecker Marzipan“ darf nur verkauft werden, was aus der Gegend von Lübeck stammt.",
+          "Есть и более сладкое наследие: под названием «Lübecker Marzipan» можно продавать только то, что сделано в окрестностях Любека.", {}),
+         ("Der Name ist in der Europäischen Union geschützt.",
+          "Это название охраняется в Европейском союзе.", {})],
+    ]),
+    ("Eine Abkürzung für Schiffe", "Короткий путь для судов", "🚢", [
+        [("Wer den Nord-Ostsee-Kanal nutzt, muss nicht um die Halbinsel Jütland fahren.",
+          "Судам, которые идут по Кильскому каналу, не нужно огибать полуостров Ютландия.", {}),
+         ("Bei Brunsbüttel erreicht der Kanal die Elbe, die weiter in die Nordsee fließt.",
+          "У Брунсбюттеля канал выходит в Эльбу, которая далее впадает в Северное море.", {}),
+         ("Auf der anderen Seite mündet er bei Kiel in die Ostsee.",
+          "На другом конце он выходит в Балтийское море у Киля.", {"mündet+in": "выходит в"})],
+        [("Der 98 Kilometer lange Kanal wurde 1895 eröffnet und gilt als die meistbefahrene künstliche Wasserstraße für Seeschiffe.",
+          "Канал длиной 98 километров открыли в 1895 году; он считается самым загруженным искусственным водным путём для морских судов.", {}),
+         ("Neben der Schifffahrt leben viele Orte vom Tourismus, und auf dem flachen Land drehen sich zahlreiche Windräder.",
+          "Кроме судоходства, многие места живут туризмом, а на равнине крутятся многочисленные ветряки.", {})],
     ]),
     ("Minderheiten im Grenzland", "Меньшинства в приграничье", "🤝", [
         [("Die Bonn-Kopenhagener Erklärungen von 1955 verbesserten die Lage der Minderheiten auf beiden Seiten der deutsch-dänischen Grenze.",
@@ -72,7 +163,25 @@ TEXTS = {
          ("Jeder Mensch darf selbst entscheiden, ob er sich zu einer nationalen Minderheit bekennt.",
           "Каждый человек вправе сам решать, относит ли он себя к национальному меньшинству.", {}),
          ("Der Schutz von Minderheiten ist heute in der Landesverfassung verankert.",
-          "Сегодня защита меньшинств закреплена в конституции земли.", {"ist+verankert":"закреплена"})],
+          "Сегодня защита меньшинств закреплена в конституции земли.", {"ist+verankert": "закреплена"})],
+        [("Eine Besonderheit ist der SSW, die Partei der dänischen und der friesischen Minderheit.",
+          "Особый случай — SSW, партия датского и фризского меньшинств.", {}),
+         ("Für ihn gilt bei Wahlen die Fünf-Prozent-Hürde nicht, die andere Parteien überwinden müssen.",
+          "На выборах для неё не действует пятипроцентный барьер, который должны преодолеть другие партии.", {})],
+    ]),
+    ("Ein Land mit vielen Sprachen", "Земля многих языков", "🗣️", [
+        [("Außer Hochdeutsch werden in Schleswig-Holstein Plattdeutsch, Dänisch, Nordfriesisch und Romani gesprochen.",
+          "Кроме литературного немецкого, в Шлезвиг-Гольштейне говорят на нижненемецком, датском, севернофризском и на языке романи.", {}),
+         ("Während Plattdeutsch noch von über einer Million Menschen gesprochen wird, sind es beim Nordfriesischen nur etwa 10.000.",
+          "На нижненемецком ещё говорит более миллиона человек, а на севернофризском — лишь около 10 000.", {})],
+    ]),
+    ("Feuer, Segel und Labskaus", "Костры, паруса и лабскаус", "🔥", [
+        [("Beim Biikebrennen am 21. Februar werden in Nordfriesland seit alter Zeit große Feuer entzündet.",
+          "На праздник «биикебреннен» 21 февраля в Северной Фризии с давних времён зажигают большие костры.", {}),
+         ("Im Juni zieht die Kieler Woche Segler aus vielen Ländern und mehrere Millionen Besucher an.",
+          "В июне Кильская неделя привлекает яхтсменов из многих стран и несколько миллионов гостей.", {"zieht+an": "привлекает"})],
+        [("Aus der Zeit der Segelschiffe stammt Labskaus, ein Brei aus Kartoffeln, gepökeltem Fleisch und Roter Bete.",
+          "Со времён парусников известен лабскаус — пюре из картофеля, солонины и свёклы.", {})],
     ]),
     ],
 }

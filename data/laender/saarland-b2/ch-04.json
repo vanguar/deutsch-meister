@@ -1,24 +1,42 @@
 {
   "id": "ch-04",
-  "title": "Zusammenarbeit über die Grenze",
-  "titleRu": "Сотрудничество через границу",
-  "icon": "🤝",
+  "title": "Vom Saarstatut zum Beitritt",
+  "titleRu": "От Саарского статута к присоединению",
+  "icon": "🗳️",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Die Nähe zu Frankreich spielt für das Saarland auch nach dem Beitritt eine wichtige Rolle.",
-          "ru": "Близость к Франции играет для Саара важную роль и после присоединения к ФРГ.",
+          "de": "1955 lehnte die Mehrheit der Abstimmenden das vorgeschlagene Saarstatut ab.",
+          "ru": "В 1955 году большинство участников голосования отвергло предложенный Саарский статут.",
+          "g": {
+            "0+8": "отвергло"
+          }
+        },
+        {
+          "de": "Daraufhin verhandelten Frankreich und die Bundesrepublik über die Zukunft des Saarlandes.",
+          "ru": "После этого Франция и ФРГ провели переговоры о будущем Саара.",
           "g": {}
         },
         {
-          "de": "Die Landesregierung fördert die Zusammenarbeit mit Frankreich und das Lernen der französischen Sprache.",
-          "ru": "Правительство земли поддерживает сотрудничество с Францией и изучение французского языка.",
+          "de": "Am 1. Januar 1957 wurde das Saarland ein Bundesland der Bundesrepublik.",
+          "ru": "1 января 1957 года Саар стал федеральной землёй ФРГ.",
           "g": {}
         },
         {
-          "de": "Wer die Sprache des Nachbarlandes versteht, kann sich im Alltag leichter über die Grenze hinweg verständigen.",
-          "ru": "Тому, кто понимает язык соседней страны, проще общаться в повседневной жизни по обе стороны границы.",
+          "de": "Wirtschaftlich gehörte es erst ab Juli 1959 vollständig dazu.",
+          "ru": "Экономически он полностью вошёл в неё только в июле 1959 года.",
+          "g": {
+            "1+7": "входил в состав"
+          }
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Der Landtag, der alle fünf Jahre gewählt wird, tagt in Saarbrücken.",
+          "ru": "Ландтаг, который избирают каждые пять лет, заседает в Саарбрюккене.",
           "g": {}
         }
       ]

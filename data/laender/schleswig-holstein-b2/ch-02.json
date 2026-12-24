@@ -1,27 +1,34 @@
 {
   "id": "ch-02",
-  "title": "Eine Abkürzung für Schiffe",
-  "titleRu": "Короткий путь для судов",
-  "icon": "🚢",
+  "title": "Von Haithabu bis 1946",
+  "titleRu": "От Хайтхабу до 1946 года",
+  "icon": "📜",
   "paragraphs": [
     {
       "s": [
         {
-          "de": "Wer den Nord-Ostsee-Kanal nutzt, muss nicht um die Halbinsel Jütland fahren.",
-          "ru": "Судам, которые идут по Кильскому каналу, не нужно огибать полуостров Ютландия.",
+          "de": "Um 770 entstand bei Schleswig die Siedlung Haithabu, einer der bedeutendsten Handelsplätze der Wikingerzeit.",
+          "ru": "Около 770 года близ Шлезвига возникло поселение Хайтхабу — одно из важнейших торговых мест эпохи викингов.",
           "g": {}
         },
         {
-          "de": "Bei Brunsbüttel erreicht der Kanal die Elbe, die weiter in die Nordsee fließt.",
-          "ru": "У Брунсбюттеля канал выходит в Эльбу, которая далее впадает в Северное море.",
+          "de": "Seit 2018 zählt sie zusammen mit dem Danewerk, einer alten Grenzbefestigung, zum Welterbe der UNESCO.",
+          "ru": "С 2018 года оно вместе с Даневерком, старым пограничным укреплением, входит в список всемирного наследия UNESCO.",
+          "g": {}
+        }
+      ]
+    },
+    {
+      "s": [
+        {
+          "de": "Über Jahrhunderte regierte der dänische König auch in Schleswig und Holstein, bis 1864 ein Krieg diese Herrschaft beendete.",
+          "ru": "Веками датский король правил и в Шлезвиге, и в Гольштейне, пока в 1864 году война не положила конец этой власти.",
           "g": {}
         },
         {
-          "de": "Auf der anderen Seite mündet er bei Kiel in die Ostsee.",
-          "ru": "На другом конце он выходит в Балтийское море у Киля.",
-          "g": {
-            "4+8": "выходит в"
-          }
+          "de": "Danach wurde das Gebiet eine preußische Provinz, aus der 1946 das heutige Land hervorging.",
+          "ru": "Затем территория стала прусской провинцией, из которой в 1946 году и возникла нынешняя земля.",
+          "g": {}
         }
       ]
     }

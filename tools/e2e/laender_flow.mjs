@@ -130,7 +130,7 @@ for (const land of READY) {
         (s.de.match(/[\\p{L}\\p{M}]+(?:[-'’][\\p{L}\\p{M}]+)*/gu) || []).forEach(w => { n++;
           const lm = g.w[w.toLowerCase()]; const key = lm && (lm.l || lm); if (!key || !g.l[key]) bad.push(w); }))));
       return JSON.stringify({ n, bad: [...new Set(bad)] }); })()`));
-    ok(audit.n > 50 && audit.bad.length === 0, `${t.id}: подсказка у каждого из ${audit.n} слов ${audit.bad.slice(0, 5).join(', ')}`);
+    ok(audit.n > 200 && audit.bad.length === 0, `${t.id}: подсказка у каждого из ${audit.n} слов ${audit.bad.slice(0, 5).join(', ')}`);
     await c.shot(`ld_${t.id}.png`);
     // «назад» — на страницу земли
     await c.ev(`document.getElementById('rdBack').click()`);
