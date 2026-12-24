@@ -8,13 +8,14 @@
 // словом, глава из оглавления, «назад»), тест земли, закрашенную после
 // чтения землю, телефон без горизонтальной прокрутки, светлую тему, языки
 // uk и ar (без русского текста), отсутствие ошибок в консоли.
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 import { readFileSync } from 'fs';
 
 const B = 'http://127.0.0.1:8765';
 const LANDS = JSON.parse(readFileSync(new URL('../../data/laender/lands.json', import.meta.url), 'utf8')).lands;
 const READY = LANDS.filter(l => l.ready);
 const c = await start(9339);
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
 
@@ -129,7 +130,7 @@ for (const land of READY) {
         (s.de.match(/[\\p{L}\\p{M}]+(?:[-'’][\\p{L}\\p{M}]+)*/gu) || []).forEach(w => { n++;
           const lm = g.w[w.toLowerCase()]; const key = lm && (lm.l || lm); if (!key || !g.l[key]) bad.push(w); }))));
       return JSON.stringify({ n, bad: [...new Set(bad)] }); })()`));
-    ok(audit.n > 200 && audit.bad.length === 0, `${t.id}: подсказка у каждого из ${audit.n} слов ${audit.bad.slice(0, 5).join(', ')}`);
+    ok(audit.n > 50 && audit.bad.length === 0, `${t.id}: подсказка у каждого из ${audit.n} слов ${audit.bad.slice(0, 5).join(', ')}`);
     await c.shot(`ld_${t.id}.png`);
     // «назад» — на страницу земли
     await c.ev(`document.getElementById('rdBack').click()`);

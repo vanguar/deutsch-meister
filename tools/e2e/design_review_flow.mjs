@@ -32,7 +32,7 @@ ok(v.colors === 3, 'der / die / das разного цвета');
 ok(v.months === 12, `все 12 месяцев (${v.months})`);
 ok(v.ipaOneLine, 'транскрипция в одну строку');
 ok(!v.hscroll, 'нет горизонтальной прокрутки');
-const meta = await c.ev(`new Set([...document.querySelectorAll('#lessonMeta > *')].map(e => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.height / 2) / 8); })).size`);
+const meta = await c.ev(`new Set([...document.querySelectorAll('#lessonMeta > .meta-chip')].map(e => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.height / 2) / 8); })).size`);
 ok(meta === 1, `метки шапки урока в одну строку (рядов: ${meta})`);
 await c.shot('dr-lesson-head.png');
 await c.ev(`document.getElementById('vocabTableBody').scrollIntoView({ behavior: 'instant' })`);

@@ -10,11 +10,12 @@
 //    оно не закрывает;
 //  * автошкола: 🌐 у ситуации (касанием) переводит ситуацию, вопрос и
 //    варианты, перевод держится после ответа и на следующей сцене.
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 import { readFileSync } from 'fs';
 
 const B = 'http://127.0.0.1:8765';
 const c = await start(9336);
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
 async function waitFor(expr, ms = 8000) {

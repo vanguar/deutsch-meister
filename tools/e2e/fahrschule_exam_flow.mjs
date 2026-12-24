@@ -9,13 +9,14 @@
 // ссылкой на урок, правило «две ошибки на 5 баллов», лучший результат на
 // карточке, перевод, телефон без горизонтальной прокрутки, светлую тему,
 // языки uk и ar, отсутствие ошибок в консоли.
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 import { readFileSync } from 'fs';
 
 const B = 'http://127.0.0.1:8765';
 const IDX = JSON.parse(readFileSync(new URL('../../data/fahrschule/index.json', import.meta.url), 'utf8'));
 const EX = IDX.exam;
 const c = await start(9337);
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
 
@@ -24,7 +25,7 @@ async function waitFor(expr, ms = 8000) {
   return false;
 }
 
-const STUB = `(() => { window.__said = []; TTS.speak = (text, o) => { o = o || {};
+const STUB = `(() => { window.__said = []; TTS.clips = () => []; TTS.speak = (text, o) => { o = o || {};
   window.__said.push(text); clearTimeout(window.__sayT);
   if (o.onEnd) window.__sayT = setTimeout(() => o.onEnd({ ok: true, reason: 'end' }), 60); };
   TTS.stop = () => { clearTimeout(window.__sayT); }; return true; })()`;

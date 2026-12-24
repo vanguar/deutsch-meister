@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const prefix = '/deutsch-meister/';
@@ -49,6 +49,7 @@ const base = `http://127.0.0.1:${server.address().port}${prefix}`;
 let browser;
 try {
   browser = await start(9415, ['--no-proxy-server']);
+  await openAccess(browser);
   const { ev, go, send, wait } = browser;
   async function until(expression) {
     for (let attempt = 0; attempt < 200; attempt++) {
@@ -146,7 +147,7 @@ try {
   await opened(reformDate);
   assert.equal(await ev(`getComputedStyle(document.querySelector('#rdView')).backgroundColor`), await ev(`getComputedStyle(document.body).backgroundColor`));
   assert.equal(await ev(`document.querySelectorAll('#rdContent [data-reader-external]').length`), 3);
-  await ev(`window.holidaySpeech = []; TTS.speak = (text, options) => {
+  await ev(`window.holidaySpeech = []; TTS.clips = () => []; TTS.speak = (text, options) => {
     holidaySpeech.push(text);
     options.onStart?.();
     queueMicrotask(() => options.onEnd?.(true));

@@ -5,10 +5,11 @@
 //   node --experimental-websocket tools/e2e/word_tip_swipe_flow.mjs
 // Короткий сдвиг возвращает карточку на место, тап по «озвучить» после
 // неудачного свайпа подсказку не закрывает, досланный клик не открывает её заново.
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 
 const B = process.env.BASE || 'http://127.0.0.1:8765';
 const c = await start(9374);
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg, x) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg + (cond || x === undefined ? '' : '  → ' + JSON.stringify(x))); if (!cond) fail++; };
 const J = async expr => JSON.parse(await c.ev(`JSON.stringify(${expr})`));

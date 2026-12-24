@@ -7,10 +7,11 @@
 // 4. Вопросы с картинками: гербы (4 картинки), карта, бюллетени, схема зон, фото.
 // 5. Пробный экзамен: 30 общих + 3 своей земли, таймер, итог 15/17, история попыток.
 // 6. Перевод вкл./выкл., uk/ar без русских строк, 320 px, светлая тема, без ошибок JS.
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 
 const B = process.env.BASE || 'http://127.0.0.1:8765';
 const c = await start(9373);
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg, x) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg + (cond || x === undefined ? '' : '  → ' + JSON.stringify(x))); if (!cond) fail++; };
 const waitFor = async (expr, ms = 8000) => { for (let t = 0; t < ms; t += 100) { if (await c.ev(expr)) return true; await c.wait(100); } return false; };

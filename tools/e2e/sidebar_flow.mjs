@@ -6,10 +6,11 @@
 // порядке, ничего не обрезано и не вылезает, плашки не перекрыты (клик
 // попадает в саму плашку), каждая ведёт куда надо, «Связь» открывает
 // Telegram @ObiVan1978, тёмная и светлая темы, язык uk, маленький экран.
-import { start, SP } from './cdp.mjs';
+import { start, SP, openAccess } from './cdp.mjs';
 
 const B = 'http://127.0.0.1:8765';
 const c = await start();
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
 

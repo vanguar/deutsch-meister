@@ -10,7 +10,7 @@
 // прокрутки, светлую тему, языки uk и ar (перевод на своём языке, немецкий
 // LTR, раздел не закрыт пробной версией), отсутствие ошибок в консоли.
 // Озвучку подменяем заглушкой TTS.speak: проверяется очередь, а не звук.
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 import { readFileSync } from 'fs';
 
 const B = 'http://127.0.0.1:8765';
@@ -18,6 +18,7 @@ const B = 'http://127.0.0.1:8765';
 const IDX = JSON.parse(readFileSync(new URL('../../data/fahrschule/index.json', import.meta.url), 'utf8'));
 const ORDER = IDX.topics.flatMap(t => t.units);
 const c = await start(9335);
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
 
@@ -27,7 +28,8 @@ async function waitFor(expr, ms = 8000) {
 }
 
 // Заглушка озвучки: каждая фраза «звучит» 60 мс, журнал — window.__said
-const STUB = `(() => { window.__said = []; TTS.speak = (text, o) => { o = o || {};
+// Готовые записи отключены, чтобы вся речь шла через speak (записи — voice_sections_flow.mjs)
+const STUB = `(() => { window.__said = []; TTS.clips = () => []; TTS.speak = (text, o) => { o = o || {};
   window.__said.push(text); clearTimeout(window.__sayT);
   if (o.onEnd) window.__sayT = setTimeout(() => o.onEnd({ ok: true, reason: 'end' }), 60); };
   TTS.stop = () => { clearTimeout(window.__sayT); }; return true; })()`;

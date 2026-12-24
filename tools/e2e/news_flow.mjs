@@ -5,7 +5,7 @@
 // рубрик (только свои статьи, порядок, уровень, даты, «назад»), статью в
 // ридере (фото целиком на странице, подписи, подсказки, перевод), язык uk.
 import { readFileSync } from 'node:fs';
-import { start, SP } from './cdp.mjs';
+import { start, SP, openAccess } from './cdp.mjs';
 
 const B = 'http://127.0.0.1:8765';
 const RUBRICS = ['astronomy', 'science', 'tech', 'economy', 'events'];
@@ -13,6 +13,7 @@ const READY = `document.querySelectorAll('.news-tile.is-live').length > 0`;
 const CARDS = `document.querySelectorAll('.news-card').length > 0`;
 const catalog = JSON.parse(readFileSync(new URL('../../data/news/index.json', import.meta.url), 'utf8')).items;
 const c = await start();
+await openAccess(c);
 let fail = 0;
 const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); if (!cond) fail++; };
 

@@ -1,7 +1,7 @@
 // Serve the repository at http://127.0.0.1:8765, then run:
 // node --experimental-websocket tools/e2e/lesson_audio_flow.mjs
 import assert from 'node:assert/strict';
-import { start } from './cdp.mjs';
+import { start, openAccess } from './cdp.mjs';
 
 const base = process.env.BASE || 'http://127.0.0.1:8765';
 const browser = await start(9372, ['--autoplay-policy=no-user-gesture-required', '--disable-audio-output']);
@@ -46,6 +46,10 @@ async function tap(selector) {
   await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
   await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 }
+
+await openAccess(browser);
+// Здесь проверяется прежний голос и подсветка, а не готовые записи (voice_flow.mjs)
+await send('Page.addScriptToEvaluateOnNewDocument', { source: `addEventListener('DOMContentLoaded', () => { Voice.clips = () => []; })` });
 
 try {
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `

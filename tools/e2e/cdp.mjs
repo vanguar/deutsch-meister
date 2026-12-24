@@ -24,3 +24,13 @@ export async function start(port = 9333, extra = []) {
   const close = () => { try { ws.close(); } catch {} chrome.kill(); };
   return { send, ev, go, wait, errors, shot, close, events };
 }
+
+// Весь материал открыт: ответ сервера прав подменён на «платный доступ ещё не
+// запущен». Для сценариев, которые проверяют сам материал, а не замки
+// (замки — paywall_flow.mjs), и чтобы не зависеть от боевого сервера.
+export const openAccess = c => c.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+  const real = window.fetch;
+  window.fetch = (url, opts) => (/\\/api\\/access$/.test(String(url && url.url || url))
+    ? Promise.resolve(new Response('{"ok":true,"launched":false}', { headers: { 'Content-Type': 'application/json' } }))
+    : real(url, opts));
+})()` });
