@@ -4,8 +4,9 @@
      node tools/audio/make.js 1 --yes      records, checks, records bad clips again, writes the lists
      node tools/audio/make.js --lists      writes the lists from the files that are ready
      node tools/audio/make.js --check      files and lists agree; no network, no ffmpeg
-   A clip is data/audio/<2 letters>/<hash of voice and text>.mp3. Recordings and
-   recognised words stay in tools/audio/work (not in git); clips that still sound
+   A clip is data/audio/<2 letters>/<hash of voice and text>.mp3. Recognised
+   words and levels are in tools/audio/work/state.json (in git: the lists are made
+   from it), raw recordings stay in work/raw (not in git); clips that still sound
    wrong after two retakes are named in tools/audio/bad.json. Needs ffmpeg. */
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { spawn } = require('node:child_process');

@@ -18,6 +18,7 @@ i18n/*/.todo/
 
 # записи и рабочие файлы генератора озвучки (tools/audio/make.js), старые образцы голосов
 tools/audio/samples/
-tools/audio/work/
+tools/audio/work/*
+!tools/audio/work/state.json
 tools/audio/*.lock
 tools/audio/*.tmp
