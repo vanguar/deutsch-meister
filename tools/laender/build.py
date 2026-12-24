@@ -53,11 +53,17 @@ def build_text(tid, land, level, chapters, book_w, book_l):
     forms, words, figs = {}, 0, 0
     own = W_TEXT.get(tid, {})
     files = []
-    # фото из land_meta (ch — номер главы) встают после первого абзаца главы
+    # фото из land_meta встают после первого абзаца главы; ch — номер главы,
+    # общий для B1 и B2, или {'b1': 5, 'b2': 6}, если главы разные
     by_ch = {}
     for fid, fig in land['figs'].items():
-        if 'ch' in fig:
-            by_ch.setdefault(fig['ch'], []).append(fid)
+        ch = fig.get('ch')
+        ch = ch.get(level) if isinstance(ch, dict) else ch
+        if ch is None:
+            continue
+        if not 1 <= ch <= len(chapters):
+            fail('%s: фото %s — нет главы %s' % (tid, fid, ch))
+        by_ch.setdefault(ch, []).append(fid)
     for ci, ch in enumerate(chapters, 1):
         title, title_ru, icon, paras = ch
         if by_ch.get(ci):

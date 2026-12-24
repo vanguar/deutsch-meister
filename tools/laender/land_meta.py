@@ -565,7 +565,48 @@ READY["niedersachsen"] = {
     "source": "Портал Нижней Саксонии, администрация национального парка, город Ганновер и Volkswagen",
     "sourceUrl": "https://www.niedersachsen.de/startseite/land_leute/die_geschichte/geschichte_des_landes_niedersachsen/themen_ereignisse/-19880.html",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "heide": {
+            "ch": 1,
+            "w": 1200,
+            "h": 800,
+            "cap": "Цветущая Люнебургская пустошь у горы Вильзедер-Берг.",
+            "credit": "Hamburger Birderin / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "landtag": {
+            "ch": 3,
+            "w": 1200,
+            "h": 796,
+            "cap": "Зал заседаний ландтага в Ганновере, 2013 год.",
+            "credit": "Ralf Roletschek / Wikimedia Commons · CC BY-SA 3.0"
+        },
+        "herrenhausen": {
+            "ch": 4,
+            "w": 1200,
+            "h": 682,
+            "cap": "Большой сад в Херренхаузене с воздуха.",
+            "credit": "Carsten Steger / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "tee": {
+            "ch": {
+                "b1": 6,
+                "b2": 7
+            },
+            "w": 1200,
+            "h": 801,
+            "cap": "Чашка восточнофризского чая.",
+            "credit": "Leonhard Lenz / Wikimedia Commons · CC0"
+        },
+        "hameln": {
+            "ch": {
+                "b1": 7
+            },
+            "w": 1200,
+            "h": 750,
+            "cap": "Старый город Хамельна вечером: в этих домах находится музей.",
+            "credit": "JoachimKohler-HB / Wikimedia Commons · CC BY-SA 4.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какой город является столицей Нижней Саксонии?",
@@ -606,6 +647,26 @@ READY["niedersachsen"] = {
             ],
             "a": 0,
             "why": "Большой сад в Ганновере сохранил барочную планировку."
+        },
+        {
+            "q": "Что в Восточной Фризии пьют особенно много?",
+            "opts": [
+                "Кофе",
+                "Чай",
+                "Яблочное вино"
+            ],
+            "a": 1,
+            "why": "Восточнофризская чайная культура признана в Германии нематериальным культурным наследием."
+        },
+        {
+            "q": "Кого, по легенде, увёл из Хамельна человек с флейтой?",
+            "opts": [
+                "Крыс, а потом детей",
+                "Лошадей, а потом солдат",
+                "Птиц, а потом купцов"
+            ],
+            "a": 0,
+            "why": "Горожане не заплатили ему за избавление от крыс, и он увёл детей."
         }
     ]
 }
@@ -640,7 +701,51 @@ READY["schleswig-holstein"] = {
     "source": "Правительство Шлезвиг-Гольштейна и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://www.schleswig-holstein.de/DE/landesregierung/themen/kultur/landesgeschichte",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "hallig": {
+            "ch": {
+                "b1": 2,
+                "b2": 1
+            },
+            "w": 1200,
+            "h": 638,
+            "cap": "Дома на насыпном холме: халлиг Хооге.",
+            "credit": "Michael Gäbler / Wikimedia Commons · CC BY 3.0"
+        },
+        "kanal": {
+            "ch": 4,
+            "w": 1200,
+            "h": 800,
+            "cap": "Круизное судно на Кильском канале.",
+            "credit": "Dietmar Rabich / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "holstentor": {
+            "ch": {
+                "b1": 5,
+                "b2": 3
+            },
+            "w": 1200,
+            "h": 800,
+            "cap": "Ворота Хольстентор в Любеке.",
+            "credit": "Christian Wolf / Wikimedia Commons · CC BY-SA 3.0 DE"
+        },
+        "woche": {
+            "ch": {
+                "b1": 6
+            },
+            "w": 1200,
+            "h": 869,
+            "cap": "Парад парусников на Кильской неделе 2007 года.",
+            "credit": "RThiele / Wikimedia Commons · CC BY-SA 3.0"
+        },
+        "biike": {
+            "ch": 7,
+            "w": 1200,
+            "h": 745,
+            "cap": "Биикебреннен в Тённинге, 2025 год.",
+            "credit": "Borstenpinsel / Wikimedia Commons · CC BY-SA 4.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какой город является столицей Шлезвиг-Гольштейна?",
@@ -681,6 +786,26 @@ READY["schleswig-holstein"] = {
             ],
             "a": 2,
             "why": "Через северную границу земли можно попасть в Данию."
+        },
+        {
+            "q": "Почему дома на халлигах стоят на насыпных холмах?",
+            "opts": [
+                "Так лучше виден берег",
+                "Там меньше ветра",
+                "При сильном приливе остров уходит под воду"
+            ],
+            "a": 2,
+            "why": "Такие холмы называются варфтами: при штормовом приливе над водой остаются только они."
+        },
+        {
+            "q": "Чем был Хайтхабу больше тысячи лет назад?",
+            "opts": [
+                "Торговым городом викингов",
+                "Римской крепостью",
+                "Ганзейской верфью"
+            ],
+            "a": 0,
+            "why": "С 2018 года Хайтхабу вместе с Даневерком входит в список всемирного наследия UNESCO."
         }
     ]
 }
@@ -715,7 +840,47 @@ READY["nordrhein-westfalen"] = {
     "source": "Ландтаг Северного Рейна — Вестфалии и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://www.landtag.nrw.de/home/der-landtag/geschichte-des-landtags/zur-geschichte-des-landes-nrw/zeitleiste-zur-landesgeschich-1.html",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "duesseldorf": {
+            "ch": {
+                "b1": 1
+            },
+            "w": 1200,
+            "h": 800,
+            "cap": "Дюссельдорф: Рейн и телебашня Рейнтурм.",
+            "credit": "Dietmar Rabich / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "sauerland": {
+            "ch": {
+                "b2": 1
+            },
+            "w": 1200,
+            "h": 800,
+            "cap": "Лето в Зауэрланде.",
+            "credit": "Groman123 from Bestwig, Deutschland / Wikimedia Commons · CC BY-SA 2.0"
+        },
+        "landtag": {
+            "ch": 3,
+            "w": 1200,
+            "h": 799,
+            "cap": "Здание ландтага на берегу Рейна в Дюссельдорфе.",
+            "credit": "Mstyslav Chernov / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "zollverein": {
+            "ch": 4,
+            "w": 1200,
+            "h": 800,
+            "cap": "Шахта Цольферайн в Эссене с копром ствола номер 12.",
+            "credit": "Anil Öztas / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "dom": {
+            "ch": 5,
+            "w": 1200,
+            "h": 801,
+            "cap": "Кёльнский собор вечером; справа — мост Гогенцоллернов.",
+            "credit": "Tobi 87 / Wikimedia Commons · CC BY-SA 3.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какой город — столица Северного Рейна — Вестфалии?",
@@ -756,6 +921,26 @@ READY["nordrhein-westfalen"] = {
             ],
             "a": 1,
             "why": "Кёльнский собор стоит в центре Кёльна недалеко от Рейна."
+        },
+        {
+            "q": "Когда начинается карнавальный сезон в Рейнланде?",
+            "opts": [
+                "11 ноября",
+                "1 января",
+                "1 мая"
+            ],
+            "a": 0,
+            "why": "Главные праздники — позже: в Розовый понедельник, в феврале или марте."
+        },
+        {
+            "q": "Что в Кёльне называют словом Kölsch?",
+            "opts": [
+                "Только собор",
+                "Ржаной хлеб",
+                "И диалект, и пиво"
+            ],
+            "a": 2,
+            "why": "Диалект и пиво в Кёльне называются одинаково; ржаной хлеб из Вестфалии — это пумперникель."
         }
     ]
 }
@@ -790,7 +975,70 @@ READY["hessen"] = {
     "source": "Правительство Гессена, Европейский центральный банк и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://hbc.hessen.de/Wissen/Geschichte-des-Landes/Aufbauzeit-nach-dem-zweiten-Weltkrieg",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "wiesbaden": {
+            "ch": 1,
+            "w": 1200,
+            "h": 742,
+            "cap": "Курхаус в Висбадене, столице Гессена.",
+            "credit": "Berthold Werner / Wikimedia Commons · CC BY-SA 3.0"
+        },
+        "edersee": {
+            "ch": {
+                "b1": 2
+            },
+            "w": 1200,
+            "h": 900,
+            "cap": "Плотина водохранилища Эдерзе осенью.",
+            "credit": "Dirk Schmidt / Wikimedia Commons · CC BY-SA 3.0"
+        },
+        "messel": {
+            "ch": {
+                "b2": 2
+            },
+            "w": 1200,
+            "h": 908,
+            "cap": "Ископаемая летучая мышь из карьера Мессель.",
+            "credit": "JensKunstfreund / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "landtag": {
+            "ch": 4,
+            "w": 1200,
+            "h": 804,
+            "cap": "Здание ландтага Гессена в Висбадене.",
+            "credit": "Ygrek / Wikimedia Commons · CC BY 2.5"
+        },
+        "ezb": {
+            "ch": 5,
+            "w": 1200,
+            "h": 630,
+            "cap": "Здание Европейского центрального банка во Франкфурте; вдали — небоскрёбы центра.",
+            "credit": "DXR / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "paulskirche": {
+            "ch": 3,
+            "w": 1200,
+            "h": 848,
+            "cap": "Церковь Святого Павла во Франкфурте, вид с башни собора.",
+            "credit": "Jörg Braukmann / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "marburg": {
+            "ch": {
+                "b2": 6
+            },
+            "w": 1200,
+            "h": 750,
+            "cap": "Марбург: замок над городом.",
+            "credit": "Hydro / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "bembel": {
+            "ch": 7,
+            "w": 1200,
+            "h": 675,
+            "cap": "Кувшины «бембель» на празднике яблочного вина во Франкфурте.",
+            "credit": "Dr. Thomas Liptak / Wikimedia Commons · CC BY-SA 4.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какой город является столицей Гессена?",
@@ -831,6 +1079,26 @@ READY["hessen"] = {
             ],
             "a": 0,
             "why": "Хорошо сохранившиеся ископаемые помогают изучать древние экосистемы."
+        },
+        {
+            "q": "Из чего делают гессенский напиток Ebbelwoi?",
+            "opts": [
+                "Из винограда",
+                "Из яблок",
+                "Из ячменя"
+            ],
+            "a": 1,
+            "why": "Ebbelwoi — это яблочное вино; его подают в глиняном кувшине, который называется Bembel."
+        },
+        {
+            "q": "Что заседало во франкфуртской церкви Святого Павла в 1848–1849 годах?",
+            "opts": [
+                "Ганзейский союз",
+                "Европейский центральный банк",
+                "Национальное собрание"
+            ],
+            "a": 2,
+            "why": "Национальное собрание работало во Франкфурте с 1848 по 1849 год."
         }
     ]
 }
@@ -865,7 +1133,66 @@ READY["rheinland-pfalz"] = {
     "source": "Архив земли Рейнланд-Пфальц, город Кобленц, Mosellandtouristik и UNESCO",
     "sourceUrl": "https://lav.rlp.de/geschichte-entdecken/landesgeschichte/land-rheinland-pfalz",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "eck": {
+            "ch": {
+                "b1": 1,
+                "b2": 4
+            },
+            "w": 1200,
+            "h": 800,
+            "cap": "Немецкий угол в Кобленце: Рейн слева, Мозель справа.",
+            "credit": "Carsten Steger / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "laach": {
+            "ch": {
+                "b1": 2,
+                "b2": 1
+            },
+            "w": 1200,
+            "h": 679,
+            "cap": "Лаахское озеро с воздуха.",
+            "credit": "Df1paw / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "porta": {
+            "ch": {
+                "b1": 3,
+                "b2": 2
+            },
+            "w": 1200,
+            "h": 810,
+            "cap": "Порта-Нигра в Трире.",
+            "credit": "Thomas Wolf / Wikimedia Commons · CC BY-SA 3.0 DE"
+        },
+        "hambach": {
+            "ch": {
+                "b2": 3
+            },
+            "w": 1200,
+            "h": 675,
+            "cap": "Гамбахский замок.",
+            "credit": "Achim Lammerts / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "landtag": {
+            "ch": {
+                "b1": 4
+            },
+            "w": 1200,
+            "h": 610,
+            "cap": "Ландтаг Рейнланд-Пфальца в Майнце.",
+            "credit": "Pedelecs / Wikimedia Commons · CC BY-SA 3.0"
+        },
+        "loreley": {
+            "ch": {
+                "b1": 6,
+                "b2": 5
+            },
+            "w": 1200,
+            "h": 614,
+            "cap": "Рейн, замок Катц и скала Лорелей.",
+            "credit": "Jörg Braukmann / Wikimedia Commons · CC BY-SA 4.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какой город является столицей Рейнланд-Пфальца?",
@@ -906,6 +1233,26 @@ READY["rheinland-pfalz"] = {
             ],
             "a": 1,
             "why": "Рислинг характерен для виноградников долины Мозеля."
+        },
+        {
+            "q": "Что такое Порта-Нигра в Трире?",
+            "opts": [
+                "Средневековый собор",
+                "Вулканическое озеро",
+                "Римские городские ворота"
+            ],
+            "a": 2,
+            "why": "Их начали строить в 170 году; название означает «Чёрные ворота»."
+        },
+        {
+            "q": "Чем прославился Иоганн Гутенберг из Майнца?",
+            "opts": [
+                "Книгопечатанием с подвижными литерами",
+                "Строительством мостов",
+                "Стихотворением о Лорелей"
+            ],
+            "a": 0,
+            "why": "Металлические литеры позволили делать книги гораздо быстрее, чем вручную; стихотворение о Лорелей написал Генрих Гейне."
         }
     ]
 }
@@ -940,7 +1287,52 @@ READY["saarland"] = {
     "source": "Правительство Саара, город Саарбрюккен, музей Фёльклингенского завода и UNESCO",
     "sourceUrl": "https://www.saarland.de/stk/DE/service/publikationen/_documents/Die_Geschichte_des_Saarlandes.pdf?__blob=publicationFile&v=13",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "saarbruecken": {
+            "ch": {
+                "b1": 1
+            },
+            "w": 1200,
+            "h": 795,
+            "cap": "Саарбрюккен: набережная и прогулочные суда на реке Саар.",
+            "credit": "Dguendel / Wikimedia Commons · CC BY 3.0"
+        },
+        "schleife": {
+            "ch": 2,
+            "w": 1200,
+            "h": 541,
+            "cap": "Петля Саара у Метлаха.",
+            "credit": "LoKiLeCh / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "landtag": {
+            "ch": 4,
+            "w": 1200,
+            "h": 691,
+            "cap": "Зал заседаний ландтага в Саарбрюккене, 2017 год.",
+            "credit": "Olaf Kosinsky / Wikimedia Commons · CC BY-SA 3.0 DE"
+        },
+        "huette": {
+            "ch": 5,
+            "w": 1200,
+            "h": 801,
+            "cap": "Водонапорная башня Фёльклингенского завода; за ней — действующие цеха Saarstahl.",
+            "credit": "Flocci Nivis / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "saarbahn": {
+            "ch": 6,
+            "w": 1200,
+            "h": 800,
+            "cap": "Трамвай-поезд Saarbahn в Саарбрюккене.",
+            "credit": "Leonhard. 628 / Wikimedia Commons · CC BY 4.0"
+        },
+        "schwenker": {
+            "ch": 7,
+            "w": 1200,
+            "h": 800,
+            "cap": "Мясо на гриле, который висит на цепях.",
+            "credit": "Avda / Wikimedia Commons · CC BY-SA 3.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какие страны граничат с Сааром?",
@@ -981,6 +1373,26 @@ READY["saarland"] = {
             ],
             "a": 0,
             "why": "У Метлаха река Саар делает широкую петлю."
+        },
+        {
+            "q": "Какой иностранный язык особенно важен в Сааре?",
+            "opts": [
+                "Датский",
+                "Французский",
+                "Нидерландский"
+            ],
+            "a": 1,
+            "why": "Рядом Франция, и к 2043 году французский должен стать вторым языком общения в земле."
+        },
+        {
+            "q": "Что в Сааре называют словом Schwenker?",
+            "opts": [
+                "Трамвай через границу",
+                "Шахтёрскую лампу",
+                "Гриль, мясо и повара"
+            ],
+            "a": 2,
+            "why": "Так называют и подвесной гриль, и мясо на нём, и того, кто жарит."
         }
     ]
 }
@@ -1015,7 +1427,63 @@ READY["baden-wuerttemberg"] = {
     "source": "Правительство Баден-Вюртемберга, город Штутгарт и Центр всемирного наследия UNESCO",
     "sourceUrl": "https://www.baden-wuerttemberg.de/de/unser-land/geschichte/entstehung-des-suedweststaats",
     "checked": "2026-12-24",
-    "figs": {},
+    "figs": {
+        "feldberg": {
+            "ch": {
+                "b1": 1
+            },
+            "w": 1200,
+            "h": 650,
+            "cap": "Вид на Фельдберг в Шварцвальде.",
+            "credit": "Jörg Braukmann / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "bodensee": {
+            "ch": {
+                "b2": 1
+            },
+            "w": 1200,
+            "h": 611,
+            "cap": "Боденское озеро у Мерсбурга; на горизонте — Альпы.",
+            "credit": "Jörg Braukmann / Wikimedia Commons · CC BY-SA 4.0"
+        },
+        "landtag": {
+            "ch": {
+                "b1": 3,
+                "b2": 2
+            },
+            "w": 1200,
+            "h": 537,
+            "cap": "Здание ландтага в Штутгарте.",
+            "credit": "Julian Herzog / Wikimedia Commons · CC BY 4.0"
+        },
+        "museum": {
+            "ch": {
+                "b1": 4,
+                "b2": 3
+            },
+            "w": 1200,
+            "h": 903,
+            "cap": "Музей Mercedes-Benz в Штутгарте.",
+            "credit": "Julian Herzog / Wikimedia Commons · CC BY 4.0"
+        },
+        "heidelberg": {
+            "ch": {
+                "b1": 5,
+                "b2": 6
+            },
+            "w": 1200,
+            "h": 834,
+            "cap": "Старый город Гейдельберга; вверху — замок.",
+            "credit": "Schlurcher / Wikimedia Commons · CC BY 4.0"
+        },
+        "fastnacht": {
+            "ch": 7,
+            "w": 1200,
+            "h": 889,
+            "cap": "Швабско-алеманнский Фастнахт: танец ряженых в Вайнгартене, 2015 год.",
+            "credit": "Andreas Praefcke / Wikimedia Commons · CC BY 4.0"
+        }
+    },
     "quiz": [
         {
             "q": "Какой город является столицей Баден-Вюртемберга?",
@@ -1056,6 +1524,26 @@ READY["baden-wuerttemberg"] = {
             ],
             "a": 0,
             "why": "Среди находок — фигурки и музыкальные инструменты ледникового периода."
+        },
+        {
+            "q": "Кто в августе 1888 года проехал на автомобиле из Мангейма в Пфорцхайм?",
+            "opts": [
+                "Берта Бенц",
+                "Иоганн Гутенберг",
+                "Генрих Гейне"
+            ],
+            "a": 0,
+            "why": "Она взяла с собой двух сыновей и проехала 106 километров."
+        },
+        {
+            "q": "В каком городе стоит церковь с башней высотой больше 161 метра?",
+            "opts": [
+                "Freiburg",
+                "Ulm",
+                "Heidelberg"
+            ],
+            "a": 1,
+            "why": "Башня Ульмского собора до 2025 года была самой высокой церковной башней мира."
         }
     ]
 }
