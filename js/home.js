@@ -319,15 +319,15 @@ const Home = (() => {
   }
 
   /* Плашка «Повторение слов» (review.html, план — js/review.js).
-     Пока ни в одном уроке не пройдены карточки — плашки нет и словарь
-     не грузится. Первый раз словарь (~140 КБ) берём, когда страница
+     Новичку она предлагает слово дня; словарь курса (~140 КБ) Review.load
+     берёт, только когда пройдены первые карточки. Грузим, когда страница
      уже отрисована, дальше план считается из памяти за доли мс.     */
   let reviewItems = null, reviewWait = false;
   function renderReview() {
     const el = $('reviewCard');
     if (!el || typeof Review === 'undefined') return;
-    if (!reviewItems) {
-      if (reviewWait || !Review.hasAnything()) return;
+    if (!reviewItems || Review.isStale(reviewItems)) {
+      if (reviewWait) return;
       reviewWait = true;
       const run = () => Review.load()
         .then(items => { reviewItems = items; renderReview(); })
@@ -340,7 +340,7 @@ const Home = (() => {
     if (!p.total && !p.tracked) { if (!el.hidden) { el.hidden = true; layoutGrid(); } return; }
     const count = $('reviewCount');
     if (p.total) {
-      setText($('reviewSub'), `около ${Review.minutes(p.total)} мин на сегодня`);
+      setText($('reviewSub'), p.word && p.total === 1 ? 'Слово дня: ' + p.word.w : `около ${Review.minutes(p.total)} мин на сегодня`);
       setText(count, p.total);
     } else {
       setText($('reviewSub'), p.tomorrow ? `На сегодня всё · завтра ${p.tomorrow} ${plural(p.tomorrow, 'слово', 'слова', 'слов')}` : 'На сегодня всё');

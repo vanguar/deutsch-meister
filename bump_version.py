@@ -60,7 +60,8 @@ def html_files():
              os.path.join(BASE, 'history.html'),
              os.path.join(BASE, 'holidays.html'),
              os.path.join(BASE, 'review.html'),
-             os.path.join(BASE, 'lid.html')]
+             os.path.join(BASE, 'lid.html'),
+             os.path.join(BASE, 'idioms.html')]
     files += glob.glob(os.path.join(BASE, 'lessons', '*', '*', 'index.html'))
     return [f for f in files if os.path.isfile(f)]
 

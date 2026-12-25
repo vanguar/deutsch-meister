@@ -1,7 +1,7 @@
 # Deutsch Meister — команды деплоя (см. ДЕПЛОЙ-инструкция.md)
 # Windows: запускать из Git Bash. Без make — прямые команды указаны в целях.
 
-.PHONY: vocab bump validate check-tips check-audio check-audience deploy-web deploy-api check-api i18n-check i18n-build test-i18n news dialogs test-dialogs fahrschule fahrschule-signs test-fahrschule laender
+.PHONY: vocab words bump validate check-tips check-audio check-audience deploy-web deploy-api check-api i18n-check i18n-build test-i18n news dialogs test-dialogs fahrschule fahrschule-signs test-fahrschule laender
 
 # Поднять ?v=N во всех HTML + CACHE в service-worker.js (обязательно перед
 # пушем любых правок JS/CSS)
@@ -12,6 +12,12 @@ bump:
 # слов уроков и выбранных лемм из новостей. После правки — make vocab.
 vocab:
 	node tools/vocab/build.js
+
+# Слово дня (tools/compounds/words.txt) и идиомы (tools/idioms: тексты и
+# рисунки): data/ и i18n/uk|ar. Новый текст озвучивает tools/audio/make.js 5
+words:
+	node tools/compounds/build.js
+	node tools/idioms/build.js
 
 # Проверить целостность уроков (данные <-> оболочки, версии, подсказки)
 validate:

@@ -54,7 +54,7 @@
   // Диалоги (dialogs.html), автошкола (fahrschule.html), земли (laender.html),
   // тест Leben in Deutschland (lid.html) и повторение слов (review.html)
   // переведены целиком — разделы открыты и без плашек
-  var isDialogs = /(dialogs|fahrschule|laender|history|lid|review)\.html$/.test(path);
+  var isDialogs = /(dialogs|fahrschule|laender|history|lid|review|idioms)\.html$/.test(path);
   var isBooks = /books\.html$/.test(path);
   var isNews = /news\.html$/.test(path);
   var isHome = !isLesson && !isDialogs && !/(books|news)\.html$/.test(path);

@@ -319,6 +319,7 @@ html[dir="rtl"] .ico.flip { transform: scaleX(-1); }
 .read-holidays .read-title { margin-top: 0; }
 /* «Повторение слов» — первая плитка сетки; счётчик на сегодня — значком в углу */
 a.read { text-decoration: none; }
+#reviewSub { max-width: 100%; overflow-wrap: anywhere; }
 .read[hidden] { display: none; }
 .rc-count {
   position: absolute; top: 12px; inset-inline-end: 12px;

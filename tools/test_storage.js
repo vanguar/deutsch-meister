@@ -30,7 +30,8 @@ const CLOUD = {
   'dm_news_seen:': { '2026-11-10-koeln': String(now) },
   'dm_land_quiz:': { bayern: '7' },
   'dm_land_game': '12',
-  'dm_lid_land': 'by'
+  'dm_lid_land': 'by',
+  'dm_idioms': { seen: { wurst: now }, best: 8 }
 };
 const DEVICE = {
   'dm_exercise:': 'начатые упражнения урока; сданные секции — в облаке',
@@ -94,6 +95,7 @@ console.log(`PASS ${Object.keys(CLOUD).length} kinds of progress return from the
 const M = require('../js/progress-model.js');
 const a = { scenes: { x: { roles: { A: 1 }, quiz: '2 / 5' } }, news: { n: 5 }, landQuiz: { by: 3 }, landGame: 4, lidLand: 'by' };
 const b = { scenes: { x: { roles: { B: 1 }, quiz: '4 / 5' } }, news: { n: 2, m: 1 }, landQuiz: { by: 8 }, landGame: 1 };
+assert.deepEqual(M.extra({ idioms: { seen: { a: 5 }, best: 3 } }, { idioms: { seen: { a: 2, b: 1 }, best: 9 } }).idioms, { seen: { a: 5, b: 1 }, best: 9 });
 assert.deepEqual(M.extra(a, b), { scenes: { x: { roles: { A: 1, B: 1 }, quiz: '4 / 5' } }, news: { m: 1, n: 5 }, landQuiz: { by: 8 }, landGame: 4, lidLand: 'by' });
 assert.deepEqual(M.extra(M.extra(a, b), b), M.extra(b, a));
 console.log('PASS best results of two devices are kept');

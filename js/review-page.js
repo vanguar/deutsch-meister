@@ -9,6 +9,8 @@
    • «Не помню» повторно в этой же сессии не повышает ступень: слово
      всё равно вернётся завтра;
    • после сессии — итог и, если остались слова, «Ещё N»;
+   • слово дня (поле parts) — особая карточка: на обороте слово
+     разъезжается на части, под ними перевод и пример с озвучкой;
    • +10 XP за первую завершённую сессию дня (событие review:<день>,
      повтор не начисляет второй раз).
    ═══════════════════════════════════════════════ */
@@ -112,7 +114,8 @@
     const due = new Set(p.due.map(it => it.de));
     deck = Review.session(p).map(it => ({
       de: it.de, ru: it.ru, ipa: it.ipa || '', a: it.a || '', w: it.w || it.de,
-      fresh: !due.has(it.de)
+      fresh: !due.has(it.de),
+      parts: it.parts, cut: it.cut, k: it.k, ex: it.ex, exRu: it.exRu
     }));
     missed = new Set();
     stats = { done: 0, missed: 0, xp: 0 };
@@ -130,7 +133,7 @@
         actions: 'rvActions', counter: 'rvCounter', dots: 'rvDots', complete: null, finish: null
       },
       onShow: paintCard,
-      onFlip: (card, flipped) => { if (flipped) speak(card.de); },
+      onFlip: (card, flipped) => { $('rvCard').classList.toggle('is-open', flipped); if (flipped) speak(card.de); },
       onAgain: card => {
         if (!missed.has(card.de)) { missed.add(card.de); stats.missed++; stats.done++; }
         Review.answer(card.de, false);
@@ -146,22 +149,64 @@
     try { $('rvCard').focus({ preventScroll: true }); } catch (e) {}
   }
 
-  // Лицо карточки: артикль цветом рода, как в словаре; пометка «новое»
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  // Артикль цветом рода, как в словаре
+  function withArticle(node, text) {
+    const m = /^(der|die|das) (.+)$/.exec(text);
+    if (m) node.append(el('span', 'rv-art art-' + m[1], m[1]), ' ' + m[2]);
+    else node.textContent = text;
+    return node;
+  }
+
+  // Длинное слово переносится по швам между частями
+  const softCut = card => (card.cut ? card.cut.replace(/\|/g, '\u00ad') : card.w);
+
+  // Оборот слова дня: части с переводом, откуда род, пример
+  function paintWord(card) {
+    const on = !!card.parts;
+    $('rvCard').classList.toggle('is-word', on);
+    $('rvCard').classList.remove('is-open');
+    $('rvWord').hidden = $('rvParts').hidden = !on;
+    $('rvBackKind').textContent = t(!on ? 'Перевод' : card.k === 'u' ? 'Одним словом не перевести' : 'Слово из частей');
+    $('rvHint').textContent = t(on ? 'Из каких слов оно собрано? Нажмите на карточку' : 'Вспомните перевод и нажмите на карточку');
+    if (!on) return;
+    $('rvParts').replaceChildren(...card.parts.map(p => {
+      if (p.j) { const j = el('span', 'rv-joint', p.j); j.lang = 'de'; return j; }
+      const box = el('span', 'rv-part'), de = withArticle(el('b'), p.de);
+      de.lang = 'de';
+      de.dir = 'ltr';
+      box.append(de, el('span', '', p.ru));
+      return box;
+    }));
+    const last = card.parts[card.parts.length - 1].de;
+    $('rvGender').replaceChildren(el('span', '', 'Род — по последней части:'), ' ', withArticle(el('bdi'), last));
+    $('rvEx').textContent = card.ex.replace(card.w, softCut(card));
+    $('rvExRu').textContent = card.exRu;
+    $('rvExSay').dataset.speech = card.ex;
+  }
+
+  // Лицо карточки; пометка «новое»
   function paintCard(card) {
+    stopSpeech();
+    paintWord(card);
     const de = $('rvCardDE');
     de.textContent = '';
+    const w = softCut(card);
+    de.classList.toggle('is-long', Math.max(...w.split('\u00ad').map(x => x.length)) > 13);
     if (card.a) {
-      const art = document.createElement('span');
-      art.className = 'rv-art art-' + card.a;
-      art.textContent = card.a;
-      de.append(art, ' ' + card.w);
+      de.append(el('span', 'rv-art art-' + card.a, card.a), ' ' + w);
     } else {
       de.textContent = card.de;
     }
     const kind = $('rvKind');
-    kind.textContent = t(card.fresh ? 'Новое слово' : 'Повторение');
+    kind.textContent = t(!card.fresh ? 'Повторение' : card.parts ? 'Слово дня' : 'Новое слово');
     kind.classList.toggle('is-new', card.fresh);
-    stopSpeech();
   }
 
   function finish() {
@@ -186,13 +231,13 @@
     btn.setAttribute('aria-label', label);
   }
   function stopSpeech() {
-    const btn = document.querySelector('#rvCard .lesson-speak');
-    if (speaking && btn) paintSpeak(btn, false);
+    document.querySelectorAll('#rvCard .lesson-speak.is-active').forEach(btn => paintSpeak(btn, false));
     speaking = null;
     if (typeof TTS !== 'undefined') TTS.stop();
   }
   function speak(text, btn) {
     if (typeof TTS === 'undefined' || !text) return;
+    stopSpeech();
     const mine = {};
     speaking = mine;
     if (btn) paintSpeak(btn, true);
@@ -215,7 +260,7 @@
     Review.load()
       .then(list => {
         items = list;
-        Voice.use(['a1', 'a2', 'b1', 'b2'].map(l => 'vocab/' + l));
+        Voice.use((list.some(it => !it.parts) ? ['a1', 'a2', 'b1', 'b2'].map(l => 'vocab/' + l) : []).concat('compounds/all'));
         start();
       })
       .catch(() => {
@@ -232,7 +277,9 @@
     $('rvRetry').addEventListener('click', load);
     // пришёл прогресс из облака (другое устройство): экран «пусто» или
     // «на сегодня всё» мог устареть. Идущую сессию и итог не трогаем.
-    window.addEventListener('dm:progress-import', () => { if (items && (screen === 'empty' || screen === 'clear')) start(); });
+    window.addEventListener('dm:progress-import', () => { if (!items || (screen !== 'empty' && screen !== 'clear')) return;
+      if (Review.isStale(items)) load(); else start();
+    });
     load();
   }
 

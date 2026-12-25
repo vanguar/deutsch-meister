@@ -132,8 +132,20 @@ function fahrschule() {
 
 const lid = () => [{ section: 'lid', id: 'questions', stage: 5, clips: json('data/lid/questions.json').items.map(q => ({ text: q.q, kind: 'text' })) }];
 
+function compounds() {
+  const items = json('data/compounds/index.json').items;
+  return [{ section: 'compounds', id: 'all', stage: 5, clips: [...items.map(i => ({ text: i.ex, kind: 'text' })), ...items.map(i => ({ text: i.de, kind: 'word' }))] }];
+}
+
+// Сама идиома — обоими голосами, реплики примера — по одному на человека
+function idioms() {
+  const items = json('data/idioms/index.json').items;
+  return [{ section: 'idioms', id: 'all', stage: 5, clips: items.map(i => ({ text: i.de, kind: 'text' })) },
+    { section: 'idioms', id: 'lines', stage: 5, cast: cast({ a: { g: 'f' }, b: { g: 'm' } }), clips: items.flatMap(i => ['a', 'b'].map(who => ({ text: i[who].de, who, kind: 'text' }))) }];
+}
+
 function lists() {
-  const all = [...lessons(), ...vocab(), ...dialogs(), ...Object.entries(READER).flatMap(([s, d]) => reader(s, d)), ...fahrschule(), ...lid()];
+  const all = [...lessons(), ...vocab(), ...dialogs(), ...Object.entries(READER).flatMap(([s, d]) => reader(s, d)), ...fahrschule(), ...lid(), ...compounds(), ...idioms()];
   for (const list of all) {
     const seen = new Set();
     list.clips = list.clips.map(c => ({ ...c, text: clean(c.text), stage: c.stage || list.stage }))

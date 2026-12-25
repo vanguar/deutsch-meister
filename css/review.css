@@ -21,6 +21,38 @@
 .rv-art.art-das { color: var(--art-das); }
 #rvKind.is-new { color: var(--accent2-text); }
 
+/* ── Слово дня: своя рамка и цвет; части разъезжаются из середины ── */
+.rv-session .is-word .card-face {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 62%);
+}
+.is-word #rvKind.is-new, .is-word #rvBackKind { color: var(--accent); font-weight: 700; }
+.rv-session .is-word .card-de { hyphens: manual; }
+.rv-session .is-word .card-de.is-long { font-size: clamp(23px, 6.2vw, 32px); }
+.rv-parts { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 6px; margin: 10px 0 12px; }
+.rv-parts[hidden], .rv-word[hidden] { display: none; }
+.rv-part, .rv-joint { border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border-light); }
+.rv-part { display: flex; flex-direction: column; justify-content: center; min-width: 0; max-width: 100%; padding: 8px 12px; text-align: center; }
+.rv-part b { color: var(--text-strong); font-size: 16px; overflow-wrap: anywhere; }
+.rv-part > span { margin-top: 2px; color: var(--text-muted); font-size: 13px; line-height: 1.35; }
+.rv-joint { align-self: center; padding: 3px 8px; border-style: dashed; color: var(--text-muted); font-size: 14px; }
+.is-open .rv-part { animation: rv-apart .55s .3s cubic-bezier(.2, .9, .3, 1.25) both; }
+.is-open .rv-part:first-child { --from: 46px; }
+.is-open .rv-part:last-child { --from: -46px; }
+.is-open .rv-joint { animation: rv-joint .3s .65s ease-out both; }
+@keyframes rv-apart { from { transform: translateX(var(--from, 0)); } }
+@keyframes rv-joint { from { opacity: 0; transform: scale(.4); } }
+@media (prefers-reduced-motion: reduce) { .is-open .rv-part, .is-open .rv-joint { animation: none; } }
+.rv-word { width: 100%; }
+.rv-gender { margin: 10px 0 0; color: var(--text-muted); font-size: 13px; text-align: center; }
+.rv-gender bdi { color: var(--text-strong); font-weight: 600; }
+.rv-ex { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); text-align: start; }
+.rv-ex .lesson-speak { flex: none; }
+.rv-ex p { margin: 0; min-width: 0; }
+.rv-ex-de, .rv-ex-ru { display: block; overflow-wrap: anywhere; line-height: 1.45; }
+.rv-ex-de { color: var(--text-strong); font-size: 16px; }
+.rv-ex-ru { margin-top: 2px; color: var(--text-muted); font-size: 14px; }
+
 .rv-result {
   margin-top: 6px;
   padding: 26px 20px 22px;

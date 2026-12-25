@@ -1,4 +1,4 @@
-// Готовая озвучка в автошколе, LiD, землях, истории, праздниках и новостях.
+// Готовая озвучка в автошколе, LiD, землях, истории, праздниках, новостях, идиомах и слове дня.
 // Запуск: python -m http.server 8765 --bind 127.0.0.1  →  node --experimental-websocket tools/e2e/voice_sections_flow.mjs
 import { start } from './cdp.mjs';
 const BASE = process.env.BASE || 'http://127.0.0.1:8765/';
@@ -50,6 +50,18 @@ for (const [id, talk] of [['t-01', false], ['p-01', true], ['k-01', false]]) {
 // Пробный экзамен закрыт платным доступом: сверяем его список с текстами
 await b.ev(`Voice.use('fahrschule/x-01')`);
 check('x-01: у вопросов экзамена есть звук', await b.ev(`fetch('data/fahrschule/x-01.json').then(r=>r.json()).then(d=>{const out=[];(function w(o){if(Array.isArray(o))return o.forEach(w);if(!o||typeof o!=='object')return;if(typeof o.de==='string')out.push(o.de);Object.values(o).forEach(w)})(d);return out.length>50&&out.every(t=>Voice.clips(t).length)})`));
+// Идиомы: диалог двумя голосами; слово дня: слово и пример
+const tap = async (act, name) => { await b.ev('NEW=0;SAID=[]'); await b.ev(act); check(name, await until('NEW>0', 6000) && !(await b.ev('SAID.length')), await b.ev('[NEW,SAID]')); await b.ev('TTS.stop()'); };
+await go('idioms.html#i=butter', `!!document.querySelector('.id-line')`);
+check('идиомы: звук есть у всех, реплики разными голосами', await b.ev(`fetch('data/idioms/index.json').then(r=>r.json()).then(d=>d.items.every(i=>{const [x,y]=['a','b'].map(w=>Voice.clips(i[w].de,w));return Voice.clips(i.de).length&&x.length&&y.length&&x[0].url!==y[0].url}))`));
+await tap(`document.querySelector('.id-head .lesson-speak').click()`, 'идиома звучит готовым голосом');
+await tap(`idOpen.click();document.querySelectorAll('.id-line .lesson-speak')[1].click()`, 'реплика звучит готовым голосом');
+await b.ev(`localStorage.removeItem('dm_review')`);
+await go('review.html#', `!!document.querySelector('#rvCard.is-word')`);
+check('слово дня: звук есть у всех слов и примеров', await b.ev(`fetch('data/compounds/index.json').then(r=>r.json()).then(d=>d.items.every(i=>Voice.clips(i.de).length&&Voice.clips(i.ex).length))`));
+await tap(`document.querySelector('.fc-listen').click()`, 'слово дня звучит готовым голосом');
+await b.ev(`rvCard.click()`); await b.wait(300);
+await tap(`rvExSay.click()`, 'пример звучит готовым голосом');
 check('ошибок JS нет', !b.errors().length, b.errors());
 b.close();
 console.log(fails ? `ПРОВАЛЕНО: ${fails}` : 'PASS voice_sections_flow');

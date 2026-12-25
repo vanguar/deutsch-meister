@@ -572,6 +572,7 @@ const Progress = (() => {
       });
       out.landGame = localStorage.getItem('dm_land_game');
       out.lidLand = localStorage.getItem('dm_lid_land');
+      out.idioms = _readJson('dm_idioms');
     } catch {}
     return ProgressModel.extra(out);
   }
@@ -582,6 +583,7 @@ const Progress = (() => {
     Object.entries(x.landQuiz).forEach(([id, n]) => localStorage.setItem('dm_land_quiz:' + id, String(n)));
     if (x.landGame) localStorage.setItem('dm_land_game', String(x.landGame));
     if (x.lidLand) localStorage.setItem('dm_lid_land', x.lidLand);
+    if (x.idioms) localStorage.setItem('dm_idioms', JSON.stringify(x.idioms));
   }
 
   /* ── Читалка: позиции и сборники слов ──────────────────────────

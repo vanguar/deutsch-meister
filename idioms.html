@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" content="#16202a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <title>Немецкие идиомы | German Morning</title>
+  <meta name="description" content="Немецкие идиомы в смешных картинках: буквальный смысл, настоящее значение, пример разговора с озвучкой и тест.">
+  <link rel="canonical" href="https://vanguar.github.io/deutsch-meister/idioms.html">
+  <script src="js/i18n.js?v=294"></script>
+  <!-- платный доступ: сразу после языка, до данных и первой отрисовки -->
+  <script src="js/access.js?v=294"></script>
+  <script src="js/tg-theme.js?v=294"></script>
+  <link rel="stylesheet" href="css/base.css?v=294">
+  <link rel="stylesheet" href="css/lesson.css?v=294">
+  <link rel="stylesheet" href="css/news.css?v=294">
+  <link rel="stylesheet" href="css/idioms.css?v=294">
+  <script src="js/theme.js?v=294"></script>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<main class="news-page id-page">
+  <header class="news-head">
+    <a class="news-back" id="idBack" href="index.html">← Главная</a>
+    <div class="news-titles id-titles">
+      <div class="id-eyebrow" lang="de" dir="ltr">Redewendungen</div>
+      <h1 class="news-h1">Немецкие идиомы</h1>
+    </div>
+    <button class="news-btn" data-lang-toggle onclick="I18N.toggle()" title="Язык · Мова" aria-label="Язык · Мова">RU</button>
+    <button class="news-btn" id="themeToggle" onclick="toggleTheme()" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+  </header>
+
+  <p class="id-status" id="idStatus" role="status">Загружаем идиомы…</p>
+  <button class="news-btn" type="button" id="idRetry" hidden>Повторить</button>
+
+  <section id="idHub" hidden>
+    <p class="news-intro">На картинках — буквальный смысл. Угадайте, что немцы имеют в виду на самом деле, и откройте карточку.</p>
+    <div class="id-top">
+      <div class="id-progress"><span id="idCount"></span><div class="id-bar" aria-hidden="true"><i id="idBar"></i></div></div>
+      <a class="btn btn-primary id-start" href="#quiz">Пройти тест</a>
+    </div>
+    <div class="id-themes" id="idThemes" role="group" aria-label="Темы идиом"></div>
+    <ul class="id-grid" id="idGrid"></ul>
+  </section>
+
+  <article class="id-one" id="idOne" hidden></article>
+  <section class="id-quiz" id="idQuiz" hidden></section>
+</main>
+
+<!-- значок кнопки озвучки, тот же, что в уроках -->
+<template id="idSpeaker"><span class="lesson-speak-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg><span class="speech-wave lesson-speak-wave" aria-hidden="true"><span></span><span></span><span></span></span></span></template>
+
+<script src="js/progress-model.js?v=294"></script>
+<script src="js/progress.js?v=294"></script>
+<script src="js/cloud-sync.js?v=294"></script>
+<script src="js/sw-register.js?v=294"></script>
+<script src="js/voice.js?v=294"></script>
+<script src="js/tts.js?v=294"></script>
+<script src="js/idioms.js?v=294"></script>
+<script src="js/tabbar.js?v=294"></script>
+<script src="js/telegram.js?v=294"></script>
+<script>initTheme();</script>
+</body>
+</html>

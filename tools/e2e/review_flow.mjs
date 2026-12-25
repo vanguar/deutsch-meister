@@ -1,10 +1,11 @@
 // E2E: повторение слов (review.html + плашка на главной).
 //   python -m http.server 8765   (из корня репо)
 //   node --experimental-websocket tools/e2e/review_flow.mjs
-// 1. Новичок: плашки нет, страница объясняет, откуда берутся слова.
+// 1. Новичок: слово дня — плашка, карточка с частями, завтра следующее.
 // 2. Карточки урока A1-01 пройдены: плашка с числом слов → сессия →
 //    «Не помню» повторяется в конце → итог, +10 XP один раз в день →
-//    «На сегодня всё» и на странице, и на главной.
+//    «На сегодня всё» и на странице, и на главной. Слово дня здесь уже
+//    пройдено (seenWord), чтобы считать только слова урока.
 // 3. Вчерашние ответы: слова приходят как «Повторение», раньше новых.
 // 4. uk / ar: без русских строк; светлая тема и 320 px без прокрутки вбок.
 import { start } from './cdp.mjs';
@@ -37,16 +38,48 @@ ok(lesson.length > 0, `в A1-01 ${lesson.length} слов`);
 console.log('1. Новичок');
 await fresh('/index.html', { dm_theme: 'dark' });
 await c.wait(2500);
-ok(await c.ev(`document.getElementById('reviewCard').hidden`), 'на главной плашки нет');
+const words = await c.ev(`fetch('/data/compounds/index.json').then(r => r.json()).then(d => d.items)`);
+let s = await J(`({ hidden: reviewCard.hidden, sub: reviewSub.textContent, count: reviewCount.textContent, vocab: performance.getEntriesByType('resource').some(r => /vocab\\/index/.test(r.name)) })`);
+ok(!s.hidden && s.sub === 'Слово дня: ' + words[0].w && s.count === '1', 'плашка предлагает слово дня', s);
+ok(!s.vocab, 'словарь курса новичку не грузится');
+await c.go(B + '/review.html', 1500);
+await waitFor(`!document.getElementById('rvSession').hidden`);
+s = await J(`({ kind: rvKind.textContent, de: rvCardDE.textContent.replace(/\\u00ad/g, ''), dots: rvDots.children.length, word: rvCard.classList.contains('is-word') })`);
+ok(s.kind === 'Слово дня' && s.de === words[0].de && s.dots === 1 && s.word, 'одна карточка «Слово дня»', s);
+await c.shot('word-front.png');
+await c.ev(`rvCard.click()`); await c.wait(1400);
+s = await J(`({ parts: [...rvParts.children].map(x => x.textContent), ru: rvCardRU.textContent, ex: rvEx.textContent.replace(/\\u00ad/g, ''), gender: rvGender.textContent, say: rvExSay.dataset.speech })`);
+ok(s.parts.length === words[0].parts.length && s.ru === words[0].ru && s.ex === words[0].ex && s.say === words[0].ex, 'оборот: части, перевод, пример с озвучкой', s);
+await c.shot('word-back.png');
+await c.ev(`rvExSay.click()`); await c.wait(200);
+ok(await c.ev(`rvCard.classList.contains('flipped')`), '«Послушать» пример не переворачивает карточку');
+await c.ev(`rvGood.click()`);
+await waitFor(`!document.getElementById('rvResult').hidden`);
 await c.go(B + '/review.html', 1500);
 await waitFor(`!document.getElementById('rvResult').hidden`);
-let s = await J(`({ title: rvResultTitle.textContent, course: !rvCourse.hidden, session: !rvSession.hidden })`);
-ok(s.title === 'Пока нечего повторять' && s.course && !s.session, 'страница: «Пока нечего повторять» и ссылка на уроки', s);
+ok(await c.ev(`rvResultTitle.textContent === 'На сегодня всё'`), 'второе слово в тот же день не даётся');
+// самое длинное слово на узком экране
+const long = words.findIndex(w => w.w.startsWith('Arbeitsunf'));
+const past = Object.fromEntries(words.slice(0, long).map(w => [w.de, { b: 5, d: '2099-01-01', t: 1, n: 5, s: '2026-01-01' }]));
+for (const [width, lang] of [[320, 'ru'], [390, 'uk'], [390, 'ar']]) {
+  await fresh('/review.html', { dm_theme: 'light', dm_review: past, dm_lang: { lang, ts: Date.now() } });
+  await c.send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true });
+  await waitFor(`!document.getElementById('rvSession').hidden`); await c.wait(400);
+  await c.shot(`word-long-${lang}-front.png`);
+  const fits = `document.documentElement.scrollWidth <= innerWidth + 1 && [rvCardDE, rvParts, rvWord].every(e => e.scrollWidth <= e.clientWidth + 1)`;
+  ok(await c.ev(fits), `${width} px ${lang}: длинное слово влезает`);
+  await c.ev(`rvCard.click()`); await c.wait(1400);
+  ok(await c.ev(fits), `${width} px ${lang}: оборот влезает`);
+  if (lang === 'ar') ok(!(await c.ev(`/[а-яё]/i.test(rvCard.textContent)`)), 'ar: карточка переведена');
+  await c.shot(`word-long-${lang}-back.png`);
+}
+await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 collect();
 
 /* ── 2. первая сессия ── */
 console.log('2. Сессия после карточек A1-01');
-const opened = { dm_theme: 'dark', 'dm_sections:a1-01': { done: ['flashcards'], scores: { flashcards: 100 } },
+const seenWord = { [words[0].de]: { b: 1, d: '2099-01-01', t: 1, n: 1, s: today } };
+const opened = { dm_theme: 'dark', dm_review: seenWord, 'dm_sections:a1-01': { done: ['flashcards'], scores: { flashcards: 100 } },
   dm_progress: { xp: 40, streak: 1, lastActive: today, completedLessons: [], lessonScores: {} } };
 await fresh('/index.html', opened);
 ok(await waitFor(`!document.getElementById('reviewCard').hidden`), 'плашка появилась');
@@ -59,7 +92,7 @@ ok(/^около \d+ мин на сегодня$/.test(s.sub), `подпись: �
 await c.ev(`reviewCard.scrollIntoView({ block: 'center', behavior: 'instant' })`); await c.wait(200);
 await c.shot('review-home.png');
 await c.ev(`reviewCard.click()`);
-ok(await waitFor(`location.pathname.endsWith('/review.html') && !document.getElementById('rvSession').hidden`), 'тап → review.html, сессия открыта');
+ok(await waitFor(`location.pathname.endsWith('/review.html') && document.getElementById('rvSession')?.hidden === false`), 'тап → review.html, сессия открыта');
 s = await J(`({ status: rvStatus.textContent, kind: rvKind.textContent, de: rvCardDE.textContent, counter: rvCounter.textContent, dots: rvDots.children.length })`);
 ok(s.kind === 'Новое слово' && s.de === lesson[0], 'первая карточка — первое слово урока, «Новое слово»', s);
 ok(s.dots === expectNew && s.counter === `Карточка 1 из ${expectNew}`, 'точки и счётчик', s);
@@ -77,7 +110,7 @@ await c.ev(`rvCard.click()`); await c.wait(80); await c.ev(`rvGood.click()`);
 ok(await waitFor(`!document.getElementById('rvResult').hidden`), 'итог сессии');
 s = await J(`({ title: rvResultTitle.textContent, text: rvResultText.textContent,
   stats: [...rvResultStats.children].map(li => li.textContent), more: !rvMore.hidden,
-  review: JSON.parse(localStorage.dm_review), xp: Progress.getXP() })`);
+  review: Object.fromEntries(Object.entries(JSON.parse(localStorage.dm_review)).filter(([de]) => de !== ${JSON.stringify(words[0].de)})), xp: Progress.getXP() })`);
 const first = lesson[0];
 ok(s.title === 'Готово!' && s.stats.join('|') === `${expectNew}повторено|${expectNew - 1}сразу вспомнили|1вернутся завтра|+10XP`, 'итог: статистика и +10 XP', s.stats);
 ok(Object.keys(s.review).length === expectNew, `записано ${expectNew} слов`);
@@ -101,7 +134,7 @@ collect();
 
 /* ── 3. вчерашние ответы ── */
 console.log('3. Повторы приходят раньше новых');
-const rev = {};
+const rev = { ...seenWord };
 lesson.slice(0, 3).forEach((de, i) => { rev[de] = { b: 1 + i, d: yesterday, t: 1, n: 1, s: yesterday }; });
 await fresh('/review.html', { ...opened, dm_review: rev });
 await waitFor(`!document.getElementById('rvSession').hidden`);

@@ -23,6 +23,11 @@
    SESSION_MAX карточек: после недели перерыва человек не получает
    стену из сотни слов, а проходит её порциями.
    Слова, отмеченные «Знаю» во вкладке «Словарь», новыми не предлагаются.
+
+   Слово дня (data/compounds/index.json, tools/compounds) — длинное или
+   «непереводимое» слово: одно новое в день, по порядку файла, сверх
+   лимита новых слов и независимо от пройденных уроков. Дальше оно живёт
+   по тем же интервалам и в том же dm_review. Признак — поле parts.
    ═══════════════════════════════════════════════ */
 
 const Review = (() => {
@@ -97,11 +102,12 @@ const Review = (() => {
   function knownWords() {
     return readJson('dm_vocab_known') || {};
   }
-  // Есть ли смысл вообще грузить словарь: без пройденных карточек и без
-  // истории повторений колода заведомо пуста
-  function hasAnything() {
+  // Нужен ли словарь курса (~140 КБ): без пройденных карточек и без истории
+  // повторений из него нечего взять, хватит слова дня
+  function needsCourse(words) {
     if (openedLessons().size) return true;
-    return Object.keys(read()).length > 0;
+    const own = new Set(words.map(it => it.de));
+    return Object.keys(read()).some(de => !own.has(de));
   }
 
   /* ── план на день ──
@@ -109,7 +115,8 @@ const Review = (() => {
      Повторы: все слова с записью и днём показа ≤ сегодня (сначала самые
      просроченные, потом с меньшей ступенью). Новые: слова открытых уроков
      без записи, не отмеченные «Знаю», в порядке курса, сколько осталось
-     от дневного лимита.                                                  */
+     от дневного лимита. word — новое слово дня, если сегодня его ещё не
+     было.                                                                */
   function plan(items, opts) {
     opts = opts || {};
     const day = opts.day || today();
@@ -124,7 +131,11 @@ const Review = (() => {
     let next = null;
     const nextDay = addDays(day, 1);
     let introduced = 0;
-    Object.values(map).forEach(r => { if (r.s === day) introduced++; });
+    const words = list.filter(it => it && it.parts);
+    const own = new Set(words.map(it => it.de));
+    Object.entries(map).forEach(([de, r]) => { if (r.s === day && !own.has(de)) introduced++; });
+    const unseen = words.filter(it => !map[it.de]);
+    const word = words.some(it => map[it.de] && map[it.de].s === day) ? null : unseen[0] || null;
     const newLeft = Math.max(0, NEW_PER_DAY - introduced);
     let freshTotal = 0;
 
@@ -139,7 +150,7 @@ const Review = (() => {
         }
         return;
       }
-      if (it.news || !lessons.has(it.l) || known[it.de]) return;
+      if (it.parts || it.news || !lessons.has(it.l) || known[it.de]) return;
       freshTotal++;
       if (fresh.length < newLeft) fresh.push(it);
     });
@@ -147,46 +158,61 @@ const Review = (() => {
 
     // завтра придут и новые слова, если они ещё остались в открытых уроках
     const freshLeft = freshTotal - fresh.length;
-    if (freshLeft > 0) next = nextDay;      // раньше завтрашнего дня ничего не бывает
+    const wordsLeft = unseen.length - (word ? 1 : 0);
+    if (freshLeft > 0 || wordsLeft > 0) next = nextDay;      // раньше завтрашнего дня ничего не бывает
     return {
       day,
       due,
       fresh,
-      total: due.length + fresh.length,
-      tomorrow: tomorrow + Math.min(NEW_PER_DAY, freshLeft),
+      word,
+      total: due.length + fresh.length + (word ? 1 : 0),
+      tomorrow: tomorrow + Math.min(NEW_PER_DAY, freshLeft) + (wordsLeft > 0 ? 1 : 0),
       next,
       tracked: Object.keys(map).length,
       opened: lessons.size
     };
   }
 
-  // Колода одной сессии: сначала повторы, потом новые
+  // Колода одной сессии: слово дня, потом повторы, потом новые
   function session(p) {
-    return p.due.concat(p.fresh).slice(0, SESSION_MAX);
+    return (p.word ? [p.word] : []).concat(p.due, p.fresh).slice(0, SESSION_MAX);
   }
 
   function minutes(n) {
     return Math.max(1, Math.round(n * SECONDS_PER_CARD / 60));
   }
 
-  /* ── словарь ── */
-  let loading = null;
+  /* ── данные ── */
+  const loading = {};
+  function getItems(name) {
+    if (!loading[name]) {
+      loading[name] = fetch('data/' + name + '/index.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(d => d.items || [])
+        .catch(e => { delete loading[name]; throw e; });
+    }
+    return loading[name];
+  }
+  // Слова дня + слова курса, если они нужны. Без файла слова дня повторение
+  // работает как раньше.
   function load() {
-    // на главной словарь уже может быть загружен вкладкой «Словарь»
-    if (typeof Vocab !== 'undefined' && Vocab.load) return Vocab.load();
-    if (loading) return loading;
-    loading = fetch('data/vocab/index.json')
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(d => d.items || [])
-      .catch(e => { loading = null; throw e; });
-    return loading;
+    return getItems('compounds').catch(e => { if (needsCourse([])) return []; throw e; }).then(words => {
+      if (!needsCourse(words)) return words;
+      // на главной словарь уже может быть загружен вкладкой «Словарь»
+      const course = typeof Vocab !== 'undefined' && Vocab.load ? Vocab.load() : getItems('vocab');
+      return course.then(items => words.concat(items));
+    });
+  }
+  // Список собран без курса, а он понадобился (прогресс пришёл из облака)
+  function isStale(items) {
+    return !items.some(it => !it.parts) && needsCourse(items);
   }
 
   return {
     KEY, NEW_PER_DAY, SESSION_MAX, INTERVALS,
     today, addDays, daysBetween,
     read, write, schedule, answer,
-    openedLessons, hasAnything, plan, session, minutes, load
+    openedLessons, needsCourse, plan, session, minutes, load, isStale
   };
 })();
 if (typeof module !== 'undefined') module.exports = Review;

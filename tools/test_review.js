@@ -66,7 +66,7 @@ items.push({ de: 'news-word', ru: 'x', lv: 'b1', news: 'n1' });
 /* ── пустая колода: без пройденных карточек ничего не предлагается ── */
 {
   const { R } = env();
-  assert.equal(R.hasAnything(), false);
+  assert.equal(R.needsCourse([]), false);
   const p = R.plan(items, { day: '2026-12-11' });
   assert.equal(p.total, 0);
   assert.equal(p.opened, 0);
@@ -79,7 +79,7 @@ items.push({ de: 'news-word', ru: 'x', lv: 'b1', news: 'n1' });
     'dm_sections:a1-02': { done: ['fill', 'choice'], scores: {} },   // карточки не пройдены
     dm_progress: { completedLessons: ['a1-03'], lessonScores: {} }
   });
-  assert.equal(R.hasAnything(), true);
+  assert.equal(R.needsCourse([]), true);
   const p = R.plan(items, { day: '2026-12-11' });
   deq(p.fresh.map(i => i.de), [...items.slice(0, 6), ...items.slice(12, 16)].map(i => i.de),
     'новые — по порядку курса, только открытые уроки, не больше 10 в день');
@@ -152,6 +152,41 @@ items.push({ de: 'news-word', ru: 'x', lv: 'b1', news: 'n1' });
   assert.ok(ms < 20, `план на 1300 слов: ${ms.toFixed(2)} мс`);
   const size = JSON.stringify(M.review(map)).length;
   assert.ok(size < 80000, `снимок повторения на весь словарь компактный: ${size} байт`);
+}
+
+/* ── слово дня: одно в день, сверх лимита, без уроков, потом обычные повторы ── */
+{
+  const words = ['A', 'B'].map(x => ({ de: 'die ' + x, ru: 'x', parts: [{ de: 'x', ru: 'x' }] }));
+  const all = words.concat(items);
+  const t0 = new Date(2026, 11, 11, 9).getTime();
+  const { R } = env();
+  let p = R.plan(all, { day: '2026-12-11' });
+  assert.equal(p.word.de, 'die A', 'новичок без уроков получает первое слово');
+  assert.equal(p.total, 1);
+  R.answer('die A', true, t0);
+  assert.equal(R.needsCourse(words), false, 'ради слова дня словарь курса не грузим');
+  p = R.plan(all, { day: '2026-12-11' });
+  deq([p.word, p.total, p.next, p.tomorrow], [null, 0, '2026-12-12', 2], 'второе — только завтра, вместе с повтором первого');
+  p = R.plan(all, { day: '2026-12-12' });
+  deq(R.session(p).map(i => i.de), ['die B', 'die A'], 'завтра: новое слово и повтор вчерашнего');
+  p = R.plan(all, { day: '2026-12-20', map: Object.fromEntries(words.map(w => [w.de, { b: 3, d: '2027-01-05', t: 1, n: 3, s: '2026-12-01' }])) });
+  deq([p.word, p.total, p.next], [null, 0, '2027-01-05'], 'слова кончились — остаются повторы');
+
+  const course = env({ 'dm_sections:a1-01': { done: ['flashcards'] }, 'dm_sections:a1-02': { done: ['flashcards'] } });
+  p = course.R.plan(all, { day: '2026-12-11' });
+  deq([p.fresh.length, p.total, course.R.session(p)[0].de], [10, 11, 'die A'], 'слово дня не отнимает место у новых');
+  course.R.answer('die A', false, t0);
+  p = course.R.plan(all, { day: '2026-12-11' });
+  deq([p.fresh.length, p.word], [10, null], 'и не тратит дневной лимит');
+  assert.equal(course.R.isStale(words), true, 'пришёл прогресс уроков — нужен словарь');
+  assert.equal(course.R.isStale(all), false);
+
+  // Настоящие слова: оба вида, перевод на трёх языках той же формы
+  const load = f => JSON.parse(read(f)).items;
+  const ru = load('data/compounds/index.json');
+  assert.equal(ru.length, 60);
+  deq([...new Set(ru.map(w => w.k))].sort(), ['k', 'u']);
+  for (const lang of ['uk', 'ar']) deq(load(`i18n/${lang}/compounds/index.json`).map(w => [w.de, w.parts.length, w.ex]), ru.map(w => [w.de, w.parts.length, w.ex]));
 }
 
 /* ── битые данные не ломают расписание ── */

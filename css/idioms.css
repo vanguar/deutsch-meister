@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════
+   css/idioms.css — «Немецкие идиомы» (idioms.html)
+   Шапка — css/news.css, кнопка озвучки — css/lesson.css.
+   Рисунки со своим фоном, одинаковые в обеих темах.
+   ═══════════════════════════════════════════════ */
+.id-page { max-width: 760px; }
+.id-page [hidden] { display: none; }
+.id-titles { min-width: 0; }
+.id-eyebrow { margin: 6px 0 9px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2-text); }
+.id-page .news-h1 { font-size: clamp(27px, 5vw, 38px); line-height: 1.14; }
+.id-page h2:focus, .id-mean:focus { outline: none; }
+.id-status { margin: 14px 0; color: var(--text-muted); font-size: 14px; }
+
+.id-top { display: flex; align-items: center; gap: 14px; }
+.id-progress { flex: 1; min-width: 0; color: var(--text-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.id-bar { height: 6px; margin-top: 7px; overflow: hidden; border-radius: 3px; background: var(--surface3); }
+.id-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent2); transition: width .4s ease; }
+.id-start { flex: none; }
+
+.id-themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.id-chip { min-height: 38px; padding: 7px 14px; border: 1px solid var(--border); border-radius: var(--r-full); background: var(--surface2); color: var(--text); font: 600 14px/1.3 var(--font-body); cursor: pointer; }
+.id-chip[aria-pressed="true"] { border-color: var(--accent2); background: var(--accent2); color: var(--text-on-btn); }
+
+.id-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.id-grid li { min-width: 0; }
+.id-card { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface2); color: var(--text); text-decoration: none; transition: border-color var(--t-fast), transform var(--t-fast); -webkit-tap-highlight-color: transparent; }
+.id-card img { display: block; width: 100%; height: auto; aspect-ratio: 320 / 200; }
+.id-card-de { padding: 10px 12px 0; color: var(--text-strong); font-size: 15px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.id-card-lit { padding: 4px 12px 12px; color: var(--text-muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.id-lv, .id-seen { position: absolute; top: 8px; padding: 2px 7px; border-radius: 7px; background: #2b3440; color: #fff; font-size: 12px; font-weight: 700; }
+.id-lv { inset-inline-start: 8px; }
+.id-seen { inset-inline-end: 8px; background: #187a41; }
+@media (hover: hover) { .id-card:hover { border-color: var(--accent2-text); transform: translateY(-2px); } }
+.id-card:active { transform: scale(.98); }
+.id-card:focus-visible, .id-chip:focus-visible, .id-option:focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }
+
+.id-one, .id-quiz { max-width: 560px; margin: 6px auto 0; }
+.id-big { display: block; width: 100%; height: auto; aspect-ratio: 320 / 200; border-radius: var(--r-lg); }
+.id-head { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.id-head .lesson-speak, .id-line .lesson-speak { flex: none; }
+.id-head h2 { min-width: 0; margin: 0; color: var(--text-strong); font: 700 clamp(22px, 6vw, 28px)/1.25 'Playfair Display', serif; overflow-wrap: anywhere; }
+.id-lit, .id-like { margin: 10px 0 0; color: var(--text); font-size: 15px; line-height: 1.5; }
+.id-lit > span, .id-like > span { color: var(--text-muted); }
+.id-open { width: 100%; margin-top: 16px; }
+.id-mean { margin-top: 16px; padding: 16px; border: 1px solid color-mix(in srgb, var(--accent2) 40%, var(--border)); border-radius: var(--r-lg); background: var(--surface); animation: id-rise .35s ease-out; }
+@keyframes id-rise { from { opacity: 0; transform: translateY(12px); } }
+.id-ru { margin: 0; color: var(--text-strong); font-size: 19px; font-weight: 700; line-height: 1.4; }
+.id-mean h3 { margin: 18px 0 10px; color: var(--text-muted); font: 600 13px/1.4 var(--font-body); }
+.id-talk { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.id-line { display: flex; align-items: center; gap: 10px; max-width: 94%; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface2); }
+.id-line.is-b { justify-self: end; background: color-mix(in srgb, var(--accent2) 11%, var(--surface)); }
+.id-line p { min-width: 0; margin: 0; color: var(--text-strong); font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.id-tr { display: block; margin-top: 2px; color: var(--text-muted); font-size: 14px; }
+.id-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+
+.id-step { margin: 0 0 6px; color: var(--text-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.id-quiz h2 { margin: 0 0 14px; color: var(--text-strong); font-size: 21px; line-height: 1.35; overflow-wrap: anywhere; }
+.id-ask { margin: 0 0 14px; color: var(--accent2-text); font: 700 24px/1.3 'Playfair Display', serif; overflow-wrap: anywhere; }
+.id-options { display: grid; gap: 9px; margin-top: 14px; }
+.id-option { width: 100%; min-height: 50px; padding: 11px 14px; border: 1px solid var(--border-light); border-radius: var(--r-md); background: var(--surface2); color: var(--text-strong); font: 600 15px/1.4 var(--font-body); text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.id-option:disabled { cursor: default; color: var(--text-muted); }
+.id-option.is-right { border-color: var(--correct); background: color-mix(in srgb, var(--correct) 16%, var(--surface2)); color: var(--text-strong); }
+.id-option.is-wrong { border-color: var(--wrong); background: color-mix(in srgb, var(--wrong) 14%, var(--surface2)); color: var(--text-strong); }
+.id-option.is-right::after { content: ' ✓'; }
+.id-option.is-wrong::after { content: ' ✕'; }
+.id-answer { margin-top: 14px; }
+.id-answer p { margin: 0 0 12px; color: var(--text); font-size: 15px; line-height: 1.5; }
+.id-answer .btn { width: 100%; }
+.id-result { padding: 28px 18px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); text-align: center; }
+.id-result p { margin: 0 0 16px; color: var(--text-muted); }
+.id-result .id-xp { color: var(--accent); font-weight: 700; }
+.id-result .btn { margin: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .id-mean { animation: none; }
+  .id-card, .id-bar i { transition: none; }
+}
+@media (max-width: 360px) { .id-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }

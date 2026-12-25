@@ -9,18 +9,18 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <title>Повторение слов | German Morning</title>
-  <meta name="description" content="Повторение слов из пройденных уроков немецкого по интервалам: несколько минут в день, чтобы слова не забывались.">
+  <meta name="description" content="Повторение слов из пройденных уроков немецкого по интервалам и слово дня: длинное немецкое слово по частям.">
   <link rel="canonical" href="https://vanguar.github.io/deutsch-meister/review.html">
-  <script src="js/i18n.js?v=293"></script>
+  <script src="js/i18n.js?v=294"></script>
   <!-- платный доступ: сразу после языка, до данных и первой отрисовки -->
-  <script src="js/access.js?v=293"></script>
-  <script src="js/tg-theme.js?v=293"></script>
-  <link rel="stylesheet" href="css/base.css?v=293">
-  <link rel="stylesheet" href="css/lesson.css?v=293">
-  <link rel="stylesheet" href="css/exercises.css?v=293">
-  <link rel="stylesheet" href="css/news.css?v=293">
-  <link rel="stylesheet" href="css/review.css?v=293">
-  <script src="js/theme.js?v=293"></script>
+  <script src="js/access.js?v=294"></script>
+  <script src="js/tg-theme.js?v=294"></script>
+  <link rel="stylesheet" href="css/base.css?v=294">
+  <link rel="stylesheet" href="css/lesson.css?v=294">
+  <link rel="stylesheet" href="css/exercises.css?v=294">
+  <link rel="stylesheet" href="css/news.css?v=294">
+  <link rel="stylesheet" href="css/review.css?v=294">
+  <script src="js/theme.js?v=294"></script>
 </head>
 <body>
 
@@ -51,12 +51,21 @@
           <div class="card-badge" id="rvKind">Повторение</div>
           <div class="card-de" id="rvCardDE" lang="de" dir="ltr">…</div>
           <button type="button" class="lesson-speak fc-listen" data-speech="" data-speech-action="Послушать" title="Послушать"><span class="lesson-speak-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg><span class="speech-wave lesson-speak-wave" aria-hidden="true"><span></span><span></span><span></span></span></span><span class="fc-listen-label">Послушать</span></button>
-          <div class="card-hint">Вспомните перевод и нажмите на карточку</div>
+          <div class="card-hint" id="rvHint">Вспомните перевод и нажмите на карточку</div>
         </div>
         <div class="card-face back">
-          <div class="card-badge">Перевод</div>
+          <div class="card-badge" id="rvBackKind">Перевод</div>
+          <!-- слово дня: части разъезжаются при перевороте (css/review.css) -->
+          <div class="rv-parts" id="rvParts" dir="ltr" hidden></div>
           <div class="card-ru" id="rvCardRU">…</div>
           <div class="card-ipa" id="rvCardIPA" dir="ltr"></div>
+          <div class="rv-word" id="rvWord" hidden>
+            <p class="rv-gender" id="rvGender"></p>
+            <div class="rv-ex">
+              <button type="button" class="lesson-speak" id="rvExSay" data-speech="" title="Послушать" aria-label="Послушать"><span class="lesson-speak-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg><span class="speech-wave lesson-speak-wave" aria-hidden="true"><span></span><span></span><span></span></span></span></button>
+              <p><span class="rv-ex-de" id="rvEx" lang="de" dir="ltr"></span><span class="rv-ex-ru" id="rvExRu"></span></p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -82,22 +91,23 @@
   <details class="rv-how">
     <summary>Как это работает</summary>
     <p>Сюда попадают слова уроков, в которых вы прошли карточки. Каждый день — повторение и до 10 новых слов.</p>
+    <p>Слово дня — одно длинное или «непереводимое» немецкое слово в день. Оно собрано из простых слов: поняв части, вы поймёте и целое. Потом оно повторяется вместе с остальными.</p>
     <p>«Помню» — слово вернётся позже: через 1, 3, 7, 16, 35 и 90 дней. «Не помню» — ещё раз в конце этой сессии и снова завтра.</p>
     <p>Слова, отмеченные «Знаю» в словаре, новыми не предлагаются.</p>
   </details>
 </main>
 
-<script src="js/progress-model.js?v=293"></script>
-<script src="js/progress.js?v=293"></script>
-<script src="js/cloud-sync.js?v=293"></script>
-<script src="js/sw-register.js?v=293"></script>
-<script src="js/voice.js?v=293"></script>
-<script src="js/tts.js?v=293"></script>
-<script src="js/flashcards.js?v=293"></script>
-<script src="js/review.js?v=293"></script>
-<script src="js/review-page.js?v=293"></script>
-<script src="js/tabbar.js?v=293"></script>
-<script src="js/telegram.js?v=293"></script>
+<script src="js/progress-model.js?v=294"></script>
+<script src="js/progress.js?v=294"></script>
+<script src="js/cloud-sync.js?v=294"></script>
+<script src="js/sw-register.js?v=294"></script>
+<script src="js/voice.js?v=294"></script>
+<script src="js/tts.js?v=294"></script>
+<script src="js/flashcards.js?v=294"></script>
+<script src="js/review.js?v=294"></script>
+<script src="js/review-page.js?v=294"></script>
+<script src="js/tabbar.js?v=294"></script>
+<script src="js/telegram.js?v=294"></script>
 <script>initTheme();</script>
 </body>
 </html>
