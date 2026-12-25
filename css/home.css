@@ -146,7 +146,7 @@ html[dir="rtl"] .ico.flip { transform: scaleX(-1); }
 .ref-title { display: block; font-size: 14px; font-weight: 700; }
 .ref-sub { display: block; font-size: 13px; color: var(--h-hint); }
 .ref-example { margin: -8px 0 18px; font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--text-strong); }
-.ref-steps { margin: 0 0 20px; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text); text-align: start; }
+.ref-steps { list-style: decimal; margin: 0 0 20px; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text); text-align: start; }
 
 /* ── заголовки ── */
 .home-head { margin: 8px 2px 18px; }

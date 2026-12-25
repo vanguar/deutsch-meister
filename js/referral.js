@@ -21,7 +21,7 @@ const Referral = (() => {
   function example() {
     const s = window.Access && Access.state();
     if (!s || !s.launched || !(s.price > 0)) return '';
-    return `<p class="ref-example">Полный доступ сейчас стоит ${s.price} ⭐ — вам придёт ${Math.floor(s.price * PERCENT / 100)} ⭐</p>`;
+    return `<p class="ref-example">При цене ${s.price} ⭐ вам придёт ${Math.floor(s.price * PERCENT / 100)} ⭐</p>`;
   }
 
   function open() {

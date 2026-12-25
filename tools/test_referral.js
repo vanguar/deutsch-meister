@@ -33,7 +33,7 @@ assert(!html.includes('ref-example'), 'доступ не продаётся — 
 for (const [price, bonus] of [[150, 30], [250, 50]]) {
   access = { launched: true, price };
   R.open();
-  assert(html.includes(`стоит ${price} ⭐ — вам придёт ${bonus} ⭐`), `пример для ${price}`);
+  assert(html.includes(`При цене ${price} ⭐ вам придёт ${bonus} ⭐`), `пример для ${price}`);
 }
 
 const url = 'https://t.me/GermanMorningBot?profile';
