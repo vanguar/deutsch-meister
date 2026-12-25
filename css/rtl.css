@@ -54,6 +54,7 @@ html[dir="rtl"] .vocab-main { direction: ltr; text-align: right; }
 html[dir="rtl"] .vocab-term { justify-content: flex-end; }
 
 /* ── Модалки ── */
+html[dir="rtl"] :is(.dm-btn, .dm-btn-ghost) { text-align: center; }
 html[dir="rtl"] .dm-close { right: auto; left: 14px; }
 html[dir="rtl"] .dm-wallet { direction: ltr; text-align: left; }   /* адреса кошельков */
 
