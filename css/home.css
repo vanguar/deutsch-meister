@@ -128,6 +128,26 @@ html[dir="rtl"] .ico.flip { transform: scaleX(-1); }
   font: inherit;
 }
 
+/* Приглашение друга (js/referral.js): строка тише, чем плитки разделов */
+.ref-row {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 48px;
+  margin-top: 8px; padding: 9px 14px;
+  border: 1px solid var(--h-line); border-radius: 14px;
+  background: transparent; color: var(--h-text);
+  font: inherit; text-align: start; cursor: pointer;
+}
+.ref-row[hidden] { display: none; }
+.ref-row .ico { flex-shrink: 0; width: 20px; height: 20px; color: var(--h-streak); }
+.ref-row .ico.sm { width: 18px; height: 18px; color: var(--h-hint); }
+.ref-row:active { background: var(--h-card2); }
+.ref-row:focus-visible { outline: 2px solid var(--h-accent); outline-offset: 2px; }
+.ref-txt { flex: 1; min-width: 0; }
+.ref-title { display: block; font-size: 14px; font-weight: 700; }
+.ref-sub { display: block; font-size: 13px; color: var(--h-hint); }
+.ref-example { margin: -8px 0 18px; font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--text-strong); }
+.ref-steps { margin: 0 0 20px; padding-inline-start: 22px; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text); text-align: start; }
+
 /* ── заголовки ── */
 .home-head { margin: 8px 2px 18px; }
 .greet-sub { font-size: 15px; color: var(--h-hint); }

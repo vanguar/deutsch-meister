@@ -36,6 +36,7 @@ const STATIC = [
   BASE + '/js/support.js?v=295',
   BASE + '/js/feasts.js?v=295',
   BASE + '/js/home.js?v=295',
+  BASE + '/js/referral.js?v=295',
   BASE + '/js/vocab.js?v=295',
   BASE + '/js/sw-register.js?v=295',
   // Читалка: оболочка библиотеки и её движок. Каталог книг — маленький
