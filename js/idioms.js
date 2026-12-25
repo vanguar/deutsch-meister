@@ -8,6 +8,8 @@
    Данные — data/idioms/index.json (tools/idioms, там же рисунки art.js).
    В списке у картинки адрес с #still: она стоит на месте, движется только
    открытая. Экраны живут в адресе: #i=<id>, #quiz — работает «Назад».
+   Без оплаты открыты первые 10 — тема «Про еду» (data/access.json, idiom):
+   остальные закрывает js/access.js, в тест новичку они не попадают.
    Прогресс — dm_idioms { seen: {id: время}, best }, облако — ProgressModel.extra.
    ═══════════════════════════════════════════════ */
 (function () {
@@ -35,6 +37,11 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* приватный режим */ }
     if (typeof Progress !== 'undefined') Progress.notify();
   }
+
+  /* ── доступ ── */
+  const can = it => !window.Access || Access.can('idiom:' + it.id);
+  // false — показана оплата; если права ещё не посчитаны, экран откроется сам
+  const allowed = it => !window.Access || Access.allow('idiom:' + it.id, route);
 
   /* ── кирпичики ── */
   const art = (it, still) => `data/idioms/art/${it.id}.svg${still ? '#still' : ''}`;
@@ -108,10 +115,10 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  // Сначала то, что человек уже открывал; похожие по смыслу рядом не ставим
+  // Только доступное; сначала то, что человек уже открывал; похожие по смыслу рядом не ставим
   function makeQuiz() {
     const { seen } = progress();
-    const list = shuffle(shuffle(items).sort((a, b) => !!seen[b.id] - !!seen[a.id]).slice(0, QUESTIONS));
+    const list = shuffle(shuffle(items.filter(can)).sort((a, b) => !!seen[b.id] - !!seen[a.id]).slice(0, QUESTIONS));
     return { pos: 0, right: 0, picked: null, list: list.map((it, i) => {
       const wrong = [];
       for (const x of shuffle(items)) {
@@ -185,9 +192,12 @@
     shownHash = location.hash;
     stopSpeech();
     if (!$('idHub').hidden) hubScroll = scrollY;
-    const it = items.find(i => '#i=' + i.id === location.hash);
+    const it = items.find(i => '#i=' + i.id === location.hash), test = location.hash === '#quiz';
+    // прямая ссылка на платную идиому — список и оплата поверх. Первая идиома
+    // бесплатна: для теста это способ дождаться, пока посчитаны права
+    if ((it || test) && !allowed(it || items[0])) { renderHub(); return; }
     if (it) { last = it.id; renderOne(it); scrollTo({ top: 0, behavior: 'instant' }); focusHead($('idOne')); return; }
-    if (location.hash === '#quiz') { quiz = makeQuiz(); renderQuestion(); scrollTo({ top: 0, behavior: 'instant' }); focusHead($('idQuiz')); return; }
+    if (test) { quiz = makeQuiz(); renderQuestion(); scrollTo({ top: 0, behavior: 'instant' }); focusHead($('idQuiz')); return; }
     renderHub();
     scrollTo({ top: hubScroll, behavior: 'instant' });
     if (last) document.querySelector(`.id-card[href="#i=${last}"]`)?.focus({ preventScroll: true });
@@ -229,6 +239,8 @@
       scrollTo({ top: 0, behavior: 'instant' });
       focusHead($('idQuiz'));
     } else if (at('#idAgain')) route();
+    // адрес уже этот (пришли по ссылке, купили доступ) — hashchange не будет
+    else if ((b = at('a[href^="#i="], a[href="#quiz"]')) && b.getAttribute('href') === location.hash) route();
     else if ((b = at('a[href="#"]'))) {
       // пустой якорь оставил бы «#» в адресе и прокрутил страницу
       e.preventDefault();

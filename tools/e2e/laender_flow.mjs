@@ -39,10 +39,11 @@ await c.ev(`localStorage.clear(); localStorage.setItem('dm_theme', 'dark')`);
 await c.go(B + '/index.html', 800);
 ok(await waitFor(`!!document.getElementById('readLaender') && typeof openLaenderPage === 'function'`, 20000), 'главная: плитка «Земли Германии»');
 // «История» вставляется после загрузки своего каталога (js/home.js initHistory) — ждём её,
-// иначе порядок зависит от скорости сети; «Повторение» скрыто, пока нечего повторять
+// иначе порядок зависит от скорости сети; «Повторение» новичку предлагает слово дня
 ok(await waitFor(`!!document.getElementById('readHistory')`, 8000), 'главная: плитка «История» появилась');
+await waitFor(`!document.getElementById('reviewCard').hidden`, 8000);
 const order = await c.ev(`[...document.querySelectorAll('.read-grid .read')].filter(b => !b.hidden).map(b => b.id).join()`);
-ok(order === 'readDialogs,readLaender,readHistory,readBooks,readNews,readFahrschule,readLid', `главная: порядок плиток ${order}`);
+ok(order === 'reviewCard,readDialogs,readIdioms,readLaender,readHistory,readBooks,readNews,readFahrschule,readHolidays,readLid', `главная: порядок плиток ${order}`);
 await c.ev(`document.getElementById('readLaender').click()`);
 ok(await waitFor(`/laender\\.html/.test(location.pathname)`, 8000), 'главная → laender.html');
 collect();

@@ -30,6 +30,7 @@
 .id-lv, .id-seen { position: absolute; top: 8px; padding: 2px 7px; border-radius: 7px; background: #2b3440; color: #fff; font-size: 12px; font-weight: 700; }
 .id-lv { inset-inline-start: 8px; }
 .id-seen { inset-inline-end: 8px; background: #187a41; }
+.acc-locked .id-seen { display: none; }
 @media (hover: hover) { .id-card:hover { border-color: var(--accent2-text); transform: translateY(-2px); } }
 .id-card:active { transform: scale(.98); }
 .id-card:focus-visible, .id-chip:focus-visible, .id-option:focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }

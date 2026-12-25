@@ -41,7 +41,7 @@ DAY_MS = 24 * 60 * 60 * 1000
 EVENTS = ("paywall_view", "paywall_click", "invoice_open", "invoice_paid",
           "invoice_cancelled", "invoice_failed")
 SECTIONS = ("lesson", "dialog", "book", "news", "history", "holiday", "land",
-            "fs", "lid", "vocab", "review")
+            "fs", "lid", "vocab", "review", "idiom")
 DONATE = "donate"
 
 # Где лежит порядок элементов для правила {"first": N}
@@ -52,6 +52,7 @@ INDEX = {
     "holiday": ("holidays", "items"),
     "land": ("laender", "items"),
     "fs": ("fahrschule", "topics"),
+    "idiom": ("idioms", "items"),
 }
 
 

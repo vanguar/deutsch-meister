@@ -317,6 +317,37 @@ await click('[data-mode="b1"]');
 await c.wait(400);
 ok(!!(await paywall()) && await c.ev(`document.getElementById('ldQuiz')?.hidden !== false`), 'LiD блок 2 → пейвол, тренировка не началась');
 
+await open('idioms.html');
+ok(await waitFor(`document.querySelectorAll('.id-card.acc-locked').length === 50`), 'идиомы: 50 под замком');
+ok(await c.ev(`[...document.querySelectorAll('.id-card')].slice(0, 10).every(a => !a.classList.contains('acc-locked'))`), 'идиомы: «Про еду» открыта');
+ok(await badgesInside(), 'идиомы: значки не закрывают текст');
+await c.ev(`document.querySelector('.id-card.acc-locked').scrollIntoView({ block: 'center', behavior: 'instant' })`); await c.wait(500);
+await c.shot('paywall-idioms.png');
+await click('.id-card.acc-locked'); await c.wait(400);
+ok(!!(await paywall()) && await c.ev(`!idHub.hidden && !/#i=/.test(location.hash)`), 'закрытая идиома → пейвол, карточка не открылась');
+await c.shot('paywall-idioms-modal.png');
+await open('idioms.html', { hash: '#i=kirschen', clear: true });
+ok(await waitFor(`!idOne.hidden && document.querySelectorAll('.id-nav .acc-locked').length === 1`) && !(await paywall()), '10-я идиома открыта, «Следующая» с замком');
+await c.shot('paywall-idioms-next.png');
+await open('idioms.html', { hash: '#i=muecke' });
+ok(await waitFor(`!!document.querySelector('.acc-modal')`) && await c.ev(`idOne.hidden && !document.querySelector('.id-ru')`), 'ссылка на платную идиому → пейвол над списком');
+srv.products = ['full_forever'];
+await c.ev(`Access.refresh()`); await waitFor(`!document.querySelector('.id-card.acc-locked')`);
+await closeModal(); await c.wait(400);
+await click('.id-card[href="#i=muecke"]');
+ok(await waitFor(`!idOne.hidden && !!document.querySelector('.id-ru')`), 'купили — та же карточка открывается без перезагрузки');
+reset();
+await open('idioms.html', { clear: true });
+await open('idioms.html', { hash: '#quiz' });
+await waitFor(`!!document.querySelector('.id-option')`);
+const quizArt = [];
+for (let i = 0; i < 10; i++) {
+  await c.ev(`document.querySelector('.id-option').click()`); await c.wait(60);
+  quizArt.push(await c.ev(`document.querySelector('.id-big').src.match(/art\\/(\\w+)/)[1]`));
+  await c.ev(`idNext.click()`); await c.wait(60);
+}
+ok(new Set(quizArt).size === 10 && await c.ev(`fetch('data/idioms/index.json').then(r => r.json()).then(d => ${JSON.stringify(quizArt)}.every(id => d.items.find(i => i.id === id).t === 'essen'))`), 'тест новичку — только из открытых идиом', quizArt);
+
 /* ════════ 3. Покупка ════════ */
 console.log('3. Покупка: счёт → paid → опрос → замки сняты без перезагрузки');
 await open('lessons/b1/lesson-03/index.html');
@@ -353,7 +384,7 @@ ok(!!(await paywall()) && await c.ev(`!document.querySelector('.acc-buy').disabl
 /* ════════ 4. Legacy ════════ */
 console.log('4. Legacy: замков нет нигде');
 reset({ legacy: true });
-for (const p of ['index.html', 'books.html', 'fahrschule.html', 'lid.html', 'lessons/b2/lesson-14/index.html']) {
+for (const p of ['index.html', 'books.html', 'fahrschule.html', 'lid.html', 'idioms.html', 'lessons/b2/lesson-14/index.html']) {
   await open(p, { clear: true });
   ok((await locks()).length === 0 && !(await paywall()), `${p}: замков нет`);
 }

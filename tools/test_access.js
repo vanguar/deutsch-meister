@@ -27,6 +27,7 @@ json('data/dialogs/index.json').items.forEach(it => keys.push('dialog:' + it.id)
 json('data/books/index.json').books.forEach(it => keys.push('book:' + it.id));
 json('data/news/index.json').items.forEach(it => keys.push('news:' + it.id));
 json('data/history/index.json').chapters.forEach(it => keys.push('history:' + it.id));
+json('data/idioms/index.json').items.forEach(it => keys.push('idiom:' + it.id));
 json('data/holidays/index.json').items.forEach(it => keys.push('holiday:' + it.id));
 [...new Set(json('data/laender/index.json').items.map(it => it.land))].forEach(l => keys.push('land:' + l));
 const fsIndex = json('data/fahrschule/index.json');
@@ -38,7 +39,8 @@ keys.push('lid:land', 'lid:exam', 'lid:miss');
 /* ── клиент: js/access.js в песочнице ── */
 const INDEX = {
   book: ['books', 'books'], news: ['news', 'items'], history: ['history', 'chapters'],
-  holiday: ['holidays', 'items'], land: ['laender', 'items'], fs: ['fahrschule', 'topics']
+  holiday: ['holidays', 'items'], land: ['laender', 'items'], fs: ['fahrschule', 'topics'],
+  idiom: ['idioms', 'items']
 };
 function orders() {
   const out = {};
@@ -116,6 +118,8 @@ cases.forEach((c, i) => {
 const { A: fresh } = client(STATES['новый'], CFG);
 const open = keys.filter(k => fresh.can(k));
 assert.deepEqual(open.filter(k => k.startsWith('lesson:')).length, 20, 'новый: открыт ровно A1 (20 уроков)');
+const freeIdioms = json('data/idioms/index.json').items.filter(i => fresh.can('idiom:' + i.id));
+assert.deepEqual([freeIdioms.length, [...new Set(freeIdioms.map(i => i.t))].join()], [10, 'essen'], 'новый: открыта ровно тема «Про еду»');
 assert.ok(fresh.can('lesson:a1-20') && !fresh.can('lesson:a2-01'));
 assert.equal(open.filter(k => k.startsWith('dialog:')).length, 11, 'новый: 10 диалогов A1 и первая сцена');
 assert.ok(fresh.can('dialog:sz-01') && !fresh.can('dialog:sz-02'), 'сцены: первая — для пробы, остальные платные');

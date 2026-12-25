@@ -4,7 +4,7 @@
    Одна точка проверки на клиенте: Access.can(key) / Access.allow(key).
    Ключ контента — «<раздел>:<id>»: lesson:a1-01, dialog:a1-01, book:kafka,
    news:<slug>, history:<slug>, holiday:<slug>, land:<земля>, fs:<юнит>,
-   lid:<режим>, vocab, review. Правила бесплатного — data/access.json
+   lid:<режим>, idiom:<id>, vocab, review. Правила бесплатного — data/access.json
    (тот же файл читает api/payments.py).
 
    Права и платежи — только на сервере (/api/access, /api/invoice): доступ
@@ -49,7 +49,8 @@
   // где лежит порядок для правила {"first": N}
   var INDEX = {
     book: ['books', 'books'], news: ['news', 'items'], history: ['history', 'chapters'],
-    holiday: ['holidays', 'items'], land: ['laender', 'items'], fs: ['fahrschule', 'topics']
+    holiday: ['holidays', 'items'], land: ['laender', 'items'], fs: ['fahrschule', 'topics'],
+    idiom: ['idioms', 'items']
   };
   var LESSON = /lessons\/(a1|a2|b1|b2)\/lesson-(\d+)\//;
 
@@ -57,7 +58,7 @@
   var src = me ? me.getAttribute('src') : 'js/access.js';
   var base = src.replace(/js\/access\.js.*$/, '');
   var path = location.pathname;
-  var page = /\/(books|news|history|holidays|laender|fahrschule|dialogs|lid)\.html$/.exec(path);
+  var page = /\/(books|news|history|holidays|laender|fahrschule|dialogs|lid|idioms)\.html$/.exec(path);
   page = page ? page[1] : '';
   var READER = { books: 'book', news: 'news', history: 'history', holidays: 'holiday', laender: 'land' };
 
@@ -279,6 +280,7 @@
     if (page === 'laender' && (d.land || d.open) && el.matches('.ld-card, [data-open]')) return 'land:' + (d.land || d.open);
     if (d.unit) return 'fs:' + d.unit;
     if (page === 'lid' && d.mode) return 'lid:' + d.mode;
+    if (page === 'idioms' && /^#i=/.test(el.getAttribute('href') || '')) return 'idiom:' + el.getAttribute('href').slice(3);
     // el.href — уже разрешённый адрес: в меню урока ссылки своего уровня
     // относительные (../lesson-05/index.html), уровня в них нет
     if (el.tagName === 'A') return lessonKey(el.href);
@@ -322,7 +324,7 @@
   var SLOT = '.lesson-status, .dlg-item-go, .hi-status, .ld-go, .fs-row-state';
   var MEDIA = '.nc-media';
   var AFTER = '.lib-card [data-book-id]';   // книга: «Читать →» 🔒
-  var SELF_AFTER = '.v-lesson, #vsLesson';
+  var SELF_AFTER = '.v-lesson, #vsLesson, .id-nav a';
 
   function lock(el) {
     if (el.classList.contains('acc-locked')) return;
@@ -435,7 +437,7 @@
       '<p class="dm-text acc-lead">Этот материал входит в полный доступ. Один платёж — и открыт весь курс, включая всё, что появится позже.</p>' +
       '<ul class="acc-list">' +
         '<li><span aria-hidden="true">📚</span><span>Все уроки A1–B2 с упражнениями и озвучкой</span></li>' +
-        '<li><span aria-hidden="true">💬</span><span>Все диалоги A2–B2</span></li>' +
+        '<li><span aria-hidden="true">💬</span><span>Все диалоги A2–B2 и все идиомы</span></li>' +
         '<li><span aria-hidden="true">📖</span><span>Книги, новости, история Германии и праздники</span></li>' +
         '<li><span aria-hidden="true">🗺️</span><span>Все 16 земель Германии</span></li>' +
         '<li><span aria-hidden="true">🚗</span><span>Автошкола и пробный экзамен</span></li>' +
