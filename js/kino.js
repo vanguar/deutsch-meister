@@ -80,7 +80,7 @@
     const next = data.items[data.items.indexOf(scene) + 1], film = data.films[scene.film];
     all = false;
     $('knScene').innerHTML = `
-      <div class="kn-screen"><video id="knVideo" src="data/kino/${scene.id}.mp4" poster="data/kino/${scene.id}.jpg" width="854" height="356" preload="none" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video></div>
+      <div class="kn-screen"><video id="knVideo" src="data/kino/${scene.id}.mp4" poster="data/kino/${scene.id}.jpg" width="854" height="${film.h || 356}" style="aspect-ratio:854/${film.h || 356}" preload="none" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video></div>
       <p class="kn-fail" id="knFail" role="status" hidden>Ролик не загрузился. Проверьте интернет и нажмите ▶ ещё раз.</p>
       <h2 tabindex="-1">${de(scene.de)}</h2>
       <p class="kn-sub"><span>${esc(scene.title)}</span> · <span dir="ltr">${scene.lv}</span> · ${String(scene.mb).replace('.', ',')} <span>МБ</span></p>

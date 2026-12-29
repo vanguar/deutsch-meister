@@ -18,11 +18,15 @@ const CAST = {
   rex: { g: 'm', v: 0, name: ['Рекс', 'Рекс', 'ريكس'], de: 'Rex' },
   phil: { g: 'm', v: 1, name: ['Фил', 'Філ', 'فيل'], de: 'Phil' },
   jay: { g: 'm', v: 2, name: ['Джей', 'Джей', 'جاي'], de: 'Jay' },
-  elder: { g: 'm', v: 2, name: ['Старейшина', 'Старійшина', 'الشيخ'], de: 'Ältester' }
+  elder: { g: 'm', v: 2, name: ['Старейшина', 'Старійшина', 'الشيخ'], de: 'Ältester' },
+  emo: { g: 'm', v: 0, name: ['Эмо', 'Емо', 'إيمو'], de: 'Emo' },
+  proog: { g: 'm', v: 2, name: ['Пруг', 'Пруг', 'بروغ'], de: 'Proog' }
 };
 const FILMS = {
   tos: { title: 'Tears of Steel', year: 2012, by: '© Blender Foundation | mango.blender.org', music: 'Joram Letwory', license: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/', home: 'https://mango.blender.org/' },
-  sf: { title: 'Sprite Fright', year: 2021, by: '© Blender Foundation | studio.blender.org', music: 'Ben J. Lee', license: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', home: 'https://studio.blender.org/projects/sprite-fright/' }
+  sf: { title: 'Sprite Fright', year: 2021, by: '© Blender Foundation | studio.blender.org', music: 'Ben J. Lee', license: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', home: 'https://studio.blender.org/projects/sprite-fright/' },
+  // h — высота кадра при ширине 854, если не как у остальных (356)
+  ed: { title: 'Elephants Dream', year: 2006, by: '© 2006 Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org', music: 'Jan Morgenstern', license: 'CC BY 2.5', url: 'https://creativecommons.org/licenses/by/2.5/', home: 'https://orange.blender.org/', h: 480 }
 };
 const need = (ok, why) => { if (!ok) throw new Error('Кино: ' + why); };
 

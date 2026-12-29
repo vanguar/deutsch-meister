@@ -1,10 +1,12 @@
 """Звук без английских голосов, когда у фильма нет готовой дорожки.
 
-  python tools/kino/bed.py sf-a 14.314     work/sf-a.webm + work/sf.srt → work/sf-a-me.wav
+  python tools/kino/bed.py sf-a 14.314       work/sf-a.webm + work/sf.srt → work/sf-a-me.wav
+  python tools/kino/bed.py ed-a 45 26        звук 5.1 из work/ed-sound.webm: с 45-й секунды, 26 секунд
 
 Голоса в фильме стоят ровно по центру. Там, где по субтитрам говорят, берём
 только то, что слева и справа разное (музыка, лес), и подкладываем ровный шум
 места, собранный из тихих кусков самого фильма. Где молчат — звук как был.
+У звука 5.1 голос лежит в среднем канале: в речи его просто не берём.
 """
 import os
 import re
@@ -38,12 +40,54 @@ def level(x):
     return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 
 
+def surround(piece, start, length):
+    path = os.path.join(WORK, piece.split('-')[0] + '-sound.webm')
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'quiet', '-i', path, '-vn', '-ss', str(start), '-t', str(length), '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True).stdout
+    l, r, c, low, bl, br = np.frombuffer(raw, 'f4').reshape(-1, 6).astype('f8').T
+    talk = speech(piece, start, len(l))
+    sides = np.stack([l + .7 * bl, r + .7 * br], 1) + .5 * low[:, None]
+    # отголосок голоса в боковых каналах считаем по среднему и вычитаем
+    _, _, C = stft(c, RATE, nperseg=4096)
+    on = np.interp(np.arange(C.shape[1]) * 2048, np.arange(len(c)), talk) > .5
+    clean = []
+    for x in sides.T:
+        _, _, X = stft(x, RATE, nperseg=4096)
+        H = (X[:, on] * C[:, on].conj()).sum(1) / ((np.abs(C[:, on]) ** 2).sum(1) + 1e-12)
+        y = istft(X - H[:, None] * C, RATE, nperseg=4096)[1][:len(c)]
+        clean.append(np.pad(y, (0, len(c) - len(y))))
+    mask = smooth(talk)
+    band = butter(4, [300, 3400], 'band', fs=RATE, output='sos')
+    k = talk > 0
+    print(f'{piece}: {len(c) / RATE:.1f} с, речь {k.mean():.0%}; полоса голоса в речи: средний канал {level(sosfiltfilt(band, c)[k]):.1f}, '
+          f'бока до {level(sosfiltfilt(band, sides[:, 0])[k]):.1f}, после {level(sosfiltfilt(band, clean[0])[k]):.1f} дБ')
+    save(piece, 1.6 * (sides * np.sqrt(1 - mask) + np.stack(clean, 1) * np.sqrt(mask) + .7 * c[:, None] * (1 - mask)))
+
+
+def speech(piece, start, n):
+    talk = np.zeros(n)
+    for a, z in spoken(piece.split('-')[0]):
+        talk[max(0, int((a - start) * RATE)):max(0, int((z - start) * RATE))] = 1
+    return talk
+
+
+def smooth(talk):
+    k = int(RATE * FADE)
+    return np.convolve(np.pad(talk, k, mode='edge'), np.ones(k) / k, 'same')[k:-k][:, None]
+
+
+def save(piece, out):
+    # удары и музыка в паузах не громче голоса
+    w = int(RATE * .2)
+    loud = np.sqrt(np.convolve((out ** 2).mean(1), np.hanning(w) / np.hanning(w).sum(), 'same')) + 1e-9
+    out = out * np.minimum(1, 10 ** (LOUDEST / 20) / loud)[:, None]
+    wavfile.write(os.path.join(WORK, piece + '-me.wav'), RATE, (np.clip(out, -1, 1) * 32767).astype('i2'))
+
+
 def main(piece, start):
     raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'quiet', '-i', os.path.join(WORK, piece + '.webm'), '-ac', '2', '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True).stdout
     x = np.frombuffer(raw, 'f4').reshape(-1, 2).astype('f8')
-    n, talk = len(x), np.zeros(len(x))
-    for a, z in spoken(piece.split('-')[0]):
-        talk[max(0, int((a - start) * RATE)):max(0, int((z - start) * RATE))] = 1
+    n = len(x)
+    talk = speech(piece, start, n)
     mid, side = x.mean(1), (x[:, 0] - x[:, 1]) / 2
 
     # часть голоса, которая всё же попала в разницу каналов, вычитаем: считаем её по центру
@@ -69,21 +113,18 @@ def main(piece, start):
     # разница каналов — в оба канала одинаково, иначе на телефоне с одним динамиком она пропадёт
     bass = sosfiltfilt(butter(4, 110, 'low', fs=RATE, output='sos'), mid)
     clean = (side * 1.6 + bass * .8)[:, None] + tone
-    k = int(RATE * FADE)
-    mask = np.convolve(np.pad(talk, k, mode='edge'), np.ones(k) / k, 'same')[k:-k][:, None]
+    mask = smooth(talk)
     out = x * np.sqrt(1 - mask) + clean * np.sqrt(mask)
-
-    # удары и музыка в паузах не громче голоса
-    w = int(RATE * .2)
-    loud = np.sqrt(np.convolve((out ** 2).mean(1), np.hanning(w) / np.hanning(w).sum(), 'same')) + 1e-9
-    out *= np.minimum(1, 10 ** (LOUDEST / 20) / loud)[:, None]
 
     band = butter(4, [300, 3400], 'band', fs=RATE, output='sos')
     on = talk > 0
     print(f'{piece}: {n / RATE:.1f} с, речь {on.mean():.0%}; полоса голоса в речи: было {level(sosfiltfilt(band, mid)[on]):.1f}, '
           f'разница каналов до вычитания {level(sosfiltfilt(band, raw_side)[on]):.1f}, '
           f'после {level(sosfiltfilt(band, side)[on]):.1f}, шум места {level(sosfiltfilt(band, tone[:, 0])[on]):.1f} дБ')
-    wavfile.write(os.path.join(WORK, piece + '-me.wav'), RATE, (np.clip(out, -1, 1) * 32767).astype('i2'))
+    save(piece, out)
 
 
-main(sys.argv[1], float(sys.argv[2]))
+if len(sys.argv) > 3:
+    surround(sys.argv[1], float(sys.argv[2]), float(sys.argv[3]))
+else:
+    main(sys.argv[1], float(sys.argv[2]))

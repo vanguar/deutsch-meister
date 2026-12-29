@@ -22,6 +22,7 @@ TIMES = os.path.join(HERE, 'times.json')
 RATE = 48000
 FASTEST = 1.2     # быстрее реплику не гоним: лучше сократить текст
 VOICE_DB, DUCK_DB = 1.5, -7
+HEAVY = 3.8e6     # байт
 
 
 def ff(args, data=None):
@@ -88,10 +89,13 @@ def make(s, gains):
     video = os.path.join(HERE, 'work', s['src'] + '.webm')
     mp4 = os.path.join(OUT, s['id'] + '.mp4')
     length = s['z'] - s['a']
-    ff(['-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', 'pipe:0', '-copyts', '-i', video,
-        '-filter_complex', f"[1:v]trim=start={s['a']}:end={s['z']},setpts=PTS-STARTPTS,fade=t=in:d=0.3,fade=t=out:st={length - .35:.3f}:d=0.35,format=yuv420p[v]",
-        '-map', '[v]', '-map', '0:a', '-t', str(length), '-c:v', 'libx264', '-profile:v', 'main', '-preset', 'veryslow', '-crf', '25', '-g', '24',
-        '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', '-map_metadata', '-1', mp4], mix.astype('f4').tobytes())
+    for crf in (25, 28, 31):      # пёстрые сцены сжимаем сильнее: люди платят за трафик
+        ff(['-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', 'pipe:0', '-copyts', '-i', video,
+            '-filter_complex', f"[1:v]trim=start={s['a']}:end={s['z']},setpts=PTS-STARTPTS,fade=t=in:d=0.3,fade=t=out:st={length - .35:.3f}:d=0.35,format=yuv420p[v]",
+            '-map', '[v]', '-map', '0:a', '-t', str(length), '-c:v', 'libx264', '-profile:v', 'main', '-preset', 'veryslow', '-crf', str(crf), '-g', '24',
+            '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', '-map_metadata', '-1', mp4], mix.astype('f4').tobytes())
+        if os.path.getsize(mp4) < HEAVY:
+            break
     ff(['-ss', str(s['poster'] - s['a']), '-i', mp4, '-frames:v', '1', '-q:v', '4', os.path.join(OUT, s['id'] + '.jpg')])
     mb = os.path.getsize(mp4) / 1e6
     print(f"{s['id']}: {length:.1f} с, {mb:.2f} МБ, пик {np.abs(mix).max():.2f}")

@@ -67,7 +67,7 @@ ok(await c.ev(`!knHub.hidden && document.querySelectorAll('.kn-seen').length ===
 errors.push(...c.errors());
 
 console.log('3б. Сцена целиком: звучащая реплика всегда видна');
-for (const [scene, width, height, wide] of [['tos-bruecke', 390, 844, false], ['tos-liebe', 390, 660, false], ['tos-bruecke', 390, 740, true], ['sf-plan', 390, 740, false], ['sf-tee', 390, 660, false]]) {
+for (const [scene, width, height, wide] of [['tos-bruecke', 390, 844, false], ['tos-liebe', 390, 660, false], ['tos-bruecke', 390, 740, true], ['sf-plan', 390, 740, false], ['sf-tee', 390, 660, false], ['ed-tuer', 390, 740, false], ['ed-augen', 320, 640, false]]) {
   await size(width, height);
   await fresh('/kino.html#s=' + scene, { dm_theme: 'dark' });
   await waitFor(`window.knVideo`);
@@ -105,7 +105,7 @@ errors.push(...c.errors());
 console.log('5. Языки и ширина');
 for (const [lang, width] of [['uk', 320], ['ar', 390], ['ru', 1200]]) {
   await size(width);
-  for (const [url, name] of [['/kino.html', 'hub'], ['/kino.html#s=tos-bruecke', 'scene'], ['/index.html#more', 'more']]) {
+  for (const [url, name] of [['/kino.html', 'hub'], ['/kino.html#s=ed-schoen', 'wide'], ['/kino.html#s=tos-bruecke', 'scene'], ['/index.html#more', 'more']]) {
     await fresh(url, { dm_theme: 'light', dm_lang: { lang, ts: Date.now() } }); await c.wait(300);
     if (name === 'scene') { await c.ev(`knWords.click(); knAll.click()`); await c.wait(200); }
     ok(await c.ev(`document.documentElement.scrollWidth <= innerWidth + 1`), `${lang} ${width} px ${name}: нет прокрутки вбок`);
