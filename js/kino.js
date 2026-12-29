@@ -55,6 +55,7 @@
       <span class="kn-card-tr">${esc(s.title)}</span>
       <span class="kn-card-meta">${de(data.films[s.film].title)} · ${s.sec} <span>сек.</span></span></a></li>`).join('');
     show('knHub');
+    ImageReveal.show($('knGrid'));
   }
 
   /* ── сцена ── */
@@ -97,12 +98,25 @@
       <p class="kn-credit"><span>Фрагмент фильма</span> <a href="${film.home}" target="_blank" rel="noopener" dir="ltr">${esc(film.title)}</a> (${film.year}), <span dir="ltr">${esc(film.by)}</span>. <span>Музыка</span>: <span dir="ltr">${esc(film.music)}</span>. <a href="${film.url}" target="_blank" rel="noopener" dir="ltr">${esc(film.license)}</a>. <span>Фрагмент сокращён, немецкие реплики и озвучка — German Morning.</span></p>`;
     show('knScene');
     const v = $('knVideo');
+    revealPoster(v);
     v.addEventListener('play', () => { followed = -1; stopSpeech(); $('knFail').hidden = true; v.playbackRate = Voice.rate(); watch(); });
     v.addEventListener('seeked', () => { followed = -1; paint(); });
     // остановили сами — одиночная реплика больше не держит ролик
     v.addEventListener('pause', () => { stopAt = 0; paint(); });
     v.addEventListener('ended', () => { markSeen(); paint(); });
     v.addEventListener('error', () => { $('knFail').hidden = false; });
+  }
+
+  /* Обложка ролика проявляется плавно, когда готова. Ждём недолго: без
+     картинки человеку всё равно нужны кнопки ролика. */
+  function revealPoster(v) {
+    const ready = () => v.classList.remove('is-waiting');
+    const img = new Image();
+    v.classList.add('is-waiting');
+    img.src = v.poster;
+    img.decode().then(ready, ready);
+    setTimeout(ready, 1500);
+    v.addEventListener('play', ready);
   }
 
   function paint() {

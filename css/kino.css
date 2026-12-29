@@ -5,7 +5,7 @@
    ═══════════════════════════════════════════════ */
 .kn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .kn-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface2); color: var(--text); text-decoration: none; transition: border-color var(--t-fast), transform var(--t-fast); -webkit-tap-highlight-color: transparent; }
-.kn-pic { position: relative; display: block; background: #000; }
+.kn-pic { position: relative; display: block; background: var(--surface); }
 .kn-pic img { display: block; width: 100%; height: auto; aspect-ratio: 854 / 356; object-fit: cover; }
 .kn-play { position: absolute; inset: 0; display: grid; place-items: center; }
 .kn-play svg { box-sizing: border-box; width: 52px; height: 52px; padding: 13px; border-radius: 50%; background: rgba(0, 0, 0, .62); color: #fff; }
@@ -20,8 +20,9 @@
 .kn-card:focus-visible, .kn-de:focus-visible, .kn-word:focus-visible, .kn-from:focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }
 
 /* Ролик остаётся на виду, пока листают реплики */
-.kn-screen { position: sticky; top: 0; z-index: 5; margin: 0 -16px; background: #000; }
-.kn-screen video { display: block; width: 100%; height: auto; aspect-ratio: 854 / 356; background: #000; }
+.kn-screen { position: sticky; top: 0; z-index: 5; margin: 0 -16px; background: var(--surface2); }
+.kn-screen video { display: block; width: 100%; height: auto; aspect-ratio: 854 / 356; background: #000; transition: opacity .45s ease-in-out; }
+.kn-screen video.is-waiting { opacity: 0; }
 @media (min-width: 760px) { .kn-screen { margin: 0; } }
 @media (max-height: 480px) { .kn-screen { position: static; } }
 .kn-fail { margin: 10px 0 0; color: var(--text-strong); font-size: 14px; }
@@ -53,4 +54,4 @@
 .kn-note p { margin: 0; color: var(--text); font-size: 15px; line-height: 1.5; }
 .kn-credit { margin: 20px 0 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
 .kn-credit a { color: inherit; }
-@media (prefers-reduced-motion: reduce) { .kn-card, .kn-line { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kn-card, .kn-line, .kn-screen video { transition: none; } }

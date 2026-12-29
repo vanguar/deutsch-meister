@@ -23,8 +23,10 @@ await c.ev(`readKino.click()`);
 ok(await waitFor(`location.pathname.endsWith('/kino.html') && document.querySelectorAll('.kn-card').length >= 5`), 'плитка открывает сцены');
 await c.wait(600); await c.shot('kino-hub.png');
 ok(await c.ev(`!performance.getEntriesByType('resource').some(r => r.name.endsWith('.mp4'))`), 'ролики сами не качаются');
+ok(await waitFor(`(p => p.classList.contains('dm-image-reveal') && !p.classList.contains('dm-image-hidden'))(document.querySelector('.kn-pic img'))`), 'обложки списка проявляются плавно');
 await c.ev(`document.querySelector('.kn-card[href="#s=tos-herz"]').click()`); await c.wait(500);
 let s = await J(`({ lines: document.querySelectorAll('.kn-line').length, tr: getComputedStyle(document.querySelector('.kn-tr')).display, net: performance.getEntriesByType('resource').some(r => r.name.endsWith('.mp4')) })`);
+ok(await waitFor(`getComputedStyle(knVideo).opacity === '1'`), 'обложка сцены проявилась');
 ok(s.lines === 7 && s.tr === 'none' && !s.net, 'реплики есть, перевод скрыт, ролик ещё не качается', s);
 await c.shot('kino-scene.png');
 
