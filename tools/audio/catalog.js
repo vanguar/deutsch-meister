@@ -144,8 +144,15 @@ function idioms() {
     { section: 'idioms', id: 'lines', stage: 5, cast: cast({ a: { g: 'f' }, b: { g: 'm' } }), clips: items.flatMap(i => ['a', 'b'].map(who => ({ text: i[who].de, who, kind: 'text' }))) }];
 }
 
+// Реплики фильма — голосом своего героя (из них же media.py делает дубляж), слова — обоими
+function kino() {
+  const items = json('data/kino/index.json').items;
+  return [...items.map(s => ({ section: 'kino', id: s.id, stage: 5, cast: Object.fromEntries(Object.entries(s.speakers).map(([who, p]) => [who, CAST[p.g][p.v]])), clips: s.lines.map(l => ({ text: l.de, who: l.s, kind: 'text' })) })),
+    { section: 'kino', id: 'words', stage: 5, clips: items.flatMap(s => s.lines.flatMap(l => l.de.match(/[A-Za-zÄÖÜäöüß]+/g).map(text => ({ text, kind: 'word' })))) }];
+}
+
 function lists() {
-  const all = [...lessons(), ...vocab(), ...dialogs(), ...Object.entries(READER).flatMap(([s, d]) => reader(s, d)), ...fahrschule(), ...lid(), ...compounds(), ...idioms()];
+  const all = [...lessons(), ...vocab(), ...dialogs(), ...Object.entries(READER).flatMap(([s, d]) => reader(s, d)), ...fahrschule(), ...lid(), ...compounds(), ...idioms(), ...kino()];
   for (const list of all) {
     const seen = new Set();
     list.clips = list.clips.map(c => ({ ...c, text: clean(c.text), stage: c.stage || list.stage }))

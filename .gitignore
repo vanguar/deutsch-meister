@@ -22,3 +22,6 @@ tools/audio/work/*
 !tools/audio/work/state.json
 tools/audio/*.lock
 tools/audio/*.tmp
+
+# исходные куски фильмов и дорожка без голосов (tools/kino/media.py)
+tools/kino/work/

@@ -121,7 +121,8 @@ const ProgressModel = (() => {
   // Остальное, что жалко потерять вместе с телефоном: scenes — роли и лучший
   // счёт «Сцен» (dm_scn_done), news — открытые статьи (dm_news_seen:*),
   // landQuiz и landGame — лучшие результаты земель, lidLand — своя земля,
-  // idioms — открытые идиомы и лучший счёт теста (dm_idioms).
+  // idioms — открытые идиомы и лучший счёт теста (dm_idioms),
+  // kino — просмотренные сцены (dm_kino).
   // Сервер хранит это поле как есть, поэтому слияние — только здесь.
   function extra(a = {}, b = {}) {
     a = object(a); b = object(b);
@@ -141,6 +142,8 @@ const ProgressModel = (() => {
     const ia = object(a.idioms), ib = object(b.idioms), seen = maxMap(ia.seen, ib.seen);
     const best = Math.max(number(ia.best), number(ib.best));
     if (Object.keys(seen).length || best) out.idioms = { seen, best };
+    const films = maxMap(object(a.kino).seen, object(b.kino).seen);
+    if (Object.keys(films).length) out.kino = { seen: films };
     return out;
   }
   return { global, status, vocab, driving, exam, review, lid, extra };

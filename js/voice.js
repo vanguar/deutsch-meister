@@ -13,6 +13,9 @@
    он сам спрашивает Voice.clips(). Файлы делает tools/audio/make.js, он же
    берёт отсюда clipHash.
 
+   Скорость речи (dm_voice_rate) — тоже одна на всё: кнопки [data-rate] в
+   профиле и строка в «Aa». Замедляет stretch(), высота голоса не меняется.
+
    Выбор «Женский | Мужской» один на всё приложение (dm_voice). Кнопки
    [data-voice] — в профиле на главной; в ридере выбор есть и в его
    настройках «Aa».
@@ -20,7 +23,8 @@
 
 const Voice = (() => {
   const VOICES = ['f', 'm'];
-  const KEY = 'dm_voice';
+  const KEY = 'dm_voice', RATE_KEY = 'dm_voice_rate';
+  const RATES = [0.7, 0.85, 1];
   const inBrowser = typeof document !== 'undefined';
   // Корень сайта: уроки лежат на три папки глубже
   const ROOT = inBrowser && document.currentScript ? new URL('../', document.currentScript.src).href : '';
@@ -68,6 +72,53 @@ const Voice = (() => {
     paint();
     ready = load();
     listeners.forEach(fn => fn(g));
+  }
+
+  /* ── Скорость ── */
+
+  let pace = null;   // выбор, если localStorage недоступен
+  function rate() {
+    if (pace) return pace;
+    try { const r = Number(localStorage.getItem(RATE_KEY)); return RATES.includes(r) ? r : 1; } catch (e) { return 1; }
+  }
+  const rateListeners = [];
+  const onRate = fn => { rateListeners.push(fn); };
+  function setRate(r) {
+    r = Number(r);
+    if (!RATES.includes(r) || r === rate()) return;
+    pace = r;
+    try { localStorage.setItem(RATE_KEY, String(r)); } catch (e) { /* выбор проживёт до перезагрузки */ }
+    paint();
+    rateListeners.forEach(fn => fn(r));
+  }
+
+  /* Медленнее, но тем же голосом: звук режется на кусочки по 40 мс, и они
+     складываются внахлёст реже, чем шли. Место каждого следующего подбирается
+     так, чтобы волна продолжалась без скачка (WSOLA). */
+  function stretch(x, hz, speed) {
+    const H = Math.round(hz * 0.02), N = 2 * H, S = Math.round(hz * 0.008);
+    if (speed === 1 || x.length < 2 * N) return x;
+    const out = new Float32Array(Math.ceil(x.length / speed) + 2 * N), fade = new Float32Array(H);
+    for (let i = 0; i < H; i++) fade[i] = 0.5 - 0.5 * Math.cos(Math.PI * i / H);
+    out.set(x.subarray(0, H));
+    let was = 0, at = H;
+    for (; ; at += H) {
+      const want = Math.round(at * speed), next = was + H;   // next — естественное продолжение
+      if (want + S + N >= x.length || next + H >= x.length) break;
+      let best = want, top = -Infinity;
+      for (let p = Math.max(0, want - S); p <= want + S; p += 2) {
+        let sum = 0, pow = 1e-6;
+        for (let i = 0; i < H; i += 4) { sum += x[p + i] * x[next + i]; pow += x[p + i] * x[p + i]; }
+        const like = sum / Math.sqrt(pow);
+        if (like > top) { top = like; best = p; }
+      }
+      for (let i = 0; i < H; i++) out[at + i] = x[next + i] * (1 - fade[i]) + x[best + i] * fade[i];
+      was = best;
+    }
+    // Хвост — как есть
+    const rest = x.subarray(was + H, Math.min(x.length, was + H + out.length - at));
+    out.set(rest, at);
+    return out.subarray(0, at + rest.length);
   }
 
   /* ── Списки открытой страницы ── */
@@ -147,12 +198,16 @@ const Voice = (() => {
     if (!inBrowser) return;
     document.querySelectorAll('[data-voice]').forEach(b =>
       b.setAttribute('aria-pressed', String(b.dataset.voice === current())));
+    document.querySelectorAll('[data-rate]').forEach(b =>
+      b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === rate())));
   }
 
   if (inBrowser) {
     document.addEventListener('click', e => {
       const b = e.target.closest && e.target.closest('[data-voice]');
       if (b) set(b.dataset.voice);
+      const r = e.target.closest && e.target.closest('[data-rate]');
+      if (r) setRate(r.dataset.rate);
     });
     const start = () => {
       // Урок открывает свой список сам: в 68 оболочках звать Voice.use некому
@@ -163,10 +218,13 @@ const Voice = (() => {
     // Сеть пропала — самое время вспомнить про второй голос; выбор сменили
     // в другой вкладке — догоняем
     window.addEventListener('offline', () => { if (names.length) ready = load(); });
-    window.addEventListener('storage', e => { if (e.key === KEY) { chosen = null; paint(); ready = load(); } });
+    window.addEventListener('storage', e => {
+      if (e.key === KEY) { chosen = null; paint(); ready = load(); }
+      if (e.key === RATE_KEY) { pace = null; paint(); rateListeners.forEach(fn => fn(rate())); }
+    });
   }
 
-  return { VOICES, clipHash, get: current, set, onChange, use, ready: () => ready, clips, files, wordAt };
+  return { VOICES, clipHash, get: current, set, onChange, RATES, rate, setRate, onRate, stretch, use, ready: () => ready, clips, files, wordAt };
 })();
 
 if (typeof module !== 'undefined') module.exports = Voice;

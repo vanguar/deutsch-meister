@@ -93,6 +93,51 @@ const TTS = (() => {
     return actx;
   }
 
+  // Скорость речи из профиля: 1, 0.85 или 0.7
+  function pace() {
+    return typeof Voice !== 'undefined' && Voice.rate ? Voice.rate() : 1;
+  }
+
+  // Тот же звук медленнее, высота голоса прежняя
+  function slowed(c, buf, speed) {
+    if (speed === 1 || !c.createBuffer) return buf;
+    const x = Voice.stretch(buf.getChannelData(0), buf.sampleRate, speed);
+    const out = c.createBuffer(1, x.length, buf.sampleRate);
+    out.getChannelData(0).set(x);
+    return out;
+  }
+
+  /* Мягкая концовка. Голос Azure местами обрывает последний звук за сотые
+     доли секунды, без отзвука комнаты, и это слышно как обрубленный конец.
+     Последние 0,35 с тихо уходят в короткий отзвук: он гаснет уже после
+     конца файла. Сами файлы не трогаем. */
+  const TAIL_SEC = 0.28, TAIL_FROM = 0.35, TAIL_GAIN = 0.16;
+  let tailWave = null;
+  function softEnd(c, s, dur, to) {
+    if (!c.createConvolver || !c.createBuffer) return;
+    if (!tailWave) {
+      const n = Math.round(c.sampleRate * TAIL_SEC), wave = c.createBuffer(1, n, c.sampleRate), d = wave.getChannelData(0);
+      let low = 0, pow = 0;
+      for (let i = 0; i < n; i++) {
+        low += 0.25 * (Math.random() * 2 - 1 - low);      // без шипения: верх приглушён
+        d[i] = low * Math.exp(-6.9 * i / n) * Math.min(1, i / (n * 0.03));
+        pow += d[i] * d[i];
+      }
+      for (let i = 0; i < n; i++) d[i] /= Math.sqrt(pow);
+      tailWave = wave;
+    }
+    const room = c.createConvolver(), send = c.createGain();
+    room.normalize = false;
+    room.buffer = tailWave;
+    const from = c.currentTime + Math.max(0, dur - TAIL_FROM);
+    send.gain.setValueAtTime(0, c.currentTime);
+    send.gain.setValueAtTime(0, from);
+    send.gain.linearRampToValueAtTime(TAIL_GAIN, from + 0.1);
+    s.connect(send);
+    send.connect(room);
+    room.connect(to);
+  }
+
   function getAudio() {
     if (!audio) {
       audio = new Audio();
@@ -382,6 +427,7 @@ const TTS = (() => {
       if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
       const s = c.createBufferSource();
       currentSource = s;
+      buf = slowed(c, buf, pace());
       s.buffer = buf;
       const pr = ses && ses.detune ? detuneRate(ses.detune) : 1;
       if (pr !== 1) { try { s.playbackRate.value = pr; } catch (e) {} }
@@ -417,10 +463,11 @@ const TTS = (() => {
     // высоту при смене скорости, иначе вышло бы просто замедление речи.
     // Без opts.detune скорость и высота сбрасываются к обычным.
     const canDetune = 'preservesPitch' in el || 'webkitPreservesPitch' in el || 'mozPreservesPitch' in el;
-    const pr = (ses && ses.detune && canDetune) ? detuneRate(ses.detune) : 1;
+    const tone = (ses && ses.detune && canDetune) ? detuneRate(ses.detune) : 1;
+    const pr = tone === 1 ? pace() : tone;
     const applyRate = () => {
       try {
-        const keep = pr === 1;
+        const keep = tone === 1;
         if ('preservesPitch' in el) el.preservesPitch = keep;
         if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = keep;
         if ('mozPreservesPitch' in el) el.mozPreservesPitch = keep;
@@ -556,7 +603,8 @@ const TTS = (() => {
       if (ses.done) return;            // остановили, пока файл ехал
       const c = getCtx();
       if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
-      const s = c.createBufferSource(), vol = c.createGain();
+      const s = c.createBufferSource(), vol = c.createGain(), speed = pace();
+      buf = slowed(c, buf, speed);
       s.buffer = buf;
       vol.gain.value = Math.pow(10, gain / 20);
       s.connect(vol);
@@ -566,6 +614,7 @@ const TTS = (() => {
         ses.finish(true, 'end');
       };
       s.start(0);
+      softEnd(c, s, buf.duration, vol);
       currentSource = s;
       const t0 = c.currentTime;
       ses.start();
@@ -574,7 +623,7 @@ const TTS = (() => {
       if (onProgress) {
         const timer = setInterval(() => {
           if (ses.done) { clearInterval(timer); return; }
-          onProgress(c.currentTime - t0);
+          onProgress((c.currentTime - t0) * speed);   // время слов — от обычной скорости
         }, 60);
       }
     }).catch(e => {
@@ -851,7 +900,7 @@ const TTS = (() => {
     function speakDevice() {
       const u = new SpeechSynthesisUtterance(text);
       u.lang  = 'de-DE';
-      u.rate  = rate;
+      u.rate  = Math.max(0.5, rate * pace());
       u.pitch = pitch;
       u.voice = findVoice(voiceName) || pickBestVoice() || preferredVoice || bestVoice;
       ses.arm(NET_GRACE);

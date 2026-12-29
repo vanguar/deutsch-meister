@@ -1,7 +1,7 @@
 # Deutsch Meister — команды деплоя (см. ДЕПЛОЙ-инструкция.md)
 # Windows: запускать из Git Bash. Без make — прямые команды указаны в целях.
 
-.PHONY: vocab words bump validate check-tips check-audio check-audience deploy-web deploy-api check-api i18n-check i18n-build test-i18n news dialogs test-dialogs fahrschule fahrschule-signs test-fahrschule laender
+.PHONY: vocab words kino bump validate check-tips check-audio check-audience deploy-web deploy-api check-api i18n-check i18n-build test-i18n news dialogs test-dialogs fahrschule fahrschule-signs test-fahrschule laender
 
 # Поднять ?v=N во всех HTML + CACHE в service-worker.js (обязательно перед
 # пушем любых правок JS/CSS)
@@ -18,6 +18,10 @@ vocab:
 words:
 	node tools/compounds/build.js
 	node tools/idioms/build.js
+
+# Кино (tools/kino/scenes.txt). Ролики: python tools/kino/media.py
+kino:
+	node tools/kino/build.js
 
 # Проверить целостность уроков (данные <-> оболочки, версии, подсказки)
 validate:

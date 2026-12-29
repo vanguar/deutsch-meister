@@ -383,7 +383,7 @@ a.read { text-decoration: none; }
   min-height: 42px; padding: 0 10px;
   color: var(--h-hint); font: inherit; font-size: 16px; font-weight: 700;
 }
-.seg button.on, .seg button[data-voice][aria-pressed="true"] { background: var(--h-btn); color: var(--h-btn-text); }
+.seg button.on, .seg button:is([data-voice], [data-rate])[aria-pressed="true"] { background: var(--h-btn); color: var(--h-btn-text); }
 .seg.small { border-radius: 12px; padding: 3px; background: var(--h-bg); }
 .seg.small button { min-height: 40px; font-size: 14px; border-radius: 9px; padding: 0 12px; }
 
@@ -533,6 +533,8 @@ button.row:active { background: var(--h-card2); }
 .row-sub { display: block; font-size: 13px; color: var(--h-hint); }
 .row-tg { direction: ltr; unicode-bidi: isolate; }
 .row .chev { color: var(--h-hint); }
+/* Узкий телефон: кнопки выбора — под подписью, а не поверх неё */
+@media (max-width: 359px) { .row:has(> .seg) { flex-wrap: wrap; } .row > .seg { margin-inline-start: auto; } .row:has(> .seg) > .row-txt { flex-basis: 60%; } }
 
 /* ── всплывающее поверх панели вкладок ── */
 body.home #installBanner { bottom: calc(var(--h-tab-h) + 12px + var(--h-safe-b)) !important; }

@@ -99,6 +99,8 @@ const Reader = (() => {
     // Только у текста с готовой озвучкой. Выбор общий для приложения (js/voice.js)
     { key: 'voice',  label: 'Голос', when: () => hasRecorded(),
       opts: [{ v: 'f', text: 'Женский' }, { v: 'm', text: 'Мужской' }] },
+    { key: 'rate',   label: 'Скорость озвучки', when: () => typeof Voice !== 'undefined',
+      opts: [{ v: 0.7, text: '0,7×' }, { v: 0.85, text: '0,85×' }, { v: 1, text: '1×' }] },
     { key: 'fs',     label: 'Размер шрифта',
       opts: FS_STEPS.map((_, i) => ({ v: i, text: 'A', cls: 'fs-' + i })) },
     { key: 'lh',     label: 'Межстрочный интервал',
@@ -955,6 +957,7 @@ const Reader = (() => {
 
   function setPref(key, value) {
     if (key === 'voice') { Voice.set(value); return; }
+    if (key === 'rate') { Voice.setRate(value); markSheet(); return; }
     if (!st.prefs || !(key in st.prefs)) return;
     const strKey = (key === 'theme' || key === 'font' || key === 'ruStyle');
     const next = strKey ? String(value) : Number(value);
@@ -1143,7 +1146,7 @@ const Reader = (() => {
   }
 
   function displayedPref(key) {
-    return key === 'theme' ? themeName() : key === 'voice' ? Voice.get() : st.prefs[key];
+    return key === 'theme' ? themeName() : key === 'voice' ? Voice.get() : key === 'rate' ? Voice.rate() : st.prefs[key];
   }
 
   function openSheet() {

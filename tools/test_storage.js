@@ -31,13 +31,14 @@ const CLOUD = {
   'dm_land_quiz:': { bayern: '7' },
   'dm_land_game': '12',
   'dm_lid_land': 'by',
-  'dm_idioms': { seen: { wurst: now }, best: 8 }
+  'dm_idioms': { seen: { wurst: now }, best: 8 },
+  'dm_kino': { seen: { 'tos-herz': now } }
 };
 const DEVICE = {
   'dm_exercise:': 'начатые упражнения урока; сданные секции — в облаке',
   'dm_cards:': 'место в колоде карточек; сданная секция — в облаке',
   'dm_theme': 'тема', 'dm_lang': 'язык; у бота своя копия', 'dm_lang_synced': 'что отправлено боту',
-  'dm_voice': 'голос', 'dm_reader_prefs': 'вид ридера', 'dm_tg_palette': 'цвета Telegram',
+  'dm_voice': 'голос', 'dm_voice_rate': 'скорость голоса', 'dm_reader_prefs': 'вид ридера', 'dm_tg_palette': 'цвета Telegram',
   'dm_lid_tr': 'показ перевода', 'dm_fs_tr': 'показ перевода', 'dm_dlg_tr': 'показ перевода', 'dm_dlg_tone': 'тон голосов',
   'dm_fs_open': 'раскрытые темы', 'dm_land_level': 'уровень текста', 'dm_home_tab': 'вкладка (sessionStorage)',
   'dm_resume': 'переход из «Продолжить» (sessionStorage)', 'dm_install_banner_hidden': 'баннер закрыт', 'tg_welcomed': 'приветствие показано',
