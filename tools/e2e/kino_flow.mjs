@@ -64,6 +64,28 @@ await c.ev(`history.back()`); await c.wait(400);
 ok(await c.ev(`!knHub.hidden && document.querySelectorAll('.kn-seen').length === 1`), '«Назад»: список, сцена отмечена ✓');
 errors.push(...c.errors());
 
+console.log('3б. Сцена целиком: звучащая реплика всегда видна');
+for (const [scene, width, height, wide] of [['tos-bruecke', 390, 844, false], ['tos-liebe', 390, 660, false], ['tos-bruecke', 390, 740, true]]) {
+  await size(width, height);
+  await fresh('/kino.html#s=' + scene, { dm_theme: 'dark' });
+  await waitFor(`window.knVideo`);
+  if (wide) await c.ev(`knWords.click(); knAll.click()`);
+  await c.ev(`window.__bad = []; window.__seen = new Set(); let was = -1, since = 0; setInterval(() => {
+    const li = document.querySelector('.kn-line.is-on'); if (!li || knVideo.paused) return;
+    const n = +li.dataset.line; if (n !== was) { was = n; since = Date.now(); }
+    __seen.add(n);
+    if (Date.now() - since < 600) return;      // плавная прокрутка
+    const r = li.getBoundingClientRect(), top = document.querySelector('.kn-screen').getBoundingClientRect().bottom, floor = innerHeight - (document.querySelector('.app-tabbar.is-away') ? 0 : 64);
+    if (r.top < top - 1 || r.bottom > floor + 1) __bad.push([n, Math.round(r.top), Math.round(r.bottom), Math.round(top), floor]);
+  }, 50); knVideo.play(); 0`);
+  await c.wait(12000); await c.shot(`kino-follow-${scene}-${height}.png`);
+  await waitFor(`knVideo.ended`, 25000);
+  s = await J(`({ bad: __bad.slice(0, 4), seen: __seen.size, all: document.querySelectorAll('.kn-line').length, video: Math.round(document.querySelector('.kn-screen').getBoundingClientRect().top) })`);
+  ok(!s.bad.length && s.seen === s.all && s.video >= 0, `${scene} ${width}×${height}${wide ? ' с переводом' : ''}: все реплики и ролик на экране`, s);
+}
+await size(390);
+errors.push(...c.errors());
+
 console.log('4. Скорость в профиле и в «Aa»');
 await fresh('/index.html#more', { dm_theme: 'light' });
 await waitFor(`document.querySelector('[data-tab="more"]:not([hidden]) [data-rate]')`);

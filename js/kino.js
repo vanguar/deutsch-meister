@@ -24,6 +24,7 @@
   let data = null, scene = null, hubScroll = 0, last = null;
   let words = false, all = false;      // «Пословно» и «Весь перевод»
   let stopAt = 0, frame = 0;           // играем одну реплику — до этой секунды
+  let followed = -1;                   // к этой реплике экран уже подъехал
 
   /* ── прогресс ── */
   function seen() {
@@ -96,8 +97,8 @@
       <p class="kn-credit"><span>Фрагмент фильма</span> <a href="${film.home}" target="_blank" rel="noopener" dir="ltr">${esc(film.title)}</a> (${film.year}), <span dir="ltr">${esc(film.by)}</span>. <span>Музыка</span>: <span dir="ltr">${esc(film.music)}</span>. <a href="${film.url}" target="_blank" rel="noopener" dir="ltr">${esc(film.license)}</a>. <span>Фрагмент сокращён, немецкие реплики и озвучка — German Morning.</span></p>`;
     show('knScene');
     const v = $('knVideo');
-    v.addEventListener('play', () => { stopSpeech(); $('knFail').hidden = true; v.playbackRate = Voice.rate(); watch(); });
-    v.addEventListener('seeked', paint);
+    v.addEventListener('play', () => { followed = -1; stopSpeech(); $('knFail').hidden = true; v.playbackRate = Voice.rate(); watch(); });
+    v.addEventListener('seeked', () => { followed = -1; paint(); });
     // остановили сами — одиночная реплика больше не держит ролик
     v.addEventListener('pause', () => { stopAt = 0; paint(); });
     v.addEventListener('ended', () => { markSeen(); paint(); });
@@ -109,6 +110,22 @@
     if (!v || !scene) return;
     const now = v.currentTime, i = v.ended || !now ? -1 : scene.lines.findIndex(l => now >= l.t[0] - 0.15 && now < l.t[1] + 0.2);
     document.querySelectorAll('.kn-line').forEach((li, k) => li.classList.toggle('is-on', k === i));
+    if (i >= 0 && i !== followed && !v.paused) { followed = i; follow(i); }
+  }
+
+  /* Как в «Диалогах»: звучащая реплика сама остаётся на экране. Видно её
+     между закреплённым роликом и нижней панелью; если не помещается она сама
+     или начало следующей — поднимаем её под ролик, чтобы читать дальше. Двигаем
+     один раз на реплику, поэтому листать самому во время сцены можно. */
+  function follow(i) {
+    const li = document.querySelectorAll('.kn-line')[i], next = li.nextElementSibling;
+    const screen = document.querySelector('.kn-screen'), bar = document.querySelector('.app-tabbar');
+    const box = li.getBoundingClientRect(), top = screen.getBoundingClientRect().bottom;
+    const floor = innerHeight - (bar ? bar.offsetHeight : 0);
+    const need = next && !stopAt ? next.getBoundingClientRect().top + 60 : box.bottom;
+    if (box.top >= top && need <= floor) return;
+    const pinned = getComputedStyle(screen).position === 'sticky' ? screen.offsetHeight : 0;
+    scrollTo({ top: scrollY + box.top - pinned - 10, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
   // Точнее, чем timeupdate: он приходит раз в четверть секунды
   function watch() {
