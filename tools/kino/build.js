@@ -3,7 +3,7 @@
      node tools/kino/build.js          data/kino/index.json и копии i18n/uk|ar
      node tools/kino/build.js --check  файлы свежие, тексты полные
    Порядок для новой сцены: scenes.txt → build.js → tools/audio/make.js 5 --yes
-   → python tools/kino/media.py → build.js ещё раз (время реплик из times.json). */
+   → (нет дорожки без голосов: tools/kino/bed.py) → python tools/kino/media.py → build.js ещё раз (время реплик из times.json). */
 const fs = require('node:fs'), path = require('node:path');
 const { ROOT, LANGS, read, pick, output } = require('../compounds/common.js');
 
@@ -12,9 +12,18 @@ const CAST = {
   celia: { g: 'f', v: 0, name: ['Селия', 'Селія', 'سيليا'], de: 'Celia' },
   thom: { g: 'm', v: 0, name: ['Том', 'Том', 'توم'], de: 'Thom' },
   barley: { g: 'm', v: 1, name: ['Барли', 'Барлі', 'بارلي'], de: 'Barley' },
-  captain: { g: 'm', v: 2, name: ['Капитан', 'Капітан', 'القبطان'], de: 'Kapitän' }
+  captain: { g: 'm', v: 2, name: ['Капитан', 'Капітан', 'القبطان'], de: 'Kapitän' },
+  ellie: { g: 'f', v: 0, name: ['Элли', 'Еллі', 'إيلي'], de: 'Ellie' },
+  victoria: { g: 'f', v: 1, name: ['Виктория', 'Вікторія', 'فيكتوريا'], de: 'Victoria' },
+  rex: { g: 'm', v: 0, name: ['Рекс', 'Рекс', 'ريكس'], de: 'Rex' },
+  phil: { g: 'm', v: 1, name: ['Фил', 'Філ', 'فيل'], de: 'Phil' },
+  jay: { g: 'm', v: 2, name: ['Джей', 'Джей', 'جاي'], de: 'Jay' },
+  elder: { g: 'm', v: 2, name: ['Старейшина', 'Старійшина', 'الشيخ'], de: 'Ältester' }
 };
-const FILMS = { tos: { title: 'Tears of Steel', year: 2012, by: '© Blender Foundation | mango.blender.org', music: 'Joram Letwory', license: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/', home: 'https://mango.blender.org/' } };
+const FILMS = {
+  tos: { title: 'Tears of Steel', year: 2012, by: '© Blender Foundation | mango.blender.org', music: 'Joram Letwory', license: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/', home: 'https://mango.blender.org/' },
+  sf: { title: 'Sprite Fright', year: 2021, by: '© Blender Foundation | studio.blender.org', music: 'Ben J. Lee', license: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', home: 'https://studio.blender.org/projects/sprite-fright/' }
+};
 const need = (ok, why) => { if (!ok) throw new Error('Кино: ' + why); };
 
 function parse() {

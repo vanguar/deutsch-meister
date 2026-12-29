@@ -65,7 +65,7 @@ ok(await c.ev(`!knHub.hidden && document.querySelectorAll('.kn-seen').length ===
 errors.push(...c.errors());
 
 console.log('3б. Сцена целиком: звучащая реплика всегда видна');
-for (const [scene, width, height, wide] of [['tos-bruecke', 390, 844, false], ['tos-liebe', 390, 660, false], ['tos-bruecke', 390, 740, true]]) {
+for (const [scene, width, height, wide] of [['tos-bruecke', 390, 844, false], ['tos-liebe', 390, 660, false], ['tos-bruecke', 390, 740, true], ['sf-plan', 390, 740, false], ['sf-tee', 390, 660, false]]) {
   await size(width, height);
   await fresh('/kino.html#s=' + scene, { dm_theme: 'dark' });
   await waitFor(`window.knVideo`);
