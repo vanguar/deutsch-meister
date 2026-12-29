@@ -23,8 +23,10 @@
 .kn-screen { position: sticky; top: 0; z-index: 5; margin: 0 -16px; background: var(--surface2); }
 .kn-screen video { display: block; width: 100%; height: auto; aspect-ratio: 854 / 356; background: #000; transition: opacity .45s ease-in-out; }
 .kn-screen video.is-waiting { opacity: 0; }
+.kn-load { position: absolute; top: 10px; inset-inline: 0; width: fit-content; margin: 0 auto; padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, .75); color: #fff; font-size: 14px; pointer-events: none; }
+.kn-load[hidden] { display: none; }
 @media (min-width: 760px) { .kn-screen { margin: 0; } }
-@media (max-height: 480px) { .kn-screen { position: static; } }
+@media (max-height: 480px) { .kn-screen { position: relative; } }
 .kn-fail { margin: 10px 0 0; color: var(--text-strong); font-size: 14px; }
 #knScene h2 { margin: 16px 0 0; color: var(--text-strong); font: 700 clamp(22px, 6vw, 28px)/1.25 'Playfair Display', serif; }
 .kn-sub { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }

@@ -14,7 +14,7 @@ for (const lang of ['uk', 'ar']) assert.deepEqual(shape(load(`i18n/${lang}/kino/
 ru.items.forEach((s, n) => {
   const mp4 = fs.readFileSync(path.join(root, `data/kino/${s.id}.mp4`));
   assert.equal(mp4.toString('latin1', 4, 8), 'ftyp', s.id);
-  assert(mp4.length < 4e6, s.id + ': ролик тяжелее 4 МБ');
+  assert(mp4.length * 8 / s.sec < 6e5, s.id + ': ролик тяжелее 600 кбит/с, на слабой связи встанет');
   assert(mp4.indexOf('moov') < mp4.indexOf('mdat'), s.id + ': ролик не начнёт играть, пока не скачается весь');
   assert(fs.statSync(path.join(root, `data/kino/${s.id}.jpg`)).size < 90000, s.id + ': обложка');
   s.lines.forEach((l, i) => {

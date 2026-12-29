@@ -7,6 +7,7 @@
 
    Данные — data/kino/index.json (tools/kino: scenes.txt, build.js, media.py).
    Ролик не качается, пока его не включили (preload="none"): трафик людей.
+   Включили — сначала копим запас в несколько секунд, потом показываем.
    Экраны живут в адресе: #s=<id>. Скорость — общая, Voice.rate().
    Прогресс — dm_kino { seen: {id: время} }, облако — ProgressModel.extra.
    ═══════════════════════════════════════════════ */
@@ -80,7 +81,7 @@
     const next = data.items[data.items.indexOf(scene) + 1], film = data.films[scene.film];
     all = false;
     $('knScene').innerHTML = `
-      <div class="kn-screen"><video id="knVideo" src="data/kino/${scene.id}.mp4" poster="data/kino/${scene.id}.jpg" width="854" height="${film.h || 356}" style="aspect-ratio:854/${film.h || 356}" preload="none" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video></div>
+      <div class="kn-screen"><video id="knVideo" src="data/kino/${scene.id}.mp4" poster="data/kino/${scene.id}.jpg" width="854" height="${film.h || 356}" style="aspect-ratio:854/${film.h || 356}" preload="none" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video><p class="kn-load" id="knLoad" role="status" hidden>Загружаем…</p></div>
       <p class="kn-fail" id="knFail" role="status" hidden>Ролик не загрузился. Проверьте интернет и нажмите ▶ ещё раз.</p>
       <h2 tabindex="-1">${de(scene.de)}</h2>
       <p class="kn-sub"><span>${esc(scene.title)}</span> · <span dir="ltr">${scene.lv}</span> · ${String(scene.mb).replace('.', ',')} <span>МБ</span></p>
@@ -99,12 +100,53 @@
     show('knScene');
     const v = $('knVideo');
     revealPoster(v);
-    v.addEventListener('play', () => { followed = -1; stopSpeech(); $('knFail').hidden = true; v.playbackRate = Voice.rate(); watch(); });
+    v.addEventListener('play', () => { followed = -1; stopSpeech(); $('knFail').hidden = true; hold(2); watch(); });
+    // данные кончились посреди сцены — копим запас побольше, а не дёргаемся каждую секунду
+    v.addEventListener('waiting', () => { if (!v.paused && !holding) hold(v.seeking ? 2 : 6); });
     v.addEventListener('seeked', () => { followed = -1; paint(); });
     // остановили сами — одиночная реплика больше не держит ролик
-    v.addEventListener('pause', () => { stopAt = 0; paint(); });
+    v.addEventListener('pause', () => { release(); stopAt = 0; paint(); });
     v.addEventListener('ended', () => { markSeen(); paint(); });
-    v.addEventListener('error', () => { $('knFail').hidden = false; });
+    v.addEventListener('error', () => { release(); $('knFail').hidden = false; });
+  }
+
+  /* ── запас перед показом ──
+     Ждём, пока загрузится столько, чтобы досмотреть без остановок: на быстрой
+     связи это доли секунды, на медленной — до 8 секунд фильма. Ролик при этом
+     «играет» со скоростью 0, а не стоит на паузе: снять с паузы без нажатия
+     телефон может не дать. Дольше HOLD_MS не держим: вдруг браузер сам решил
+     больше не качать. */
+  const HOLD_MS = 12000;
+  let holding = 0;
+  function ahead(v) {
+    const now = v.currentTime;
+    for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= now + 0.1 && v.buffered.end(i) > now) return v.buffered.end(i) - now;
+    return 0;
+  }
+  function release() {
+    clearInterval(holding);
+    holding = 0;
+    const v = $('knVideo');
+    if (!v) return;
+    $('knLoad').hidden = true;
+    v.playbackRate = Voice.rate();
+  }
+  function hold(least) {
+    clearInterval(holding);
+    const v = $('knVideo'), began = Date.now();
+    let from = -1, since = 0;
+    const check = () => {
+      const have = ahead(v), waited = Date.now() - began;
+      if (from < 0 && have) { from = have; since = Date.now(); }
+      const left = Math.max(0, Math.min(stopAt || Infinity, v.duration || Infinity) - v.currentTime);
+      const speed = Date.now() > since + 400 && from >= 0 ? (have - from) / ((Date.now() - since) / 1000) : 0;   // секунд фильма за секунду; 0,85 — связь может просесть
+      const need = Math.min(left - 0.2, Math.max(least, Math.min(8, left * (1 - 0.85 * speed / Voice.rate()))));
+      if ((v.readyState >= 3 && have >= need) || waited > HOLD_MS) { release(); return; }
+      if (waited > 300) $('knLoad').hidden = false;      // на быстрой связи надпись не мигает
+    };
+    v.playbackRate = 0;
+    holding = setInterval(check, 100);
+    check();
   }
 
   /* Обложка ролика проявляется плавно, когда готова. Ждём недолго: без
@@ -201,6 +243,7 @@
     shownHash = location.hash;
     stopSpeech();
     cancelAnimationFrame(frame);
+    release();
     if ($('knVideo')) { $('knVideo').pause(); $('knScene').innerHTML = ''; }
     stopAt = 0;
     if (!$('knHub').hidden) hubScroll = scrollY;
@@ -256,7 +299,7 @@
       route();
     }
   });
-  Voice.onRate(() => { const v = $('knVideo'); if (v) v.playbackRate = Voice.rate(); });
+  Voice.onRate(() => { const v = $('knVideo'); if (v && !holding) v.playbackRate = Voice.rate(); });
   // «Назад» шлёт и popstate, и hashchange — экран перерисовываем один раз
   const onNavigate = () => { if (location.hash !== shownHash) route(); };
   window.addEventListener('hashchange', onNavigate);
