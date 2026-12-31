@@ -1,0 +1,80 @@
+group: complex
+lessons: a2-08 b1-04 b1-11
+mark: wenn es regnet
+title: Wenn: если и когда | Wenn: якщо і коли
+rule: После wenn глагол уходит в конец. Стоит wenn впереди — после запятой сразу глагол. | Після wenn дієслово йде в кінець. Стоїть wenn попереду — після коми одразу дієслово.
+note: Что-то было один раз в прошлом — не wenn, а als. | Щось було один раз у минулому — не wenn, а als.
+term: Придаточные с wenn и als (Nebensatz) | Підрядні речення з wenn і als (Nebensatz)
+more: Wenn — это и «если», и «когда». Что именно, обычно видно по смыслу. | Wenn — це і «якщо», і «коли». Що саме, зазвичай видно зі змісту.
+more: Часть с wenn целиком занимает первое место. Поэтому дальше сразу идёт глагол: Wenn es regnet, bleibe ich zu Hause. | Частина з wenn цілком займає перше місце. Тому далі одразу йде дієслово: Wenn es regnet, bleibe ich zu Hause.
+more: Иногда перед глаголом добавляют dann: Wenn es regnet, dann bleibe ich zu Hause. | Іноді перед дієсловом додають dann: Wenn es regnet, dann bleibe ich zu Hause.
+more: В прошлом: один раз или один отрезок жизни — als. Каждый раз — wenn. | У минулому: один раз або один відрізок життя — als. Щоразу — wenn.
+more: В вопросе «когда?» стоит не wenn, а wann: Wann kommst du? | У запитанні «коли?» стоїть не wenn, а wann: Wann kommst du?
+table: слово ; когда берём ; пример | слово ; коли беремо ; приклад
+table: wenn ; если, сейчас, потом, каждый раз ; wenn ich Zeit habe | wenn ; якщо, зараз, потім, щоразу ; wenn ich Zeit habe
+table: als ; один раз в прошлом ; als ich Kind war | als ; один раз у минулому ; als ich Kind war
+table: wann ; вопрос ; Wann kommst du? | wann ; запитання ; Wann kommst du?
+pat ende: После wenn сначала «кто», а глагол — в самом конце. | Після wenn спочатку «хто», а дієслово — в самому кінці.
+pat vorn: Часть с wenn заняла первое место. После запятой сразу глагол. | Частина з wenn зайняла перше місце. Після коми одразу дієслово.
+pat trenn: Приставка снова вместе с глаголом: wenn ich aufstehe. | Префікс знову разом із дієсловом: wenn ich aufstehe.
+pat als: Один раз в прошлом — als. Каждый раз или в будущем — wenn. | Один раз у минулому — als. Щоразу або в майбутньому — wenn.
+pat wann: Вопрос о времени — wann. Условие — wenn. | Запитання про час — wann. Умова — wenn.
+
+== toon
+ich=Ich bl.v:2=bleibe zu=zu_Hause | Ich bleibe zu Hause. | Обычная фраза. Глагол второй. | Звичайна фраза. Дієслово друге.
+wenn.p=wenn es=es reg.v:конец/кінець=regnet | wenn es regnet | После wenn глагол в самом конце. | Після wenn дієслово в самому кінці.
+ich=Ich bl.v:2=bleibe zu=zu_Hause, wenn.p=wenn es=es reg.v:конец/кінець=regnet | Ich bleibe zu Hause, wenn es regnet. | Ставим wenn во вторую половину. | Ставимо wenn у другу половину.
+wenn.p=Wenn es=es reg.v:конец/кінець=regnet, bl.v:сразу/одразу=bleibe ich=ich zu=zu_Hause | Wenn es regnet, bleibe ich zu Hause. | Wenn переехал вперёд — и глаголы встали рядом. | Wenn переїхав уперед — і дієслова стали поруч.
+
+== repeat
+ende | Ich komme, >> &wenn / ^ich / Zeit / $habe. | Я приду, если будет время. | Я прийду, якщо буде час.
+vorn | Wenn es regnet, >> *bleibe / ^ich / zu Hause. | Если идёт дождь, я остаюсь дома. | Якщо йде дощ, я залишаюся вдома.
+als | {Als|Wenn} ich klein war, hatte ich einen Hund. | Когда-то в детстве у меня была собака. | Колись у дитинстві в мене був собака.
+
+== carousel
+ende | Wir bleiben zu Hause, >> &wenn / ^es / $regnet. | Мы остаёмся дома, если идёт дождь. | Ми залишаємося вдома, якщо йде дощ.
+ende | Wir bleiben zu Hause, >> &wenn / ^es / $schneit. | Мы остаёмся дома, если идёт снег. | Ми залишаємося вдома, якщо йде сніг.
+ende | Wir bleiben zu Hause, >> &wenn / ^es / viel / $schneit. | Мы остаёмся дома, если много снега. | Ми залишаємося вдома, якщо багато снігу.
+vorn | Wenn es schneit, >> *bleiben / ^wir / zu Hause. | Если идёт снег, мы остаёмся дома. | Якщо йде сніг, ми залишаємося вдома.
+vorn | Wenn es schneit, >> *arbeiten / ^wir / zu Hause. | Если идёт снег, мы работаем дома. | Якщо йде сніг, ми працюємо вдома.
+vorn | Wenn es schneit, >> *arbeiten / ^wir / _nicht. | Если идёт снег, мы не работаем. | Якщо йде сніг, ми не працюємо.
+vorn | Wenn es schneit, >> *spielen / ^wir / _nicht. | Если идёт снег, мы не играем. | Якщо йде сніг, ми не граємо.
+trenn | Ruf mich an, wenn du {ankommst|kommst an}! | Позвони мне, когда приедешь! | Подзвони мені, коли приїдеш!
+trenn | Ruf mich an, wenn du {aufstehst|stehst auf}! | Позвони мне, когда встанешь! | Подзвони мені, коли встанеш!
+als | {Als|Wenn} wir gestern ankamen, war es dunkel. | Когда мы вчера приехали, было темно. | Коли ми вчора приїхали, було темно.
+wann | {Wann|Wenn|Als} kommt ihr an? | Когда вы приедете? | Коли ви приїдете?
+
+== mix
+ende | ? Ich helfe dir, wenn ich Zeit habe. | Помощь точно будет? ; Только если найдётся время ; Да, прямо сейчас | Допомога точно буде? ; Лише якщо знайдеться час ; Так, просто зараз
+vorn | Wenn ich krank bin, {gehe ich|ich gehe} zum Arzt. | Если я болею, я иду к врачу. | Якщо я хворію, я йду до лікаря.
+wann | {Wann|Wenn|Als} beginnt der Kurs? | Когда начинается курс? | Коли починається курс?
+a2-weildass:weil | Ich komme nicht, weil {ich krank bin|ich bin krank}. | Я не приду, потому что болею. | Я не прийду, бо хворію.
+a2-warhatte:war | Gestern {war|ist|warst} mein Vater hier. | Вчера здесь был мой папа. | Учора тут був мій тато.
+
+== solo
+ende | Sag mir bitte, >> &wenn / ^du / Hilfe / $brauchst. | Скажи мне, пожалуйста, если нужна помощь. | Скажи мені, будь ласка, якщо потрібна допомога. | x=brauchen
+vorn | Wenn ich Zeit habe, >> *koche / ^ich / gern. | Когда у меня есть время, я люблю готовить. | Коли в мене є час, я люблю готувати. | x=kochen
+trenn | Ich trinke Kaffee, >> &wenn / ^ich / $aufstehe. | Я пью кофе, когда встаю. | Я п'ю каву, коли встаю. | x=auf
+als | {Als|Wenn|Wann} meine Tochter fünf war, konnte sie schon lesen. | В пять лет моя дочка уже умела читать. | У п'ять років моя донька вже вміла читати.
+wann | {Wann|Wenn|Als} haben Sie Zeit? | Когда у Вас есть время? | Коли у Вас є час?
+
+== extra
+ende | Ich nehme den Bus, >> &wenn / ^es / _kalt / $ist. | Я езжу на автобусе, если холодно. | Я їжджу автобусом, якщо холодно.
+ende | Wir gehen ins Schwimmbad, >> &wenn / ^die Sonne / $scheint. | Мы пойдём в бассейн, если будет солнце. | Ми підемо в басейн, якщо буде сонце.
+ende | Ich freue mich, >> &wenn / ^du / morgen / $kommst. | Буду рада встрече, если ты завтра придёшь. | Буде чудова зустріч, якщо ти завтра прийдеш.
+ende | Kinder müssen zu Hause bleiben, wenn {sie Fieber haben|sie haben Fieber}. | Дети должны оставаться дома, если у них температура. | Діти мають залишатися вдома, якщо в них температура.
+vorn | Wenn du willst, >> *können / ^wir / heute / _zusammen / +kochen. | Если хочешь, мы можем сегодня готовить вместе. | Якщо хочеш, ми можемо сьогодні готувати разом.
+vorn | Wenn Sie Fragen haben, {rufen Sie|Sie rufen} mich bitte an. | Если будут вопросы, позвоните мне, пожалуйста. | Якщо будуть запитання, зателефонуйте мені, будь ласка.
+vorn | Wenn das Wetter schön ist, >> *gehen / ^wir / in den Park. | Если погода хорошая, мы идём в парк. | Якщо погода гарна, ми йдемо в парк.
+vorn | Wenn ich müde bin, {trinke ich|ich trinke} einen Kaffee. | Когда меня клонит в сон, я пью кофе. | Коли мене хилить на сон, я п'ю каву.
+trenn | Mach bitte das Licht aus, wenn du {weggehst|gehst weg}! | Выключи, пожалуйста, свет, когда будешь уходить! | Вимкни, будь ласка, світло, коли йтимеш!
+trenn | Ich bin froh, wenn der Urlaub {anfängt|fängt an}. | Я радуюсь, когда начинается отпуск. | Я радію, коли починається відпустка.
+trenn | Es ist schön, wenn alle {mitkommen|kommen mit}. | Здорово, когда идут все вместе. | Чудово, коли йдуть усі разом.
+als | {Als|Wenn} ich gestern nach Hause kam, war niemand da. | Вчера к моему приходу дома никого не было. | Учора до мого приходу вдома нікого не було.
+als | {Als|Wenn} mein Sohn geboren wurde, war meine Mutter in Köln. | Когда родился мой сын, моя мама была в Кёльне. | Коли народився мій син, моя мама була в Кельні.
+als | {Wenn|Als} wir morgen ankommen, ist es dunkel. | Когда мы завтра приедем, будет темно. | Коли ми завтра приїдемо, буде темно.
+als | Immer {wenn|als} es regnete, blieben wir zu Hause. | Каждый раз, когда шёл дождь, мы оставались дома. | Щоразу, коли йшов дощ, ми залишалися вдома.
+wann | {Wann|Wenn|Als} fährt der nächste Zug? | Когда идёт следующий поезд? | Коли йде наступний потяг?
+wann | {Wenn|Wann} du Zeit hast, komm vorbei! | Если будет время, заходи! | Якщо матимеш час, заходь!
+wann | Ich weiß nicht, {wann|wenn} der Bus kommt. | Я не знаю, когда придёт автобус. | Я не знаю, коли прийде автобус.
+wann | {Wenn|Wann} der Bus nicht kommt, gehen wir zu Fuß. | Если автобус не придёт, пойдём пешком. | Якщо автобус не прийде, підемо пішки.

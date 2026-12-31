@@ -1,0 +1,85 @@
+group: verbs
+lessons: a2-17 a2-04 a1-18
+mark: war, hatte
+title: Было вчера: war и hatte | Було вчора: war і hatte
+rule: Вместо bin — war. Вместо habe — hatte. | Замість bin — war. Замість habe — hatte.
+note: Ich и er — одинаково: ich war, er war, ich hatte, er hatte. | Ich та er — однаково: ich war, er war, ich hatte, er hatte.
+term: Прошедшее время Präteritum: sein, haben и модальные глаголы | Минулий час Präteritum: sein, haben і модальні дієслова
+more: О прошлом обычно говорят в два слова: ich habe gemacht. Но у sein и haben короткая форма привычнее. | Про минуле зазвичай кажуть двома словами: ich habe gemacht. Але в sein і haben коротка форма звичніша.
+more: Ich bin gewesen и ich habe gehabt тоже верно. На юге Германии так говорят чаще. | Ich bin gewesen та ich habe gehabt теж правильно. На півдні Німеччини так кажуть частіше.
+more: Kann, muss, will в прошлом: konnte, musste, wollte. Точки над буквой пропадают всегда. | Kann, muss, will у минулому: konnte, musste, wollte. Крапки над літерою зникають завжди.
+more: Не путайте: hatte — «было у меня», hätte с точками — «было бы». | Не плутайте: hatte — «було в мене», hätte з крапками — «було б».
+table: кто ; sein ; haben ; können | хто ; sein ; haben ; können
+table: ich, er, sie, es ; war ; hatte ; konnte | ich, er, sie, es ; war ; hatte ; konnte
+table: du ; warst ; hattest ; konntest | du ; warst ; hattest ; konntest
+table: ihr ; wart ; hattet ; konntet | ihr ; wart ; hattet ; konntet
+table: wir, sie, Sie ; waren ; hatten ; konnten | wir, sie, Sie ; waren ; hatten ; konnten
+pat war: Вместо bin и ist в прошлом стоит war. | Замість bin та ist у минулому стоїть war.
+pat waren: Хвостики знакомые: du warst, ihr wart, wir waren. | Хвостики знайомі: du warst, ihr wart, wir waren.
+pat hatte: Вместо habe и hat в прошлом стоит hatte. | Замість habe та hat у минулому стоїть hatte.
+pat hatten: Хвостики знакомые: du hattest, ihr hattet, wir hatten. | Хвостики знайомі: du hattest, ihr hattet, wir hatten.
+pat wahl: Сегодня bin — вчера war. Сегодня habe — вчера hatte. | Сьогодні bin — учора war. Сьогодні habe — учора hatte.
+pat konnte: Kann — konnte, muss — musste, will — wollte. Без точек. | Kann — konnte, muss — musste, will — wollte. Без крапок.
+
+== toon
+heute=Heute bin.v=bin ich=ich zu=zu_Hause | Heute bin ich zu Hause. | Сегодня — bin. | Сьогодні — bin.
+heute=Gestern bin.v=war ich=ich zu=zu_Hause | Gestern war ich zu Hause. | Вчера — war. | Учора — war.
+heute=Gestern bin.v=waren ich=wir zu=zu_Hause | Gestern waren wir zu Hause. | Нас много — добавляется -en. | Нас багато — додається -en.
+heute=Heute bin.v=habe ich=ich zu=Zeit | Heute habe ich Zeit. | Сегодня у меня есть время: habe. | Сьогодні в мене є час: habe.
+heute=Gestern bin.v=hatte ich=ich zu=keine_Zeit | Gestern hatte ich keine Zeit. | Вчера не было: hatte. | Учора не було: hatte.
+
+== repeat
+war | Gestern {war|ist|warst} mein Vater zu Hause. | Вчера мой папа был дома. | Учора мій тато був удома.
+hatte | Gestern {hatte|habe|hat} ich keine Zeit. | Вчера у меня не было времени. | Учора в мене не було часу.
+waren | Wo {waren|war|wart} Sie gestern? | Где Вы были вчера? | Де Ви були вчора?
+
+== carousel
+war | Er {war|ist|warst} gestern krank. | Он вчера болел. | Він учора хворів.
+war | Anna {war|ist|warst} gestern krank. | Анна вчера болела. | Анна вчора хворіла.
+waren | Wir {waren|war|wart} gestern krank. | Мы вчера болели. | Ми вчора хворіли.
+waren | Wir {waren|war|wart} gestern müde. | Мы вчера были уставшие. | Ми вчора були втомлені.
+waren | Ihr {wart|waren|warst} gestern müde. | Вы, друзья, вчера были уставшие. | Ви, друзі, вчора були втомлені.
+hatte | Er {hatte|hattest|hatten} gestern Fieber. | У него вчера была температура. | У нього вчора була температура.
+hatte | Er {hatte|hattest|hatten} gestern Besuch. | У него вчера были гости. | У нього вчора були гості.
+hatten | Wir {hatten|hatte|hattet} gestern Besuch. | У нас вчера были гости. | У нас учора були гості.
+hatten | Wir {hatten|hatte|hattet} gestern Zeit. | У нас вчера было время. | У нас учора був час.
+wahl | Wir {waren|hatten} gestern im Kino. | Мы вчера были в кино. | Ми вчора були в кіно.
+wahl | Wir {hatten|waren} gestern Glück. | Нам вчера повезло. | Нам учора пощастило.
+konnte | Wir {konnten|können|könnten} gestern nicht schlafen. | Мы вчера не могли уснуть. | Ми вчора не могли заснути.
+
+== mix
+wahl | ? Meine Tante hatte ein Haus in Odesa. | Что это значит? ; Раньше у неё был там дом ; У неё сейчас там дом | Що це означає? ; Раніше в неї був там будинок ; У неї зараз там будинок
+war | gestern / *war / ^das Wetter / schön. | Вчера была хорошая погода. | Учора була гарна погода.
+konnte | Er {musste|muss|müsste} gestern lange arbeiten. | Ему вчера пришлось долго работать. | Йому вчора довелося довго працювати.
+a2-wowohin:wo | Wir waren gestern {im|ins|in den} Garten. | Мы вчера были в саду. | Ми вчора були в садку.
+a2-perfektsein:weg | Wir {sind|haben} gestern ans Meer gefahren. | Мы вчера поехали на море. | Ми вчора поїхали на море.
+
+== solo
+waren | !wo / *wart / ^ihr / am Wochenende? | Где вы, друзья, были на выходных? | Де ви, друзі, були на вихідних? | x=waren
+hatten | *hattet / ^ihr / Glück? | Вам, друзья, повезло? | Вам, друзі, пощастило? | x=hatte
+war | ^der Film / *war / _sehr gut. | Фильм был очень хороший. | Фільм був дуже добрий. | x=hatte
+hatte | als Kind / *hatte / ^ich / einen Hund. | В детстве у меня была собака. | У дитинстві в мене був собака. | x=war
+konnte | gestern / *konnte / ^Anna / _nicht / +kommen. | Вчера Анна не могла прийти. | Учора Анна не могла прийти. | x=kann
+
+== extra
+war | Meine Oma {war|ist|waren} früher Lehrerin. | Моя бабушка раньше была учительницей. | Моя бабуся раніше була вчителькою.
+war | Das Essen {war|ist|waren} gestern sehr lecker. | Еда вчера была очень вкусная. | Їжа вчора була дуже смачна.
+war | Letzten Winter {war|ist|waren} es sehr kalt. | Прошлой зимой было очень холодно. | Минулої зими було дуже холодно.
+war | ? Der Arzt war nicht da. | Что с врачом? ; Его не было на месте ; Его сейчас нет на месте | Що з лікарем? ; Його не було на місці ; Його зараз немає на місці
+waren | Die Kinder {waren|war|wart} gestern im Zoo. | Дети вчера были в зоопарке. | Діти вчора були в зоопарку.
+waren | {Warst|War|Wart} du schon in Berlin? | Тебе уже случалось бывать в Берлине? | Тобі вже траплялося бувати в Берліні?
+waren | Meine Eltern {waren|war|wart} letzte Woche hier. | Мои родители были здесь на прошлой неделе. | Мої батьки були тут минулого тижня.
+hatte | Mein Sohn {hatte|hattest|hatten} gestern Geburtstag. | У моего сына вчера был день рождения. | У мого сина вчора був день народження.
+hatte | Früher {hatte|hattest|hatten} ich ein Auto. | Раньше у меня была машина. | Раніше в мене була машина.
+hatte | Der Zug {hatte|hattest|hatten} heute Verspätung. | Поезд сегодня опоздал. | Потяг сьогодні запізнився.
+hatten | {Hattest|Hatte|Hattet} du gestern Angst? | Тебе вчера было страшно? | Тобі вчора було страшно?
+hatten | Meine Eltern {hatten|hatte|hattet} früher einen Garten. | У моих родителей раньше был сад. | У моїх батьків раніше був сад.
+hatten | {Hatten|Hattest|Hattet} Sie einen guten Tag? | У Вас был хороший день? | У Вас був гарний день?
+wahl | Mein Bruder {war|hatte} gestern in der Schule. | Мой брат вчера был в школе. | Мій брат учора був у школі.
+wahl | Ich {hatte|war} gestern Hunger. | Мне вчера хотелось есть. | Мені вчора хотілося їсти.
+wahl | Unsere Wohnung {war|hatte} sehr klein. | Наша квартира была очень маленькая. | Наша квартира була дуже маленька.
+wahl | Unsere Wohnung {hatte|war} einen Balkon. | В нашей квартире был балкон. | У нашій квартирі був балкон.
+konnte | Als Kind {wollte|will|willst} mein Bruder Arzt werden. | В детстве мой брат хотел стать врачом. | У дитинстві мій брат хотів стати лікарем.
+konnte | Wir {mussten|müssen|müssten} gestern lange warten. | Нам вчера пришлось долго ждать. | Нам учора довелося довго чекати.
+konnte | Gestern {durften|dürfen|darf} die Kinder lange spielen. | Вчера детям разрешили долго играть. | Учора дітям дозволили довго гратися.
+konnte | Meine Oma {konnte|kann|konnten} früher gut tanzen. | Моя бабушка раньше умела хорошо танцевать. | Моя бабуся раніше вміла добре танцювати.

@@ -16,7 +16,8 @@
 Этап 1: a1-verb2, a1-klammer, a1-trennbar, a1-artikel, a1-akkusativ,
 a1-komposita. Этап 2: a1-endungen, a1-seinhaben, a1-wfragen, a1-plural,
 a1-nicht, a1-bitte и новый экран. Этап 3 (A2): a2-perfekt, a2-perfektsein,
-a2-dativ, a2-mirmich, a2-wowohin, a2-weildass. Все 18 озвучены двумя голосами. Порядок
+a2-dativ, a2-mirmich, a2-wowohin, a2-weildass. Этап 4 (A2): a2-modal, a2-warhatte,
+a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Все 24 озвучены двумя голосами. Порядок
 прохождения — TOPICS в `build.js`.
 
 ## Решения
@@ -60,7 +61,8 @@ a2-dativ, a2-mirmich, a2-wowohin, a2-weildass. Все 18 озвучены дву
 
 - собрать: `heute / *trinke / ^ich / Tee.` — `*` глагол, `^` кто делает,
   `+` конец рамки, `$` глагол в самом конце (после weil, dass), `!` вопросительное слово, `_` вперёд не выносится и держит порядок, `~` стоит где
-  угодно в середине, `&` союз без места; `Начало, >> куски` — готовое начало;
+  угодно в середине, `&` союз без места; `Начало, >> куски` — готовое начало
+  (если оно с Wenn, Als или Weil и запятой, дальше первым идёт глагол);
   `x=слово` — лишняя плашка;
 - выбрать: `Ich suche {den|der|das} Bus.` — верный первый;
 - понять: `? фраза | вопрос ; верный ; неверный | то же по-украински`;
@@ -80,14 +82,15 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 
 - Порядок слов: время, причина, способ, место.
 - Слова: den Herrn, dem Kollegen; -ung, -heit, -er, -bar, -los.
-- Падежи: für, ohne, gegen, durch, um; mein, kein; окончания прилагательных (3 темы); Genitiv.
-- Глаголы: a→ä, e→i; модальные; war, hatte, konnte; sich; Futur I;
+- Падежи: прилагательные после ein и без артикля; Genitiv.
+- Глаголы: a→ä, e→i; sich; Futur I;
   Konjunktiv II; Passiv.
-- Сложные предложения: wenn; als или wenn; придаточное впереди;
+- Сложные предложения: ob и косвенный вопрос; obwohl, deshalb;
   «который»; um … zu и damit; zu + Infinitiv; глаголы с предлогами.
 
 ## Откат
 
+Этап 4 — слияние «Merge grammar section, stage 4», тег `before-grammar-4`.
 Этап 3 — так же: слияние «Merge grammar section, stage 3», тег
 `before-grammar-3`. Откатывать этапы с последнего.
 

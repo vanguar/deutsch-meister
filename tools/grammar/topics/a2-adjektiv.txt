@@ -1,0 +1,84 @@
+group: cases
+lessons: b1-09 a2-05 a1-03
+mark: der neue Tisch
+title: Новый, новая: после der, die, das | Новий, нова: після der, die, das
+rule: После der, die, das хвостик -e. Изменился артикль или вещей много — хвостик -en. | Після der, die, das хвостик -e. Змінився артикль або речей багато — хвостик -en.
+note: После ist хвостика нет: Der Tisch ist neu. | Після ist хвостика немає: Der Tisch ist neu.
+term: Склонение прилагательных после определённого артикля | Відмінювання прикметників після означеного артикля
+more: По-русски «новый, новая, новое». По-немецки после der, die, das всё одинаково: der neue Tisch, die neue Lampe, das neue Sofa. | Українською «новий, нова, нове». Німецькою після der, die, das усе однаково: der neue Tisch, die neue Lampe, das neue Sofa.
+more: Den, dem — значит, артикль изменился: den neuen Tisch, mit dem neuen Auto. | Den, dem — отже, артикль змінився: den neuen Tisch, mit dem neuen Auto.
+more: Хитрое место: mit der neuen Lampe. Здесь der — это изменившееся die, поэтому тоже -en. | Хитре місце: mit der neuen Lampe. Тут der — це змінене die, тому теж -en.
+more: Много вещей — всегда -en: die neuen Tische, die neuen Lampen. | Багато речей — завжди -en: die neuen Tische, die neuen Lampen.
+more: После ein хвостики другие: ein neuer Tisch, ein neues Sofa. Это отдельная тема. | Після ein хвостики інші: ein neuer Tisch, ein neues Sofa. Це окрема тема.
+table: вопрос ; der ; die ; das ; много | запитання ; der ; die ; das ; багато
+table: кто? ; der neue ; die neue ; das neue ; die neuen | хто? ; der neue ; die neue ; das neue ; die neuen
+table: кого? ; den neuen ; die neue ; das neue ; die neuen | кого? ; den neuen ; die neue ; das neue ; die neuen
+table: с кем? ; dem neuen ; der neuen ; dem neuen ; den neuen | з ким? ; dem neuen ; der neuen ; dem neuen ; den neuen
+pat e: Артикль обычный: der, die, das. Значит, просто -e. | Артикль звичайний: der, die, das. Отже, просто -e.
+pat den: Артикль стал den — и хвостик стал -en. | Артикль став den — і хвостик став -en.
+pat dem: После mit артикль изменился. Значит, хвостик -en. | Після mit артикль змінився. Отже, хвостик -en.
+pat viele: Вещей много — хвостик всегда -en. | Речей багато — хвостик завжди -en.
+pat ist: После ist и sind слово стоит голым, без хвостика. | Після ist та sind слово стоїть без хвостика.
+
+== toon
+d.der=der t.der=Tisch ist.v=ist neu=neu | der Tisch ist neu | После ist хвостика нет. | Після ist хвостика немає.
+d.der=der neu=neu +en.e=e t.der=Tisch | der neue Tisch | Встало перед вещью — появилось -e. | Стало перед річчю — з'явилося -e.
+d.die=die neu=neu +en.e=e t.die=Lampe | die neue Lampe | С die так же: -e. | З die так само: -e.
+d.das=das neu=neu +en.e=e t.das=Sofa | das neue Sofa | И с das: -e. | І з das: -e.
+ich=Ich k.v=kaufe d.der=den neu=neu +en.e=en t.der=Tisch | Ich kaufe den neuen Tisch. | Der стал den — хвостик стал -en. | Der став den — хвостик став -en.
+ich=Ich k.v=kaufe d=die neu=neu +en.e=en t=Tische | Ich kaufe die neuen Tische. | Много столов — тоже -en. | Багато столів — теж -en.
+
+== repeat
+e | Der {neue|neuer|neuen} Lehrer ist nett. | Новый учитель приятный. | Новий учитель приємний.
+den | Ich nehme den {roten|rote|roter} Apfel. | Я возьму красное яблоко. | Я візьму червоне яблуко.
+ist | Der Kaffee ist {heiß|heiße|heißer}. | Кофе горячий. | Кава гаряча.
+
+== carousel
+e | Der {neue|neuer|neuen} Tisch ist schön. | Новый стол красивый. | Новий стіл гарний.
+e | Der {alte|alter|alten} Tisch ist schön. | Старый стол красивый. | Старий стіл гарний.
+e | Die {alte|alter|alten} Lampe ist schön. | Старая лампа красивая. | Стара лампа гарна.
+e | Das {alte|altes|alten} Haus ist schön. | Старый дом красивый. | Старий будинок гарний.
+ist | Das Haus ist {alt|alte|altes}. | Дом старый. | Будинок старий.
+den | Ich kaufe den {alten|alte|alter} Tisch. | Я куплю старый стол. | Я куплю старий стіл.
+den | Ich kaufe den {kleinen|kleine|kleiner} Tisch. | Я куплю маленький стол. | Я куплю маленький стіл.
+e | Ich kaufe die {kleine|kleinen|kleiner} Lampe. | Я куплю маленькую лампу. | Я куплю маленьку лампу.
+viele | Ich kaufe die {kleinen|kleine|kleiner} Lampen. | Я куплю маленькие лампы. | Я куплю маленькі лампи.
+viele | Ich kaufe die {kleinen|kleine|kleiner} Autos. | Я куплю маленькие машинки. | Я куплю маленькі машинки.
+dem | Ich fahre mit dem {kleinen|kleine|kleinem} Auto. | Я поеду на маленькой машине. | Я поїду маленькою машиною.
+dem | Ich fahre mit dem {neuen|neue|neuem} Auto. | Я поеду на новой машине. | Я поїду новою машиною.
+
+== mix
+viele | ? Die neuen Lehrer sind nett. | Сколько учителей? ; Несколько ; Один | Скільки вчителів? ; Кілька ; Один
+ist | Die Wohnung ist {klein|kleine|kleinen}. | Квартира маленькая. | Квартира маленька.
+e | Wo ist der {große|großer|großen} Koffer? | Где большой чемодан? | Де велика валіза?
+a2-fuerohne:den | Das ist für {den|der|dem} Bruder von Anna. | Это для брата Анны. | Це для брата Анни.
+a2-wenn:vorn | Wenn es kalt ist, {trinken wir|wir trinken} Tee. | Когда холодно, мы пьём чай. | Коли холодно, ми п'ємо чай.
+
+== solo
+e | Das {kleine|kleines|kleinen} Kind schläft schon. | Маленький ребёнок уже спит. | Маленька дитина вже спить.
+den | Kennst du den {neuen|neue|neuer} Chef? | Ты знаешь нового начальника? | Ти знаєш нового начальника?
+dem | Ich spreche mit der {neuen|neue|neuer} Lehrerin. | Я говорю с новой учительницей. | Я розмовляю з новою вчителькою.
+viele | Die {roten|rote|roter} Schuhe sind zu teuer. | Красные туфли слишком дорогие. | Червоні туфлі занадто дорогі.
+ist | Die Suppe ist zu {kalt|kalte|kalten}. | Суп слишком холодный. | Суп занадто холодний.
+
+== extra
+e | Die {junge|junger|jungen} Frau wartet auf den Bus. | Молодая женщина ждёт автобус. | Молода жінка чекає на автобус.
+e | Der {große|großer|großen} Hund ist lieb. | Большая собака добрая. | Великий собака добрий.
+e | Ich nehme das {blaue|blaues|blauen} Kleid. | Я возьму синее платье. | Я візьму синю сукню.
+e | Die {schwarze|schwarzer|schwarzen} Tasche gehört mir. | Чёрная сумка моя. | Чорна сумка моя.
+den | Ich suche den {blauen|blaue|blauer} Koffer. | Я ищу синий чемодан. | Я шукаю синю валізу.
+den | Siehst du den {alten|alte|alter} Baum? | Ты видишь старое дерево? | Ти бачиш старе дерево?
+den | Wir nehmen den {ersten|erste|erster} Zug. | Мы поедем первым поездом. | Ми поїдемо першим потягом.
+den | Gib mir bitte den {kleinen|kleine|kleiner} Löffel! | Дай мне, пожалуйста, маленькую ложку! | Дай мені, будь ласка, маленьку ложку!
+dem | Das Kind spielt mit dem {roten|rote|rotem} Ball. | Ребёнок играет с красным мячом. | Дитина грається з червоним м'ячем.
+dem | Wir wohnen in dem {gelben|gelbe|gelbem} Haus dort. | Мы живём вон в том жёлтом доме. | Ми живемо он у тому жовтому будинку.
+dem | Ich fahre mit der {alten|alte|alter} Straßenbahn. | Я еду на старом трамвае. | Я їду старим трамваєм.
+dem | Meine Oma hilft dem {kranken|kranke|krankem} Hund. | Моя бабушка помогает больной собаке. | Моя бабуся допомагає хворому собаці.
+viele | Die {kleinen|kleine|kleiner} Kinder spielen im Garten. | Маленькие дети играют в саду. | Маленькі діти граються в садку.
+viele | Wo sind die {neuen|neue|neuer} Bücher? | Где новые книги? | Де нові книжки?
+viele | Ich mag die {alten|alte|alter} Häuser hier. | Мне нравятся здешние старые дома. | Мені подобаються тутешні старі будинки.
+ist | Die Kinder sind heute {müde|müden|müder}. | Дети сегодня уставшие. | Діти сьогодні втомлені.
+ist | Das Wetter ist heute {schön|schöne|schönes}. | Погода сегодня хорошая. | Погода сьогодні гарна.
+ist | Diese Schuhe sind {neu|neue|neuen}. | Эти ботинки новые. | Ці черевики нові.
+ist | Mein Bruder ist {groß|große|großer}. | Мой брат высокий. | Мій брат високий.
+e | Das {neue|neues|neuen} Fahrrad war teuer. | Новый велосипед был дорогим. | Новий велосипед був дорогим.

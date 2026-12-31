@@ -1,0 +1,84 @@
+group: cases
+lessons: a2-05 a2-14 a2-10
+mark: für den Mann
+title: Für, ohne, durch: den | Für, ohne, durch: den
+rule: После für, ohne, durch, gegen, um меняется только der: он становится den. | Після für, ohne, durch, gegen, um змінюється лише der: він стає den.
+note: Не путайте с mit, bei, zu: там dem и der. | Не плутайте з mit, bei, zu: там dem і der.
+term: Предлоги с Akkusativ: für, ohne, durch, gegen, um | Прийменники з Akkusativ: für, ohne, durch, gegen, um
+more: После этих пяти слов так всегда, без исключений. Вопрос «где или куда» здесь не важен. | Після цих п'яти слів так завжди, без винятків. Запитання «де чи куди» тут не важливе.
+more: По-русски после «для» и «без» — кого? чего? По-немецки те же слова, что после «вижу»: den Mann, die Frau, das Kind. | Українською після «для» і «без» — кого? чого? Німецькою ті самі слова, що після «бачу»: den Mann, die Frau, das Kind.
+more: Ohne часто стоит совсем без артикля: ohne Zucker, ohne Milch. | Ohne часто стоїть зовсім без артикля: ohne Zucker, ohne Milch.
+more: Um — это и «вокруг», и «в … часов»: um den Tisch, um acht Uhr. | Um — це і «навколо», і «о … годині»: um den Tisch, um acht Uhr.
+more: В разговоре für das часто слипается в fürs, durch das — в durchs. | У розмові für das часто злипається у fürs, durch das — у durchs.
+table: слово ; für, ohne, durch, gegen, um ; mit, bei, zu | слово ; für, ohne, durch, gegen, um ; mit, bei, zu
+table: der Mann ; für den Mann ; mit dem Mann | der Mann ; für den Mann ; mit dem Mann
+table: die Frau ; für die Frau ; mit der Frau | die Frau ; für die Frau ; mit der Frau
+table: das Kind ; für das Kind ; mit dem Kind | das Kind ; für das Kind ; mit dem Kind
+pat den: После für, ohne, durch, gegen, um слово der становится den. | Після für, ohne, durch, gegen, um слово der стає den.
+pat gleich: Die и das после für и ohne остаются как были. | Die і das після für та ohne лишаються як були.
+pat ein: У слов с der хвостик -en: für einen, ohne meinen. | У слів із der хвостик -en: für einen, ohne meinen.
+pat wort: Для — für, без — ohne, через — durch, вокруг — um. | Для — für, без — ohne, через — durch, навколо — um.
+pat mit: После für — den. После mit — dem. | Після für — den. Після mit — dem.
+
+== toon
+d.der=der m.der=Mann | der Mann | Мужчина сам по себе: der. | Чоловік сам по собі: der.
+das=Das ist.v=ist f.p=für d.der=den m.der=Mann | Das ist für den Mann. | Пришло für. Der превращается в den. | Прийшло für. Der перетворюється на den.
+das=Das ist.v=ist f.p=für d.die=die m.die=Frau | Das ist für die Frau. | С die ничего не происходит. | З die нічого не відбувається.
+das=Das ist.v=ist f.p=für d.das=das m.das=Kind | Das ist für das Kind. | С das тоже. | З das теж.
+das=Ich ist.v=komme f.p=ohne d.der=den m.der=Hund | Ich komme ohne den Hund. | После ohne — снова den. | Після ohne — знову den.
+das=Ich ist.v=komme f.p=mit d.der=dem m.der=Hund | Ich komme mit dem Hund. | А после mit — dem. | А після mit — dem.
+
+== repeat
+den | Das Geschenk ist für {den|der|dem} Lehrer. | Этот подарок для учителя. | Цей подарунок для вчителя.
+gleich | Wir gehen durch {die|der|den} Stadt. | Мы идём через город. | Ми йдемо через місто.
+ein | Ich komme ohne {meinen|mein|meinem} Hund. | Я приду без своей собаки. | Я прийду без свого собаки.
+
+== carousel
+den | Das ist für {den|der|dem} Arzt. | Это для врача. | Це для лікаря.
+den | Das ist für {den|der|dem} Hund. | Это для собаки. | Це для собаки.
+gleich | Das ist für {die|der|den} Katze. | Это для кошки. | Це для кішки.
+gleich | Das ist für {das|dem|den} Baby. | Это для малыша. | Це для малюка.
+ein | Das ist für {meinen|mein|meinem} Bruder. | Это для моего брата. | Це для мого брата.
+ein | Das ist für {meine|meiner|meinen} Schwester. | Это для моей сестры. | Це для моєї сестри.
+wort | Ich komme {ohne|durch|um} meine Schwester. | Я приду без сестры. | Я прийду без сестри.
+mit | Ich komme mit {dem|den|der} Bruder von Anna. | Я приду с братом Анны. | Я прийду з братом Анни.
+mit | Ich komme ohne {den|dem|der} Bruder von Anna. | Я приду без брата Анны. | Я прийду без брата Анни.
+den | Wir gehen durch {den|der|dem} Park. | Мы идём через парк. | Ми йдемо через парк.
+den | Wir laufen durch {den|der|dem} Park. | Мы бежим через парк. | Ми біжимо через парк.
+den | Wir laufen durch {den|der|dem} Wald. | Мы бежим через лес. | Ми біжимо через ліс.
+
+== mix
+wort | ? Einen Kaffee ohne Milch, bitte. | Какой это кофе? ; Чёрный ; С молоком | Яка це кава? ; Чорна ; З молоком
+wort | Wir sitzen {um|durch|ohne} den Tisch. | Мы сидим вокруг стола. | Ми сидимо навколо столу.
+den | Das Auto fährt gegen {den|der|dem} Baum. | Машина въезжает в дерево. | Машина в'їжджає в дерево.
+a2-dativ:dem | Ich gehe mit {dem|den|der} Hund raus. | Я иду гулять с собакой. | Я йду гуляти з собакою.
+a2-mein:wen | Ich kenne {deinen|dein|deine} Vater. | Я знаю твоего папу. | Я знаю твого тата.
+
+== solo
+den | Haben Sie etwas gegen {den|der|dem} Husten? | У Вас есть что-нибудь от этого кашля? | У Вас є щось від цього кашлю?
+gleich | Wir kaufen Milch für {das|dem|den} Kind. | Мы покупаем молоко для ребёнка. | Ми купуємо молоко для дитини.
+ein | Ich brauche ein Geschenk für {meine|meiner|meinen} Mutter. | Мне нужен подарок для мамы. | Мені потрібен подарунок для мами.
+wort | Ich trinke Tee {ohne|durch|gegen} Zucker. | Я пью чай без сахара. | Я п'ю чай без цукру.
+mit | Ich fahre heute ohne {das|dem} Auto. | Я сегодня без машины. | Я сьогодні без машини.
+
+== extra
+den | Ohne {den|der|dem} Schlüssel komme ich nicht rein. | Без ключа мне не войти. | Без ключа мені не ввійти.
+den | Danke für {den|der|dem} Kaffee! | Спасибо за кофе! | Дякую за каву!
+den | Wir fahren durch {den|der|dem} Tunnel. | Мы едем через туннель. | Ми їдемо через тунель.
+den | Die Kinder laufen um {den|der|dem} Tisch. | Дети бегают вокруг стола. | Діти бігають навколо столу.
+gleich | Danke für {die|der|den} Einladung! | Спасибо за приглашение! | Дякую за запрошення!
+gleich | Er schaut durch {das|dem|den} Fenster. | Он смотрит в окно. | Він дивиться у вікно.
+gleich | Wir gehen um {das|dem|den} Haus. | Мы обходим вокруг дома. | Ми обходимо навколо будинку.
+gleich | Der Ball fliegt gegen {die|der|den} Wand. | Мяч летит в стену. | М'яч летить у стіну.
+ein | Haben Sie Zeit für {einen|ein|einem} Kaffee? | У Вас есть время на чашку кофе? | У Вас є час на чашку кави?
+ein | Ich suche Schuhe für {meinen|mein|meinem} Sohn. | Я ищу ботинки для сына. | Я шукаю черевики для сина.
+ein | Ohne {meine|meiner|meinen} Brille sehe ich schlecht. | Без очков я плохо вижу. | Без окулярів я погано бачу.
+ein | Wir brauchen einen Tisch für {eine|einer|einen} Küche. | Нам нужен стол для кухни. | Нам потрібен стіл для кухні.
+wort | Der Kurs beginnt {um|für|durch} neun Uhr. | Курс начинается в девять часов. | Курс починається о дев'ятій.
+wort | Die Blumen sind {für|durch|um} dich. | Эти цветы для тебя. | Ці квіти для тебе.
+wort | Ich brauche etwas {gegen|um|durch} Kopfschmerzen. | Мне нужно что-нибудь от головной боли. | Мені потрібно щось від головного болю.
+wort | Der Hund läuft {durch|ohne|für} die Tür. | Собака пробегает в дверь. | Собака пробігає крізь двері.
+mit | Ich spreche mit {dem|den|der} Chef. | Я говорю с начальником. | Я розмовляю з начальником.
+mit | Das Paket ist für {den|dem|der} Chef. | Посылка для начальника. | Посилка для начальника.
+mit | Wir fahren mit {der|die|den} Oma ans Meer. | Мы едем с бабушкой на море. | Ми їдемо з бабусею на море.
+mit | Wir fahren ohne {die|der|dem} Oma ans Meer. | Мы едем на море без бабушки. | Ми їдемо на море без бабусі.

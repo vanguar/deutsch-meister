@@ -1,0 +1,84 @@
+group: cases
+lessons: a1-04 a2-15 a2-05
+mark: mein, dein, sein
+title: Мой, твой, его, её | Мій, твій, його, її
+rule: Mein меняется так же, как ein: ein Bruder — mein Bruder, eine Mutter — meine Mutter. | Mein змінюється так само, як ein: ein Bruder — mein Bruder, eine Mutter — meine Mutter.
+note: Так же dein, sein, ihr, unser, euer. | Так само dein, sein, ihr, unser, euer.
+term: Притяжательные артикли (Possessivartikel) | Присвійні артиклі (Possessivartikel)
+more: Сначала смотрим, чьё: его — sein, её — ihr. Потом хвостик — по самой вещи: sein Bruder, seine Mutter. | Спочатку дивимося, чиє: його — sein, її — ihr. Потім хвостик — за самою річчю: sein Bruder, seine Mutter.
+more: Слова «свой» в немецком нет. Я ищу свой ключ: Ich suche meinen Schlüssel. Он ищет свой: Er sucht seinen Schlüssel. | Слова «свій» у німецькій немає. Я шукаю свій ключ: Ich suche meinen Schlüssel. Він шукає свій: Er sucht seinen Schlüssel.
+more: Много вещей — всегда -e: meine Kinder, unsere Kinder. | Багато речей — завжди -e: meine Kinder, unsere Kinder.
+more: Вежливое «Ваш» пишут с большой буквы: Ihr Name, Ihre Adresse. | Ввічливе «Ваш» пишуть з великої літери: Ihr Name, Ihre Adresse.
+more: Euer с хвостиком обычно теряет одну e: euer Hund, но eure Katze. | Euer із хвостиком зазвичай губить одну e: euer Hund, але eure Katze.
+table: вопрос ; der Bruder ; die Mutter ; das Kind ; die Kinder | запитання ; der Bruder ; die Mutter ; das Kind ; die Kinder
+table: кто? ; mein ; meine ; mein ; meine | хто? ; mein ; meine ; mein ; meine
+table: кого? ; meinen ; meine ; mein ; meine | кого? ; meinen ; meine ; mein ; meine
+table: с кем? ; mit meinem ; mit meiner ; mit meinem ; mit meinen | з ким? ; mit meinem ; mit meiner ; mit meinem ; mit meinen
+pat wer: Кто? что? Der и das — mein, die — meine. | Хто? що? Der і das — mein, die — meine.
+pat wen: Кого? что? У слов с der появляется -en: meinen, deinen. | Кого? що? У слів із der з'являється -en: meinen, deinen.
+pat mit: После mit, bei, zu, von: der и das — meinem, die — meiner. | Після mit, bei, zu, von: der і das — meinem, die — meiner.
+pat sein: Хозяин он — sein. Хозяйка она — ihr. | Господар він — sein. Господиня вона — ihr.
+pat viele: Их много — в конце -e: meine, unsere. | Їх багато — наприкінці -e: meine, unsere.
+
+== toon
+m.der=mein b.der=Bruder | mein Bruder | Брат — der. Mein без хвостика. | Брат — der. Mein без хвостика.
+m.die=meine b.die=Schwester | meine Schwester | Сестра — die. Появляется -e. | Сестра — die. З'являється -e.
+er=Er h.v=hat m.die:его/його=seine b.die=Schwester | - | Хозяин он? Тогда sein. | Господар він? Тоді sein.
+er=Er s.v=sucht m.die:его/його=seine b.die=Schwester | Er sucht seine Schwester. | Он ищет свою сестру: seine. | Він шукає свою сестру: seine.
+er=Sie s.v=sucht m.die:её/її=ihre b.die=Schwester | Sie sucht ihre Schwester. | Она ищет свою сестру: ihre. | Вона шукає свою сестру: ihre.
+er=Sie s.v=sucht m.der:её/її=ihren b.der=Bruder | Sie sucht ihren Bruder. | Кого? Брат — der, поэтому -en. | Кого? Брат — der, тому -en.
+
+== repeat
+wer | Das ist {meine|mein|meinen} Mutter. | Это моя мама. | Це моя мама.
+wen | Ich suche {meinen|mein|meine} Schlüssel. | Я ищу свой ключ. | Я шукаю свій ключ.
+sein | Anna sucht {ihre|seine} Tasche. | Анна ищет свою сумку. | Анна шукає свою сумку.
+
+== carousel
+wer | Das ist {mein|meine|meinen} Bruder. | Это мой брат. | Це мій брат.
+wer | Das ist {meine|mein|meinen} Schwester. | Это моя сестра. | Це моя сестра.
+wer | Das ist {deine|dein|deinen} Schwester. | Это твоя сестра. | Це твоя сестра.
+wer | Das ist {unser|unsere|unseren} Auto. | Это наша машина. | Це наша машина.
+viele | Das sind {unsere|unser|unseren} Kinder. | Это наши дети. | Це наші діти.
+viele | Das sind {meine|mein|meinen} Kinder. | Это мои дети. | Це мої діти.
+wen | Ich sehe {deinen|dein|deine} Bruder. | Я вижу твоего брата. | Я бачу твого брата.
+wen | Ich sehe {deinen|dein|deine} Hund. | Я вижу твою собаку. | Я бачу твого собаку.
+wen | Ich suche {unseren|unser|unsere} Hund. | Я ищу нашу собаку. | Я шукаю нашого собаку.
+mit | Ich spreche mit {deinem|deinen|deiner} Bruder. | Я говорю с твоим братом. | Я розмовляю з твоїм братом.
+mit | Ich spreche mit {deiner|deine|deinem} Schwester. | Я говорю с твоей сестрой. | Я розмовляю з твоєю сестрою.
+sein | Ich spreche mit {seiner|ihrer} Schwester. | Я говорю с его сестрой. | Я розмовляю з його сестрою.
+
+== mix
+sein | ? Peter sucht ihren Hund. | Чью собаку он ищет? ; Её ; Свою | Чийого собаку він шукає? ; Її ; Свого
+wen | Hast du {deinen|dein|deine} Ausweis? | У тебя с собой удостоверение? | У тебе із собою посвідчення?
+wer | Wie ist {Ihre|Ihr|Ihren} Adresse? | Какой у Вас адрес? | Яка у Вас адреса?
+a1-akkusativ:der | Ich nehme {den|der|das} Zug. | Я поеду на поезде. | Я поїду потягом.
+a2-mirmich:mir | Die Schuhe gefallen {mir|mich|ich}. | Мне нравятся эти туфли. | Мені подобаються ці туфлі.
+
+== solo
+wer | {Unsere|Unser|Unseren} Wohnung ist klein. | Наша квартира маленькая. | Наша квартира маленька.
+wen | Er ruft {seinen|sein|seine} Vater an. | Он звонит своему папе. | Він телефонує своєму татові.
+sein | Maria liebt {ihren|seinen} Mann. | Мария любит своего мужа. | Марія кохає свого чоловіка.
+mit | Wir fahren mit {unserem|unseren|unserer} Auto. | Мы поедем на нашей машине. | Ми поїдемо нашою машиною.
+viele | Wo sind {deine|dein|deinen} Schuhe? | Где твои ботинки? | Де твої черевики?
+
+== extra
+wer | Wo ist {dein|deine|deinen} Vater? | Где твой папа? | Де твій тато?
+wer | {Mein|Meine|Meinen} Kind geht in die Schule. | Мой ребёнок ходит в школу. | Моя дитина ходить до школи.
+wer | Ist das {Ihre|Ihr|Ihren} Tasche? | Это Ваша сумка? | Це Ваша сумка?
+wer | {Unser|Unsere|Unseren} Lehrer kommt aus Berlin. | Наш учитель родом из Берлина. | Наш учитель родом із Берліна.
+wen | Ich finde {meine|meinen|mein} Tasche nicht. | Я не могу найти свою сумку. | Я не можу знайти свою сумку.
+wen | Nimmst du {deinen|dein|deine} Hund mit? | Ты возьмёшь с собой свою собаку? | Ти візьмеш із собою свого собаку?
+wen | Wir verkaufen {unser|unseren|unsere} Haus. | Мы продаём свой дом. | Ми продаємо свій будинок.
+wen | Ich besuche {meine|meinen|mein} Oma. | Я навещаю свою бабушку. | Я відвідую свою бабусю.
+mit | Ich wohne bei {meiner|meine|meinem} Tante. | Я живу у своей тёти. | Я живу у своєї тітки.
+mit | Kommst du mit {deinem|deinen|deiner} Freund? | Ты придёшь со своим другом? | Ти прийдеш зі своїм другом?
+mit | Ich danke {meinem|meinen|meiner} Arzt. | Я благодарю своего врача. | Я дякую своєму лікареві.
+mit | Er spricht mit {seiner|seine|seinem} Mutter. | Он говорит со своей мамой. | Він розмовляє зі своєю мамою.
+sein | Peter wäscht {sein|ihr} Auto. | Петер моет свою машину. | Петер миє свою машину.
+sein | Anna spielt mit {ihrem|seinem} Kind. | Анна играет со своим ребёнком. | Анна грається зі своєю дитиною.
+sein | Mein Opa trinkt {seinen|ihren} Kaffee. | Мой дедушка пьёт свой кофе. | Мій дідусь п'є свою каву.
+sein | Meine Oma liest {ihre|seine} Zeitung. | Моя бабушка читает свою газету. | Моя бабуся читає свою газету.
+sein | ? Anna sucht seinen Schlüssel. | Чей ключ она ищет? ; Его ; Свой | Чий ключ вона шукає? ; Його ; Свій
+viele | {Meine|Mein|Meinen} Bücher sind neu. | Мои книги новые. | Мої книжки нові.
+viele | Ich suche {meine|mein|meiner} Schuhe. | Я ищу свои ботинки. | Я шукаю свої черевики.
+viele | Wie alt sind {Ihre|Ihr|Ihren} Kinder? | Сколько лет Вашим детям? | Скільки років Вашим дітям?
