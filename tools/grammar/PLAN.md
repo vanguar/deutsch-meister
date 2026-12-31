@@ -74,12 +74,19 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 
 ## Откат
 
-Раздел влит в `main` одним коммитом слияния, до него стоит тег `before-grammar`.
+Этап 1 влит в `main` одним коммитом слияния `b1029850a`, до него стоит тег
+`before-grammar`. Откат проверен до публикации: файлы совпали с тегом.
 
-    git log --merges --oneline -5
-    git revert -m 1 <коммит слияния>
+    git revert -m 1 --no-edit b1029850a
     python bump_version.py
-    git commit -am "Bump asset version"
+    python bump_version.py
+    git commit -am "Bump asset version after rollback"
     git push
+
+Версию поднимать дважды: откат возвращает номер 309, и один подъём дал бы 310 —
+номер, который уже закеширован у людей с грамматикой. Если после этапа 1 были
+другие публикации, поднимать, пока номер не станет больше опубликованного.
+Учёт трат на озвучку откат тоже вернёт назад — сохранить его:
+`git checkout b1029850a -- tools/audio/spent.json`.
 
 `dm_grammar` у пользователей остаётся и никому не мешает.
