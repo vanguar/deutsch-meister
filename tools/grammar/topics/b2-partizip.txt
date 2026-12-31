@@ -1,0 +1,77 @@
+group: words
+lessons: b2-01
+mark: das schlafende Kind
+title: Спящий ребёнок, варёное яйцо | Дитина, що спить, і варене яйце
+rule: Делает сам — -end: das schlafende Kind. С ним уже сделали — gekocht: das gekochte Ei. | Робить сам — -end: das schlafende Kind. З ним уже зробили — gekocht: das gekochte Ei.
+note: Хвостик в конце — как у обычных слов: das neue Auto, das gekochte Ei. | Хвостик у кінці — як у звичайних слів: das neue Auto, das gekochte Ei.
+term: Причастия как определение (Partizip I und II) | Дієприкметники як означення (Partizip I und II)
+more: Первая форма — действие и -d: schlafen — schlafend, lachen — lachend. Потом обычный хвостик: lachende, lachender. | Перша форма — дія і -d: schlafen — schlafend, lachen — lachend. Потім звичайний хвостик: lachende, lachender.
+more: Вторая форма — та же, что после habe: kochen — gekocht, schließen — geschlossen. | Друга форма — та сама, що після habe: kochen — gekocht, schließen — geschlossen.
+more: В письменной речи между артиклем и словом может стоять целый рассказ: der aus Berlin kommende Zug — поезд, который идёт из Берлина. | У письмовій мові між артиклем і словом може стояти ціла розповідь: der aus Berlin kommende Zug — потяг, який іде з Берліна.
+more: В разговоре проще сказать через «который»: der Zug, der aus Berlin kommt. | У розмові простіше сказати через «який»: der Zug, der aus Berlin kommt.
+table: действие ; делает сам ; уже сделано | дія ; робить сам ; вже зроблено
+table: kochen ; kochendes Wasser ; ein gekochtes Ei | kochen ; kochendes Wasser ; ein gekochtes Ei
+table: schließen ; die schließende Tür ; die geschlossene Tür | schließen ; die schließende Tür ; die geschlossene Tür
+pat end: Он сам это делает прямо сейчас — в конце -end и хвостик. | Він сам це робить просто зараз — у кінці -end і хвостик.
+pat ge: С ним уже что-то сделали — форма как после habe. | З ним уже щось зробили — форма як після habe.
+pat tail: Хвостик — как у обычного слова: ein neues, ein geschlossenes. | Хвостик — як у звичайного слова: ein neues, ein geschlossenes.
+pat lang: Подробности встают между артиклем и словом. Форма на -ende или с ge-. | Подробиці стають між артиклем і словом. Форма на -ende або з ge-.
+
+== toon
+k.das=Das_Kind s.v=schläft | Das Kind schläft. | Ребёнок сам это делает. | Дитина сама це робить.
+d.das=das s.v=schlaf +e.p=ende k.das=Kind | das schlafende Kind | Действие стало признаком: -end и хвостик -e. | Дія стала ознакою: -end і хвостик -e.
+k.das=Das_Ei h.v=ist g.e=gekocht | Das Ei ist gekocht. | Яйцо уже сварили. | Яйце вже зварили.
+d.das=das g.e=gekocht +e.p=e k.das=Ei | das gekochte Ei | Берём готовую форму и добавляем хвостик. | Беремо готову форму і додаємо хвостик.
+
+== repeat
+end | Das {schlafende|geschlafene|schlafen} Kind heißt Max. | Спящего ребёнка зовут Макс. | Дитину, що спить, звати Макс.
+ge | Ich esse ein {gekochtes|kochendes|kochen} Ei. | Я ем варёное яйцо. | Я їм варене яйце.
+lang | Der aus Berlin {kommende|gekommene|kommt} Zug hat Verspätung. | Поезд, идущий из Берлина, опаздывает. | Потяг, що йде з Берліна, запізнюється.
+
+== carousel
+end | Siehst du das {lachende|gelachte|lachen} Kind? | Видишь смеющегося ребёнка? | Бачиш дитину, що сміється?
+end | Siehst du das {spielende|gespielte|spielen} Kind? | Видишь играющего ребёнка? | Бачиш дитину, що грається?
+end | Siehst du das {weinende|geweinte|weinen} Kind? | Видишь плачущего ребёнка? | Бачиш дитину, що плаче?
+end | Siehst du das {weinende|geweinte|weinen} Mädchen? | Видишь плачущую девочку? | Бачиш дівчинку, що плаче?
+end | Siehst du den {bellenden|gebellten|bellen} Hund? | Видишь лающую собаку? | Бачиш собаку, що гавкає?
+ge | Siehst du das {geöffnete|öffnende|öffnen} Fenster? | Видишь открытое окно? | Бачиш відчинене вікно?
+ge | Siehst du das {geschlossene|schließende|schließen} Fenster? | Видишь закрытое окно? | Бачиш зачинене вікно?
+ge | Siehst du das {reparierte|reparierende|reparieren} Auto? | Видишь починенную машину? | Бачиш полагоджену машину?
+ge | Siehst du das {gestohlene|stehlende|stehlen} Auto? | Видишь украденную машину? | Бачиш вкрадену машину?
+tail | Das ist ein {gestohlenes|gestohlene|gestohlener} Auto. | Это украденная машина. | Це вкрадена машина.
+tail | Das ist ein {gestohlenes|gestohlene|gestohlener} Fahrrad. | Это украденный велосипед. | Це вкрадений велосипед.
+
+== mix
+ge | ? Das ist ein gebrauchtes Auto. | Какая это машина? ; Подержанная ; Новая | Яка це машина? ; Уживана ; Нова
+end | ? Springen Sie nicht aus dem fahrenden Zug! | Поезд стоит? ; Нет, едет ; Да, стоит | Потяг стоїть? ; Ні, їде ; Так, стоїть
+lang | Die gestern {gekaufte|kaufende|kaufen} Milch ist sauer. | Молоко, купленное вчера, скисло. | Молоко, куплене вчора, скисло.
+b2-je:weder | Ich esse weder Fisch {noch|oder|und} Fleisch. | Я не ем ни рыбу, ни мясо. | Я не їм ні риби, ні м'яса.
+a2-adjektiv:e | Das {kleine|kleiner|kleines} Zimmer ist frei. | Маленькая комната свободна. | Маленька кімната вільна.
+
+== solo
+end | {Kochendes|Gekochtes|Kochen} Wasser ist gefährlich. | Кипящая вода опасна. | Вода, що кипить, небезпечна.
+ge | Wir suchen unseren {verlorenen|verlierenden|verlieren} Schlüssel. | Мы ищем наш потерянный ключ. | Ми шукаємо наш загублений ключ.
+tail | Ich nehme einen {gemischten|gemischter|gemischtes} Salat. | Я возьму смешанный салат. | Я візьму мішаний салат.
+lang | Der vor dem Haus {stehende|gestandene|steht} Bus fährt gleich ab. | Автобус, стоящий перед домом, сейчас отправится. | Автобус, що стоїть перед будинком, зараз вирушить.
+ge | Bitte das {ausgefüllte|ausfüllende|ausfüllen} Formular abgeben! | Пожалуйста, сдайте заполненный бланк! | Будь ласка, здайте заповнений бланк!
+
+== extra
+end | Ich suche die {passende|gepasste|passen} Antwort. | Я ищу подходящий ответ. | Я шукаю відповідь, що підходить.
+end | Die {folgende|gefolgte|folgen} Übung ist leicht. | Следующее упражнение лёгкое. | Наступна вправа легка.
+end | Im {kommenden|gekommenen|kommen} Jahr ziehen wir um. | В будущем году мы переедем. | Наступного року ми переїдемо.
+end | Der {bellende|gebellte|bellen} Hund stört die Nachbarn. | Лающая собака мешает соседям. | Собака, що гавкає, заважає сусідам.
+end | {Spielende|Gespielte|Spielen} Kinder brauchen Platz. | Играющим детям нужно место. | Дітям, що граються, потрібне місце.
+ge | Ich mag {gebratenen|bratenden|braten} Fisch. | Я люблю жареную рыбу. | Я люблю смажену рибу.
+ge | {Geschnittenes|Schneidendes|Schneiden} Brot wird schnell trocken. | Нарезанный хлеб быстро сохнет. | Нарізаний хліб швидко черствіє.
+ge | Die {bestellte|bestellende|bestellen} Pizza ist da. | Заказанная пицца приехала. | Замовлена піца приїхала.
+ge | Hier ist der {unterschriebene|unterschreibende|unterschreiben} Vertrag. | Вот подписанный договор. | Ось підписаний договір.
+tail | Das war ein {gelungener|gelungenes|gelungene} Abend. | Это был удачный вечер. | Це був вдалий вечір.
+tail | Ich trinke gern {gekühltes|gekühlter|gekühlte} Wasser. | Я люблю охлаждённую воду. | Я люблю охолоджену воду.
+tail | Er fährt mit einem {geliehenen|geliehener|geliehenes} Auto. | Он ездит на одолженной машине. | Він їздить позиченою машиною.
+tail | Sie trägt eine {gestrickte|gestrickter|gestricktes} Jacke. | На ней вязаная кофта. | На ній в'язана кофта.
+tail | Das ist ein {geschlossenes|geschlossene|geschlossener} Restaurant. | Это закрытый ресторан. | Це зачинений ресторан.
+lang | Die in Köln {wohnende|gewohnte|wohnt} Tante ruft oft an. | Тётя, живущая в Кёльне, часто звонит. | Тітка, що живе в Кельні, часто телефонує.
+lang | Das von Oma {gebackene|backende|backen} Brot schmeckt gut. | Хлеб, испечённый бабушкой, вкусный. | Хліб, спечений бабусею, смачний.
+lang | Die neu {gebaute|bauende|bauen} Schule ist groß. | Недавно построенная школа большая. | Нещодавно збудована школа велика.
+lang | Der frisch {gekochte|kochende|kochen} Kaffee riecht gut. | Свежесваренный кофе хорошо пахнет. | Щойно зварена кава гарно пахне.
+lang | ? Das von Peter reparierte Auto fährt wieder. | Кто чинил машину? ; Петер ; Её никто не чинил | Хто лагодив машину? ; Петер ; Її ніхто не лагодив

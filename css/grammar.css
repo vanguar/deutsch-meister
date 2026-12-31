@@ -190,5 +190,5 @@ body.ld-focus .gm-top { display: none; }
 .gt-btn[data-toon="play"] { background: var(--surface3); }
 .gt-btn:disabled { opacity: .4; cursor: default; }
 /* Низкий экран: все плашки видны сразу, без прокрутки */
-@media (max-height: 600px) { .gm-chip { min-height: 46px; padding-block: 6px; } .gm-bank { gap: 7px; margin-top: 10px; } .gm-line { min-height: 60px; padding: 5px; } .gm-foot { padding-block: 8px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px))); } }
+@media (max-height: 600px) { .gm-options { gap: 7px; margin-top: 12px; } .gm-option { min-height: 46px; padding-block: 6px; } .gm-chip { min-height: 46px; padding-block: 6px; } .gm-bank { gap: 7px; margin-top: 10px; } .gm-line { min-height: 60px; padding: 5px; } .gm-foot { padding-block: 8px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px))); } }
 @media (prefers-reduced-motion: reduce) { .gm-medal, .gm-chip.is-next { animation: none; } }

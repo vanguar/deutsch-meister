@@ -1,0 +1,79 @@
+group: verbs
+lessons: b2-05 b1-02
+mark: lässt sich öffnen
+title: Можно сделать: lässt sich, ist zu | Можна зробити: lässt sich, ist zu
+rule: «Это можно открыть» — lässt sich öffnen. Действие стоит в самом конце. | «Це можна відчинити» — lässt sich öffnen. Дія стоїть у самому кінці.
+note: Ist zu öffnen — «можно» или «надо». Что именно, подскажет вся фраза. | Ist zu öffnen — «можна» або «треба». Що саме, підкаже вся фраза.
+term: Замена пассива (Passiversatz) и lassen | Заміна пасиву (Passiversatz) і lassen
+more: Одно и то же четырьмя способами: Man kann die Tür öffnen. Die Tür kann geöffnet werden. Die Tür lässt sich öffnen. Die Tür ist zu öffnen. | Одне й те саме чотирма способами: Man kann die Tür öffnen. Die Tür kann geöffnet werden. Die Tür lässt sich öffnen. Die Tür ist zu öffnen.
+more: В объявлениях и правилах ist zu обычно значит «надо»: Hunde sind an der Leine zu führen. | В оголошеннях і правилах ist zu зазвичай означає «треба»: Hunde sind an der Leine zu führen.
+more: Lassen без sich — поручить другому: Ich lasse mein Auto reparieren. Чиню не я. | Lassen без sich — доручити іншому: Ich lasse mein Auto reparieren. Лагоджу не я.
+more: После lassen никакого zu нет. А после ist — есть, и приставка его прячет: abzugeben. | Після lassen жодного zu немає. А після ist — є, і префікс його ховає: abzugeben.
+table: как сказать ; что значит | як сказати ; що означає
+table: lässt sich öffnen ; можно открыть | lässt sich öffnen ; можна відчинити
+table: ist zu öffnen ; можно или надо открыть | ist zu öffnen ; можна або треба відчинити
+table: ich lasse … öffnen ; мне откроют, я прошу другого | ich lasse … öffnen ; мені відчинять, я прошу іншого
+table: man öffnet ; открывают | man öffnet ; відчиняють
+pat sich: Это можно сделать — lässt sich. Вещей много — lassen sich. | Це можна зробити — lässt sich. Речей багато — lassen sich.
+pat zu: После ist и sind действие стоит с zu, в самом конце. | Після ist і sind дія стоїть із zu, у самому кінці.
+pat lassen: Делает кто-то другой — ich lasse, а действие без zu. | Робить хтось інший — ich lasse, а дія без zu.
+pat man: Неважно, кто делает, — man. Глагол как с er. | Неважливо, хто робить, — man. Дієслово як з er.
+
+== toon
+m=Man k.v=kann t.die=die_Tür o.e=öffnen | Man kann die Tür öffnen. | Дверь можно открыть. Скажем короче. | Двері можна відчинити. Скажемо коротше.
+t.die=Die_Tür k.v=lässt s.p=sich o.e=öffnen | Die Tür lässt sich öffnen. | Дверь впереди: lässt sich. | Двері попереду: lässt sich.
+t.die=Die_Tür k.v=ist s.p=zu o.e=öffnen | Die Tür ist zu öffnen. | Строже и суше: ist zu. | Суворіше і сухіше: ist zu.
+m=Ich k.v=lasse t.die=die_Tür o.e=reparieren | Ich lasse die Tür reparieren. | А это другое: дверь чинит мастер. | А це інше: двері лагодить майстер.
+
+== repeat
+sich | ^das Fenster / *lässt / _sich / _nicht / +öffnen. | Это окно не открывается. | Це вікно не відчиняється.
+lassen | ^ich / *lasse / das Auto / +reparieren. | Я отдаю машину в ремонт. | Я віддаю машину в ремонт.
+zu | Die Rechnung ist sofort {zu bezahlen|bezahlen|zu bezahlt}. | Счёт надо оплатить сразу. | Рахунок треба оплатити одразу.
+
+== carousel
+sich | Die Tür {lässt sich|lässt|lassen sich} öffnen. | Дверь можно открыть. | Двері можна відчинити.
+sich | Das Fenster {lässt sich|lässt|lassen sich} öffnen. | Окно можно открыть. | Вікно можна відчинити.
+sich | Das Fenster {lässt sich|lässt|lassen sich} reparieren. | Окно можно починить. | Вікно можна полагодити.
+sich | Das Auto {lässt sich|lässt|lassen sich} reparieren. | Машину можно починить. | Машину можна полагодити.
+sich | Die Schuhe {lassen sich|lässt sich|lassen} reparieren. | Туфли можно починить. | Туфлі можна полагодити.
+zu | Das Formular ist heute {abzugeben|zu abgeben|abgeben}. | Бланк надо сдать сегодня. | Бланк треба здати сьогодні.
+zu | Das Buch ist heute {abzugeben|zu abgeben|abgeben}. | Книгу надо сдать сегодня. | Книжку треба здати сьогодні.
+lassen | Ich lasse mein Auto {waschen|gewaschen|zu waschen}. | Мне моют машину. | Мені миють машину.
+lassen | Ich lasse mein Auto {prüfen|geprüft|zu prüfen}. | Мне проверяют машину. | Мені перевіряють машину.
+lassen | Ich lasse mein Fahrrad {prüfen|geprüft|zu prüfen}. | Мне проверяют велосипед. | Мені перевіряють велосипед.
+man | Das {kann man|man kann} leicht lernen. | Этому легко научиться. | Цього легко навчитися.
+
+== mix
+lassen | ? Anna lässt sich die Haare schneiden. | Кто стрижёт? ; Парикмахер ; Сама Анна | Хто стриже? ; Перукар ; Сама Анна
+zu | ? Die Tür ist immer zu schließen. | Что это значит? ; Дверь надо закрывать ; Дверь не закрывается | Що це означає? ; Двері треба зачиняти ; Двері не зачиняються
+man | Hier darf {man|sich|Mann} nicht parken. | Здесь нельзя парковаться. | Тут не можна паркуватися.
+b1-passiv:muss | Das Auto muss heute {repariert werden|reparieren werden|werden repariert}. | Машину надо починить сегодня. | Машину треба полагодити сьогодні.
+b2-partizip:ge | Das {reparierte|reparierende|reparieren} Fahrrad steht im Keller. | Починенный велосипед стоит в подвале. | Полагоджений велосипед стоїть у підвалі.
+
+== solo
+sich | ^das Problem / *lässt / _sich / _leicht / +lösen. | Эту проблему легко решить. | Цю проблему легко вирішити. | x=zu
+zu | Der Text ist schwer {zu verstehen|verstehen|zu verstanden}. | Этот текст трудно понять. | Цей текст важко зрозуміти.
+lassen | !wo / *lässt / ^du / dir / die Haare / +schneiden? | Где ты стрижёшься? | Де ти стрижешся? | x=geschnitten
+man | Wie {schreibt man|schreiben man|man schreibt} das? | Как это пишется? | Як це пишеться?
+sich | Diese Flecken {lassen sich|lässt sich|lassen} nicht entfernen. | Эти пятна не выводятся. | Ці плями не виводяться.
+
+== extra
+sich | Der Koffer {lässt sich|lässt|lassen sich} nicht schließen. | Чемодан не закрывается. | Валіза не зачиняється.
+sich | Das Brot {lässt sich|lässt|lassen sich} gut schneiden. | Этот хлеб хорошо режется. | Цей хліб добре ріжеться.
+sich | Das {lässt sich|lässt|lassen sich} leider nicht ändern. | Этого, к сожалению, не изменить. | Цього, на жаль, не змінити.
+sich | Die Fenster {lassen sich|lässt sich|lassen} leicht putzen. | Эти окна легко мыть. | Ці вікна легко мити.
+zu | Das ist kaum {zu glauben|glauben|zu geglaubt}. | В это трудно поверить. | У це важко повірити.
+zu | Hunde sind an der Leine {zu führen|führen|zu geführt}. | Собак надо водить на поводке. | Собак треба водити на повідку.
+zu | Ist die Wohnung noch {zu haben|haben|zu gehabt}? | Квартира ещё свободна? | Квартира ще вільна?
+zu | Die Tabletten sind vor dem Essen {einzunehmen|zu einnehmen|einnehmen}. | Таблетки надо принимать до еды. | Таблетки треба приймати до їжі.
+zu | Der Berg ist von hier gut {zu sehen|sehen|zu gesehen}. | Гору хорошо видно отсюда. | Гору добре видно звідси.
+lassen | Wir lassen das Dach {reparieren|repariert|zu reparieren}. | Нам чинят крышу. | Нам лагодять дах.
+lassen | ^der Chef / *lässt / den Brief / +übersetzen. | Начальник отдаёт письмо на перевод. | Начальник віддає лист на переклад.
+lassen | Lassen Sie bitte einen Arzt {kommen|gekommen|zu kommen}! | Вызовите, пожалуйста, врача! | Викличте, будь ласка, лікаря!
+lassen | Wir lassen dich nicht allein {fahren|gefahren|zu fahren}. | Мы не отпустим тебя в дорогу без нас. | Ми не відпустимо тебе в дорогу без нас.
+man | In Deutschland {isst man|essen man|man isst} viel Brot. | В Германии едят много хлеба. | У Німеччині їдять багато хліба.
+man | Von hier {sieht man|sehen man|man sieht} das Meer. | Отсюда видно море. | Звідси видно море.
+man | {Man|Sich|Mann} darf hier nicht rauchen. | Здесь нельзя курить. | Тут не можна курити.
+man | hier / *kann / ^man / gut / +essen. | Здесь можно вкусно поесть. | Тут можна смачно поїсти.
+man | ? Das macht man nicht. | Что это значит? ; Так не принято ; Он этого не делает | Що це означає? ; Так не заведено ; Він цього не робить
+man | Mit dem Handy {bezahlt man|bezahlen man|man bezahlt} schnell. | Телефоном платить быстро. | Телефоном платити швидко.

@@ -1,0 +1,83 @@
+group: complex
+lessons: b1-11
+mark: nachdem, bevor
+title: После того как, прежде чем: nachdem, bevor | Після того як, перш ніж: nachdem, bevor
+rule: Слово времени впереди, глагол этой части — в самом конце. | Слово часу попереду, дієслово цієї частини — у самому кінці.
+note: Nachdem — «после того как», bevor — «прежде чем», während — «пока». Bis — «до тех пор, пока». | Nachdem — «після того як», bevor — «перш ніж», während — «поки». Bis — «доти, доки».
+term: Придаточные времени (Temporalsätze) | Підрядні часу (Temporalsätze)
+more: Если часть со словом времени стоит первой, после запятой сразу глагол: Bevor ich gehe, esse ich. | Якщо частина зі словом часу стоїть першою, після коми одразу дієслово: Bevor ich gehe, esse ich.
+more: Nachdem рассказывает о том, что было раньше, поэтому время там на шаг назад: Nachdem ich gegessen habe, gehe ich. Nachdem ich gegessen hatte, ging ich. | Nachdem розповідає про те, що було раніше, тому час там на крок назад: Nachdem ich gegessen habe, gehe ich. Nachdem ich gegessen hatte, ging ich.
+more: Als — один раз в прошлом: Als ich Kind war. Каждый раз — wenn. | Als — один раз у минулому: Als ich Kind war. Щоразу — wenn.
+more: Seit — «с тех пор как», и дело продолжается сейчас: Seit ich hier wohne, lerne ich Deutsch. | Seit — «відколи», і справа триває зараз: Seit ich hier wohne, lerne ich Deutsch.
+table: слово ; перевод ; пример | слово ; переклад ; приклад
+table: nachdem ; после того как ; Nachdem ich gegessen habe, … | nachdem ; після того як ; Nachdem ich gegessen habe, …
+table: bevor ; прежде чем ; Bevor ich gehe, … | bevor ; перш ніж ; Bevor ich gehe, …
+table: während ; пока ; Während ich koche, … | während ; поки ; Während ich koche, …
+table: bis ; до тех пор, пока ; Bis du kommst, … | bis ; доти, доки ; Bis du kommst, …
+table: seit ; с тех пор как ; Seit ich hier wohne, … | seit ; відколи ; Seit ich hier wohne, …
+pat vor: Bevor — «прежде чем». Глагол после него в самом конце. | Bevor — «перш ніж». Дієслово після нього в самому кінці.
+pat nach: Nachdem — это случилось раньше: gegessen habe, gegessen hatte. | Nachdem — це сталося раніше: gegessen habe, gegessen hatte.
+pat waehr: Два дела идут одновременно — während, глагол в конце. | Дві справи йдуть одночасно — während, дієслово в кінці.
+pat bis: Bis — «до тех пор, пока», seit — «с тех пор как». | Bis — «доти, доки», seit — «відколи».
+pat als: Один раз в прошлом — als. Глагол в конце. | Один раз у минулому — als. Дієслово в кінці.
+pat vorn: Первая часть уже заняла место. После запятой сразу глагол. | Перша частина вже зайняла місце. Після коми одразу дієслово.
+
+== toon
+a=Ich e.v=esse. b=Ich g.v=gehe. | - | Два дела. Какое раньше? | Дві справи. Яка раніше?
+n.p=Nachdem a=ich p.e=gegessen e.v=habe, g.v=gehe b=ich | Nachdem ich gegessen habe, gehe ich. | После еды: nachdem, а потом сразу глагол. | Після їжі: nachdem, а потім одразу дієслово.
+n.p=Bevor a=ich g.v=gehe, e.v=esse b=ich | Bevor ich gehe, esse ich. | То же самое с другой стороны: bevor. | Те саме з іншого боку: bevor.
+n.p=Während a=ich e.v=esse, g.v=liest b=du | Während ich esse, liest du. | Одновременно: während. | Одночасно: während.
+
+== repeat
+vor | Ich rufe dich an, >> &bevor / ^ich / $komme. | Я позвоню тебе, прежде чем прийти. | Я подзвоню тобі, перш ніж прийти.
+nach | Nachdem ich gegessen {habe|hat|haben}, trinke ich Tee. | После еды я пью чай. | Після їжі я п'ю чай.
+waehr | Er hört Musik, >> &während / ^er / $arbeitet. | Он слушает музыку, пока работает. | Він слухає музику, поки працює.
+
+== carousel
+vor | Ich dusche, >> &bevor / ^ich / $frühstücke. | Я принимаю душ, прежде чем завтракать. | Я приймаю душ, перш ніж снідати.
+vor | Ich dusche, >> &bevor / ^ich / $arbeite. | Я принимаю душ, прежде чем работать. | Я приймаю душ, перш ніж працювати.
+vor | Ich dusche, >> &bevor / ^ich / $losgehe. | Я принимаю душ, прежде чем выйти. | Я приймаю душ, перш ніж вийти.
+nach | Ich dusche, >> &nachdem / ^ich / +gearbeitet / $habe. | Я принимаю душ после того, как поработаю. | Я приймаю душ після того, як попрацюю.
+nach | Ich dusche, >> &nachdem / ^ich / +trainiert / $habe. | Я принимаю душ после того, как потренируюсь. | Я приймаю душ після того, як потренуюся.
+nach | Ich dusche, >> &nachdem / ^ich / +geputzt / $habe. | Я принимаю душ после того, как уберу. | Я приймаю душ після того, як приберу.
+waehr | Ich höre Musik, >> &während / ^ich / $putze. | Я слушаю музыку, пока убираю. | Я слухаю музику, поки прибираю.
+waehr | Ich höre Musik, >> &während / ^ich / $koche. | Я слушаю музыку, пока готовлю. | Я слухаю музику, поки готую.
+waehr | Ich höre Musik, >> &während / ^ich / $lese. | Я слушаю музыку, пока читаю. | Я слухаю музику, поки читаю.
+bis | Ich warte, >> &bis / ^du / $kommst. | Я жду, пока ты не придёшь. | Я чекаю, доки ти не прийдеш.
+bis | Ich warte, >> &bis / ^du / $anrufst. | Я жду, пока ты не позвонишь. | Я чекаю, доки ти не подзвониш.
+
+== mix
+nach | ? Nachdem Peter angerufen hatte, kam Anna. | Что было раньше? ; Звонок ; Приход Анны | Що було раніше? ; Дзвінок ; Прихід Анни
+als | {Als|Wenn|Wann} ich Kind war, lebten wir auf dem Land. | В моём детстве мы жили в деревне. | У моєму дитинстві ми жили в селі.
+vorn | Bevor wir essen, {waschen wir|wir waschen} die Hände. | Прежде чем есть, мы моем руки. | Перш ніж їсти, ми миємо руки.
+b1-umzu:um | Er spart, um ein Auto {zu kaufen|kaufen}. | Он копит, чтобы купить машину. | Він заощаджує, щоб купити машину.
+b1-woerter:ung | {Die|Der|Das} Einladung liegt auf dem Tisch. | Приглашение лежит на столе. | Запрошення лежить на столі.
+
+== solo
+vor | Mach das Licht aus, >> &bevor / ^du / $gehst! | Выключи свет, прежде чем уйти! | Вимкни світло, перш ніж піти! | x=gehen
+nach | Nachdem wir gegessen {hatten|haben|habt}, gingen wir spazieren. | После того как мы поели, мы пошли гулять. | Після того як ми поїли, ми пішли гуляти.
+waehr | {Während|Bevor|Nachdem} das Baby schläft, koche ich. | Пока малыш спит, я готовлю. | Поки малюк спить, я готую.
+bis | Wir bleiben hier, >> &bis / ^der Regen / $aufhört. | Мы останемся здесь, пока дождь не закончится. | Ми залишимося тут, доки дощ не закінчиться. | x=hört
+vorn | Als der Zug kam, {waren wir|wir waren} schon da. | Когда пришёл поезд, мы уже были там. | Коли прийшов потяг, ми вже були там.
+
+== extra
+vor | Lesen Sie den Vertrag, >> &bevor / ^Sie / $unterschreiben! | Прочитайте договор, прежде чем подписывать! | Прочитайте договір, перш ніж підписувати!
+vor | Ich esse etwas, bevor ich {losfahre|fahre los}. | Я поем, прежде чем выехать. | Я поїм, перш ніж виїхати.
+vor | {Bevor|Nachdem|Während} du gehst, ruf mich bitte an! | Прежде чем уйти, позвони мне, пожалуйста! | Перш ніж піти, подзвони мені, будь ласка!
+nach | Ich bin müde, nachdem ich lange gearbeitet {habe|bin|hat}. | Когда я долго поработаю, у меня нет сил. | Коли я довго попрацюю, у мене немає сил.
+nach | Nachdem der Gast gegangen {war|hatte|waren}, räumten wir auf. | После того как гость ушёл, мы убрали. | Після того як гість пішов, ми прибрали.
+nach | {Nachdem|Bevor|Bis} wir umgezogen waren, kauften wir Möbel. | После того как мы переехали, мы купили мебель. | Після того як ми переїхали, ми купили меблі.
+waehr | Telefonieren Sie nicht, >> &während / ^Sie / $fahren! | Не говорите по телефону, пока ведёте машину! | Не розмовляйте по телефону, поки ведете машину!
+waehr | Er liest Zeitung, während er Kaffee {trinkt|trinken|trinkst}. | Он читает газету, пока пьёт кофе. | Він читає газету, поки п'є каву.
+bis | Warte bitte, bis ich fertig {bin|ist|habe}! | Подожди, пожалуйста, пока я закончу! | Зачекай, будь ласка, доки я закінчу!
+bis | {Seit|Bis|Bevor} ich hier wohne, lerne ich Deutsch. | С тех пор как я здесь живу, я учу немецкий. | Відколи я тут живу, я вчу німецьку.
+bis | Wir warten, >> &bis / ^das Taxi / $kommt. | Мы ждём, пока не приедет такси. | Ми чекаємо, доки не приїде таксі.
+als | {Als|Wenn|Wann} gestern der Brief kam, waren wir im Garten. | Когда вчера пришло письмо, мы были в саду. | Коли вчора прийшов лист, ми були в саду.
+als | Wir waren glücklich, >> &als / ^das Kind / _gesund / $war. | Мы были счастливы, когда ребёнок выздоровел. | Ми були щасливі, коли дитина одужала.
+als | Als wir den Bus {sahen|sehen|gesehen}, liefen wir los. | Когда мы увидели автобус, мы побежали. | Коли ми побачили автобус, ми побігли.
+als | {Als|Wenn|Wann} Anna gestern ankam, regnete es. | Когда Анна вчера приехала, шёл дождь. | Коли Анна вчора приїхала, йшов дощ.
+vorn | Während ich arbeite, >> *spielen / ^die Kinder / im Hof. | Пока я работаю, дети играют во дворе. | Поки я працюю, діти граються у дворі.
+vorn | Seit er Sport macht, {schläft er|er schläft} besser. | С тех пор как он занимается спортом, он лучше спит. | Відколи він займається спортом, він краще спить.
+vorn | Nachdem ich geduscht habe, >> *frühstücke / ^ich. | После душа я завтракаю. | Після душу я снідаю.
+vorn | Während du schläfst, >> *koche / ^ich / Suppe. | Пока ты спишь, я варю суп. | Поки ти спиш, я варю суп.
+vorn | Bevor ich schlafe, {lese ich|ich lese} ein Buch. | Прежде чем спать, я читаю книгу. | Перш ніж спати, я читаю книжку.

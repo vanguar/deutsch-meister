@@ -168,6 +168,16 @@ topics.forEach((t, n) => {
     assert(x.p === 'herr' || bare === (x.p === 'wer'), say + ' — узор');
   }
 
+  // Спящий и сваренный: -end делает сам, форма с ge- — уже сделано; хвостик по роду
+  if (where === 'b2-partizip') for (const x of own(t).filter(x => x.k === 'f')) {
+    const say = `${where}: ${x.de}`, active = /end(e|er|es|en)$/.test(x.o[0]), noun = /^ ([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1];
+    if (x.p === 'end' || x.p === 'ge') assert.equal(active, x.p === 'end', say);
+    if (x.p !== 'tail') continue;
+    const g = [...gender[noun] || []][0], det = (/(\S+) $/.exec(x.a) || [])[1];
+    const want = /^(einen|einem)$/.test(det) ? 'en' : { der: 'er', die: 'e', das: 'es' }[g];
+    assert(want && /(en|er|es|e)$/.exec(x.o[0])[1] === want, say + ' — хвостик');
+  }
+
   // «Который»: род — у слова перед запятой, форма — по роли внутри
   if (where === 'b1-relativ') for (const x of own(t).filter(x => x.k === 'f' && /^(der|die|das|den|dem|denen)$/.test(x.o[0]))) {
     const noun = /([A-ZÄÖÜ][a-zäöüß]+), (?:\S+ )?$/.exec(x.a)?.[1], prep = /, \S+ $/.test(x.a), say = `${where}: ${x.de}`;
@@ -233,6 +243,11 @@ const um = find('Ich lerne Deutsch, um hier zu arbeiten.');
 for (const [order, verdict] of [['um|hier|zu|arbeiten', 'own'], ['um|zu|arbeiten|hier', 'wrong'], ['hier|um|zu|arbeiten', 'wrong']]) assert.equal(M.judge(um, order.split('|')), verdict, order);
 const passiv = find('Die Rechnung muss heute bezahlt werden.');
 for (const [order, verdict] of [['heute|muss|die Rechnung|bezahlt|werden', 'good'], ['die Rechnung|muss|heute|werden|bezahlt', 'wrong']]) assert.equal(M.judge(passiv, order.split('|')), verdict, order);
+
+for (const [de, order, verdict] of [
+  ['Nachdem ich geduscht habe, frühstücke ich.', 'ich|frühstücke', 'wrong'],
+  ['Je mehr ich lese, desto mehr verstehe ich.', 'desto mehr|ich|verstehe', 'wrong'],
+  ['Ich dusche, bevor ich arbeite.', 'bevor|arbeite|ich', 'wrong']]) assert.equal(M.judge(find(de), order.split('|')), verdict, order);
 
 /* ── Разминка ── */
 const now = new Date(2026, 11, 31, 12).getTime(), DAY = 86400000, day = Review.today(now);

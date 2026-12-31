@@ -1,0 +1,84 @@
+group: verbs
+lessons: b1-13 b1-11
+mark: er sagte, er ging
+title: В книгах и новостях: sagte, ging, kam | У книжках і новинах: sagte, ging, kam
+rule: Рассказываем письменно — глагол меняется сам, без habe: sagte, ging. | Розповідаємо письмово — дієслово змінюється саме, без habe: sagte, ging.
+note: В разговоре чаще habe gesagt. Но war, hatte, konnte говорят и вслух. | У розмові частіше habe gesagt. Але war, hatte, konnte кажуть і вголос.
+term: Простое прошедшее (Präteritum) | Простий минулий (Präteritum)
+more: Большинство глаголов получает -te: machen — machte, sagen — sagte, arbeiten — arbeitete. | Більшість дієслів отримує -te: machen — machte, sagen — sagte, arbeiten — arbeitete.
+more: Частые глаголы надо запомнить: gehen — ging, kommen — kam, sehen — sah, geben — gab, fahren — fuhr. | Часті дієслова треба запам'ятати: gehen — ging, kommen — kam, sehen — sah, geben — gab, fahren — fuhr.
+more: Ich и er одинаковые, без -t: ich ging, er ging. | Ich та er однакові, без -t: ich ging, er ging.
+more: У können, müssen, dürfen точки пропадают: konnte, musste, durfte. С точками — это «бы»: könnte. | У können, müssen, dürfen крапки зникають: konnte, musste, durfte. З крапками — це «б»: könnte.
+more: На севере Германии эту форму чаще слышно и в разговоре, на юге — почти только habe gesagt. | На півночі Німеччини цю форму частіше чути й у розмові, на півдні — майже лише habe gesagt.
+table: кто ; sagen ; gehen | хто ; sagen ; gehen
+table: ich, er, sie, es ; sagte ; ging | ich, er, sie, es ; sagte ; ging
+table: du ; sagtest ; gingst | du ; sagtest ; gingst
+table: ihr ; sagtet ; gingt | ihr ; sagtet ; gingt
+table: wir, sie, Sie ; sagten ; gingen | wir, sie, Sie ; sagten ; gingen
+pat te: Обычный глагол получает -te: machte, fragte. | Звичайне дієслово отримує -te: machte, fragte.
+pat stark: Частые глаголы особые: ging, kam, sah, nahm. Их запоминаем. | Часті дієслова особливі: ging, kam, sah, nahm. Їх запам'ятовуємо.
+pat person: Ich и er — без хвостика, wir — -en, du — -st. | Ich та er — без хвостика, wir — -en, du — -st.
+pat modal: Прошлое — без точек: konnte, musste. С точками — «бы». | Минуле — без крапок: konnte, musste. З крапками — «б».
+pat misch: Меняется и корень, и конец: brachte, dachte, wusste. | Змінюється і корінь, і кінець: brachte, dachte, wusste.
+
+== toon
+i=Er h.v=sagt n=nichts | Er sagt nichts. | Это сейчас. | Це зараз.
+i=Er h.v=sag +t.p=te n=nichts | Er sagte nichts. | Это раньше: добавили -te. | Це раніше: додали -te.
+i=Er h.v=geht n=nach_Hause | Er geht nach Hause. | А этот глагол особый. | А це дієслово особливе.
+i=Er h.v=ging n=nach_Hause | Er ging nach Hause. | Без -te: ging. Его запоминаем. | Без -te: ging. Його запам'ятовуємо.
+i=Wir h.v=ging +t.p=en n=nach_Hause | Wir gingen nach Hause. | С wir добавляем -en. | З wir додаємо -en.
+
+== repeat
+te | Er {machte|macht|gemacht} die Tür zu. | Он закрыл дверь. | Він зачинив двері.
+stark | Sie {ging|gehte|gegangen} nach Hause. | Она пошла домой. | Вона пішла додому.
+modal | Ich {musste|müsste|gemusst} lange warten. | Мне пришлось долго ждать. | Мені довелося довго чекати.
+
+== carousel
+te | Anna {kaufte|kaufen|gekauft} ein Buch. | Анна купила книгу. | Анна купила книжку.
+te | Anna {kaufte|kaufen|gekauft} ein Auto. | Анна купила машину. | Анна купила машину.
+te | Anna {suchte|suchen|gesucht} ein Auto. | Анна искала машину. | Анна шукала машину.
+te | Anna {suchte|suchen|gesucht} ein Hotel. | Анна искала гостиницу. | Анна шукала готель.
+stark | Anna {fand|findete|gefunden} ein Hotel. | Анна нашла гостиницу. | Анна знайшла готель.
+stark | Anna {sah|sehte|gesehen} ein Hotel. | Анна увидела гостиницу. | Анна побачила готель.
+stark | Anna {sah|sehte|gesehen} ein Taxi. | Анна увидела такси. | Анна побачила таксі.
+person | Wir {sahen|sah|saht} ein Taxi. | Мы увидели такси. | Ми побачили таксі.
+person | Wir {nahmen|nahm|nahmt} ein Taxi. | Мы взяли такси. | Ми взяли таксі.
+person | Er {nahm|nahmt|nahmen} ein Taxi. | Он взял такси. | Він узяв таксі.
+modal | Er {konnte|könnte|gekonnt} gut singen. | Он умел хорошо петь. | Він умів добре співати.
+
+== mix
+stark | ? Sie kam um acht. | Когда это было? ; Это уже прошло ; Это ещё будет | Коли це було? ; Це вже минуло ; Це ще буде
+misch | Das {wusste|wisste|gewusst} ich nicht. | Мне это было неизвестно. | Мені це було невідомо.
+te | damals / *wohnten / ^wir / in Bonn. | Тогда мы жили в Бонне. | Тоді ми жили в Бонні.
+b1-zeit:nach | Nachdem wir gekocht {hatten|haben|habt}, aßen wir. | После того как мы приготовили еду, мы поели. | Після того як ми приготували їжу, ми поїли.
+a2-warhatte:hatte | Damals {hatte|hätte|habe} ich kein Auto. | Тогда у меня не было машины. | Тоді в мене не було машини.
+
+== solo
+te | Es {regnete|regnen|geregnet} den ganzen Tag. | Весь день шёл дождь. | Увесь день ішов дощ.
+stark | ^der Zug / *kam / zu spät / +an. | Поезд пришёл слишком поздно. | Потяг прибув занадто пізно. | x=kommte
+person | Die Kinder {spielten|spielte|spieltet} im Garten. | Дети играли в саду. | Діти гралися в саду.
+modal | Wir {wollten|wollen|gewollt} ans Meer fahren. | Мы хотели поехать на море. | Ми хотіли поїхати на море.
+misch | Der Kellner {brachte|bringte|gebracht} die Karte. | Официант принёс меню. | Офіціант приніс меню.
+
+== extra
+te | Der Arzt {fragte|fragen|gefragt} nach meinem Namen. | Врач спросил моё имя. | Лікар запитав моє ім'я.
+te | Meine Oma {arbeitete|arbeitte|gearbeitet} in einer Bäckerei. | Моя бабушка работала в пекарне. | Моя бабуся працювала в пекарні.
+te | ^der Kurs / *dauerte / drei Monate. | Курс длился три месяца. | Курс тривав три місяці.
+te | Er {öffnete|öffnen|geöffnet} das Fenster. | Он открыл окно. | Він відчинив вікно.
+stark | Der Bus {fuhr|fahrte|gefahren} um acht ab. | Автобус отправился в восемь. | Автобус відправився о восьмій.
+stark | Das Kind {schlief|schlafte|geschlafen} schon. | Ребёнок уже спал. | Дитина вже спала.
+stark | Im Brief {stand|stehte|gestanden} nichts Neues. | В письме не было ничего нового. | У листі не було нічого нового.
+stark | Es {gab|gebte|gegeben} keine Karten mehr. | Билетов больше не было. | Квитків більше не було.
+stark | Opa {las|leste|gelesen} jeden Abend Zeitung. | Дедушка каждый вечер читал газету. | Дідусь щовечора читав газету.
+person | Wir {gingen|ging|gingt} zu Fuß nach Hause. | Мы пошли домой пешком. | Ми пішли додому пішки.
+person | Warum {kamst|kam|kamt} du nicht? | Почему тебя не было? | Чому тебе не було?
+person | Er {sagte|sagtet|sagten} kein Wort. | Он не сказал ни слова. | Він не сказав ні слова.
+person | Meine Eltern {lebten|lebte|lebtet} auf dem Land. | Мои родители жили в деревне. | Мої батьки жили в селі.
+modal | Ich {konnte|könnte|gekonnt} nicht schlafen. | Мне не спалось. | Мені не спалося.
+modal | Sie {durfte|dürfte|gedurft} noch nicht aufstehen. | Ей ещё нельзя было вставать. | Їй ще не можна було вставати.
+modal | Er {sollte|sollt|gesollt} zum Chef kommen. | Ему велели прийти к начальнику. | Йому звеліли прийти до начальника.
+modal | Wir {mussten|müssten|gemusst} umsteigen. | Нам пришлось сделать пересадку. | Нам довелося зробити пересадку.
+misch | Sie {dachte|denkte|gedacht} an ihren Sohn. | Она думала о своём сыне. | Вона думала про свого сина.
+misch | Er {kannte|kennte|gekannt} alle Nachbarn. | Он знал всех соседей. | Він знав усіх сусідів.
+misch | Niemand {wusste|wisste|gewusst} die Antwort. | Никто не знал ответа. | Ніхто не знав відповіді.
+misch | Das Paket {brachte|bringte|gebracht} der Nachbar. | Посылку принёс сосед. | Посилку приніс сусід.
