@@ -103,6 +103,7 @@ async function warm(mistakes) {
 }
 
 const IDS = JSON.parse(fs.readFileSync(new URL('../../data/grammar/index.json', import.meta.url), 'utf8')).items.map(i => i.id);
+const of = l => IDS.filter(i => i.startsWith(l)).length;
 facts(IDS);
 await access(false);
 await size(390);
@@ -111,7 +112,18 @@ await fresh('/index.html', { dm_theme: 'light' });
 await c.ev(`document.querySelector('.tabbar a[href="grammar.html"]').click()`);
 ok(await waitFor(`location.pathname.endsWith('/grammar.html') && document.querySelectorAll('.gm-card').length > 0`), 'вкладка «Грамматика» открывает раздел');
 let s = await J(`({ hero: document.querySelector('.gm-hero').innerText, y: document.querySelector('.gm-hero .gm-act').getBoundingClientRect().bottom, heroes: document.querySelectorAll('.gm-hero').length, now: document.querySelectorAll('.is-now').length, cards: document.querySelectorAll('.gm-card').length, second: document.querySelectorAll('.gm-second').length, locked: document.querySelectorAll('.acc-locked').length })`);
-ok(/Начните отсюда/.test(s.hero) && /Начать/.test(s.hero) && s.y < 500 && s.heroes === 1 && s.now === 1 && s.cards === IDS.length && !s.second && s.locked === IDS.filter(i => !i.startsWith('a1-')).length, 'список: одна большая кнопка, все темы одной дорожкой', s);
+ok(/Начните отсюда/.test(s.hero) && /Начать/.test(s.hero) && s.y < 500 && s.heroes === 1 && s.now === 1 && s.cards === of('a1') && !s.second && !s.locked, 'список: одна большая кнопка, темы уровня A1', s);
+const seen = [];
+for (const l of ['a1', 'a2', 'b1', 'b2']) {
+  await c.ev(`document.querySelector('[data-level="${l}"]').scrollIntoView({ block: 'center' })`); await tap(`[data-level="${l}"]`); await c.wait(200);
+  s = await J(`({ on: [...document.querySelectorAll('[data-level][aria-pressed="true"]')].map(b => b.dataset.level).join(), ids: [...document.querySelectorAll('.gm-card')].map(a => a.getAttribute('href').slice(3)), locked: document.querySelectorAll('.gm-list .acc-locked').length, go: document.querySelector('[data-level-go]')?.dataset.levelGo || '', count: gmCount.innerText, row: new Set([...document.querySelectorAll('[data-level]')].map(b => Math.round(b.getBoundingClientRect().top))).size })`);
+  ok(s.on === l && s.row === 1 && s.ids.length === of(l) && s.ids.every(i => i.startsWith(l)) && s.locked === (l === 'a1' ? 0 : of(l)) && (of(l) ? s.count.includes('0 из ' + of(l)) : /готовятся/.test(s.count)), `вкладка ${l.toUpperCase()}: только её темы (${s.ids.length})`, s);
+  seen.push(...s.ids); await c.shot('g2-level-' + l + '.png');
+}
+ok(seen.join() === IDS.join(), 'на вкладках вместе все темы, по порядку');
+await click('[data-level="a1"]'); await click('[data-level-go]');
+ok(await c.ev(`document.querySelector('[data-level="a2"]').getAttribute('aria-pressed') === 'true' && (r => r.top >= 0 && r.bottom <= innerHeight)(gmLevels.getBoundingClientRect())`), 'в конце уровня — кнопка к следующему, вкладки снова на виду');
+await c.ev(`scrollTo(0, 0)`);
 await c.wait(300); await c.shot('g2-hub.png');
 await tap('.gm-hero'); await waitFor(`!!document.querySelector('.gm-rule')`);
 const oneMain = `[...document.querySelectorAll('#gmRun .btn-primary')].filter(e => e.getClientRects().length).length === 1 && (r => r.bottom <= innerHeight && r.bottom > innerHeight - 60)(document.querySelector('#gmRun .btn-primary').getBoundingClientRect())`;
@@ -141,7 +153,7 @@ console.log('2. Список после темы, разминка');
 await click('.gm-foot a[href="#"]');
 await waitFor(`!gmHub.hidden`);
 s = await J(`({ hero: document.querySelector('.gm-hero').innerText, second: document.querySelector('.gm-second').innerText, done: document.querySelectorAll('.is-done').length, count: gmCount.innerText })`);
-ok(/Следующая тема/.test(s.hero) && /Разминка/.test(s.second) && s.done === 1 && s.count.includes('1 из ' + IDS.length), 'сверху следующая тема, рядом разминка', s);
+ok(/Следующая тема/.test(s.hero) && /Разминка/.test(s.second) && s.done === 1 && s.count.includes('1 из ' + of('a1')), 'сверху следующая тема, рядом разминка', s);
 await c.wait(300); await c.shot('g2-hub-one.png');
 await click('.gm-second'); await waitFor(`!!document.querySelector('.gm-prompt')`);
 const w1 = await warm([1, 11]);
@@ -156,6 +168,9 @@ await c.ev(`(() => { const g = JSON.parse(localStorage.dm_grammar); for (const k
 await c.go(B + '/404.html', 50); await c.go(B + '/grammar.html', 500); await waitFor(`!!document.querySelector('.gm-hero')`);
 ok(await c.ev(`/Пора повторить/.test(document.querySelector('.gm-hero').innerText) && /Следующая тема/.test(document.querySelector('.gm-second').innerText)`), 'подошёл срок — сверху разминка');
 await c.shot('g2-hub-due.png');
+await fresh('/grammar.html', { dm_theme: 'light', dm_grammar: { t: Object.fromEntries(IDS.filter(i => i.startsWith('a1')).slice(0, -1).map(i => [i, { s: 6, d: 1 }])), p: {} } });
+await click('[data-level="b1"]'); await click('.gm-hero'); await waitFor(`!!document.querySelector('.gm-prompt, .gm-rule')`); await click('#gmExit'); await waitFor(`!gmHub.hidden`);
+ok(await c.ev(`document.querySelector('[data-level="a1"]').classList.contains('on') && document.querySelectorAll('.gm-list .is-done').length === ${of('a1') - 1}`), 'из темы возвращает на её уровень');
 errors.push(...c.errors());
 
 console.log('3. Подсказка, правило, мультик, «Назад»');
@@ -223,7 +238,7 @@ for (const lang of ['ru', 'uk']) for (const width of [320, 390, 1280]) {
       cut: [...document.querySelectorAll('.app-tabbar .lt-tab span, .gt-chip, .gt-btn, .gm-option, .gm-act, .gm-chip, .gm-rule-btn, .gm-go')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent),
       font: Math.min(...[...document.querySelectorAll('main *')].filter(e => !e.children.length && e.textContent.trim() && e.getClientRects().length && !e.closest('.acc-lock')).map(e => parseFloat(getComputedStyle(e).fontSize))),
       ru: ${lang === 'uk'} ? [...document.querySelectorAll('main *')].filter(e => !e.children.length && /[ыэъё]/i.test(e.textContent)).map(e => e.textContent.trim()).slice(0, 4) : [] })`);
-    r.touch = /sheet|toon/.test(name) ? await touchable('#gmSheetClose') : await touchable('.gm-hero, .gm-option:not(:disabled), .gm-chip:not(.is-gone), .gm-foot button, .gm-foot a, .gm-bar button, .gm-cut button');
+    r.touch = /sheet|toon/.test(name) ? await touchable('#gmSheetClose') : await touchable('.gm-hero, .gm-levels button, .gm-option:not(:disabled), .gm-chip:not(.is-gone), .gm-foot button, .gm-foot a, .gm-bar button, .gm-cut button');
     if (!r.touch || !r.fit || r.small.length || r.cut.length || r.ru.length || r.font < 13) bad.push([name, r]);
     await c.shot(`g2-${lang}-${width}-${name}.png`);
   };

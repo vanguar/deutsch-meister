@@ -23,6 +23,8 @@
   const XP_TOPIC = 10, XP_WARM = 10;
 
   let index = null, run = null, toon = null, hubScroll = 0, last = null;
+  const LEVELS = ['a1', 'a2', 'b1', 'b2'], levelOf = i => i.id.slice(0, 2);
+  let level = '';         // открытая вкладка; пусто — уровень следующей темы
   const topics = {};      // загруженные темы
 
   const done = id => !!(M.read().t[id] || {}).d;
@@ -75,7 +77,7 @@
     return x.ru.split(' ').map(w => (old.has(w.toLowerCase().replace(/[,.?!]/g, '')) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ');
   }
 
-  /* ── список тем: одна дорожка сверху вниз и одна главная кнопка ── */
+  /* ── список тем: одна главная кнопка, под ней дорожка открытого уровня ── */
   function show(id) {
     ['gmHub', 'gmRun'].forEach(x => { $(x).hidden = x !== id; });
     const hub = id === 'gmHub';
@@ -100,16 +102,40 @@
     const warmFirst = ready.length && (due || !next);
     $('gmMain').innerHTML = (warmFirst ? warmCard(true) : topicCard(next, true))
       + (warmFirst ? (next ? topicCard(next) : '') : ready.length ? warmCard() : '');
-    $('gmCount').innerHTML = `<span>${`Пройдено тем: ${ready.length} из ${index.items.length}`}</span><i><i style="width:${100 * ready.length / index.items.length}%"></i></i>`;
-    const level = i => (i ? i.id.slice(0, 2).toUpperCase() : '');
-    $('gmList').innerHTML = index.items.map((i, n) => {
-      const p = st(i), now = i === next, head = level(i) !== level(index.items[n - 1]);
-      return `${head ? `<li class="gm-level"><span>Уровень</span> <b>${level(i)}</b></li>` : ''}<li class="${p.d ? 'is-done' : now ? 'is-now' : ''}${level(i) !== level(index.items[n + 1]) ? ' is-end' : ''}"><a class="gm-card" href="#t=${i.id}"${now ? ' aria-current="step"' : ''}>
+    if (!level) level = next ? levelOf(next) : LEVELS[0];
+    renderLevel();
+    show('gmHub');
+  }
+
+  /* Темы одного уровня: A1–B2 — вкладки в ряд, как в курсе */
+  function renderLevel() {
+    const prog = M.read(), st = i => prog.t[i.id] || {};
+    const next = index.items.find(i => !st(i).d && can(i.id));
+    const list = index.items.filter(i => levelOf(i) === level), ready = list.filter(i => st(i).d).length;
+    const after = LEVELS[LEVELS.indexOf(level) + 1];
+    document.querySelectorAll('[data-level]').forEach(b => {
+      b.classList.toggle('on', b.dataset.level === level);
+      b.setAttribute('aria-pressed', b.dataset.level === level ? 'true' : 'false');
+    });
+    $('gmCount').innerHTML = list.length ? `<span>${`Пройдено тем: ${ready} из ${list.length}`}</span><i><i style="width:${100 * ready / list.length}%"></i></i>`
+      : '<span>Темы этого уровня готовятся.</span>';
+    $('gmList').innerHTML = list.map((i, n) => {
+      const p = st(i), now = i === next;
+      return `<li class="${p.d ? 'is-done' : now ? 'is-now' : ''}${n === list.length - 1 ? ' is-end' : ''}"><a class="gm-card" href="#t=${i.id}"${now ? ' aria-current="step"' : ''}>
         <span class="gm-num" aria-hidden="true">${p.d ? '✓' : n + 1}</span>
         <span class="gm-name"><b>${esc(i.title)}</b>${de(esc(i.mark))}</span>
         <span class="gm-state">${p.d ? 'Пройдена' : now ? (p.s ? 'Продолжить' : 'Начать') : '<span aria-hidden="true">›</span>'}</span></a></li>`;
     }).join('');
-    show('gmHub');
+    // конец списка — не тупик: дальше следующий уровень, если в нём есть темы
+    $('gmAfter').innerHTML = after && index.items.some(i => levelOf(i) === after)
+      ? `<button type="button" class="gm-after" data-level-go="${after}"><span>Перейти к уровню</span> <b>${after.toUpperCase()}</b></button>` : '';
+  }
+  function pickLevel(to, up) {
+    level = to;
+    renderLevel();
+    if (!up) return;
+    $('gmLevels').scrollIntoView({ block: 'start', behavior: 'instant' });
+    document.querySelector(`[data-level="${to}"]`).focus({ preventScroll: true });
   }
 
   /* ── занятие ──
@@ -231,6 +257,7 @@
     if (run.step + 1 < M.STEPS) { M.write(prog); enter(run.step + 1); return; }
     const now = Date.now();
     prog.t[id].d = was.d || now;
+    if (!was.d) level = '';   // список откроется там, где следующая тема
     for (const pat of Object.keys(run.topic.why)) if (!pat.includes(':')) {
       const key = id + ':' + pat;
       // повторное прохождение темы срок не двигает: ступени растут от разминок
@@ -426,7 +453,7 @@
       if (ask !== asked) return;
       status('');
       Voice.use(ids.map(id => ({ name: 'grammar/' + id, cast: false })));
-      if (item) { last = item.id; startTopic(list[0]); } else startWarmup(list);
+      if (item) { last = item.id; level = levelOf(item); startTopic(list[0]); } else startWarmup(list);
     }).catch(e => {
       if (ask !== asked) return;
       console.warn('[Grammar]', e);
@@ -483,6 +510,8 @@
       if (run) { try { history.replaceState(history.state, '', location.pathname + location.search + '#' + to); } catch (err) { /* старый WebView */ } return route(); }
       return open('#' + to);
     }
+    if ((b = at('[data-level]'))) return pickLevel(b.dataset.level);
+    if ((b = at('[data-level-go]'))) return pickLevel(b.dataset.levelGo, true);
     if (!run) return;
     if (at('#gmExit')) return open('');
     if (at('#gmRule') || at('#gmWatch')) { run.wrongs = 0; return openSheet(); }
