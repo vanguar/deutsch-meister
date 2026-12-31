@@ -58,7 +58,7 @@ for (const want of ['dark', 'light', 'dark']) {
   await go('index.html#more', 600);
   await waitFor(`!!window.Telegram && !!document.querySelector('[data-set-theme="${want}"]')`, 8000);
   await c.wait(600);   // SDK «загрузился» — раньше он перебивал выбор
-  await c.ev(`document.querySelector('[data-set-theme="${want}"]').click()`);
+  await c.ev(`document.querySelector('[data-set-theme="${want}"]').click()`); await c.wait(500);   // смена темы — анимация в следующем кадре
   ok((await theme()) === want && (await c.ev(`localStorage.getItem('dm_theme')`)) === want, `профиль: выбрана тема ${want}`);
   for (const p of PAGES) {
     await go(p, 600);

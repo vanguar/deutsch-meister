@@ -54,6 +54,34 @@ assert.deepEqual(boot({ cache: light }), { theme: 'light', bg: '#fafafa' });
 assert.deepEqual(boot({ saved: 'dark', cache: light }), { theme: 'dark', bg: undefined });
 assert.deepEqual(boot({ hash: '#tgWebAppThemeParams=%7Bbad' }), { theme: 'dark', bg: undefined });
 
+// 2а. переключение темы: одним кадром, выбор записан сразу, класс снимается
+(async () => {
+  for (const vt of [true, false]) {
+    const attrs = { 'data-theme': 'light' }, cls = new Set(), store = {}, frames = [];
+    let update, finish;
+    const ctx = {
+      document: {
+        documentElement: { getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = v; },
+          classList: { add: c => cls.add(c), remove: c => cls.delete(c) } },
+        querySelectorAll: () => []
+      },
+      localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } },
+      requestAnimationFrame: f => frames.push(f)
+    };
+    ctx.window = ctx;
+    if (vt) ctx.document.startViewTransition = f => { update = f; return { ready: Promise.resolve(), finished: new Promise(r => { finish = r; }) }; };
+    vm.runInNewContext(read('js/theme.js'), ctx);
+    ctx.toggleTheme();
+    assert.equal(store.dm_theme, 'dark');
+    assert.ok(cls.has('theme-switching'), 'на время смены transition выключены');
+    if (vt) { update(); finish(); await new Promise(setImmediate); }
+    else while (frames.length) frames.shift()();
+    assert.equal(attrs['data-theme'], 'dark');
+    assert.equal(cls.size, 0, 'класс снят после смены');
+  }
+  assert.match(read('css/base.css'), /html\.theme-switching \*[^{]*\{ transition: none !important; \}/s);
+})().catch(e => { console.error(e); process.exitCode = 1; });
+
 // 3. сетка главной: все плитки в разметке, видимы, при нечётном числе последняя широкая
 const home = read('index.html');
 const grid = home.slice(home.indexOf('id="readGrid"'), home.indexOf('<div class="pair">'));
