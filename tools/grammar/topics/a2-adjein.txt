@@ -1,0 +1,82 @@
+group: cases
+lessons: b1-09 a2-06 a2-05
+mark: ein neuer Tisch
+title: Новый, новая: после ein, mein, kein | Новий, нова: після ein, mein, kein
+rule: Ein не показывает род. Его показывает хвостик: ein neuer Tisch, ein neues Sofa. | Ein не показує рід. Його показує хвостик: ein neuer Tisch, ein neues Sofa.
+note: После eine — просто -e: eine neue Lampe. После einen и einem — -en. | Після eine — просто -e: eine neue Lampe. Після einen та einem — -en.
+term: Склонение прилагательных после неопределённого артикля, kein и mein | Відмінювання прикметників після неозначеного артикля, kein і mein
+more: Der слышно в хвостике -er, das — в хвостике -es: der Tisch — ein neuer Tisch, das Sofa — ein neues Sofa. | Der чути у хвостику -er, das — у хвостику -es: der Tisch — ein neuer Tisch, das Sofa — ein neues Sofa.
+more: После mein, dein, sein, kein, unser всё точно так же: mein neuer Tisch. | Після mein, dein, sein, kein, unser усе точно так само: mein neuer Tisch.
+more: Einen, einem, einer уже изменились — дальше всегда -en: einen neuen Tisch, mit einer neuen Lampe. | Einen, einem, einer уже змінилися — далі завжди -en: einen neuen Tisch, mit einer neuen Lampe.
+more: Много вещей после meine и keine — тоже -en: meine neuen Schuhe. А совсем без артикля — -e: neue Schuhe. | Багато речей після meine та keine — теж -en: meine neuen Schuhe. А зовсім без артикля — -e: neue Schuhe.
+table: вопрос ; der ; die ; das | запитання ; der ; die ; das
+table: кто? ; ein neuer ; eine neue ; ein neues | хто? ; ein neuer ; eine neue ; ein neues
+table: кого? ; einen neuen ; eine neue ; ein neues | кого? ; einen neuen ; eine neue ; ein neues
+table: с кем? ; einem neuen ; einer neuen ; einem neuen | з ким? ; einem neuen ; einer neuen ; einem neuen
+pat er: Вещь с der, а ein этого не показывает. Поэтому хвостик -er. | Річ із der, а ein цього не показує. Тому хвостик -er.
+pat es: Вещь с das, а ein этого не показывает. Поэтому хвостик -es. | Річ із das, а ein цього не показує. Тому хвостик -es.
+pat e: Eine уже показывает род. Хвостик простой: -e. | Eine вже показує рід. Хвостик простий: -e.
+pat en: После einen, einem, einer хвостик всегда -en. | Після einen, einem, einer хвостик завжди -en.
+pat viele: Много вещей после meine и keine — хвостик -en. | Багато речей після meine та keine — хвостик -en.
+
+== toon
+d.der=der neu=neu +en.e=e t.der=Tisch | der neue Tisch | Der уже показывает род. Хвостик простой. | Der уже показує рід. Хвостик простий.
+d=ein neu=neu +en.der=er t.der=Tisch | ein neuer Tisch | Ein рода не показывает. Его берёт хвостик: -er. | Ein роду не показує. Його бере хвостик: -er.
+d.das=das neu=neu +en.e=e t.das=Sofa | das neue Sofa | Das показывает род сам. | Das показує рід сам.
+d=ein neu=neu +en.das=es t.das=Sofa | ein neues Sofa | Стало ein — в хвостике появилось -es. | Стало ein — у хвостику з'явилося -es.
+d.die=eine neu=neu +en.e=e t.die=Lampe | eine neue Lampe | Eine — это die. Хвостик простой. | Eine — це die. Хвостик простий.
+ich=Ich k.v=kaufe d.der=einen neu=neu +en.e=en t.der=Tisch | Ich kaufe einen neuen Tisch. | После einen — всегда -en. | Після einen — завжди -en.
+
+== repeat
+er | Das ist ein {neuer|neue|neues} Tisch. | Это новый стол. | Це новий стіл.
+es | Das ist ein {neues|neue|neuer} Sofa. | Это новый диван. | Це новий диван.
+en | Ich brauche einen {neuen|neuer|neue} Tisch. | Мне нужен новый стол. | Мені потрібен новий стіл.
+
+== carousel
+er | Das ist ein {alter|alte|altes} Schrank. | Это старый шкаф. | Це стара шафа.
+er | Das ist ein {alter|alte|altes} Stuhl. | Это старый стул. | Це старий стілець.
+er | Das ist mein {alter|alte|altes} Stuhl. | Это мой старый стул. | Це мій старий стілець.
+es | Das ist mein {altes|alte|alter} Auto. | Это моя старая машина. | Це моя стара машина.
+es | Das ist mein {altes|alte|alter} Fahrrad. | Это мой старый велосипед. | Це мій старий велосипед.
+e | Das ist meine {alte|alter|alten} Tasche. | Это моя старая сумка. | Це моя стара сумка.
+e | Das ist meine {alte|alter|alten} Wohnung. | Это моя старая квартира. | Це моя стара квартира.
+en | Ich suche einen {alten|alter|alte} Schrank. | Я ищу старый шкаф. | Я шукаю стару шафу.
+en | Ich suche einen {alten|alter|alte} Tisch. | Я ищу старый стол. | Я шукаю старий стіл.
+viele | Ich suche meine {alten|alte|alter} Schuhe. | Я ищу свои старые ботинки. | Я шукаю свої старі черевики.
+viele | Ich suche meine {alten|alte|alter} Bücher. | Я ищу свои старые книги. | Я шукаю свої старі книжки.
+
+== mix
+viele | ? Das sind meine neuen Nachbarn. | Сколько новых соседей? ; Несколько ; Один | Скільки нових сусідів? ; Кілька ; Один
+er | Das ist ein {guter|gute|gutes} Arzt. | Это хороший врач. | Це хороший лікар.
+es | Wir haben ein {kleines|kleine|kleiner} Haus. | У нас маленький дом. | У нас маленький будинок.
+a2-adjektiv:e | Der {rote|roter|roten} Koffer gehört mir. | Красный чемодан мой. | Червона валіза моя.
+a2-mein:wen | Ich suche {meinen|mein|meine} Ausweis. | Я ищу своё удостоверение. | Я шукаю своє посвідчення.
+
+== solo
+er | Mein {neuer|neue|neues} Chef ist nett. | Мой новый начальник приятный. | Мій новий начальник приємний.
+es | Anna kauft ein {rotes|rote|roter} Kleid. | Анна покупает красное платье. | Анна купує червону сукню.
+e | Wir suchen eine {große|großer|großen} Wohnung. | Мы ищем большую квартиру. | Ми шукаємо велику квартиру.
+en | Ich fahre mit meinem {neuen|neue|neuem} Fahrrad. | Я еду на своём новом велосипеде. | Я їду на своєму новому велосипеді.
+viele | Wo sind meine {warmen|warme|warmer} Schuhe? | Где мои тёплые ботинки? | Де мої теплі черевики?
+
+== extra
+er | Das ist kein {guter|gute|gutes} Film. | Это плохой фильм. | Це поганий фільм.
+er | Ein {kleiner|kleine|kleines} Hund wohnt hier. | Здесь живёт маленькая собака. | Тут живе маленький собака.
+er | Unser {neuer|neue|neues} Lehrer kommt aus Bonn. | Наш новый учитель родом из Бонна. | Наш новий учитель родом із Бонна.
+er | Heute ist ein {schöner|schöne|schönes} Tag. | Сегодня прекрасный день. | Сьогодні чудовий день.
+es | Haben Sie ein {freies|freie|freier} Zimmer? | У Вас есть свободный номер? | У Вас є вільний номер?
+es | Das ist ein {kleines|kleine|kleiner} Problem. | Это небольшая проблема. | Це невелика проблема.
+es | Mein {neues|neue|neuer} Handy ist gut. | Мой новый телефон хороший. | Мій новий телефон добрий.
+es | Ein {frisches|frische|frischer} Brot, bitte. | Свежий хлеб, пожалуйста. | Свіжий хліб, будь ласка.
+e | Ich habe eine {kurze|kurzer|kurzen} Frage. | У меня короткий вопрос. | У мене коротке запитання.
+e | Das ist eine {gute|guter|guten} Idee. | Это хорошая идея. | Це гарна ідея.
+e | Ich brauche eine {neue|neuer|neuen} Brille. | Мне нужны новые очки. | Мені потрібні нові окуляри.
+e | Meine {kleine|kleiner|kleinen} Schwester lernt gern. | Моя младшая сестра любит учиться. | Моя молодша сестра любить вчитися.
+en | Er sucht einen {guten|guter|gute} Arzt. | Он ищет хорошего врача. | Він шукає хорошого лікаря.
+en | Wir haben keinen {großen|großer|große} Balkon. | У нас нет большого балкона. | У нас немає великого балкона.
+en | Sie wohnt in einer {kleinen|kleine|kleiner} Stadt. | Она живёт в маленьком городе. | Вона живе в маленькому місті.
+en | Ich spreche mit meiner {neuen|neue|neuer} Lehrerin. | Я говорю со своей новой учительницей. | Я розмовляю зі своєю новою вчителькою.
+en | Möchten Sie einen {heißen|heißer|heiße} Tee? | Хотите горячего чаю? | Хочете гарячого чаю?
+viele | Meine {kleinen|kleine|kleiner} Kinder schlafen schon. | Мои маленькие дети уже спят. | Мої маленькі діти вже сплять.
+viele | Ich habe keine {neuen|neue|neuer} Bücher. | У меня нет новых книг. | У мене немає нових книжок.
+viele | Unsere {alten|alte|alter} Lampen sind schön. | Наши старые лампы красивые. | Наші старі лампи гарні.

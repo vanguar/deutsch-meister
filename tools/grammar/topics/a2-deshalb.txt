@@ -1,0 +1,81 @@
+group: complex
+lessons: b1-04 a2-08 a2-12
+mark: deshalb bleibe ich
+title: Поэтому и хотя: deshalb, trotzdem, obwohl | Тому і хоча: deshalb, trotzdem, obwohl
+rule: После deshalb и trotzdem сразу глагол. После obwohl глагол в самом конце. | Після deshalb і trotzdem одразу дієслово. Після obwohl дієслово в самому кінці.
+note: Deshalb — «поэтому», trotzdem — «всё равно», obwohl — «хотя». | Deshalb — «тому», trotzdem — «все одно», obwohl — «хоча».
+term: Наречия-связки (Konjunktionaladverbien) и придаточное с obwohl | Прислівники-зв'язки (Konjunktionaladverbien) і підрядне з obwohl
+more: Deshalb занимает первое место, как heute. Поэтому дальше глагол, потом «кто»: Deshalb bleibe ich zu Hause. | Deshalb займає перше місце, як heute. Тому далі дієслово, потім «хто»: Deshalb bleibe ich zu Hause.
+more: Weil называет причину, deshalb — следствие. Ich bleibe hier, weil es regnet. Es regnet, deshalb bleibe ich hier. | Weil називає причину, deshalb — наслідок. Ich bleibe hier, weil es regnet. Es regnet, deshalb bleibe ich hier.
+more: Obwohl и trotzdem говорят об одном и том же с разных сторон. Obwohl es regnet, gehe ich. Es regnet, trotzdem gehe ich. | Obwohl і trotzdem говорять про те саме з різних боків. Obwohl es regnet, gehe ich. Es regnet, trotzdem gehe ich.
+more: Вместо deshalb можно услышать darum, deswegen и daher. Смысл и порядок те же. | Замість deshalb можна почути darum, deswegen і daher. Зміст і порядок ті самі.
+table: слово ; смысл ; где глагол | слово ; зміст ; де дієслово
+table: deshalb ; поэтому ; сразу после него | deshalb ; тому ; одразу після нього
+table: trotzdem ; всё равно ; сразу после него | trotzdem ; все одно ; одразу після нього
+table: weil ; потому что ; в конце | weil ; тому що ; у кінці
+table: obwohl ; хотя ; в конце | obwohl ; хоча ; у кінці
+pat deshalb: Deshalb на первом месте. За ним глагол, потом «кто». | Deshalb на першому місці. За ним дієслово, потім «хто».
+pat trotzdem: Trotzdem на первом месте. За ним глагол, потом «кто». | Trotzdem на першому місці. За ним дієслово, потім «хто».
+pat obwohl: После obwohl сначала «кто», глагол — в самом конце. | Після obwohl спочатку «хто», дієслово — у самому кінці.
+pat sinn: Одно вытекает из другого — deshalb. Вопреки всему — trotzdem. | Одне випливає з іншого — deshalb. Попри все — trotzdem.
+pat grund: Причина — weil. Помеха — obwohl. | Причина — weil. Перешкода — obwohl.
+
+== toon
+es=Es_regnet, ich=ich bl.v=bleibe hier=hier | - | Идёт дождь. И что из этого? | Іде дощ. І що з цього?
+es=Es_regnet, d.p:поэтому/тому=deshalb bl.v=bleibe ich=ich hier=hier | Es regnet, deshalb bleibe ich hier. | Поэтому — deshalb. Сразу за ним глагол. | Тому — deshalb. Одразу за ним дієслово.
+es=Es_regnet, d.p=trotzdem bl.v=gehe ich=ich raus.p=raus | Es regnet, trotzdem gehe ich raus. | Всё равно — trotzdem. Порядок тот же. | Усе одно — trotzdem. Порядок той самий.
+ich=Ich bl.v=gehe raus.p=raus, d.p:хотя/хоча=obwohl es=es r.v:конец/кінець=regnet | Ich gehe raus, obwohl es regnet. | Хотя — obwohl. Здесь глагол в самом конце. | Хоча — obwohl. Тут дієслово в самому кінці.
+
+== repeat
+deshalb | Ich bin krank, >> deshalb / *bleibe / ^ich / zu Hause. | Я болею, поэтому остаюсь дома. | Я хворію, тому залишаюся вдома.
+trotzdem | Es regnet, >> trotzdem / *gehen / ^wir / in den Park. | Идёт дождь, но мы всё равно идём в парк. | Іде дощ, але ми все одно йдемо в парк.
+obwohl | Er arbeitet, >> &obwohl / ^er / _krank / $ist. | Он работает, хотя болеет. | Він працює, хоча хворіє.
+
+== carousel
+deshalb | Es ist kalt, >> deshalb / *bleiben / ^wir / hier. | Холодно, поэтому мы останемся здесь. | Холодно, тому ми залишимося тут.
+deshalb | Es ist kalt, >> deshalb / *bleiben / ^wir / zu Hause. | Холодно, поэтому мы останемся дома. | Холодно, тому ми залишимося вдома.
+deshalb | Es ist kalt, >> deshalb / *arbeiten / ^wir / zu Hause. | Холодно, поэтому мы работаем дома. | Холодно, тому ми працюємо вдома.
+sinn | Es ist kalt, {deshalb|trotzdem} trinke ich heißen Tee. | Холодно, поэтому я пью горячий чай. | Холодно, тому я п'ю гарячий чай.
+trotzdem | Es ist kalt, >> trotzdem / *esse / ^ich / ein Eis. | На улице холод, а я всё равно ем мороженое. | Надворі холод, а я все одно їм морозиво.
+trotzdem | Es ist kalt, >> trotzdem / *kaufe / ^ich / ein Eis. | Холодно, но я всё равно куплю мороженое. | Холодно, але я все одно куплю морозиво.
+sinn | Es ist kalt, {trotzdem|deshalb} gehen wir raus. | Холодно, но мы всё равно идём гулять. | Холодно, але ми все одно йдемо гуляти.
+obwohl | Ich kaufe ein Eis, >> &obwohl / ^es / _kalt / $ist. | Я куплю мороженое, хотя холодно. | Я куплю морозиво, хоча холодно.
+obwohl | Ich kaufe ein Eis, >> &obwohl / ^es / heute / _kalt / $ist. | Я куплю мороженое, хотя сегодня холодно. | Я куплю морозиво, хоча сьогодні холодно.
+obwohl | Ich kaufe ein Eis, >> &obwohl / ^es / heute / $regnet. | Я куплю мороженое, хотя сегодня дождь. | Я куплю морозиво, хоча сьогодні дощ.
+grund | Ich kaufe kein Eis, {weil|obwohl} es heute kalt ist. | Я не куплю мороженое, потому что сегодня холодно. | Я не куплю морозива, бо сьогодні холодно.
+
+== mix
+sinn | ? Er ist krank, trotzdem arbeitet er. | Что он делает? ; Работает, хотя болеет ; Не работает, потому что болеет | Що він робить? ; Працює, хоча хворіє ; Не працює, бо хворіє
+deshalb | Der Bus kommt nicht, deshalb {gehen wir|wir gehen} zu Fuß. | Автобус не идёт, поэтому мы пойдём пешком. | Автобус не їде, тому ми підемо пішки.
+grund | Sie lernt viel, {weil|obwohl} sie morgen eine Prüfung hat. | Она много учит, потому что завтра экзамен. | Вона багато вчить, бо завтра іспит.
+a2-weildass:denn | Ich bleibe hier, denn {ich bin|bin ich} krank. | Я останусь здесь, ведь я болею. | Я залишуся тут, адже я хворію.
+a2-ob:ob | Ich weiß nicht, >> &ob / ^der Arzt / $kommt. | Я не знаю, придёт ли врач. | Я не знаю, чи прийде лікар.
+
+== solo
+deshalb | Mein Auto ist kaputt, >> deshalb / *fahre / ^ich / mit dem Bus. | Моя машина сломана, поэтому я езжу на автобусе. | Моя машина зламана, тому я їжджу автобусом. | x=fahren
+trotzdem | Die Wohnung ist klein, >> trotzdem / *gefällt / ^sie / _mir. | Квартира маленькая, но мне всё равно нравится. | Квартира маленька, але мені все одно подобається. | x=gefallen
+obwohl | Er kommt zu Fuß, >> &obwohl / ^er / ein Auto / $hat. | Он приходит пешком, хотя у него есть машина. | Він приходить пішки, хоча має машину. | x=haben
+sinn | Ich habe Hunger, {deshalb|trotzdem} koche ich etwas. | Мне хочется есть, поэтому я что-нибудь сварю. | Мені хочеться їсти, тому я щось зварю.
+grund | Wir gehen spazieren, {obwohl|weil} es stark regnet. | Мы идём гулять, хотя идёт сильный дождь. | Ми йдемо гуляти, хоча йде сильний дощ.
+
+== extra
+deshalb | Morgen ist Sonntag, >> deshalb / *schlafen / ^wir / lange. | Завтра воскресенье, поэтому мы будем долго спать. | Завтра неділя, тому ми довго спатимемо.
+deshalb | Ich lebe in Köln, >> deshalb / *lerne / ^ich / Deutsch. | Я живу в Кёльне, поэтому учу немецкий. | Я живу в Кельні, тому вчу німецьку.
+deshalb | Mein Sohn hat Fieber, deshalb {geht er|er geht} nicht in die Schule. | У моего сына температура, поэтому он не идёт в школу. | У мого сина температура, тому він не йде до школи.
+deshalb | Der Laden ist zu, deshalb {müssen wir|wir müssen} warten. | Магазин закрыт, поэтому нам придётся ждать. | Магазин зачинений, тому нам доведеться чекати.
+trotzdem | Ich bin müde, >> trotzdem / *muss / ^ich / +arbeiten. | Я без сил, но мне всё равно надо работать. | Я без сил, але мені все одно треба працювати.
+trotzdem | Das Kleid ist teuer, trotzdem {kauft Anna|Anna kauft} es. | Платье дорогое, но Анна всё равно его купит. | Сукня дорога, але Анна все одно її купить.
+trotzdem | Es ist spät, >> trotzdem / *arbeitet / ^sie / noch. | Уже поздно, но она всё ещё работает. | Уже пізно, але вона все ще працює.
+trotzdem | Er hat Angst, trotzdem {geht er|er geht} zum Zahnarzt. | Ему страшно, но он всё равно идёт к зубному. | Йому страшно, але він усе одно йде до зубного.
+obwohl | Sie ist müde, >> &obwohl / ^sie / lange / +geschlafen / $hat. | Она устала, хотя долго спала. | Вона втомлена, хоча довго спала.
+obwohl | Wir sind glücklich, >> &obwohl / ^wir / wenig Geld / $haben. | Мы счастливы, хотя у нас мало денег. | Ми щасливі, хоча в нас мало грошей.
+obwohl | Er versteht mich nicht, obwohl {ich langsam spreche|ich spreche langsam}. | Он меня не понимает, хотя я говорю медленно. | Він мене не розуміє, хоча я говорю повільно.
+obwohl | Das Kind spielt noch, >> &obwohl / ^es / schon / _spät / $ist. | Ребёнок ещё играет, хотя уже поздно. | Дитина ще грається, хоча вже пізно.
+sinn | Der Film ist langweilig, {deshalb|trotzdem} gehen wir nach Hause. | Фильм скучный, поэтому мы идём домой. | Фільм нудний, тому ми йдемо додому.
+sinn | Das Hotel ist teuer, {trotzdem|deshalb} ist es immer voll. | Отель дорогой, но в нём всё равно нет мест. | Готель дорогий, але в ньому все одно немає місць.
+sinn | Ich habe keine Zeit, {deshalb|trotzdem} komme ich nicht. | У меня нет времени, поэтому я не приду. | У мене немає часу, тому я не прийду.
+sinn | Ich habe wenig Zeit, {trotzdem|deshalb} helfe ich dir. | У меня мало времени, но я всё равно тебе помогу. | У мене мало часу, але я все одно тобі допоможу.
+grund | Er isst nichts, {obwohl|weil} er Hunger hat. | Он ничего не ест, хотя голоден. | Він нічого не їсть, хоча голодний.
+grund | Ich nehme eine Jacke mit, {weil|obwohl} es kalt ist. | Я возьму куртку, потому что холодно. | Я візьму куртку, бо холодно.
+grund | Anna fährt Auto, {obwohl|weil} sie keinen Führerschein hat. | Анна водит машину, хотя у неё нет прав. | Анна водить машину, хоча не має прав.
+grund | Wir bleiben zu Hause, {weil|obwohl} das Kind krank ist. | Мы остаёмся дома, потому что ребёнок болеет. | Ми залишаємося вдома, бо дитина хворіє.

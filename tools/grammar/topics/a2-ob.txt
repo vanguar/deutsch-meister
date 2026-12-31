@@ -1,0 +1,80 @@
+group: complex
+lessons: a2-14 a2-11 b1-04
+mark: ob er kommt
+title: Не знаю, где и придёт ли: wo, ob | Не знаю, де і чи прийде: wo, ob
+rule: Вопрос внутри фразы: глагол уходит в конец. «Ли» — это ob. | Запитання всередині фрази: дієслово йде в кінець. «Чи» — це ob.
+note: Есть вопросительное слово — оставляем его: wo er wohnt, wann sie kommt. | Є питальне слово — залишаємо його: wo er wohnt, wann sie kommt.
+term: Косвенный вопрос (indirekte Frage) | Непряме запитання (indirekte Frage)
+more: Сам вопрос: Wo wohnt er? Внутри фразы: Ich weiß nicht, wo er wohnt. | Саме запитання: Wo wohnt er? Усередині фрази: Ich weiß nicht, wo er wohnt.
+more: Вопроса «да или нет» без слова-помощника не вставить. Нужно ob: Kommt er? — Ich weiß nicht, ob er kommt. | Запитання «так чи ні» без слова-помічника не вставити. Потрібне ob: Kommt er? — Ich weiß nicht, ob er kommt.
+more: Не путайте: ob — «ли», wenn — «если». Ich weiß nicht, ob er kommt. Ich freue mich, wenn er kommt. | Не плутайте: ob — «чи», wenn — «якщо». Ich weiß nicht, ob er kommt. Ich freue mich, wenn er kommt.
+more: Так спрашивать вежливее: Können Sie mir sagen, wo der Bahnhof ist? | Так запитувати ввічливіше: Können Sie mir sagen, wo der Bahnhof ist?
+table: вопрос ; внутри фразы | запитання ; усередині фрази
+table: Wo wohnt er? ; … , wo er wohnt. | Wo wohnt er? ; … , wo er wohnt.
+table: Wann kommt sie? ; … , wann sie kommt. | Wann kommt sie? ; … , wann sie kommt.
+table: Kommt er? ; … , ob er kommt. | Kommt er? ; … , ob er kommt.
+pat ob: Вопрос «да или нет» вставляем через ob. Глагол в конец. | Запитання «так чи ні» вставляємо через ob. Дієслово в кінець.
+pat wort: Вопросительное слово впереди, потом «кто», глагол в конце. | Питальне слово попереду, потім «хто», дієслово в кінці.
+pat wahl: «Ли» — ob. «Если» — wenn. «Что» — dass. | «Чи» — ob. «Якщо» — wenn. «Що» — dass.
+pat zwei: Действий два. Последнее — то, что меняется: kann, muss, hat. | Дій дві. Останнє — те, що змінюється: kann, muss, hat.
+pat frag: В обычном вопросе глагол перед «кто». Внутри фразы — в конце. | У звичайному запитанні дієслово перед «хто». Усередині фрази — у кінці.
+
+== toon
+wo.p=Wo w.v=wohnt er=er q=? | Wo wohnt er? | Обычный вопрос. Глагол сразу после wo. | Звичайне запитання. Дієслово одразу після wo.
+ich=Ich_weiß_nicht, wo.p=wo er=er w.v:конец/кінець=wohnt | Ich weiß nicht, wo er wohnt. | Внутри фразы глагол уехал в конец. | Усередині фрази дієслово від'їхало в кінець.
+w.v=Kommt er=er q=? | Kommt er? | А тут нет вопросительного слова. | А тут немає питального слова.
+ich=Ich_weiß_nicht, wo.p=ob er=er w.v:конец/кінець=kommt | Ich weiß nicht, ob er kommt. | Значит, вставляем ob. Глагол снова в конце. | Отже, вставляємо ob. Дієслово знову в кінці.
+
+== repeat
+wort | Ich weiß nicht, >> &wo / ^er / $wohnt. | Я не знаю, где он живёт. | Я не знаю, де він живе.
+ob | Ich weiß nicht, >> &ob / ^er / $kommt. | Я не знаю, придёт ли он. | Я не знаю, чи він прийде.
+wort | Wissen Sie, >> &wann / ^der Bus / $kommt? | Вы знаете, когда придёт автобус? | Ви знаєте, коли прийде автобус?
+
+== carousel
+ob | Ich weiß nicht, >> &ob / ^er / heute / $kommt. | Я не знаю, придёт ли он сегодня. | Я не знаю, чи він прийде сьогодні.
+ob | Ich weiß nicht, >> &ob / ^er / heute / $arbeitet. | Я не знаю, работает ли он сегодня. | Я не знаю, чи він працює сьогодні.
+ob | Ich weiß nicht, >> &ob / ^sie / heute / $arbeitet. | Я не знаю, работает ли она сегодня. | Я не знаю, чи вона працює сьогодні.
+wort | Ich weiß nicht, >> &wo / ^sie / heute / $arbeitet. | Я не знаю, где она сегодня работает. | Я не знаю, де вона сьогодні працює.
+wort | Ich weiß nicht, >> &wo / ^sie / heute / $ist. | Я не знаю, где она сегодня. | Я не знаю, де вона сьогодні.
+wort | Ich weiß nicht, >> &wo / ^sie / $ist. | Я не знаю, где она. | Я не знаю, де вона.
+wort | Ich weiß nicht, >> &wer / ^sie / $ist. | Я не знаю, кто она. | Я не знаю, хто вона.
+wahl | Ich weiß nicht, {ob|dass|wenn} sie krank ist. | Я не знаю, больна ли она. | Я не знаю, чи вона хвора.
+wahl | Ich weiß, {dass|ob|wenn} sie krank ist. | Я знаю, что она больна. | Я знаю, що вона хвора.
+zwei | Ich weiß nicht, >> &ob / ^sie / +kommen / $kann. | Я не знаю, сможет ли она прийти. | Я не знаю, чи вона зможе прийти.
+zwei | Ich weiß nicht, >> &ob / ^sie / +kommen / $will. | Я не знаю, хочет ли она прийти. | Я не знаю, чи вона хоче прийти.
+
+== mix
+ob | ? Er fragt, ob du Zeit hast. | Что он хочет узнать? ; Есть ли у тебя время ; Когда у тебя было время | Що він хоче дізнатися? ; Чи маєш ти час ; Коли ти мав час
+wahl | Ich komme, {wenn|ob|dass} ich Zeit habe. | Я приду, если будет время. | Я прийду, якщо буде час.
+frag | Können Sie mir sagen, wo {die Post ist|ist die Post}? | Вы не подскажете, где почта? | Ви не підкажете, де пошта?
+a2-weildass:dass | Ich glaube, dass {sie heute kommt|sie kommt heute}. | Мне кажется, что она сегодня придёт. | Мені здається, що вона сьогодні прийде.
+a2-wenn:vorn | Wenn du Hunger hast, {koche ich|ich koche} etwas. | Если хочешь есть, я что-нибудь сварю. | Якщо хочеш їсти, я щось зварю.
+
+== solo
+wort | Sag mir bitte, >> &wann / ^du / $kommst. | Скажи мне, пожалуйста, когда ты придёшь. | Скажи мені, будь ласка, коли ти прийдеш. | x=kommen
+ob | Anna fragt, >> &ob / ^wir / Hunger / $haben. | Анна спрашивает, хотим ли мы есть. | Анна питає, чи хочемо ми їсти. | x=hat
+frag | Weißt du, wie spät {es ist|ist es}? | Ты знаешь, который час? | Ти знаєш, котра година?
+zwei | Wissen Sie, >> &wo / ^ich / hier / +parken / $darf? | Вы знаете, где здесь можно парковаться? | Ви знаєте, де тут можна паркуватися? | x=muss
+wahl | Fragen Sie bitte, {ob|dass|wenn} der Arzt heute da ist. | Спросите, пожалуйста, на месте ли сегодня врач. | Запитайте, будь ласка, чи лікар сьогодні на місці.
+
+== extra
+ob | Ich möchte wissen, >> &ob / ^die Wohnung / noch / _frei / $ist. | Хочу узнать, свободна ли ещё квартира. | Хочу дізнатися, чи квартира ще вільна.
+ob | Der Kellner fragt, >> &ob / ^wir / noch etwas / $brauchen. | Официант спрашивает, нужно ли нам ещё что-нибудь. | Офіціант питає, чи нам ще щось потрібно.
+ob | Weißt du, >> &ob / ^es / morgen / $regnet? | Ты не знаешь, будет ли завтра дождь? | Ти не знаєш, чи буде завтра дощ?
+ob | Ich frage Peter, ob {er mitkommt|kommt er mit}. | Я спрошу Петера, пойдёт ли он с нами. | Я запитаю Петера, чи він піде з нами.
+wort | Ich verstehe nicht, >> &was / ^Sie / $sagen. | Я не понимаю, что Вы говорите. | Я не розумію, що Ви кажете.
+wort | Ich weiß nicht, >> &warum / ^das Baby / $weint. | Я не знаю, почему плачет малыш. | Я не знаю, чому плаче малюк.
+wort | Zeig mir bitte, >> &wie / ^das / $geht. | Покажи мне, пожалуйста, как это делается. | Покажи мені, будь ласка, як це робиться.
+wort | Wissen Sie, >> &wie viel / ^das / $kostet? | Вы знаете, сколько это стоит? | Ви знаєте, скільки це коштує?
+wahl | Es ist schön, {dass|ob} du da bist. | Здорово, что ты здесь. | Чудово, що ти тут.
+wahl | Ruf mich an, {wenn|ob|dass} du Hilfe brauchst! | Позвони мне, если нужна помощь! | Подзвони мені, якщо потрібна допомога!
+wahl | Meine Mutter fragt, {ob|dass|wenn} wir gesund sind. | Мама спрашивает, здоровы ли мы. | Мама питає, чи ми здорові.
+wahl | Er sagt, {dass|ob|wenn} er morgen kommt. | Он говорит, что придёт завтра. | Він каже, що прийде завтра.
+zwei | Ich weiß nicht, >> &wann / ^ich / +kommen / $kann. | Я не знаю, когда смогу прийти. | Я не знаю, коли зможу прийти.
+zwei | Er fragt, >> &ob / ^er / hier / +sitzen / $darf. | Он спрашивает, можно ли ему здесь сидеть. | Він питає, чи можна йому тут сидіти.
+zwei | Weißt du, >> &was / ^Anna / +gekauft / $hat? | Ты знаешь, что купила Анна? | Ти знаєш, що купила Анна?
+zwei | Ich weiß nicht, ob {ich morgen arbeiten muss|ich muss morgen arbeiten}. | Я не знаю, надо ли мне завтра работать. | Я не знаю, чи треба мені завтра працювати.
+frag | Wo {wohnt er|er wohnt}? | Где он живёт? | Де він живе?
+frag | Ich weiß nicht, wie {er heißt|heißt er}. | Я не знаю, как его зовут. | Я не знаю, як його звати.
+frag | Wann {beginnt der Film|der Film beginnt}? | Когда начинается фильм? | Коли починається фільм?
+frag | Wissen Sie, wann {der Film beginnt|beginnt der Film}? | Вы знаете, когда начинается фильм? | Ви знаєте, коли починається фільм?

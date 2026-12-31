@@ -17,7 +17,9 @@
 a1-komposita. Этап 2: a1-endungen, a1-seinhaben, a1-wfragen, a1-plural,
 a1-nicht, a1-bitte и новый экран. Этап 3 (A2): a2-perfekt, a2-perfektsein,
 a2-dativ, a2-mirmich, a2-wowohin, a2-weildass. Этап 4 (A2): a2-modal, a2-warhatte,
-a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Все 24 озвучены двумя голосами. Порядок
+a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
+бесплатных тем A1), a2-adjein, a2-sich, a2-wannwo, a2-ob, a2-deshalb. Все 30
+озвучены двумя голосами. Порядок
 прохождения — TOPICS в `build.js`.
 
 ## Решения
@@ -29,6 +31,9 @@ a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Все 24 озвучены двум�
   раза в день, ошибка возвращает узор завтра.
 - Порядок слов: принимаются все верные варианты; необычный порядок середины
   засчитывается с пометкой «Вас поймут. Но обычно говорят так».
+  mir, mich, sich модель сама ставит сразу после глагола и «кто», а перед именем
+  и раньше: «Oft hilft mir mein Mann». Образец лучше начинать с «кто» или
+  «когда»: порядок его середины считается обычным.
 - Экран (этап 2, просьба пользователя «без лабиринтов»): список — одна дорожка
   без подвкладок, сверху одна большая карточка «что делать сейчас» (подошёл срок —
   разминка, иначе следующая тема). В занятии над заданием написано, что нажать;
@@ -80,16 +85,15 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 
 ## Дальше, от A1 к B1
 
-- Порядок слов: время, причина, способ, место.
 - Слова: den Herrn, dem Kollegen; -ung, -heit, -er, -bar, -los.
-- Падежи: прилагательные после ein и без артикля; Genitiv.
-- Глаголы: a→ä, e→i; sich; Futur I;
-  Konjunktiv II; Passiv.
-- Сложные предложения: ob и косвенный вопрос; obwohl, deshalb;
+- Падежи: прилагательные без артикля; Genitiv.
+- Глаголы: Futur I; Konjunktiv II; Passiv.
+- Сложные предложения:
   «который»; um … zu и damit; zu + Infinitiv; глаголы с предлогами.
 
 ## Откат
 
+Этап 5 — слияние «Merge grammar section, stage 5», тег `before-grammar-5`.
 Этап 4 — слияние «Merge grammar section, stage 4», тег `before-grammar-4`.
 Этап 3 — так же: слияние «Merge grammar section, stage 3», тег
 `before-grammar-3`. Откатывать этапы с последнего.
