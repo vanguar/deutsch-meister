@@ -639,7 +639,18 @@
   /* ── проверка в точках открытия ── */
   // true — можно открывать. false — показан пейвол (или «проверяем доступ»):
   // если раздел ещё догружается, retry() вызовется сам, когда станет можно.
+  // Самое первое открытие: прав и правил ещё нет, а список раздела уже пришёл
+  // из памяти. Открывать закрытое нельзя — ждём ответа, но не дольше FIRST_MS:
+  // без сети человек не должен упереться в пустоту.
+  var FIRST_MS = 2500, settled = false, settle;
+  var first = new Promise(function (r) { settle = r; });
+  first.then(function () { settled = true; });
+
   function allow(key, retry) {
+    if (retry && !settled && (!cfg || !state)) {
+      first.then(function () { if (allow(key, retry)) retry(); });
+      return false;
+    }
     var v = verdict(key);
     if (v === 'open') return true;
     if (v === 'locked') { showPaywall(key); return false; }
@@ -675,7 +686,8 @@
     // /api/progress (Access.ingest) — свой запрос, только если его не было.
     // Без кэша не ждём: новому пользователю замок нужен сразу.
     var viaSync = !!document.querySelector('script[src*="cloud-sync.js"]');
-    setTimeout(function () { refresh(false); }, viaSync && state ? 2500 : 0);
+    setTimeout(function () { Promise.all([config, refresh(false)]).then(settle); }, viaSync && state ? 2500 : 0);
+    setTimeout(settle, FIRST_MS);
     // вернулись из бота, а iOS успел перезапустить приложение
     if (pendingLogin()) pollLogin();
     new MutationObserver(function (list) {
@@ -685,10 +697,10 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
+  var config = ssGet(FRESH) !== '1' || !cfg ? loadConfig() : null;
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-
-  if (ssGet(FRESH) !== '1' || !cfg) loadConfig();
 
   window.Access = {
     can: can,

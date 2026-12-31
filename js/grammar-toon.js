@@ -8,7 +8,7 @@
    место, отрывается, приклеивается или меняет текст (FLIP): движение никто
    не описывает.
 
-   GrammarToon.mount(box, frames, { say, t, auto }) → { stop }
+   GrammarToon.mount(box, frames, { say, t, html, auto }) → { stop }
    Звук — только по кнопке. «Меньше движения» в системе — кадры просто
    сменяются.
    ═══════════════════════════════════════════════ */
@@ -24,7 +24,7 @@ const GrammarToon = (() => {
   };
   const ART = ['der', 'die', 'das'];
 
-  function mount(box, frames, { say, t = s => s, auto }) {
+  function mount(box, frames, { say, t = s => s, html, auto }) {
     let at = 0, timer = null;
     const nodes = new Map();   // id → плашка, живёт между кадрами
     const btn = (act, label) => `<button type="button" class="gt-btn" data-toon="${act}">${ICO[act]}<span>${t(label)}</span></button>`;
@@ -73,7 +73,7 @@ const GrammarToon = (() => {
           if (changed) el.lastChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: MOVE_MS });
         }
       }
-      $('.gt-text').textContent = f.c;
+      if (html) $('.gt-text').innerHTML = html(f.c); else $('.gt-text').textContent = f.c;
       box.querySelectorAll('.gt-dots i').forEach((d, i) => d.classList.toggle('on', i <= at));
       $('[data-toon="back"]').disabled = at === 0;
       $('[data-toon="next"]').disabled = at === frames.length - 1;

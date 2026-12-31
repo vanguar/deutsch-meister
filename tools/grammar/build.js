@@ -1,13 +1,15 @@
 'use strict';
 /* Грамматика (grammar.html): темы — topics/<id>.txt, порядок и подвкладки — ниже.
-     node tools/grammar/build.js          data/grammar и i18n/uk/grammar
+     node tools/grammar/build.js          data/grammar, i18n/uk/grammar и i18n/ar/grammar
      node tools/grammar/build.js --check  файлы свежие
-   Формат файла темы описан в tools/grammar/PLAN.md. */
+   Формат файла темы описан в tools/grammar/PLAN.md. Русский и украинский — в
+   самой теме, арабский — ar/<id>.json: { русская строка: арабская }. */
 const fs = require('node:fs'), path = require('node:path');
 const { ROOT, read, output } = require('../compounds/common.js');
 const M = require('../../js/grammar-model.js');
 
-const LANGS = ['ru', 'uk'];
+const LANGS = ['ru', 'uk'], AR = 'ar';
+const GROUPS_AR = { order: 'ترتيب الكلمات', words: 'الكلمات والأدوات', cases: 'الحالات والنهايات', verbs: 'الأفعال', complex: 'الجمل المركّبة' };
 const GROUPS = [['order', 'Порядок слов', 'Порядок слів'], ['words', 'Слова и артикли', 'Слова й артиклі'],
   ['cases', 'Падежи и окончания', 'Відмінки й закінчення'], ['verbs', 'Глаголы', 'Дієслова'], ['complex', 'Сложные предложения', 'Складні речення']];
 // Порядок тем: так их и проходят
@@ -119,12 +121,35 @@ function all(lang) {
   return list;
 }
 
+/* Арабская тема — русская, где каждая строка с кириллицей заменена переводом.
+   Правка русской строки требует нового перевода: без него сборка встаёт. */
+function arabic(list) {
+  return list.map(t => {
+    const file = id => JSON.parse(read(path.join(__dirname, 'ar', id + '.json'))), own = file(t.id), used = new Set();
+    const tr = (s, dict) => {
+      if (!/[а-яё]/i.test(s)) return s;
+      const a = dict[s.replace(/\u2011/g, '-')] || dict[s];
+      need(a, `${t.id}: нет арабского — ${s}`);
+      need(!/[а-яёіїєґ]/i.test(a) && /[؀-ۿ]/.test(a), `${t.id}: это не арабский — ${a}`);
+      if (dict === own) used.add(s);
+      return a.replace(/(^|[\s(«])-(?=\p{L})/gu, '$1\u2011');
+    };
+    const walk = v => (typeof v === 'string' ? tr(v, own) : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v);
+    const { why, lessons, ...rest } = t, out = { id: t.id, why: {}, ...walk(rest) };
+    for (const [k, s] of Object.entries(why)) out.why[k] = tr(s, k.includes(':') ? file(k.split(':')[0]) : own);
+    out.lessons = lessons.map(l => ({ id: l.id, t: previews(AR)[l.id].title }));
+    const extra = Object.keys(own).filter(s => !used.has(s) && !used.has(s.replace(/(^|[\s(«])-(?=\p{L})/gu, '$1\u2011')) && !Object.values(why).includes(s));
+    need(!extra.length, `${t.id}: лишний арабский перевод — ${extra[0]}`);
+    return out;
+  });
+}
+
 function files() {
   const out = {};
-  for (const lang of LANGS) {
-    const list = all(lang), dir = (lang === 'ru' ? 'data' : 'i18n/' + lang) + '/grammar/';
+  for (const lang of [...LANGS, AR]) {
+    const list = lang === AR ? arabic(all('ru')) : all(lang), dir = (lang === 'ru' ? 'data' : 'i18n/' + lang) + '/grammar/';
     out[dir + 'index.json'] = JSON.stringify({
-      groups: GROUPS.filter(g => list.some(t => t.g === g[0])).map(g => ({ id: g[0], title: g[1 + LANGS.indexOf(lang)] })),
+      groups: GROUPS.filter(g => list.some(t => t.g === g[0])).map(g => ({ id: g[0], title: lang === AR ? GROUPS_AR[g[0]] : g[1 + LANGS.indexOf(lang)] })),
       items: list.map(t => ({ id: t.id, g: t.g, title: t.title, mark: t.mark }))
     }) + '\n';
     for (const t of list) out[dir + t.id + '.json'] = JSON.stringify(t) + '\n';

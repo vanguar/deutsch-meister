@@ -13,6 +13,7 @@ const json = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const index = json('data/grammar/index.json'), ukIndex = json('i18n/uk/grammar/index.json');
 const topics = index.items.map(i => json(`data/grammar/${i.id}.json`));
 const uk = index.items.map(i => json(`i18n/uk/grammar/${i.id}.json`));
+const ar = index.items.map(i => json(`i18n/ar/grammar/${i.id}.json`)), arIndex = json('i18n/ar/grammar/index.json');
 const own = t => PARTS.flatMap(p => t[p]).filter(x => !x.p.includes(':'));
 
 /* ── Род слов: словарь курса, а чего там нет — проверенный список ── */
@@ -266,6 +267,10 @@ topics.forEach((t, n) => {
   const ruText = [t.rule, t.note, t.term, ...t.more, ...Object.values(t.why), ...t.toon.map(f => f.c)];
   const ukText = [uk[n].rule, uk[n].note, uk[n].term, ...uk[n].more, ...Object.values(uk[n].why), ...uk[n].toon.map(f => f.c)];
   ruText.forEach((s, i) => { if (s && s.length > 40) assert.notEqual(s, ukText[i], `${where} uk не переведено: ${s}`); });
+  // Арабский: то же строение, без кириллицы, немецкие слова в пояснениях те же
+  const shapeAr = v => shape(JSON.parse(JSON.stringify(v, (k, y) => (k === 'o' && y.some(s => /[\u0600-\u06ff]/.test(s)) ? y.map(() => 'о') : y))));
+  assert.deepEqual(shapeAr(ar[n]), shape(t), where + ': арабский другой формы');
+  for (const s of strings(ar[n])) assert(!/\p{Script=Cyrillic}/u.test(s), `${where} ar: ${s}`);
   // Термины — только в «Подробнее»
   for (const s of [t.title, t.rule, t.note, ...Object.values(t.why), ...t.toon.map(f => f.c)]) {
     assert(!/akkusativ|dativ|nominativ|imperativ|винительн|именительн|падеж|модальн|инфинитив/i.test(s || ''), `${where}: термин — ${s}`);
@@ -273,6 +278,8 @@ topics.forEach((t, n) => {
   }
 });
 assert.deepEqual(ukIndex.items.map(i => i.id), index.items.map(i => i.id));
+assert.deepEqual(arIndex.items.map(i => [i.id, i.g, i.mark]), index.items.map(i => [i.id, i.g, i.mark]));
+assert(!/\p{Script=Cyrillic}/u.test(JSON.stringify(arIndex)));
 assert(index.groups.every(g => index.items.some(i => i.g === g.id)), 'пустых подвкладок нет');
 
 /* ── Порядок слов ── */
