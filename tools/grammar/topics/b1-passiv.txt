@@ -1,0 +1,83 @@
+group: verbs
+lessons: b1-02 b1-13
+mark: wird gebaut
+title: Дом строят: wird gebaut | Будинок будують: wird gebaut
+rule: Неважно, кто делает, — важно, что делают. Wird стоит вторым, gebaut — в конце. | Неважливо, хто робить, — важливо, що роблять. Wird стоїть другим, gebaut — у кінці.
+note: Сейчас — wird, раньше — wurde. | Зараз — wird, раніше — wurde.
+term: Страдательный залог (Passiv) | Пасивний стан (Passiv)
+more: По-русски часто просто «строят», «чинят», «говорят». По-немецки: wird gebaut, wird repariert, wird gesprochen. | Українською часто просто «будують», «лагодять», «говорять». Німецькою: wird gebaut, wird repariert, wird gesprochen.
+more: В конце та же форма, что после habe: ich habe gebaut — es wird gebaut. | У кінці та сама форма, що після habe: ich habe gebaut — es wird gebaut.
+more: Если всё-таки важно, кто делает, добавляют von: Das Auto wird von meinem Bruder repariert. | Якщо все-таки важливо, хто робить, додають von: Das Auto wird von meinem Bruder repariert.
+more: Не путайте: wird gebaut — ещё строят, ist gebaut — уже построено. | Не плутайте: wird gebaut — ще будують, ist gebaut — вже збудовано.
+more: Вместе с muss и kann werden уходит в самый конец: Das muss heute gemacht werden. | Разом із muss і kann werden іде в самий кінець: Das muss heute gemacht werden.
+table: когда ; одно ; много | коли ; одне ; багато
+table: сейчас ; das Haus wird gebaut ; die Häuser werden gebaut | зараз ; das Haus wird gebaut ; die Häuser werden gebaut
+table: раньше ; das Haus wurde gebaut ; die Häuser wurden gebaut | раніше ; das Haus wurde gebaut ; die Häuser wurden gebaut
+table: надо ; das Haus muss gebaut werden ; die Häuser müssen gebaut werden | треба ; das Haus muss gebaut werden ; die Häuser müssen gebaut werden
+pat wird: Делают сейчас: wird или werden второе, форма с ge- в конце. | Роблять зараз: wird або werden друге, форма з ge- у кінці.
+pat wurde: Делали раньше: wurde или wurden. | Робили раніше: wurde або wurden.
+pat zahl: Вещь одна — wird, wurde. Вещей много — werden, wurden. | Річ одна — wird, wurde. Речей багато — werden, wurden.
+pat form: В конце та же форма, что после habe: gebaut, geschrieben. | У кінці та сама форма, що після habe: gebaut, geschrieben.
+pat muss: Надо сделать: muss второе, а gemacht werden — в самом конце. | Треба зробити: muss друге, а gemacht werden — у самому кінці.
+pat aktiv: Кто-то делает сам — без wird. Делают с ним — wird. | Хтось робить сам — без wird. Роблять із ним — wird.
+
+== toon
+m=Der_Mann b.v=baut h.das=das_Haus | Der Mann baut das Haus. | Здесь важно, кто строит. | Тут важливо, хто будує.
+h.das=Das_Haus b.v=wird g.e=gebaut | Das Haus wird gebaut. | Здесь важно, что строят. Мужчины уже нет. | Тут важливо, що будують. Чоловіка вже немає.
+h.das=Das_Haus b.v=wurde z=1990 g.e=gebaut | Das Haus wurde 1990 gebaut. | Раньше: wurde. | Раніше: wurde.
+h.das=Das_Haus b.v=muss z=noch g.e=gebaut w.e=werden | Das Haus muss noch gebaut werden. | Надо построить: werden уходит в самый конец. | Треба збудувати: werden іде в самий кінець.
+
+== repeat
+wird | hier / *wird / ^ein Haus / +gebaut. | Здесь строят дом. | Тут будують будинок.
+wurde | ^das Fahrrad / *wurde / gestern / +repariert. | Велосипед вчера починили. | Велосипед учора полагодили.
+muss | ^die Rechnung / *muss / heute / +bezahlt / +werden. | Счёт надо оплатить сегодня. | Рахунок треба оплатити сьогодні.
+
+== carousel
+wird | ^das Auto / *wird / heute / +repariert. | Машину сегодня чинят. | Машину сьогодні лагодять.
+wird | ^das Auto / *wird / heute / +gewaschen. | Машину сегодня моют. | Машину сьогодні миють.
+wird | ^das Auto / *wird / heute / +verkauft. | Машину сегодня продают. | Машину сьогодні продають.
+wird | ^das Haus / *wird / heute / +verkauft. | Дом сегодня продают. | Будинок сьогодні продають.
+wurde | ^das Haus / *wurde / gestern / +verkauft. | Дом вчера продали. | Будинок учора продали.
+wurde | ^das Bild / *wurde / gestern / +verkauft. | Картину вчера продали. | Картину вчора продали.
+zahl | Die Bilder {wurden|wurde|wird} gestern verkauft. | Картины вчера продали. | Картини вчора продали.
+zahl | Die Bilder {werden|wird|wurde} heute verkauft. | Картины сегодня продают. | Картини сьогодні продають.
+zahl | Die Häuser {werden|wird|wurde} heute verkauft. | Дома сегодня продают. | Будинки сьогодні продають.
+muss | ^das Haus / *muss / heute / +verkauft / +werden. | Дом надо сегодня продать. | Будинок треба сьогодні продати.
+muss | ^das Haus / *muss / bald / +verkauft / +werden. | Дом надо скоро продать. | Будинок треба скоро продати.
+
+== mix
+aktiv | ? Der Hund wird gewaschen. | Кто моет? ; Кто-то моет собаку ; Собака моет | Хто миє? ; Хтось миє собаку ; Собака миє
+form | Hier wird Deutsch {gesprochen|gesprecht|sprechen}. | Здесь говорят по-немецки. | Тут розмовляють німецькою.
+wird | heute / *wird / ^das Paket / +gebracht. | Сегодня привезут посылку. | Сьогодні привезуть посилку.
+a2-perfekt:en | Ich habe den Brief {geschrieben|geschreibt|schreiben}. | Это моё письмо, оно готово. | Це мій лист, він готовий.
+b1-wuerde:waere | Das {wäre|war|ist} toll! | Это было бы здорово! | Це було б чудово!
+
+== solo
+wird | !wann / *wird / ^die Heizung / +repariert? | Когда починят отопление? | Коли полагодять опалення? | x=werden
+wurde | ^ich / *wurde / gestern / +angerufen. | Вчера мне звонили. | Учора мені телефонували. | x=habe
+zahl | In dieser Bäckerei {werden|wird|hat} gute Brote gebacken. | В этой пекарне пекут хороший хлеб. | У цій пекарні печуть гарний хліб.
+form | Die Tür wird um acht Uhr {geschlossen|geschließt|schließen}. | Дверь закрывают в восемь часов. | Двері зачиняють о восьмій годині.
+muss | ^das Formular / *muss / _noch / +ausgefüllt / +werden. | Этот бланк ещё надо заполнить. | Цей бланк ще треба заповнити. | x=wird
+
+== extra
+wird | jeden Tag / *wird / ^die Post / +gebracht. | Почту приносят каждый день. | Пошту приносять щодня.
+wird | *wird / ^der Kurs / auch online / +angeboten? | Этот курс есть и в интернете? | Цей курс є і в інтернеті?
+wird | ^das Zimmer / *wird / jeden Morgen / +geputzt. | Комнату убирают каждое утро. | Кімнату прибирають щоранку.
+wurde | Meine Tasche {wurde|wird|würde} gestern gestohlen. | Мою сумку вчера украли. | Мою сумку вчора вкрали.
+wurde | Das Brot {wurde|wird|werden} schon gestern gebacken. | Хлеб испекли ещё вчера. | Хліб спекли ще вчора.
+wurde | !wann / *wurde / ^diese Kirche / +gebaut? | Когда построили эту церковь? | Коли збудували цю церкву?
+zahl | Die Kinder {werden|wird|wirst} um drei abgeholt. | Детей забирают в три. | Дітей забирають о третій.
+zahl | Der Müll {wird|werden|wirst} montags abgeholt. | Мусор забирают по понедельникам. | Сміття забирають щопонеділка.
+zahl | Wir {wurden|wurde|wurdet} freundlich begrüßt. | Нас приветливо встретили. | Нас привітно зустріли.
+form | Der Brief wurde gestern {geschrieben|geschreibt|schreiben}. | Письмо написали вчера. | Листа написали вчора.
+form | Das Fleisch wird zuerst {geschnitten|geschneidet|schneiden}. | Мясо сначала режут. | М'ясо спочатку ріжуть.
+form | Die Rechnung wurde schon {bezahlt|gebezahlt|bezahlen}. | Счёт уже оплатили. | Рахунок уже оплатили.
+form | Im Kurs wird viel {gelacht|gelachen|lachen}. | На курсе много смеются. | На курсі багато сміються.
+muss | ^der Termin / *muss / leider / +verschoben / +werden. | Встречу, к сожалению, придётся перенести. | Зустріч, на жаль, доведеться перенести.
+muss | ^das Fenster / *kann / _nicht / +geöffnet / +werden. | Это окно нельзя открыть. | Це вікно не можна відчинити.
+muss | Hier darf nicht {geraucht werden|rauchen werden|werden geraucht}. | Здесь нельзя курить. | Тут не можна курити.
+aktiv | Der Arzt {untersucht|wird untersucht} den Patienten. | Врач осматривает пациента. | Лікар оглядає пацієнта.
+aktiv | Der Patient {wird|hat} vom Arzt untersucht. | Пациента осматривает врач. | Пацієнта оглядає лікар.
+aktiv | Meine Tochter {holt|wird} mich ab. | Меня забирает дочка. | Мене забирає донька.
+aktiv | ? Meine Tochter wird abgeholt. | Кто кого забирает? ; Кто-то забирает дочку ; Дочка забирает кого-то | Хто кого забирає? ; Хтось забирає доньку ; Донька забирає когось
+aktiv | ? Peter wird angerufen. | Кто звонит? ; Кто-то звонит Петеру ; Петер звонит кому-то | Хто телефонує? ; Хтось телефонує Петерові ; Петер телефонує комусь

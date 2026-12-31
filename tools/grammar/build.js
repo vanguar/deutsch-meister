@@ -14,7 +14,8 @@ const GROUPS = [['order', 'Порядок слов', 'Порядок слів'],
 const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte', 'a1-vokal',
   'a2-perfekt', 'a2-perfektsein', 'a2-dativ', 'a2-mirmich', 'a2-wowohin', 'a2-weildass',
   'a2-modal', 'a2-warhatte', 'a2-mein', 'a2-fuerohne', 'a2-wenn', 'a2-adjektiv',
-  'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb'];
+  'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb',
+  'b1-relativ', 'b1-zuinf', 'b1-umzu', 'b1-praep', 'b1-wuerde', 'b1-passiv'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 
@@ -57,7 +58,9 @@ function phrase(line, lang, where) {
   if (pre) x.pre = pre;
   if (opts) { need(opts.startsWith('x='), `${where}: ${opts}`); x.x = opts.slice(2).split(','); }
   x.de = M.join(x, x.c.map(c => c[0]));
-  need(x.c.filter(c => /[vz]/.test(c[1])).length === 1 && (x.c.filter(c => c[1] === 's').length === 1 || (x.end === '!' && !x.c.some(c => c[1] === 's'))), `${where}: глагол и «кто» — по одному: ${line}`);
+  // «…, um hier zu arbeiten» — без «кто», зато с zu
+  const zu = x.c.some(c => c[0] === 'zu' && c[1] === 'e') && x.c.at(-1)[1] === 'z';
+  need(x.c.filter(c => /[vz]/.test(c[1])).length === 1 && (x.c.filter(c => c[1] === 's').length === 1 || ((zu || x.end === '!') && !x.c.some(c => c[1] === 's'))), `${where}: глагол и «кто» — по одному: ${line}`);
   need(M.orders(x).good.has(M.own(x)), `${where}: образец не проходит собственную проверку: ${x.de}`);
   return x;
 }
