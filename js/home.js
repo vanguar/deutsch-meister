@@ -339,7 +339,7 @@ const Home = (() => {
     }
     const p = Review.plan(reviewItems);
     if (!p.total && !p.tracked) return;      // предложить нечего — остаётся подпись из разметки
-    const count = $('reviewCount');
+    const count = $('reviewCount'), sub = $('reviewSub'), was = sub.textContent, hadCount = !count.hidden;
     if (p.total) {
       setText($('reviewSub'), p.word && p.total === 1 ? 'Слово дня: ' + p.word.w : `около ${Review.minutes(p.total)} мин на сегодня`);
       setText(count, p.total);
@@ -347,6 +347,9 @@ const Home = (() => {
       setText($('reviewSub'), p.tomorrow ? `На сегодня всё · завтра ${p.tomorrow} ${plural(p.tomorrow, 'слово', 'слова', 'слов')}` : 'На сегодня всё');
     }
     count.hidden = !p.total;
+    // план приходит после показа страницы: новое проступает, а не выскакивает
+    if (sub.textContent !== was) appear(sub);
+    if (p.total && !hadCount) appear(count);
     el.classList.toggle('is-clear', !p.total);
   }
 
@@ -378,7 +381,9 @@ const Home = (() => {
       .then(r => (r.ok ? r.json() : null))
       .then(idx => {
         const items = (idx && idx.items) || [];
+        const was = b.hidden;
         b.hidden = !items.some(it => dmNewsAgeDays(it.published) <= days);
+        if (was && !b.hidden) appear(b);
       })
       .catch(() => {});
   }

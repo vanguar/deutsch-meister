@@ -63,7 +63,7 @@ assert.deepEqual(boot({ hash: '#tgWebAppThemeParams=%7Bbad' }), { theme: 'dark',
       document: {
         documentElement: { getAttribute: k => attrs[k], setAttribute: (k, v) => { attrs[k] = v; },
           classList: { add: c => cls.add(c), remove: c => cls.delete(c) } },
-        querySelectorAll: () => []
+        readyState: 'complete', querySelectorAll: () => []
       },
       localStorage: { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } },
       requestAnimationFrame: f => frames.push(f)
@@ -79,6 +79,18 @@ assert.deepEqual(boot({ hash: '#tgWebAppThemeParams=%7Bbad' }), { theme: 'dark',
     assert.equal(attrs['data-theme'], 'dark');
     assert.equal(cls.size, 0, 'класс снят после смены');
   }
+  // 2б. страница открывается, даже если DOMContentLoaded так и не пришёл
+  const cls = new Set(), timers = [];
+  const ctx = {
+    document: { readyState: 'loading', body: {}, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [],
+      documentElement: { classList: { add: c => cls.add(c), remove: c => cls.delete(c) } } },
+    setTimeout: (f, ms) => timers.push({ f, ms }), clearTimeout() {}
+  };
+  ctx.window = ctx;
+  vm.runInNewContext(read('js/theme.js'), ctx);
+  assert.ok(cls.has('page-wait') && timers.length === 1 && timers[0].ms <= 1500, 'предел ожидания стоит сразу');
+  timers[0].f();
+  assert.equal(cls.size, 0, 'по пределу страница открыта');
   assert.match(read('css/base.css'), /html\.theme-switching \*[^{]*\{ transition: none !important; \}/s);
 })().catch(e => { console.error(e); process.exitCode = 1; });
 

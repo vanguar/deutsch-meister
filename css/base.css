@@ -118,7 +118,8 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth здесь не ставить: новая вкладка или раздел открывались
+     на старой высоте и ехали к началу. Где нужна плавность, её просит сам вызов */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -131,6 +132,10 @@ body {
   overflow-x: hidden;
   line-height: 1.6;
 }
+
+/* Открытие страницы: пока содержимое не готово, виден только фон темы
+   (js/theme.js pageIn снимает класс и проявляет страницу) */
+html.page-wait body { opacity: 0; }
 
 /* ── Смена темы (js/theme.js switchTheme) ──
    У элементов свои transition разной длины, и цвета менялись вразнобой.

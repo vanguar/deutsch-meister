@@ -68,6 +68,7 @@
       <span class="id-card-de">${de(i.de)}</span><span class="id-card-lit">${esc(i.lit)}</span>
       <span class="id-lv" dir="ltr">${i.lv}</span>${seen[i.id] ? '<span class="id-seen" role="img" aria-label="Уже открыта">✓</span>' : ''}</a></li>`).join('');
     show('idHub');
+    if (typeof ImageReveal !== 'undefined') ImageReveal.show($('idGrid'));
   }
 
   /* ── одна идиома ── */
