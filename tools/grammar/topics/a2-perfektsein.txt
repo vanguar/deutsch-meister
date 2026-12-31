@@ -1,0 +1,84 @@
+group: verbs
+lessons: a1-18 a2-04 a2-16
+mark: bin … gegangen
+title: Ушли, приехали: bin | Пішли, приїхали: bin
+rule: Оказались в другом месте или что-то стало другим — sein. Иначе — haben. | Опинилися в іншому місці або щось стало іншим — sein. Інакше — haben.
+note: Bleiben, sein и passieren тоже берут sein: их просто запоминают. | Bleiben, sein і passieren теж беруть sein: їх просто запам'ятовують.
+term: Perfekt с глаголом sein | Perfekt з дієсловом sein
+more: Рамка та же: ich bin второе, gegangen в самом конце. | Рамка та сама: ich bin друге, gegangen у самому кінці.
+more: Чаще всего с sein: gehen, fahren, fliegen, kommen, laufen, reisen, umziehen. | Найчастіше з sein: gehen, fahren, fliegen, kommen, laufen, reisen, umziehen.
+more: Стало другим: aufwachen (проснуться), einschlafen (заснуть), werden (стать), sterben (умереть). | Стало іншим: aufwachen (прокинутися), einschlafen (заснути), werden (стати), sterben (померти).
+more: Если есть «кого? что?», обычно стоит haben: Ich habe das Auto in die Garage gefahren. | Якщо є «кого? що?», зазвичай стоїть haben: Ich habe das Auto in die Garage gefahren.
+more: Tanzen и arbeiten — это движение, но место остаётся прежним. Поэтому haben. | Tanzen і arbeiten — це рух, але місце лишається тим самим. Тому haben.
+table: sein ; haben | sein ; haben
+table: ich bin gegangen ; ich habe gemacht | ich bin gegangen ; ich habe gemacht
+table: ich bin gefahren ; ich habe gekauft | ich bin gefahren ; ich habe gekauft
+table: ich bin eingeschlafen ; ich habe geschlafen | ich bin eingeschlafen ; ich habe geschlafen
+table: ich bin geblieben ; ich habe gewartet | ich bin geblieben ; ich habe gewartet
+pat weg: Оказались в другом месте — нужно sein: bin, ist, sind. | Опинилися в іншому місці — потрібне sein: bin, ist, sind.
+pat neu: Стало по-другому — нужно sein: проснулись, заснули, выросли. | Стало по-іншому — потрібне sein: прокинулися, заснули, виросли.
+pat haben: Место прежнее, просто действие. Значит, haben. | Місце те саме, просто дія. Отже, haben.
+pat merk: Bleiben, sein и passieren берут sein. Это надо запомнить. | Bleiben, sein і passieren беруть sein. Це треба запам'ятати.
+pat rahmen: Bin, ist, sind стоят вторыми, а слово с ge- закрывает фразу. | Bin, ist, sind стоять другими, а слово з ge- закриває фразу.
+
+== toon
+wir=Wir hab.v:2=haben zu=zu_Hause ge.e=gekocht | Wir haben zu Hause gekocht. | Мы дома, место не меняется. Haben. | Ми вдома, місце не змінюється. Haben.
+wir=Wir hab.v:2=sind nach=nach_Köln ge.e=gefahren | Wir sind nach Köln gefahren. | Были здесь, оказались в Кёльне. Sind. | Були тут, опинилися в Кельні. Sind.
+kind=Das_Kind hab.v:2=hat gut=gut ge.e=geschlafen | Das Kind hat gut geschlafen. | Ребёнок спал. Ничего не менялось. Hat. | Дитина спала. Нічого не змінювалося. Hat.
+kind=Das_Kind hab.v:2=ist gut=schnell ge.e=eingeschlafen | Das Kind ist schnell eingeschlafen. | Не спал — и заснул. Стало по-другому. Ist. | Не спала — і заснула. Стало по-іншому. Ist.
+wir=Wir hab.v:2=sind zu=zu_Hause ge.e=geblieben | Wir sind zu Hause geblieben. | А это запоминаем: остались — тоже sind. | А це запам'ятовуємо: залишилися — теж sind.
+
+== repeat
+weg | ^wir / *sind / nach Köln / +gefahren. | Мы съездили в Кёльн. | Ми з'їздили до Кельна.
+neu | ^das Kind / *ist / schnell / +eingeschlafen. | Ребёнок быстро заснул. | Дитина швидко заснула.
+haben | ^das Kind / *hat / gut / +geschlafen. | Ребёнок хорошо спал. | Дитина добре спала.
+
+== carousel
+weg | Wir {sind|haben} nach Hause gegangen. | Мы пошли домой. | Ми пішли додому.
+weg | Wir {sind|haben} nach Hause gefahren. | Мы поехали домой. | Ми поїхали додому.
+weg | Wir {sind|haben} nach Kyjiw gefahren. | Мы поехали в Киев. | Ми поїхали до Києва.
+weg | Wir {sind|haben} nach Kyjiw geflogen. | Мы полетели в Киев. | Ми полетіли до Києва.
+haben | Wir {haben|sind} zu Hause gegessen. | Мы поели дома. | Ми поїли вдома.
+haben | Wir {haben|sind} zu Hause gearbeitet. | Мы работали дома. | Ми працювали вдома.
+merk | Wir {sind|haben} zu Hause geblieben. | Мы остались дома. | Ми залишилися вдома.
+neu | Das Baby {ist|hat} aufgewacht. | Малыш проснулся. | Малюк прокинувся.
+neu | Das Baby {ist|hat} eingeschlafen. | Малыш заснул. | Малюк заснув.
+haben | Das Baby {hat|ist} geschlafen. | Малыш спал. | Малюк спав.
+haben | Das Baby {hat|ist} gelacht. | Малыш смеялся. | Малюк сміявся.
+
+== mix
+weg | ? Der Bus ist schon abgefahren. | Что с автобусом? ; Он уже ушёл ; Он сейчас придёт | Що з автобусом? ; Він уже поїхав ; Він зараз прийде
+neu | Unsere Tochter {ist|hat} groß geworden. | Наша дочка стала большой. | Наша донька стала великою.
+haben | Wir {haben|sind} im Park Fußball gespielt. | Мы играли в парке в футбол. | Ми грали в парку у футбол.
+a2-perfekt:t | Wir haben eine Lampe {gekauft|gekaufen|kaufen}. | Мы купили лампу. | Ми купили лампу.
+a2-perfekt:ohne | Wir haben das nicht {verstanden|geverstanden|verstehen}. | Мы этого не поняли. | Ми цього не зрозуміли.
+
+== solo
+weg | ^die Gäste / *sind / um acht Uhr / +gekommen. | Гости пришли в восемь часов. | Гості прийшли о восьмій годині. | x=haben
+merk | !was / *ist / ^hier / +passiert? | Что здесь случилось? | Що тут сталося? | x=hat
+haben | ^wir / *haben / lange / +gewartet. | Мы долго ждали. | Ми довго чекали. | x=sind
+rahmen | im Sommer / *sind / ^wir / nach Berlin / +umgezogen. | Летом мы переехали в Берлин. | Улітку ми переїхали до Берліна. | x=haben
+neu | Der Kaffee {ist|hat} kalt geworden. | Кофе остыл. | Кава вистигла.
+
+== extra
+weg | Die Kinder {sind|haben} in die Schule gegangen. | Дети пошли в школу. | Діти пішли до школи.
+weg | Anna {ist|hat} mit dem Zug gekommen. | Анна приехала на поезде. | Анна приїхала потягом.
+weg | Unser Besuch {ist|hat} gestern abgefahren. | Наши гости вчера уехали. | Наші гості вчора поїхали.
+weg | Meine Eltern {sind|haben} in die Türkei gereist. | Мои родители ездили в Турцию. | Мої батьки їздили до Туреччини.
+weg | Die Katze {ist|hat} auf den Baum geklettert. | Кошка залезла на дерево. | Кішка залізла на дерево.
+neu | Das Eis {ist|hat} schnell geschmolzen. | Мороженое быстро растаяло. | Морозиво швидко розтануло.
+neu | Die Kinder {sind|haben} schnell gewachsen. | Дети быстро выросли. | Діти швидко виросли.
+neu | Meine Mutter {ist|hat} gesund geworden. | Моя мама выздоровела. | Моя мама одужала.
+haben | Wir {haben|sind} am Samstag getanzt. | Мы танцевали в субботу. | Ми танцювали в суботу.
+haben | Anna {hat|ist} den Bus verpasst. | Анна опоздала на автобус. | Анна запізнилася на автобус.
+haben | Meine Kollegin {hat|ist} Kaffee gekocht. | Моя коллега сварила кофе. | Моя колега зварила каву.
+haben | Es {hat|ist} den ganzen Tag geregnet. | Весь день шёл дождь. | Увесь день ішов дощ.
+merk | Unsere Katze {ist|hat} bei Oma geblieben. | Наша кошка осталась у бабушки. | Наша кішка залишилася в бабусі.
+merk | Gestern {ist|hat} ein Unfall passiert. | Вчера произошла авария. | Учора сталася аварія.
+merk | Wie lange {sind|haben} Sie in Berlin geblieben? | Как долго Вы пробыли в Берлине? | Як довго Ви пробули в Берліні?
+merk | Wir {sind|haben} noch nie in Hamburg gewesen. | Мы ещё ни разу не были в Гамбурге. | Ми ще жодного разу не були в Гамбурзі.
+rahmen | gestern / *ist / ^Anna / nach Bonn / +geflogen. | Вчера Анна улетела в Бонн. | Учора Анна полетіла до Бонна.
+rahmen | am Sonntag / *sind / ^wir / lange / +gewandert. | В воскресенье мы были в долгом походе. | У неділю ми були в довгому поході.
+rahmen | *ist / ^der Zug / schon / +angekommen? | Поезд уже прибыл? | Потяг уже прибув?
+rahmen | *sind / ^Sie / mit dem Auto / +gekommen? | Вы приехали на машине? | Ви приїхали машиною?
+rahmen | ^der Chef / *ist / heute / _nicht / +gekommen. | Начальник сегодня не пришёл. | Начальник сьогодні не прийшов.

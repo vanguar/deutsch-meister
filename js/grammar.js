@@ -63,7 +63,7 @@
     if (x.k !== 'b') return de(esc(x.de));
     const parts = x.c.map(([w, r], i) => {
       const s = esc(i || x.pre ? w : M.cap(w));
-      return /[ve]/.test(r) ? `<b>${s}</b>` : s;
+      return /[vez]/.test(r) ? `<b>${s}</b>` : s;
     });
     return de((x.pre ? esc(x.pre) + ' ' : '') + parts.join(' ') + x.end);
   }
@@ -101,9 +101,10 @@
     $('gmMain').innerHTML = (warmFirst ? warmCard(true) : topicCard(next, true))
       + (warmFirst ? (next ? topicCard(next) : '') : ready.length ? warmCard() : '');
     $('gmCount').innerHTML = `<span>${`Пройдено тем: ${ready.length} из ${index.items.length}`}</span><i><i style="width:${100 * ready.length / index.items.length}%"></i></i>`;
+    const level = i => (i ? i.id.slice(0, 2).toUpperCase() : '');
     $('gmList').innerHTML = index.items.map((i, n) => {
-      const p = st(i), now = i === next;
-      return `<li class="${p.d ? 'is-done' : now ? 'is-now' : ''}"><a class="gm-card" href="#t=${i.id}"${now ? ' aria-current="step"' : ''}>
+      const p = st(i), now = i === next, head = level(i) !== level(index.items[n - 1]);
+      return `${head ? `<li class="gm-level"><span>Уровень</span> <b>${level(i)}</b></li>` : ''}<li class="${p.d ? 'is-done' : now ? 'is-now' : ''}${level(i) !== level(index.items[n + 1]) ? ' is-end' : ''}"><a class="gm-card" href="#t=${i.id}"${now ? ' aria-current="step"' : ''}>
         <span class="gm-num" aria-hidden="true">${p.d ? '✓' : n + 1}</span>
         <span class="gm-name"><b>${esc(i.title)}</b>${de(esc(i.mark))}</span>
         <span class="gm-state">${p.d ? 'Пройдена' : now ? (p.s ? 'Продолжить' : 'Начать') : '<span aria-hidden="true">›</span>'}</span></a></li>`;
@@ -152,7 +153,7 @@
     if (item.x.k === 'f' || item.x.k === 'm') {
       // артикли — всегда в одном порядке, иначе глаз ищет их каждый раз
       const o = item.x.o.slice(), low = s => s.toLowerCase();
-      const ORDER = ['der', 'den', 'die', 'das', 'ein', 'einen', 'eine', 'kein', 'keinen', 'keine', 'nicht', 'mein', 'meinen', 'meine'];
+      const ORDER = ['der', 'den', 'dem', 'die', 'das', 'einem', 'einer', 'meinem', 'meiner', 'ein', 'einen', 'eine', 'kein', 'keinen', 'keine', 'nicht', 'mein', 'meinen', 'meine'];
       run.options = o.every(s => ORDER.includes(low(s))) ? o.sort((a, b) => ORDER.indexOf(low(a)) - ORDER.indexOf(low(b))) : shuffle(o);
     }
   }

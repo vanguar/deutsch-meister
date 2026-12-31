@@ -59,7 +59,7 @@ async function answer(x, right = true) {
   if (x.k === 'b') {
     const words = x.c.map(w => w[0]), v = x.c.findIndex(w => w[1] === 'v');
     // неверно: глагол не на своём месте
-    const order = right ? words : v === 0 ? [words[1], words[0], ...words.slice(2)] : [words[v], ...words.filter((_, i) => i !== v)];
+    const order = right ? words : v < 0 ? [words.at(-1), ...words.slice(0, -1)] : v === 0 ? [words[1], words[0], ...words.slice(2)] : [words[v], ...words.filter((_, i) => i !== v)];
     for (const w of order) await c.ev(`[...document.querySelectorAll('[data-chip]')].find(b => b.textContent === ${JSON.stringify(w)}).click()`);
   } else if (x.k === 'c') {
     for (const i of right ? x.cut : [x.cut[0] ? 0 : x.w.length - 2]) await click(`[data-cut="${i}"]`);
@@ -111,7 +111,7 @@ await fresh('/index.html', { dm_theme: 'light' });
 await c.ev(`document.querySelector('.tabbar a[href="grammar.html"]').click()`);
 ok(await waitFor(`location.pathname.endsWith('/grammar.html') && document.querySelectorAll('.gm-card').length > 0`), 'вкладка «Грамматика» открывает раздел');
 let s = await J(`({ hero: document.querySelector('.gm-hero').innerText, y: document.querySelector('.gm-hero .gm-act').getBoundingClientRect().bottom, heroes: document.querySelectorAll('.gm-hero').length, now: document.querySelectorAll('.is-now').length, cards: document.querySelectorAll('.gm-card').length, second: document.querySelectorAll('.gm-second').length, locked: document.querySelectorAll('.acc-locked').length })`);
-ok(/Начните отсюда/.test(s.hero) && /Начать/.test(s.hero) && s.y < 500 && s.heroes === 1 && s.now === 1 && s.cards === IDS.length && !s.second && !s.locked, 'список: одна большая кнопка, все темы одной дорожкой', s);
+ok(/Начните отсюда/.test(s.hero) && /Начать/.test(s.hero) && s.y < 500 && s.heroes === 1 && s.now === 1 && s.cards === IDS.length && !s.second && s.locked === IDS.filter(i => !i.startsWith('a1-')).length, 'список: одна большая кнопка, все темы одной дорожкой', s);
 await c.wait(300); await c.shot('g2-hub.png');
 await tap('.gm-hero'); await waitFor(`!!document.querySelector('.gm-rule')`);
 const oneMain = `[...document.querySelectorAll('#gmRun .btn-primary')].filter(e => e.getClientRects().length).length === 1 && (r => r.bottom <= innerHeight && r.bottom > innerHeight - 60)(document.querySelector('#gmRun .btn-primary').getBoundingClientRect())`;
@@ -141,7 +141,7 @@ console.log('2. Список после темы, разминка');
 await click('.gm-foot a[href="#"]');
 await waitFor(`!gmHub.hidden`);
 s = await J(`({ hero: document.querySelector('.gm-hero').innerText, second: document.querySelector('.gm-second').innerText, done: document.querySelectorAll('.is-done').length, count: gmCount.innerText })`);
-ok(/Следующая тема/.test(s.hero) && /Разминка/.test(s.second) && s.done === 1 && /1 из 12/.test(s.count), 'сверху следующая тема, рядом разминка', s);
+ok(/Следующая тема/.test(s.hero) && /Разминка/.test(s.second) && s.done === 1 && s.count.includes('1 из ' + IDS.length), 'сверху следующая тема, рядом разминка', s);
 await c.wait(300); await c.shot('g2-hub-one.png');
 await click('.gm-second'); await waitFor(`!!document.querySelector('.gm-prompt')`);
 const w1 = await warm([1, 11]);
@@ -201,6 +201,11 @@ ok(await waitFor(`!gmHub.hidden && !location.hash`), 'крестик — тож�
 errors.push(...c.errors());
 
 console.log('4. Остальные темы целиком');
+await fresh('/grammar.html#t=a2-perfekt', { dm_theme: 'light' });
+ok(await waitFor(`!!document.querySelector('.dm-modal, .dm-card')`) && !await c.ev(`!!document.querySelector('.gm-rule')`), 'тема A2 без доступа: окно с предложением, а не занятие');
+await c.shot('g3-paywall.png');
+errors.push(...c.errors());
+await access(true);
 for (const id of IDS.slice(1)) {
   await fresh('/grammar.html#t=' + id, { dm_theme: 'light', dm_grammar: { t: { 'a1-verb2': { s: 6, d: 1 } }, p: {} } });
   log = await runTopic(id, [1, 9, 15]);
@@ -218,7 +223,7 @@ for (const lang of ['ru', 'uk']) for (const width of [320, 390, 1280]) {
       cut: [...document.querySelectorAll('.app-tabbar .lt-tab span, .gt-chip, .gt-btn, .gm-option, .gm-act, .gm-chip, .gm-rule-btn, .gm-go')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent),
       font: Math.min(...[...document.querySelectorAll('main *')].filter(e => !e.children.length && e.textContent.trim() && e.getClientRects().length && !e.closest('.acc-lock')).map(e => parseFloat(getComputedStyle(e).fontSize))),
       ru: ${lang === 'uk'} ? [...document.querySelectorAll('main *')].filter(e => !e.children.length && /[ыэъё]/i.test(e.textContent)).map(e => e.textContent.trim()).slice(0, 4) : [] })`);
-    r.touch = name === 'sheet' ? await touchable('#gmSheetClose') : await touchable('.gm-hero, .gm-option:not(:disabled), .gm-chip:not(.is-gone), .gm-foot button, .gm-foot a, .gm-bar button, .gm-cut button');
+    r.touch = /sheet|toon/.test(name) ? await touchable('#gmSheetClose') : await touchable('.gm-hero, .gm-option:not(:disabled), .gm-chip:not(.is-gone), .gm-foot button, .gm-foot a, .gm-bar button, .gm-cut button');
     if (!r.touch || !r.fit || r.small.length || r.cut.length || r.ru.length || r.font < 13) bad.push([name, r]);
     await c.shot(`g2-${lang}-${width}-${name}.png`);
   };
@@ -237,6 +242,12 @@ for (const lang of ['ru', 'uk']) for (const width of [320, 390, 1280]) {
   await click('[data-go]'); for (let i = 0; i < 3; i++) await click('#gmSaid');
   await check('chips');
   await goHash('#t=a1-bitte', `!!document.querySelector('.gm-rule')`); await check('rule2');
+  for (const id of IDS.filter(i => i.startsWith('a2-'))) {
+    await goHash('#t=' + id, `!!document.querySelector('.gm-rule')`); await c.ev(`document.querySelector('.gm-more summary').click()`); await check(id);
+    await click('[data-go]'); for (let i = 0; i < 3; i++) await click('#gmSaid'); await check(id + '-task');
+    await click('#gmRule'); await c.wait(300);
+    for (let i = 0; i < 6; i++) { await check(id + '-toon' + i); await c.ev(`(b => b.disabled || b.click())(document.querySelector('[data-toon="next"]'))`); await c.wait(120); }
+  }
   ok(!bad.length, `${lang} ${width} ${theme}: ничего не вылезает, нажимать удобно, читать легко`, bad);
   errors.push(...c.errors());
 }

@@ -1,0 +1,86 @@
+group: cases
+lessons: a1-14 a2-03 a2-14
+mark: mit dem Bus
+title: Mit, bei, zu: dem и der | Mit, bei, zu: dem і der
+rule: После mit, bei, zu меняются все. Der и das → dem, die → der. | Після mit, bei, zu змінюються всі. Der і das → dem, die → der.
+note: Так же после von, aus, nach и seit. И после helfen, danken, gehören. | Так само після von, aus, nach і seit. І після helfen, danken, gehören.
+term: Дательный падеж (Dativ) | Давальний відмінок (Dativ)
+more: Кому? Dem Mann, der Frau, dem Kind. Русские вопросы не всегда подсказывают: «с кем?» по-немецки тоже mit dem. | Кому? Dem Mann, der Frau, dem Kind. Українські запитання не завжди підказують: «з ким?» німецькою теж mit dem.
+more: После mit, bei, zu, von, aus, nach, seit так всегда, без исключений. | Після mit, bei, zu, von, aus, nach, seit так завжди, без винятків.
+more: Ein и mein получают те же хвостики: einem Mann, einer Frau, einem Kind. | Ein і mein отримують ті самі хвостики: einem Mann, einer Frau, einem Kind.
+more: Когда предметов много — den, и к слову обычно добавляется -n: mit den Kindern. У слов на -s не добавляется: mit den Autos. | Коли предметів багато — den, і до слова зазвичай додається -n: mit den Kindern. У слів на -s не додається: mit den Autos.
+more: Слова слипаются: zu dem → zum, zu der → zur, bei dem → beim, von dem → vom. | Слова злипаються: zu dem → zum, zu der → zur, bei dem → beim, von dem → vom.
+table: было ; после mit | було ; після mit
+table: der Bus, ein Bus ; mit dem Bus, mit einem Bus | der Bus, ein Bus ; mit dem Bus, mit einem Bus
+table: die Frau, eine Frau ; mit der Frau, mit einer Frau | die Frau, eine Frau ; mit der Frau, mit einer Frau
+table: das Auto, ein Auto ; mit dem Auto, mit einem Auto | das Auto, ein Auto ; mit dem Auto, mit einem Auto
+table: die Kinder ; mit den Kindern | die Kinder ; mit den Kindern
+pat dem: После mit, bei, zu, von слова с der и das получают dem. | Після mit, bei, zu, von слова з der і das отримують dem.
+pat der: После mit, bei, zu, von слова с die получают der. | Після mit, bei, zu, von слова з die отримують der.
+pat ein: Хвостики те же: der и das — einem, die — einer. | Хвостики ті самі: der і das — einem, die — einer.
+pat viele: Их много — значит, den. И к слову обычно добавляется -n. | Їх багато — отже, den. І до слова зазвичай додається -n.
+pat kurz: Слова слиплись: zu dem — zum, zu der — zur. Bei dem — beim. | Слова злиплися: zu dem — zum, zu der — zur. Bei dem — beim.
+pat wem: Помогаю, благодарю, принадлежит — кому? Dem Mann, der Frau. | Допомагаю, дякую, належить — кому? Dem Mann, der Frau.
+
+== toon
+d.der=der n.der=Bus | der Bus | Автобус сам по себе: der. | Автобус сам по собі: der.
+wir=Wir f.v=fahren mit.p=mit d.der=dem n.der=Bus | Wir fahren mit dem Bus. | Пришло mit. Der превращается в dem. | Прийшло mit. Der перетворюється на dem.
+wir=Wir f.v=fahren mit.p=mit d.das=dem n.das=Auto | Wir fahren mit dem Auto. | Das тоже превращается в dem. | Das теж перетворюється на dem.
+wir=Wir f.v=fahren mit.p=mit d.die=der n.die=Bahn | Wir fahren mit der Bahn. | А die превращается в der. | А die перетворюється на der.
+wir=Wir f.v=fahren mit.p=mit d=den n=Kinder +en.e=n | Wir fahren mit den Kindern. | Детей много: den, и в конце -n. | Дітей багато: den, і в кінці -n.
+
+== repeat
+dem | Ich fahre mit {dem|den|der} Bus. | Я езжу на автобусе. | Я їжджу автобусом.
+der | Ich wohne bei {der|die|dem} Schwester von Anna. | Я живу у сестры Анны. | Я живу в сестри Анни.
+wem | Ich helfe {dem|den|der} Kind. | Я помогаю ребёнку. | Я допомагаю дитині.
+
+== carousel
+dem | Ich fahre mit {dem|den|der} Zug. | Я еду на поезде. | Я їду потягом.
+dem | Ich fahre mit {dem|das|der} Auto. | Я еду на машине. | Я їду машиною.
+dem | Ich fahre mit {dem|das|der} Fahrrad. | Я еду на велосипеде. | Я їду велосипедом.
+der | Ich fahre mit {der|die|dem} Straßenbahn. | Я еду на трамвае. | Я їду трамваєм.
+der | Ich fahre mit {der|die|dem} Lehrerin. | Я еду с учительницей. | Я їду з учителькою.
+der | Ich spreche mit {der|die|dem} Lehrerin. | Я говорю с учительницей. | Я розмовляю з учителькою.
+dem | Ich spreche mit {dem|den|der} Arzt. | Я говорю с врачом. | Я розмовляю з лікарем.
+ein | Ich spreche mit {einem|einen|einer} Arzt. | Я говорю с каким-то врачом. | Я розмовляю з якимось лікарем.
+ein | Ich spreche mit {einer|eine|einem} Freundin. | Я говорю с подругой. | Я розмовляю з подругою.
+ein | Ich spreche mit {meiner|meine|meinem} Mutter. | Я говорю с моей мамой. | Я розмовляю з моєю мамою.
+ein | Ich spreche mit {meinem|meinen|meiner} Vater. | Я говорю с моим папой. | Я розмовляю з моїм татом.
+viele | Ich spreche mit {den|die|dem} Kindern. | Я говорю с детьми. | Я розмовляю з дітьми.
+
+== mix
+wem | ? Dem Vater hilft der Sohn. | Кто кому помогает? ; Сын помогает отцу ; Отец помогает сыну | Хто кому допомагає? ; Син допомагає батькові ; Батько допомагає синові
+kurz | Ich muss {zum|zur|zu den} Arzt. | Мне нужно к врачу. | Мені потрібно до лікаря.
+der | Er kommt aus {der|die|dem} Küche. | Он выходит из кухни. | Він виходить із кухні.
+a1-akkusativ:der | Ich sehe {den|der|das} Hund. | Я вижу собаку. | Я бачу собаку.
+a2-perfektsein:weg | Wir {sind|haben} mit dem Bus gefahren. | Мы ехали на автобусе. | Ми їхали автобусом.
+
+== solo
+dem | Das ist ein Foto von {dem|das|der} Haus. | Это фото того дома. | Це фото того будинку.
+kurz | Wie komme ich {zur|zum|zu die} Apotheke? | Как пройти к аптеке? | Як пройти до аптеки?
+ein | Ich wohne bei {meinem|meinen|meiner} Bruder. | Я живу у своего брата. | Я живу у свого брата.
+wem | Das Auto gehört {der|die|den} Nachbarin. | Эта машина принадлежит соседке. | Ця машина належить сусідці.
+viele | Wir spielen mit {den|die|dem} Kindern. | Мы играем с детьми. | Ми граємося з дітьми.
+
+== extra
+dem | Nach {dem|den|der} Unterricht gehe ich einkaufen. | После занятий я иду за покупками. | Після занять я йду по покупки.
+dem | Seit {dem|den|der} Unfall fährt er langsam. | После той аварии он ездит медленно. | Після тієї аварії він їздить повільно.
+dem | Das Kind kommt aus {dem|das|der} Haus. | Ребёнок выходит из дома. | Дитина виходить із будинку.
+der | Wir fahren mit {der|die|dem} U-Bahn. | Мы едем на метро. | Ми їдемо на метро.
+der | Nach {der|die|dem} Arbeit bin ich müde. | После работы меня тянет спать. | Після роботи мене хилить на сон.
+der | Was machst du nach {der|die|dem} Schule? | Что ты делаешь после школы? | Що ти робиш після школи?
+ein | Sie wohnt bei {einer|eine|einem} Tante. | Она живёт у тёти. | Вона живе в тітки.
+ein | Ich komme mit {meiner|meine|meinem} Tochter. | Я приду с дочкой. | Я прийду з донькою.
+ein | Er wohnt seit {einem|einen|einer} Jahr hier. | Он живёт здесь уже год. | Він живе тут уже рік.
+viele | Ich gehe mit {den|die|dem} Hunden in den Park. | Я иду с собаками в парк. | Я йду з собаками в парк.
+viele | Was machst du mit {den|die|dem} Büchern? | Что ты делаешь с этими книгами? | Що ти робиш із цими книжками?
+viele | Die Oma hilft {den|die|dem} Kindern. | Бабушка помогает детям. | Бабуся допомагає дітям.
+kurz | Wir gehen heute {zum|zur|zu den} Bahnhof. | Мы идём сегодня на вокзал. | Ми йдемо сьогодні на вокзал.
+kurz | Ich muss noch {zur|zum|zu die} Post. | Мне ещё нужно на почту. | Мені ще треба на пошту.
+kurz | Meine Frau ist {beim|bei der|bei den} Arzt. | Моя жена у врача. | Моя дружина в лікаря.
+kurz | Mein Sohn kommt {vom|von der|von den} Sport. | Мой сын идёт с тренировки. | Мій син іде з тренування.
+wem | Ich danke {dem|den|der} Arzt. | Я благодарю врача. | Я дякую лікареві.
+wem | Hilfst du {der|die|den} Oma? | Ты помогаешь бабушке? | Ти допомагаєш бабусі?
+wem | Die Jacke gehört {dem|das|der} Kind. | Эта куртка принадлежит ребёнку. | Ця куртка належить дитині.
+wem | Der Film gefällt {dem|den|der} Mann. | Этот фильм нравится мужчине. | Цей фільм подобається чоловікові.
+wem | ? Der Mutter hilft die Tochter. | Кто кому помогает? ; Дочь помогает маме ; Мама помогает дочери | Хто кому допомагає? ; Донька допомагає мамі ; Мама допомагає доньці
