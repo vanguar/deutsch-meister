@@ -1,0 +1,84 @@
+group: words
+lessons: b1-06 b1-08
+mark: Wohn-ung, trink-bar
+title: Концы слов: -ung, -er, -los, -bar | Кінці слів: -ung, -er, -los, -bar
+rule: Конец слова подсказывает смысл и род. На -ung, -heit, -keit — всегда die. | Кінець слова підказує зміст і рід. На -ung, -heit, -keit — завжди die.
+note: -los — «без», -bar — «можно сделать», -er — тот, кто делает. | -los — «без», -bar — «можна зробити», -er — той, хто робить.
+term: Словообразование (Wortbildung) | Словотвір (Wortbildung)
+more: Из действия легко получить слово на -ung: wohnen — die Wohnung, rechnen — die Rechnung, heizen — die Heizung. | З дії легко отримати слово на -ung: wohnen — die Wohnung, rechnen — die Rechnung, heizen — die Heizung.
+more: Из действия и -er выходит человек или прибор: fahren — der Fahrer, drucken — der Drucker. Женщина — на -erin: die Fahrerin. | З дії та -er виходить людина або прилад: fahren — der Fahrer, drucken — der Drucker. Жінка — на -erin: die Fahrerin.
+more: Не каждое слово на -er такое: das Fenster, die Butter, das Zimmer. Они не сделаны из действия. | Не кожне слово на -er таке: das Fenster, die Butter, das Zimmer. Вони не утворені від дії.
+more: Маленькое на -chen и -lein — всегда das: das Brötchen, das Mädchen. | Маленьке на -chen і -lein — завжди das: das Brötchen, das Mädchen.
+more: -los и -bar пишутся слитно и с маленькой буквы: arbeitslos, trinkbar. | -los і -bar пишуться разом і з малої літери: arbeitslos, trinkbar.
+table: конец ; что значит ; пример | кінець ; що означає ; приклад
+table: -ung ; действие или его результат, die ; die Rechnung | -ung ; дія або її результат, die ; die Rechnung
+table: -er ; кто или что делает, der ; der Fahrer | -er ; хто або що робить, der ; der Fahrer
+table: -chen ; маленькое, das ; das Kätzchen | -chen ; маленьке, das ; das Kätzchen
+table: -los ; без чего-то ; arbeitslos | -los ; без чогось ; arbeitslos
+table: -bar ; можно сделать ; trinkbar | -bar ; можна зробити ; trinkbar
+pat ung: На -ung, -heit, -keit заканчивается — всегда die. | Закінчується на -ung, -heit, -keit — завжди die.
+pat er: Fahren — Fahrer. Кто или что делает — на -er, и это der. | Fahren — Fahrer. Хто або що робить — на -er, і це der.
+pat los: Чего-то нет — в конце -los. | Чогось немає — у кінці -los.
+pat bar: Это можно сделать — в конце -bar. | Це можна зробити — у кінці -bar.
+pat chen: Маленькое, на -chen — всегда das. | Маленьке, на -chen — завжди das.
+
+== toon
+d.die=die w.v=Wohn +u.die=ung | die Wohnung | Wohnen — жить. Добавили -ung: квартира, всегда die. | Wohnen — жити. Додали -ung: квартира, завжди die.
+d.der=der w.v=Fahr +u.der=er | der Fahrer | Fahren — ехать. Добавили -er: тот, кто за рулём. | Fahren — їхати. Додали -er: той, хто за кермом.
+w=arbeits +u.p=los | arbeitslos | -los — «без»: без работы. | -los — «без»: без роботи.
+w.v=trink +u.p=bar | trinkbar | -bar — «можно»: можно пить. | -bar — «можна»: можна пити.
+
+== repeat
+ung | {Die|Der|Das} Wohnung ist hell. | Квартира светлая. | Квартира світла.
+los | Peter ist seit Mai {arbeitslos|arbeitsbar|arbeitsvoll}. | Петер с мая без работы. | Петер із травня без роботи.
+bar | Das Wasser hier ist {trinkbar|trinklos|trinkvoll}. | Эту воду можно пить. | Цю воду можна пити.
+
+== carousel
+ung | {Die|Der|Das} Heizung ist neu. | Отопление новое. | Опалення нове.
+ung | {Die|Der|Das} Rechnung ist neu. | Счёт новый. | Рахунок новий.
+ung | {Die|Der|Das} Zeitung ist neu. | Газета новая. | Газета нова.
+er | {Der|Die|Das} Drucker ist neu. | Принтер новый. | Принтер новий.
+er | {Der|Die|Das} Fahrer ist neu. | Водитель новый. | Водій новий.
+er | {Der|Die|Das} Verkäufer ist neu. | Продавец новый. | Продавець новий.
+chen | {Das|Der|Die} Kätzchen ist süß. | Котёнок милый. | Кошеня миле.
+chen | {Das|Der|Die} Mädchen ist süß. | Девочка милая. | Дівчинка мила.
+los | Das Spiel ist {endlos|endbar|endvoll}. | Игра бесконечная. | Гра нескінченна.
+bar | Das ist {machbar|machlos|machvoll}. | Это можно сделать. | Це можна зробити.
+bar | Das ist {essbar|esslos|essvoll}. | Это можно есть. | Це можна їсти.
+
+== mix
+los | ? Das Medikament ist wirkungslos. | Лекарство помогает? ; Нет, пользы нет ; Да, очень хорошо | Ліки допомагають? ; Ні, користі немає ; Так, дуже добре
+er | ? Ist das der Fahrer? | О ком вопрос? ; О том, кто за рулём ; О пассажире | Про кого запитання? ; Про того, хто за кермом ; Про пасажира
+bar | Die Schrift ist gut {lesbar|leslos|lesvoll}. | Почерк легко прочитать. | Почерк легко прочитати.
+b1-ohneart:es | Ich brauche {warmes|warmer|warme} Wasser. | Мне нужна тёплая вода. | Мені потрібна тепла вода.
+a2-vergleich:sonder | Die neue Heizung ist {besser|guter|mehr gut} als die alte. | Новое отопление лучше старого. | Нове опалення краще за старе.
+
+== solo
+ung | Haben Sie {die|den|das} Quittung noch? | Чек у Вас ещё есть? | Чек у Вас ще є?
+er | {Der|Die|Das} Lehrer erklärt die Regel. | Учитель объясняет правило. | Учитель пояснює правило.
+los | Die Fahrt mit dem Bus ist heute {kostenlos|kostenbar|kostenvoll}. | Проезд на автобусе сегодня бесплатный. | Проїзд автобусом сьогодні безкоштовний.
+bar | Diese Jacke ist {waschbar|waschlos|waschvoll}. | Эту куртку можно стирать. | Цю куртку можна прати.
+chen | Möchtest du {ein|eine|einen} Brötchen? | Хочешь булочку? | Хочеш булочку?
+
+== extra
+ung | Haben Sie {eine|einen|ein} Versicherung? | У Вас есть страховка? | У Вас є страховка?
+ung | {Die|Der|Das} Gesundheit ist wichtig. | Здоровье важно. | Здоров'я важливе.
+ung | {Die|Der|Das} Prüfung beginnt um neun. | Экзамен начинается в девять. | Іспит починається о дев'ятій.
+ung | Gibt es hier {eine|einen|ein} Möglichkeit zum Parken? | Здесь есть где припарковаться? | Тут є де припаркуватися?
+ung | Wann kommt {die|der|das} Lieferung? | Когда будет доставка? | Коли буде доставка?
+er | Mein Nachbar backt Brot. Er ist {Bäcker|Backung|backbar}. | Мой сосед печёт хлеб. Он пекарь. | Мій сусід пече хліб. Він пекар.
+er | Wo ist {der|die|das} Staubsauger? | Где пылесос? | Де пилосос?
+er | {Der|Die|Das} Fernseher ist zu laut. | Телевизор слишком громкий. | Телевізор занадто гучний.
+er | Das Bild ist von einem {Maler|Malung|Malheit} aus Köln. | Эта картина художника из Кёльна. | Ця картина художника з Кельна.
+los | Meine Kopfhörer sind {drahtlos|drahtbar|drahtvoll}. | Мои наушники без провода. | Мої навушники без дроту.
+los | Ohne Salz ist die Suppe {geschmacklos|geschmackbar|geschmackig}. | Без соли у супа нет вкуса. | Без солі суп не має смаку.
+los | Vor Freude war Anna {sprachlos|sprachbar|sprachlich}. | От радости у Анны не было слов. | Від радості в Анни не було слів.
+los | Das Gerät arbeitet {geräuschlos|geräuschbar|geräuschvoll}. | Прибор работает без шума. | Прилад працює без шуму.
+bar | Ist der Akku {austauschbar|austauschlos|austauschvoll}? | Аккумулятор можно заменить? | Акумулятор можна замінити?
+bar | Die Chefin ist heute nicht {erreichbar|erreichlos|erreichvoll}. | С начальницей сегодня нельзя связаться. | З начальницею сьогодні не можна зв'язатися.
+bar | Dieser Pilz ist nicht {essbar|esslos|essvoll}. | Этот гриб нельзя есть. | Цей гриб не можна їсти.
+bar | Die Heizung ist noch {reparierbar|reparierlos|reparaturlos}. | Отопление ещё можно починить. | Опалення ще можна полагодити.
+chen | {Das|Der|Die} Päckchen ist für dich. | Эта посылочка для тебя. | Цей пакуночок для тебе.
+chen | Das ist {ein|eine|einen} Märchen. | Это сказка. | Це казка.
+chen | Wo ist {das|der|die} Kätzchen? | Где котёнок? | Де кошеня?
+chen | Trinken wir noch {ein|eine|einen} Tässchen Kaffee? | Выпьем ещё чашечку кофе? | Вип'ємо ще чашечку кави?

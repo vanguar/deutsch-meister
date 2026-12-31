@@ -20,7 +20,8 @@ a2-dativ, a2-mirmich, a2-wowohin, a2-weildass. Этап 4 (A2): a2-modal, a2-war
 a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
 бесплатных тем A1), a2-adjein, a2-sich, a2-wannwo, a2-ob, a2-deshalb.
 Этап 6 (B1): b1-relativ, b1-zuinf, b1-umzu, b1-praep, b1-wuerde, b1-passiv.
-Все 36 озвучены двумя голосами. Порядок
+Этап 7: a2-vergleich, a2-futur, b1-genitiv, b1-ndekl, b1-ohneart, b1-woerter.
+Все 42 озвучены двумя голосами. Порядок
 прохождения — TOPICS в `build.js`.
 
 ## Решения
@@ -88,14 +89,15 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 в стилях перекрывает `hidden`: писать `:not([hidden])` и проверять нажатие
 пальцем (`tap` в grammar_flow), а не только `click()`.
 
-## Дальше, от A1 к B1
+## Дальше
 
-- Слова: den Herrn, dem Kollegen; -ung, -heit, -er, -bar, -los.
-- Падежи: прилагательные без артикля; Genitiv.
-- Глаголы: Futur I.
+Первоначальный план от A1 до B1 закрыт этапом 7. Чего ещё нет: als, nachdem,
+bevor, während (урок b1-11); Präteritum кроме war и hatte; B2 (Partizip как
+определение, je … desto, sowohl … als auch); арабский перевод раздела.
 
 ## Откат
 
+Этап 7 — слияние «Merge grammar section, stage 7», тег `before-grammar-7`.
 Этап 6 — слияние «Merge grammar section, stage 6», тег `before-grammar-6`.
 Этап 5 — слияние «Merge grammar section, stage 5», тег `before-grammar-5`.
 Этап 4 — слияние «Merge grammar section, stage 4», тег `before-grammar-4`.

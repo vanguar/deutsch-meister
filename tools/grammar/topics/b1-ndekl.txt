@@ -1,0 +1,82 @@
+group: cases
+lessons: b1-09 b1-10
+mark: den Kollegen
+title: Den Kollegen, Herrn Koch: лишнее -n | Den Kollegen, Herrn Koch: зайве -n
+rule: Некоторые слова с der получают -n или -en. Везде, кроме вопроса «кто?». | Деякі слова з der отримують -n або -en. Скрізь, крім запитання «хто?».
+note: Обычно это люди и животные: Kollege, Nachbar, Junge, Student, Löwe. | Зазвичай це люди та тварини: Kollege, Nachbar, Junge, Student, Löwe.
+term: Слабое склонение (n-Deklination) | Слабка відміна (n-Deklination)
+more: Сюда входят слова с der на -e: der Kollege, der Kunde, der Junge, der Neffe. И ещё der Name. | Сюди належать слова з der на -e: der Kollege, der Kunde, der Junge, der Neffe. І ще der Name.
+more: А также слова на -ent, -ant, -ist: der Student, der Patient, der Polizist. | А також слова на -ent, -ant, -ist: der Student, der Patient, der Polizist.
+more: Отдельно запоминаем: der Herr — den Herrn, der Nachbar — den Nachbarn, der Mensch — den Menschen, der Bär — den Bären. | Окремо запам'ятовуємо: der Herr — den Herrn, der Nachbar — den Nachbarn, der Mensch — den Menschen, der Bär — den Bären.
+more: У слов с die такого не бывает: ich kenne die Kollegin. | У слів із die такого не буває: ich kenne die Kollegin.
+more: В разговоре хвостик иногда пропускают: dem Nachbar. В письме он нужен. | У розмові хвостик іноді пропускають: dem Nachbar. На письмі він потрібен.
+table: кто? ; кого? ; с кем? | хто? ; кого? ; з ким?
+table: der Kollege ; den Kollegen ; mit dem Kollegen | der Kollege ; den Kollegen ; mit dem Kollegen
+table: der Student ; den Studenten ; mit dem Studenten | der Student ; den Studenten ; mit dem Studenten
+table: der Herr ; den Herrn ; mit dem Herrn | der Herr ; den Herrn ; mit dem Herrn
+pat wer: Он сам что-то делает или как-то зовётся — без -n. | Він сам щось робить або якось зветься — без -n.
+pat wen: Знаю, вижу, ищу кого? У этих слов появляется -n. | Знаю, бачу, шукаю кого? У цих слів з'являється -n.
+pat mit: Mit, bei, von, помогаю кому? У этих слов появляется -n. | Mit, bei, von, допомагаю кому? У цих слів з'являється -n.
+pat ist: Слова на -ent и -ist получают -en: den Studenten, den Polizisten. | Слова на -ent та -ist отримують -en: den Studenten, den Polizisten.
+pat herr: Кто? — Herr Koch. Кого, кому, с кем? — Herrn Koch. | Хто? — Herr Koch. Кого, кому, з ким? — Herrn Koch.
+
+== toon
+d.der=Der k.der=Kollege w.v=kommt | Der Kollege kommt. | Кто приходит? Без хвостика. | Хто приходить? Без хвостика.
+i=Ich w.v=kenne d.der=den k.der=Kollege +n.p=n | Ich kenne den Kollegen. | Знаю кого? Появилось -n. | Знаю кого? З'явилося -n.
+i=Ich w.v=spreche m.p=mit d.der=dem k.der=Kollege +n.p=n | Ich spreche mit dem Kollegen. | Говорю с кем? Тоже -n. | Розмовляю з ким? Теж -n.
+i=Ich w.v=kenne d.der=den k.der=Student +n.p=en | Ich kenne den Studenten. | Нет -e на конце — добавляем -en. | Немає -e на кінці — додаємо -en.
+
+== repeat
+wen | Kennst du meinen {Kollegen|Kollege|Kolleges}? | Ты знаешь моего коллегу? | Ти знаєш мого колегу?
+mit | Ich spreche mit dem {Nachbarn|Nachbar|Nachbars}. | Я говорю с соседом. | Я розмовляю з сусідом.
+wer | Mein {Kollege|Kollegen|Kolleges} heißt Peter. | Моего коллегу зовут Петер. | Мого колегу звати Петер.
+
+== carousel
+wen | Ich kenne den {Kollegen|Kollege|Kolleges}. | Я знаю этого коллегу. | Я знаю цього колегу.
+wen | Ich kenne den {Jungen|Junge|Junges}. | Я знаю этого мальчика. | Я знаю цього хлопчика.
+wen | Ich sehe den {Jungen|Junge|Junges}. | Я вижу мальчика. | Я бачу хлопчика.
+wen | Ich sehe den {Kunden|Kunde|Kundes}. | Я вижу клиента. | Я бачу клієнта.
+mit | Ich helfe dem {Kunden|Kunde|Kundes}. | Я помогаю клиенту. | Я допомагаю клієнтові.
+mit | Ich helfe dem {Nachbarn|Nachbar|Nachbars}. | Я помогаю соседу. | Я допомагаю сусідові.
+mit | Ich danke dem {Nachbarn|Nachbar|Nachbars}. | Я благодарю соседа. | Я дякую сусідові.
+herr | Ich danke {Herrn|Herr|Herren} Koch. | Я благодарю господина Коха. | Я дякую пану Коху.
+herr | Ich kenne {Herrn|Herr|Herren} Koch. | Я знаю господина Коха. | Я знаю пана Коха.
+ist | Ich kenne einen {Studenten|Student|Students}. | Я знаю одного студента. | Я знаю одного студента.
+ist | Ich kenne einen {Polizisten|Polizist|Polizists}. | Я знаю одного полицейского. | Я знаю одного поліцейського.
+
+== mix
+wen | ? Den Jungen kennt Anna. | Кто кого знает? ; Анна знает мальчика ; Мальчик знает Анну | Хто кого знає? ; Анна знає хлопчика ; Хлопчик знає Анну
+wer | Der {Kunde|Kunden|Kundes} bezahlt an der Kasse. | Клиент платит на кассе. | Клієнт платить на касі.
+herr | Guten Tag, {Herr|Herrn|Herren} Koch! | Добрый день, господин Кох! | Добрий день, пане Коху!
+b1-genitiv:des | Das ist der Schlüssel {des|dem|der} Vermieters. | Это ключ хозяина квартиры. | Це ключ власника квартири.
+a2-futur:ende | Ich werde dir {helfen|helfe|geholfen}. | Я тебе помогу. | Я тобі допоможу.
+
+== solo
+wen | Wir suchen einen {Kollegen|Kollege|Kolleges} für unser Team. | Мы ищем коллегу в нашу команду. | Ми шукаємо колегу до нашої команди.
+mit | Das Auto gehört meinem {Nachbarn|Nachbar|Nachbars}. | Эта машина принадлежит моему соседу. | Ця машина належить моєму сусідові.
+ist | Fragen Sie bitte den {Polizisten|Polizist|Polizists}! | Спросите, пожалуйста, полицейского! | Запитайте, будь ласка, поліцейського!
+herr | Ich habe einen Termin bei {Herrn|Herr|Herren} Müller. | У меня встреча с господином Мюллером. | У мене зустріч із паном Мюллером.
+wer | Unser {Nachbar|Nachbarn|Nachbars} kommt aus Polen. | Наш сосед родом из Польши. | Наш сусід родом із Польщі.
+
+== extra
+wen | Habt ihr den {Jungen|Junge|Junges} gesehen? | Вы видели мальчика? | Ви бачили хлопчика?
+wen | Wie schreibt man Ihren {Namen|Name|Names}? | Как пишется Ваше имя? | Як пишеться Ваше ім'я?
+wen | Der Chef ruft einen {Kunden|Kunde|Kundes} an. | Начальник звонит клиенту. | Начальник телефонує клієнтові.
+wen | Im Zoo sehen wir einen {Löwen|Löwe|Löwes}. | В зоопарке мы видим льва. | У зоопарку ми бачимо лева.
+wen | Wir haben im Wald einen {Bären|Bär|Bärs} gesehen. | Мы видели в лесу медведя. | Ми бачили в лісі ведмедя.
+mit | Ich gehe mit einem {Kollegen|Kollege|Kolleges} essen. | Я иду с коллегой поесть. | Я йду з колегою поїсти.
+mit | Wir gratulieren dem {Jungen|Junge|Junges} zum Geburtstag. | Мы поздравляем мальчика с днём рождения. | Ми вітаємо хлопчика з днем народження.
+mit | Oma wohnt bei meinem {Neffen|Neffe|Neffes}. | Бабушка живёт у моего племянника. | Бабуся живе в мого племінника.
+mit | Das Geschenk ist von meinem {Kollegen|Kollege|Kolleges}. | Подарок от моего коллеги. | Подарунок від мого колеги.
+wer | Der {Junge|Jungen|Junges} spielt im Hof. | Мальчик играет во дворе. | Хлопчик грається у дворі.
+wer | Wie heißt der {Kollege|Kollegen|Kolleges} aus Berlin? | Как зовут коллегу из Берлина? | Як звати колегу з Берліна?
+wer | Mein {Name|Namen|Names} ist Olena. | Меня зовут Олена. | Мене звати Олена.
+wer | Der {Student|Studenten|Students} wartet auf den Bus. | Студент ждёт автобус. | Студент чекає на автобус.
+ist | Die Lehrerin hilft dem {Studenten|Student|Students}. | Учительница помогает студенту. | Учителька допомагає студентові.
+ist | Wir suchen einen {Assistenten|Assistent|Assistents}. | Мы ищем ассистента. | Ми шукаємо асистента.
+ist | Der Arzt untersucht den {Patienten|Patient|Patients}. | Врач осматривает пациента. | Лікар оглядає пацієнта.
+ist | Die Zeitung schreibt über den {Präsidenten|Präsident|Präsidents}. | Газета пишет о президенте. | Газета пише про президента.
+herr | Können Sie bitte {Herrn|Herr|Herren} Weber anrufen? | Вы можете, пожалуйста, позвонить господину Веберу? | Ви можете, будь ласка, зателефонувати пану Веберу?
+herr | Der Brief ist für {Herrn|Herr|Herren} Schmidt. | Письмо для господина Шмидта. | Лист для пана Шмідта.
+herr | {Herr|Herrn|Herren} Weber ist heute nicht da. | Господина Вебера сегодня нет. | Пана Вебера сьогодні немає.
+herr | Kennen Sie den {Herrn|Herr|Herren} dort? | Вы знаете того господина? | Ви знаєте того пана?
