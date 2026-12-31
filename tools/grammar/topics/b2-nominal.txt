@@ -1,0 +1,82 @@
+group: words
+lessons: b2-04
+mark: beim Kochen
+title: Во время готовки: beim Kochen | Під час готування: beim Kochen
+rule: Действие с большой буквы — уже предмет, и всегда das: das Kochen. | Дія з великої літери — вже предмет, і завжди das: das Kochen.
+note: Beim — «во время», nach dem — «после», zum — «для». | Beim — «під час», nach dem — «після», zum — «для».
+term: Субстантивация (Nominalisierung) | Субстантивація (Nominalisierung)
+more: Так фраза короче: Wenn ich koche, höre ich Musik — Beim Kochen höre ich Musik. | Так фраза коротша: Wenn ich koche, höre ich Musik — Beim Kochen höre ich Musik.
+more: Это стиль объявлений и инструкций: Rauchen verboten! Nach dem Öffnen kühl lagern. | Це стиль оголошень та інструкцій: Rauchen verboten! Nach dem Öffnen kühl lagern.
+more: Приставка остаётся на месте, слово пишется слитно: aufstehen — das Aufstehen. | Префікс залишається на місці, слово пишеться разом: aufstehen — das Aufstehen.
+more: Durch das Lesen — «благодаря чтению». После durch артикль das не меняется. | Durch das Lesen — «завдяки читанню». Після durch артикль das не змінюється.
+table: длинно ; коротко | довго ; коротко
+table: wenn ich koche ; beim Kochen | wenn ich koche ; beim Kochen
+table: nachdem ich gegessen habe ; nach dem Essen | nachdem ich gegessen habe ; nach dem Essen
+table: bevor ich schlafe ; vor dem Schlafen | bevor ich schlafe ; vor dem Schlafen
+table: um zu lesen ; zum Lesen | um zu lesen ; zum Lesen
+pat das: Действие стало предметом: большая буква и всегда das. | Дія стала предметом: велика літера і завжди das.
+pat beim: Во время чего-то — beim, то есть bei и dem. | Під час чогось — beim, тобто bei і dem.
+pat nach: После и до: nach dem, vor dem. | Після і до: nach dem, vor dem.
+pat zum: Для чего? — zum, то есть zu и dem. | Для чого? — zum, тобто zu і dem.
+pat durch: Благодаря чему? — durch das. | Завдяки чому? — durch das.
+
+== toon
+i=Ich k.v=koche | Ich koche. | Это действие. | Це дія.
+d.das=das k.das=Kochen | das Kochen | Большая буква и das — теперь это предмет. | Велика літера і das — тепер це предмет.
+d.das=Beim k.das=Kochen h.v=hilft i=Anna | Beim Kochen hilft Anna. | Во время готовки — beim. | Під час готування — beim.
+n.p=Nach d.das=dem k.das=Kochen h.v=essen i=wir | Nach dem Kochen essen wir. | После готовки — nach dem. | Після готування — nach dem.
+
+== repeat
+beim | {Beim|Bei der|Bei den} Kochen höre ich Musik. | Когда готовлю, я слушаю музыку. | Коли готую, я слухаю музику.
+nach | Nach {dem|der|den} Essen trinke ich Tee. | После еды я пью чай. | Після їжі я п'ю чай.
+das | {Das|Der|Die} Rauchen ist hier verboten. | Курить здесь запрещено. | Курити тут заборонено.
+
+== carousel
+das | {Das|Der|Die} Schwimmen macht Spaß. | Плавать весело. | Плавати весело.
+das | {Das|Der|Die} Kochen macht Spaß. | Готовить весело. | Готувати весело.
+das | {Das|Der|Die} Tanzen macht Spaß. | Танцевать весело. | Танцювати весело.
+beim | {Beim|Bei der|Bei den} Putzen hilft Anna. | С уборкой помогает Анна. | З прибиранням допомагає Анна.
+beim | {Beim|Bei der|Bei den} Kochen hilft Anna. | С готовкой помогает Анна. | З готуванням допомагає Анна.
+beim | {Beim|Bei der|Bei den} Kochen singt Anna. | Когда Анна готовит, она поёт. | Коли Анна готує, вона співає.
+nach | Nach {dem|der|den} Schwimmen schlafe ich. | После плавания я сплю. | Після плавання я сплю.
+nach | Nach {dem|der|den} Essen schlafe ich. | После еды я сплю. | Після їжі я сплю.
+nach | Nach {dem|der|den} Lernen schlafe ich. | После учёбы я сплю. | Після навчання я сплю.
+zum | Das Wasser ist {zum|zur|zu den} Trinken. | Эта вода для питья. | Ця вода для пиття.
+zum | Das Wasser ist {zum|zur|zu den} Waschen. | Эта вода для мытья. | Ця вода для миття.
+
+== mix
+beim | ? Beim Essen spricht man nicht. | Когда молчат? ; Во время еды ; После еды | Коли мовчать? ; Під час їжі ; Після їжі
+zum | Ich brauche eine Brille {zum|zur|zu den} Lesen. | Мне нужны очки для чтения. | Мені потрібні окуляри для читання.
+durch | Durch {das|der|die} Lesen lernt man viele Wörter. | Благодаря чтению узнаёшь много слов. | Завдяки читанню дізнаєшся багато слів.
+b2-indem:indem | Man lernt, >> &indem / ^man / $fragt. | Учатся, когда спрашивают. | Вчаться, коли запитують.
+b1-genitiv:wegen | Wegen {des|den|die} Wetters bleiben wir hier. | Из-за погоды мы остаёмся здесь. | Через погоду ми залишаємося тут.
+
+== solo
+das | {Das|Der|Die} Warten dauert heute lange. | Ждать сегодня приходится долго. | Чекати сьогодні доводиться довго.
+beim | Peter ist {beim|bei der|bei den} Laufen gefallen. | Петер упал во время бега. | Петер упав під час бігу.
+nach | Vor {dem|der|den} Schlafen putze ich die Zähne. | Перед сном я чищу зубы. | Перед сном я чищу зуби.
+zum | Hast du etwas {zum|zur|zu den} Schreiben? | У тебя есть чем писать? | У тебе є чим писати?
+durch | Durch {das|der|die} Üben wird man besser. | Тренировка делает лучше. | Тренування робить кращим.
+
+== extra
+das | Mir gefällt {das|der|die} Wandern. | Мне нравятся походы. | Мені подобаються походи.
+das | {Das|Der|Die} Parken kostet zwei Euro. | Парковка стоит два евро. | Паркування коштує два євро.
+das | {Das|Der|Die} Lernen fällt mir leicht. | Учёба даётся мне легко. | Навчання дається мені легко.
+das | Lautes {Sprechen|sprechen|gesprochen} stört hier. | Громкие разговоры здесь мешают. | Гучні розмови тут заважають.
+das | ? Rauchen verboten! | Что здесь нельзя? ; Курить ; Входить | Що тут не можна? ; Курити ; Заходити
+beim | Stör mich bitte nicht {beim|bei der|bei den} Arbeiten! | Не мешай мне, пожалуйста, работать! | Не заважай мені, будь ласка, працювати!
+beim | {Beim|Bei der|Bei den} Autofahren telefoniert man nicht. | За рулём по телефону не говорят. | За кермом по телефону не розмовляють.
+beim | Er hat uns {beim|bei der|bei den} Umziehen geholfen. | Он помог нам с переездом. | Він допоміг нам із переїздом.
+beim | {Beim|Bei der|Bei den} Einkaufen vergesse ich immer etwas. | В магазине я всегда что-то забываю. | У крамниці я завжди щось забуваю.
+nach | Nach {dem|der|den} Aufstehen dusche ich. | Когда встану, я иду в душ. | Коли встану, я йду в душ.
+nach | Vor {dem|der|den} Essen waschen wir die Hände. | Перед едой мы моем руки. | Перед їжею ми миємо руки.
+nach | Nach {dem|der|den} Einkaufen trinken wir Kaffee. | После покупок мы пьём кофе. | Після покупок ми п'ємо каву.
+nach | Nach {dem|der|den} Öffnen bitte kühl lagern! | После открытия хранить в холоде! | Після відкриття зберігати в холоді!
+zum | Ich habe keine Zeit {zum|zur|zu den} Kochen. | У меня нет времени на готовку. | У мене немає часу на готування.
+zum | {Zum|Zur|Zu den} Backen braucht man Mehl. | Для выпечки нужна мука. | Для випічки потрібне борошно.
+zum | Wir treffen uns heute {zum|zur|zu den} Lernen. | Мы встречаемся сегодня, чтобы позаниматься. | Ми зустрічаємося сьогодні, щоб повчитися.
+zum | Das ist ein Messer {zum|zur|zu den} Schneiden von Brot. | Это нож для нарезки хлеба. | Це ніж для нарізання хліба.
+durch | Durch {das|der|die} Kochen zu Hause sparen wir Geld. | Благодаря домашней еде мы экономим деньги. | Завдяки домашній їжі ми заощаджуємо гроші.
+durch | Durch {das|der|die} Zuhören lernt man viel. | Когда слушаешь, многому учишься. | Коли слухаєш, багато чого вчишся.
+durch | Durch {das|der|die} Schwimmen wird der Rücken stark. | От плавания спина становится сильной. | Від плавання спина стає сильною.
+durch | Durch {das|der|die} Tanzen haben wir uns kennengelernt. | Мы познакомились благодаря танцам. | Ми познайомилися завдяки танцям.

@@ -1,0 +1,80 @@
+group: verbs
+lessons: b2-13
+mark: er sei, er habe
+title: Чужие слова: er sei, er habe | Чужі слова: er sei, er habe
+rule: Передаём чужие слова — sei, habe, komme. Сами за них не ручаемся. | Передаємо чужі слова — sei, habe, komme. Самі за них не ручаємося.
+note: Это язык новостей. В разговоре говорят проще: Er sagt, er ist krank. | Це мова новин. У розмові кажуть простіше: Er sagt, er ist krank.
+term: Косвенная речь (Konjunktiv I) | Непряма мова (Konjunktiv I)
+more: Форма для er, sie, es простая: действие без -n. Kommen — er komme, haben — er habe, können — er könne. | Форма для er, sie, es проста: дія без -n. Kommen — er komme, haben — er habe, können — er könne.
+more: Только sein особое: er sei, sie seien. | Лише sein особливе: er sei, sie seien.
+more: Если форма не отличается от обычной, берут hätten, kämen: Sie sagen, sie hätten keine Zeit. | Якщо форма не відрізняється від звичайної, беруть hätten, kämen: Sie sagen, sie hätten keine Zeit.
+more: О прошлом — habe или sei и форма с ge-: Er sagt, er habe geschlafen. Er sagt, er sei gekommen. | Про минуле — habe або sei і форма з ge-: Er sagt, er habe geschlafen. Er sagt, er sei gekommen.
+table: на самом деле ; чужими словами | насправді ; чужими словами
+table: er ist ; er sei | er ist ; er sei
+table: er hat ; er habe | er hat ; er habe
+table: er kommt ; er komme | er kommt ; er komme
+table: sie sind ; sie seien | sie sind ; sie seien
+table: sie haben ; sie hätten | sie haben ; sie hätten
+pat sei: Чужие слова, ist превращается в sei. | Чужі слова, ist перетворюється на sei.
+pat habe: Чужие слова, hat превращается в habe. | Чужі слова, hat перетворюється на habe.
+pat e: Чужие слова — без -t, в конце -e: er komme, er wisse. | Чужі слова — без -t, у кінці -e: er komme, er wisse.
+pat war: О прошлом — habe gesehen или sei gekommen. | Про минуле — habe gesehen або sei gekommen.
+pat wie: Их много — seien, hätten, kämen. | Їх багато — seien, hätten, kämen.
+
+== toon
+a=Er b.v=ist c=krank | Er ist krank. | Мы это знаем точно. | Ми це знаємо точно.
+s=Er_sagt, a=er b.v=sei c=krank | Er sagt, er sei krank. | А это его слова: sei. | А це його слова: sei.
+s=Er_sagt, a=er b.v=habe c=Fieber | Er sagt, er habe Fieber. | Вместо hat — habe. | Замість hat — habe.
+s=Er_sagt, a=er b.v=komme c=später | Er sagt, er komme später. | Вместо kommt — komme. | Замість kommt — komme.
+
+== repeat
+sei | Er sagt, er {sei|seid|sein} krank. | Он говорит, что болен. | Він каже, що хворий.
+habe | Peter sagt, er {habe|haben|habt} keine Zeit. | Петер говорит, что у него нет времени. | Петер каже, що в нього немає часу.
+e | Er sagt, er {komme|kommen|kommst} später. | Он говорит, что придёт позже. | Він каже, що прийде пізніше.
+
+== carousel
+sei | Die Zeitung schreibt, der Chef {sei|seid|sein} krank. | Газета пишет, что начальник болен. | Газета пише, що начальник хворий.
+sei | Die Zeitung schreibt, der Minister {sei|seid|sein} krank. | Газета пишет, что министр болен. | Газета пише, що міністр хворий.
+sei | Die Zeitung schreibt, der Minister {sei|seid|sein} müde. | Газета пишет, что министр устал. | Газета пише, що міністр утомлений.
+habe | Die Zeitung schreibt, der Minister {habe|haben|habt} Angst. | Газета пишет, что министр боится. | Газета пише, що міністр боїться.
+habe | Die Zeitung schreibt, der Minister {habe|haben|habt} Geld. | Газета пишет, что у министра есть деньги. | Газета пише, що в міністра є гроші.
+habe | Die Zeitung schreibt, der Minister {habe|haben|habt} Pläne. | Газета пишет, что у министра есть планы. | Газета пише, що в міністра є плани.
+e | Die Zeitung schreibt, der Minister {komme|kommen|kommst} heute. | Газета пишет, что министр приедет сегодня. | Газета пише, що міністр приїде сьогодні.
+e | Die Zeitung schreibt, der Minister {gehe|gehen|gehst} heute. | Газета пишет, что министр уходит сегодня. | Газета пише, що міністр іде сьогодні.
+e | Die Zeitung schreibt, der Minister {wisse|wissen|wisst} alles. | Газета пишет, что министр всё знает. | Газета пише, що міністр усе знає.
+war | Die Zeitung schreibt, der Minister {sei|habe|seid} gekommen. | Газета пишет, что министр приехал. | Газета пише, що міністр приїхав.
+war | Die Zeitung schreibt, der Minister {sei|habe|seid} geflohen. | Газета пишет, что министр сбежал. | Газета пише, що міністр утік.
+
+== mix
+sei | ? In der Zeitung steht, der Chef sei krank. | Начальник точно болен? ; Неизвестно, так пишет газета ; Да, это проверено | Начальник точно хворий? ; Невідомо, так пише газета ; Так, це перевірено
+wie | Die Nachbarn sagen, sie {hätten|hätte|hättet} nichts gehört. | Соседи говорят, что ничего не слышали. | Сусіди кажуть, що нічого не чули.
+e | Peter meint, das {gehe|gehen|gehst} nicht. | Петер считает, что так нельзя. | Петер вважає, що так не можна.
+b2-haette:waere | Fast {wären|hätten|haben} wir zu spät gekommen. | Мы чуть не опоздали. | Ми мало не запізнилися.
+b2-je:weder | Er hat weder angerufen {noch|oder|und} geschrieben. | Он не позвонил и не написал. | Він не подзвонив і не написав.
+
+== solo
+sei | Anna schreibt, das Wetter {sei|seien|seid} schön. | Анна пишет, что погода хорошая. | Анна пише, що погода гарна.
+habe | Der Mann behauptet, er {habe|haben|hast} den Schlüssel. | Мужчина утверждает, что ключ у него. | Чоловік стверджує, що ключ у нього.
+e | Der Arzt sagt, er {müsse|müssen|müsst} viel trinken. | Врач говорит, что ему надо много пить. | Лікар каже, що йому треба багато пити.
+war | Der Mann sagt, er {habe|sei|haben} nichts gesehen. | Мужчина говорит, что ничего не видел. | Чоловік каже, що нічого не бачив.
+wie | Die Kinder sagen, sie {seien|sei|seid} müde. | Дети говорят, что устали. | Діти кажуть, що втомилися.
+
+== extra
+sei | Im Radio heißt es, die Straße {sei|seien|seid} gesperrt. | По радио говорят, что дорога закрыта. | По радіо кажуть, що дорога закрита.
+sei | Er glaubt, er {sei|seien|sein} der Beste. | Он считает, что он лучше всех. | Він вважає, що він найкращий.
+sei | Man sagt, Lachen {sei|seien|seid} gesund. | Говорят, что смеяться полезно. | Кажуть, що сміятися корисно.
+habe | Der Chef sagt, er {habe|haben|habt} heute keine Zeit. | Начальник говорит, что сегодня у него нет времени. | Начальник каже, що сьогодні в нього немає часу.
+habe | Die Firma schreibt, sie {habe|habt|hast} neue Büros. | Фирма пишет, что у неё новые офисы. | Фірма пише, що в неї нові офіси.
+habe | Oma meint, der Hund {habe|haben|habt} Hunger. | Бабушка считает, что собака голодная. | Бабуся вважає, що собака голодний.
+e | Er sagt, er {wisse|wissen|wisst} nichts davon. | Он говорит, что ничего об этом не знает. | Він каже, що нічого про це не знає.
+e | Der Vermieter schreibt, die Miete {steige|steigen|steigst} nicht. | Хозяин квартиры пишет, что плата не вырастет. | Власник квартири пише, що плата не зросте.
+e | Sie sagt, ihr Sohn {könne|können|könnt} schon lesen. | Она говорит, что её сын уже умеет читать. | Вона каже, що її син уже вміє читати.
+e | Im Radio heißt es, der Zug {fahre|fahren|fahrt} heute nicht. | По радио говорят, что поезд сегодня не идёт. | По радіо кажуть, що потяг сьогодні не їде.
+war | Die Polizei sagt, der Fahrer {habe|sei|haben} geschlafen. | Полиция говорит, что водитель спал. | Поліція каже, що водій спав.
+war | Anna schreibt, sie {sei|habe|seid} gut angekommen. | Анна пишет, что хорошо доехала. | Анна пише, що добре доїхала.
+war | Er behauptet, er habe das nie {gesagt|sagen|sagte}. | Он утверждает, что никогда этого не говорил. | Він стверджує, що ніколи цього не казав.
+war | ? Die Zeitung schreibt, er habe alles bezahlt. | Кто это утверждает? ; Газета ; Мы сами видели | Хто це стверджує? ; Газета ; Ми самі бачили
+wie | Die Gäste sagen, sie {hätten|hätte|hättet} gut geschlafen. | Гости говорят, что хорошо спали. | Гості кажуть, що добре спали.
+wie | Die Eltern sagen, sie {kämen|käme|kämt} später. | Родители говорят, что придут позже. | Батьки кажуть, що прийдуть пізніше.
+wie | Die Nachbarn meinen, wir {seien|sei|seid} zu laut. | Соседи считают, что мы слишком шумим. | Сусіди вважають, що ми занадто шумимо.
+wie | Der Lehrer sagt, die Antworten {seien|sei|seid} falsch. | Учитель говорит, что ответы неверные. | Учитель каже, що відповіді неправильні.

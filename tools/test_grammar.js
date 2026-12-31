@@ -24,6 +24,8 @@ const MORE = {
   die: 'Chefin Gesundheit Rechnung Möglichkeit Lieferung Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne Nachbarin Wand Stadt Post Apotheke U-Bahn Küche Tür Tochter Tante Freundin Lehrerin Schule Oma Mutter Bahn Frau Lampe Wohnung Frage Idee Schwester',
   das: 'Essen Spielzeug Öl Brötchen Tässchen Restaurant Buch Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto Baby Kleid Fenster Zimmer Handy'
 };
+// Действие стало предметом — всегда das
+for (const w of 'Kochen Essen Rauchen Schwimmen Tanzen Putzen Lernen Trinken Waschen Lesen Warten Laufen Schlafen Schreiben Üben Wandern Parken Arbeiten Autofahren Umziehen Einkaufen Aufstehen Öffnen Backen Schneiden Zuhören'.split(' ')) MORE.das += ' ' + w;
 for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
   assert(!gender[w] || gender[w].has(a), `${w}: в словаре ${[...gender[w] || []]}, здесь ${a}`);
   (gender[w] ??= new Set()).add(a);
@@ -82,6 +84,9 @@ topics.forEach((t, n) => {
         const words = o.split('|').filter(w => !x.c.some(c => c[1] === 'c' && c[0] === w)), verb = x.c.find(c => /[vz]/.test(c[1])), late = verb[1] === 'z';
         assert.equal(words.indexOf(verb[0]), late ? words.length - 1 : M.opened(x) ? 0 : x.end === '.' || x.c.some(c => c[1] === 'q') ? 1 : 0, `${say} — глагол не на месте: ${o}`);
       }
+      // после союза придаточного глагол последний и в самом образце
+      if (/^(nachdem|bevor|während|bis|als|seit|indem|sodass|falls|da|weil|dass|wenn|ob|damit|obwohl)$/.test(x.c[0][0]) && x.c[0][1] === 'c') assert.equal(x.c.at(-1)[1], 'z', say + ' — глагол не в конце');
+      if (/ (hätten?|hättest|hättet) /.test(x.de) && x.c.some(c => c[0] === 'sollen')) assert.equal(x.c.at(-1)[0], 'sollen', say + ' — sollen не в конце');
       for (const w of x.x || []) assert(!x.c.some(c => c[0] === w), say + ' — лишняя плашка совпала');
     }
     if (x.k === 'f' || x.k === 'm') assert.equal(new Set(x.o).size, x.o.length, say);
@@ -95,7 +100,7 @@ topics.forEach((t, n) => {
     // («который» смотрит назад, на слово перед запятой: проверка ниже)
     if (x.k === 'f' && !/^b1-(relativ|genitiv):/.test(x.p.includes(':') ? x.p : `${where}:${x.p}`)) {
       const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], word = o => o.toLowerCase().split(' ').pop(), bareArt = o => GLUED[word(o)] || likeEin(word(o)), art = bareArt(x.o[0]);
-      const own = x.p.split(':').pop(), home = x.p.includes(':') ? x.p : `${where}:${x.p}`, base = DATIV.test(home) ? DAT : /^(a1-(akkusativ|nicht)|a2-(wowohin|perfekt|fuerohne|mein:wen))/.test(home) ? AKK : NOM, after = PREP.find(p => p[0].test(x.a));
+      const own = x.p.split(':').pop(), home = x.p.includes(':') ? x.p : `${where}:${x.p}`, base = DATIV.test(home) || /^b2-nominal:(beim|nach|zum)$/.test(home) ? DAT : /^(a1-(akkusativ|nicht)|a2-(wowohin|perfekt|fuerohne|mein:wen))/.test(home) ? AKK : NOM, after = PREP.find(p => p[0].test(x.a));
       const map = after && !/wowohin/.test(home) ? { DAT, AKK }[after[1]] : base;
       const fits = (m, o) => (m[bareArt(o)] || '').split(' ').some(a => a && gender[noun].has(a));
       if (MANY_DAT.has(noun)) assert(map === DAT && art === 'den', say);
@@ -178,6 +183,18 @@ topics.forEach((t, n) => {
     assert(want && /(en|er|es|e)$/.exec(x.o[0])[1] === want, say + ' — хвостик');
   }
 
+  // «Наверняка, возможно, говорят»: слово в пропуске отвечает переводу
+  if (where === 'b2-vermutung') for (const x of own(t).filter(x => x.k === 'f' && x.p !== 'war')) {
+    const want = { muss: /^muss$/, koennte: /^könnten?$/, kann: /^kann/, soll: /^soll$/ }[x.p];
+    const said = { muss: /наверняка/i, koennte: /возможно/i, kann: /не мо(жет|гут)/i, soll: /говорят/i }[x.p];
+    assert(want.test(x.o[0]) && said.test(x.ru), `${where}: ${x.de} — перевод не выдаёт нужное слово`);
+  }
+  // Чужие слова об одном человеке — sei, habe, -e; о многих — seien, hätten, kämen
+  if (where === 'b2-konj1') for (const x of own(t).filter(x => x.k === 'f')) {
+    const ok = { sei: /^sei$/, habe: /^habe$/, e: /e$/, wie: /^(seien|hätten|kämen)$/, war: /^(sei|habe|ge.+)$/ }[x.p];
+    assert(ok.test(x.o[0]), `${where}: ${x.de} — форма`);
+  }
+
   // «Который»: род — у слова перед запятой, форма — по роли внутри
   if (where === 'b1-relativ') for (const x of own(t).filter(x => x.k === 'f' && /^(der|die|das|den|dem|denen)$/.test(x.o[0]))) {
     const noun = /([A-ZÄÖÜ][a-zäöüß]+), (?:\S+ )?$/.exec(x.a)?.[1], prep = /, \S+ $/.test(x.a), say = `${where}: ${x.de}`;
@@ -245,6 +262,9 @@ const passiv = find('Die Rechnung muss heute bezahlt werden.');
 for (const [order, verdict] of [['heute|muss|die Rechnung|bezahlt|werden', 'good'], ['die Rechnung|muss|heute|werden|bezahlt', 'wrong']]) assert.equal(M.judge(passiv, order.split('|')), verdict, order);
 
 for (const [de, order, verdict] of [
+  ['Wir hätten das nie geglaubt.', 'das|hätten|wir|nie|geglaubt', 'good'],
+  ['Wir hätten den Arzt fragen sollen.', 'wir|hätten|den Arzt|sollen|fragen', 'wrong'],
+  ['Falls es regnet, bleiben wir zu Hause.', 'wir|bleiben|zu Hause', 'wrong'],
   ['Nachdem ich geduscht habe, frühstücke ich.', 'ich|frühstücke', 'wrong'],
   ['Je mehr ich lese, desto mehr verstehe ich.', 'desto mehr|ich|verstehe', 'wrong'],
   ['Ich dusche, bevor ich arbeite.', 'bevor|arbeite|ich', 'wrong']]) assert.equal(M.judge(find(de), order.split('|')), verdict, order);

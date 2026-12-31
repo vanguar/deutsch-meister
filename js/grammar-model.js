@@ -38,7 +38,7 @@ const GrammarModel = (() => {
   }
 
   // «Wenn es regnet, …»: придаточное уже заняло первое место, дальше глагол
-  const opened = x => /^(Wenn|Als|Weil|Nachdem|Bevor|Während|Bis|Seit|Je) .*,$/.test(x.pre || '');
+  const opened = x => /^(Wenn|Als|Weil|Nachdem|Bevor|Während|Bis|Seit|Je|Falls|Da) .*,$/.test(x.pre || '');
 
   /* Верные порядки одной фразы. good — без оговорок: порядок середины как в
      образце, «свободные» куски где угодно. loose — середина переставлена

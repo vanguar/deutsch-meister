@@ -1,0 +1,78 @@
+group: verbs
+lessons: b1-01 b2-09
+mark: hätte gekauft
+title: Надо было раньше: hätte gemacht | Треба було раніше: hätte gemacht
+rule: «Бы» о прошлом — hätte или wäre, а в конце gemacht, gekommen. | «Б» про минуле — hätte або wäre, а в кінці gemacht, gekommen.
+note: Wäre — где было бы bin: gekommen, gegangen. Остальное — hätte. | Wäre — де було б bin: gekommen, gegangen. Решта — hätte.
+term: Сослагательное наклонение прошедшего времени (Konjunktiv II der Vergangenheit) | Умовний спосіб минулого часу (Konjunktiv II der Vergangenheit)
+more: Так говорят о том, чего не случилось: Wir hätten das Haus gekauft — но не купили. | Так кажуть про те, чого не сталося: Wir hätten das Haus gekauft — але не купили.
+more: Würde здесь не нужно: не würde gekauft haben, а просто hätte gekauft. | Würde тут не потрібне: не würde gekauft haben, а просто hätte gekauft.
+more: «Надо было» — hätte и в конце два слова: Du hättest fragen sollen. Там стоит sollen, а не gesollt. | «Треба було» — hätte і в кінці два слова: Du hättest fragen sollen. Там стоїть sollen, а не gesollt.
+more: «Чуть не» — fast: Fast wäre das Kind gefallen. | «Мало не» — fast: Fast wäre das Kind gefallen.
+table: сейчас ; в прошлом | зараз ; у минулому
+table: ich würde kaufen ; ich hätte gekauft | ich würde kaufen ; ich hätte gekauft
+table: ich würde kommen ; ich wäre gekommen | ich würde kommen ; ich wäre gekommen
+table: ich sollte fragen ; ich hätte fragen sollen | ich sollte fragen ; ich hätte fragen sollen
+pat haette: Не случилось, а могло бы — hätte и в конце gemacht. | Не сталося, а могло б — hätte і в кінці gemacht.
+pat waere: Там, где обычно bin, — wäre: wäre gekommen, wäre geblieben. | Там, де зазвичай bin, — wäre: wäre gekommen, wäre geblieben.
+pat wenn: «Если бы тогда»: hätte или wäre в обеих половинах. | «Якби тоді»: hätte або wäre в обох половинах.
+pat soll: «Надо было» — hätte, а в самом конце действие и sollen. | «Треба було» — hätte, а в самому кінці дія і sollen.
+
+== toon
+i=Wir h.v=kaufen t.das=das_Haus | Wir kaufen das Haus. | Так есть. | Так є.
+i=Wir h.v=würden t.das=das_Haus k.e=kaufen | Wir würden das Haus kaufen. | Купили бы сейчас. Ещё можно. | Купили б зараз. Ще можна.
+i=Wir h.v=hätten t.das=das_Haus k.e=gekauft | Wir hätten das Haus gekauft. | Купили бы тогда. Уже поздно: hätten gekauft. | Купили б тоді. Уже пізно: hätten gekauft.
+i=Wir h.v=wären k.e=gekommen | Wir wären gekommen. | А с движением — wären. | А з рухом — wären.
+
+== repeat
+haette | ^wir / *hätten / gern / länger / +geschlafen. | Мы бы с радостью поспали подольше. | Ми б залюбки поспали довше.
+waere | ^wir / *wären / gern / länger / +geblieben. | Мы бы с радостью остались подольше. | Ми б залюбки залишилися довше.
+wenn | Wenn wir Zeit gehabt hätten, >> *wären / ^wir / +gekommen. | Если бы у нас было время, мы бы пришли. | Якби в нас був час, ми б прийшли.
+
+== carousel
+haette | ^wir / *hätten / das Haus / +gekauft. | Мы бы купили этот дом. | Ми б купили цей будинок.
+haette | ^wir / *hätten / das Haus / +verkauft. | Мы бы продали этот дом. | Ми б продали цей будинок.
+haette | ^wir / *hätten / das Auto / +verkauft. | Мы бы продали эту машину. | Ми б продали цю машину.
+haette | ^wir / *hätten / das Auto / +repariert. | Мы бы починили эту машину. | Ми б полагодили цю машину.
+waere | ^wir / *wären / gern / +gekommen. | Мы бы с радостью пришли. | Ми б залюбки прийшли.
+waere | ^wir / *wären / gern / +geblieben. | Мы бы с радостью остались. | Ми б залюбки залишилися.
+waere | ^wir / *wären / gern / +mitgefahren. | Мы бы с радостью поехали с вами. | Ми б залюбки поїхали з вами.
+soll | ^wir / *hätten / früher / +kommen / +sollen. | Нам надо было прийти раньше. | Нам треба було прийти раніше.
+soll | ^wir / *hätten / früher / +fragen / +sollen. | Нам надо было спросить раньше. | Нам треба було запитати раніше.
+soll | ^wir / *hätten / früher / +anrufen / +sollen. | Нам надо было позвонить раньше. | Нам треба було подзвонити раніше.
+wenn | Wenn wir gewonnen {hätten|haben|wären}, wären wir jetzt reich. | Если бы мы выиграли, мы бы сейчас были богаты. | Якби ми виграли, ми б зараз були багаті.
+
+== mix
+haette | ? Fast hätte Anna den Zug verpasst. | Анна успела на поезд? ; Да, в последний момент ; Нет, поезд ушёл | Анна встигла на потяг? ; Так, в останню мить ; Ні, потяг пішов
+waere | Ohne dich {wären|hätten|haben} wir nie angekommen. | Без тебя мы бы никогда не доехали. | Без тебе ми б ніколи не доїхали.
+soll | Du hättest früher {anrufen sollen|sollen anrufen|angerufen sollen}. | Тебе надо было позвонить раньше. | Тобі треба було подзвонити раніше.
+b1-wuerde:haette | Wir {hätten|hatten|haben} gern einen Tisch am Fenster. | Мы хотели бы столик у окна. | Ми хотіли б столик біля вікна.
+b2-nomenverb:treffen | Er muss heute eine Entscheidung {treffen|nehmen|geben}. | Ему сегодня надо принять решение. | Йому сьогодні треба ухвалити рішення.
+
+== solo
+haette | Das {hätte|wäre|hatte} niemand gedacht! | Кто бы мог подумать! | Хто б міг подумати!
+waere | Fast {wäre|hätte|hat} das Kind gefallen. | Ребёнок чуть не упал. | Дитина мало не впала.
+wenn | Wenn es nicht geregnet hätte, >> *wären / ^wir / +rausgegangen. | Если бы не дождь, мы бы пошли гулять. | Якби не дощ, ми б пішли гуляти. | x=hätten
+soll | ^wir / *hätten / den Arzt / +fragen / +sollen. | Нам надо было спросить врача. | Нам треба було запитати лікаря. | x=gefragt
+haette | {Hättet|Wärt|Hattet} ihr mir geholfen? | Вы, друзья, помогли бы мне тогда? | Ви, друзі, допомогли б мені тоді?
+
+== extra
+haette | Mit mehr Zeit {hätten|wären|haben} wir mehr geschafft. | Будь у нас больше времени, мы бы больше успели. | Якби було більше часу, ми б більше встигли.
+haette | Anna {hätte|wäre|hatte} das besser gemacht. | Анна сделала бы это лучше. | Анна зробила б це краще.
+haette | Ohne Navi hätten wir den Weg nicht {gefunden|finden|fanden}. | Без навигатора мы бы не нашли дорогу. | Без навігатора ми б не знайшли дорогу.
+haette | ^wir / *hätten / das / _nie / +geglaubt. | Мы бы в это никогда не поверили. | Ми б у це ніколи не повірили.
+waere | Ohne Stau {wären|hätten|haben} wir pünktlich gewesen. | Без пробки мы бы успели вовремя. | Без затору ми б устигли вчасно.
+waere | Mit dir {wäre|hätte|hat} das nicht passiert. | С тобой этого бы не случилось. | З тобою цього б не сталося.
+waere | Fast {wären|hätten|haben} wir eingeschlafen. | Мы чуть не уснули. | Ми мало не заснули.
+waere | Peter wäre gern Arzt {geworden|werden|wurde}. | Петер хотел бы стать врачом, но не стал. | Петер хотів би стати лікарем, але не став.
+waere | An eurer Stelle {wären|hätten|haben} wir zu Fuß gegangen. | На вашем месте мы бы пошли пешком. | На вашому місці ми б пішли пішки.
+wenn | Wenn ihr angerufen {hättet|wärt|habt}, hätten wir gewartet. | Если бы вы позвонили, мы бы подождали. | Якби ви подзвонили, ми б зачекали.
+wenn | Wenn der Bus gekommen {wäre|hätte|ist}, wären wir schon da. | Если бы автобус пришёл, мы бы уже были на месте. | Якби автобус прийшов, ми б уже були на місці.
+wenn | Wenn wir das gewusst hätten, >> *hätten / ^wir / +gewartet. | Если бы мы это знали, мы бы подождали. | Якби ми це знали, ми б зачекали.
+wenn | Wenn Peter gelernt hätte, {hätte er|er hätte} die Prüfung geschafft. | Если бы Петер учился, он бы сдал экзамен. | Якби Петер учився, він би склав іспит.
+wenn | ? Wenn wir Geld gehabt hätten, hätten wir das Haus gekauft. | Дом купили? ; Нет, денег не было ; Да, деньги были | Будинок купили? ; Ні, грошей не було ; Так, гроші були
+soll | Du hättest mir das {sagen sollen|sollen sagen|gesagt sollen}. | Тебе надо было мне это сказать. | Тобі треба було мені це сказати.
+soll | Wir hätten einen Schirm {mitnehmen sollen|sollen mitnehmen|mitgenommen sollen}. | Нам надо было взять зонт. | Нам треба було взяти парасольку.
+soll | ^Peter / *hätte / mehr / +lernen / +sollen. | Петеру надо было больше учиться. | Петерові треба було більше вчитися.
+soll | Ihr hättet nicht so viel {essen sollen|sollen essen|gegessen sollen}. | Не надо было вам столько есть. | Не треба було вам стільки їсти.
+soll | ? Er hätte zum Arzt gehen sollen. | Он был у врача? ; Нет, а стоило ; Да, был | Він був у лікаря? ; Ні, а варто було ; Так, був

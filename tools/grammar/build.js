@@ -17,7 +17,8 @@ const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-kla
   'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb', 'a2-vergleich', 'a2-futur',
   'b1-relativ', 'b1-zuinf', 'b1-umzu', 'b1-praep', 'b1-wuerde', 'b1-passiv',
   'b1-genitiv', 'b1-ndekl', 'b1-ohneart', 'b1-woerter', 'b1-zeit', 'b1-praet',
-  'b2-je', 'b2-partizip', 'b2-laesst', 'b2-nomenverb'];
+  'b2-je', 'b2-partizip', 'b2-laesst', 'b2-nomenverb',
+  'b2-haette', 'b2-konj1', 'b2-partikel', 'b2-vermutung', 'b2-indem', 'b2-nominal'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 
