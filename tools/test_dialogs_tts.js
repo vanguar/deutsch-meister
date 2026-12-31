@@ -10,6 +10,7 @@
      • новые опции: voiceName выбирает голос, detune меняет тон на
        аудио-пути (Web Audio и <audio>) и не «прилипает» к следующей фразе;
      • предзагрузка: фраза качается один раз, игра берёт её из кэша;
+     • память: кэш раскодированных фраз ограничен;
      • очередь ReaderSpeak: порядок реплик, опции голоса у каждой,
        пауза между репликами, предзагрузка следующей, остановка и
        повторный запуск, замена очереди новой.
@@ -331,6 +332,17 @@ function speakAsync(TTS, text, opts) {
     const { RS, log } = boot();
     await new Promise(res => RS.page([{ text: 'Satz eins.' }], { onDone: res }));
     check('page() в браузере: rate 0.9, лучший голос, pitch 1', log.utter[0].rate === 0.9 && /Katja|Conrad/.test(log.utter[0].voice.name) && log.utter[0].pitch === 1);
+  }
+
+  {
+    // память: раскодированные фразы не копятся без предела, недавние остаются
+    const { TTS, log } = boot({ tg: true });
+    const say = t => new Promise(res => TTS.speak(t, { onEnd: res }));
+    for (let i = 0; i < 20; i++) await say('Satz Nummer ' + i);
+    await say('Satz Nummer 19');
+    check('память: недавняя фраза берётся из кэша', log.fetch.length === 20, log.fetch.length);
+    await say('Satz Nummer 0');
+    check('память: старая фраза вытеснена', log.fetch.length === 21, log.fetch.length);
   }
 
   console.log(fails ? `\nПРОВАЛЕНО: ${fails}` : '\nВсе проверки пройдены');

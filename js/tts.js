@@ -36,7 +36,8 @@ const TTS = (() => {
   let actx = null;
   let currentSource = null;
   let unlocked = false;
-  const bufCache = {};
+  const BUFS_KEPT = 12;         // раскодированный звук — мегабайты на фразу, все хранить нельзя
+  const bufCache = new Map();   // текст → AudioBuffer, старые вытесняются
   const bufPending = {};   // текст → промис загрузки (предзагрузка и игра не качают дважды)
 
   // Короткий "тихий" WAV (data URI, тот же origin) — разблокировка аудиоканала.
@@ -402,12 +403,21 @@ const TTS = (() => {
     const c = getCtx();
     if (!c) return Promise.reject(new Error('no AudioContext'));
     const key = text;
-    if (bufCache[key]) return Promise.resolve(bufCache[key]);
+    const kept = bufCache.get(key);
+    if (kept) {
+      bufCache.delete(key); bufCache.set(key, kept);   // спросили снова — в конец очереди на выброс
+      return Promise.resolve(kept);
+    }
     if (bufPending[key]) return bufPending[key];
     const p = fetch(proxyUrl(text))
       .then(r => { if (!r.ok) throw new Error('proxy HTTP ' + r.status); return r.arrayBuffer(); })
       .then(ab => new Promise((res, rej) => { c.decodeAudioData(ab, res, rej); }))
-      .then(buf => { bufCache[key] = buf; delete bufPending[key]; return buf; },
+      .then(buf => {
+              bufCache.set(key, buf);
+              if (bufCache.size > BUFS_KEPT) bufCache.delete(bufCache.keys().next().value);
+              delete bufPending[key];
+              return buf;
+            },
             err => { delete bufPending[key]; throw err; });
     bufPending[key] = p;
     return p;
