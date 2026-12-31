@@ -49,7 +49,13 @@ const GrammarModel = (() => {
     const mid = parts.filter(p => /^[mfn]+$/.test(p[1]));
     const good = new Set(), loose = new Set(), text = list => list.map(p => p[0]).join('|');
     const fixed = mid.some(p => has(p, 'n'));
+    // mir, mich, sich — сразу после глагола и «кто»; перед именем даже раньше «кто»
+    const small = p => /^(mich|mir|dich|dir|sich|uns|euch|ihn|ihm|ihnen|Ihnen)$/.test(p[0]);
+    const named = who.length && !/^(ich|du|er|sie|es|wir|ihr|Sie|man|wer|was|das)$/.test(who[0][0]);
     function add(before, after) {
+      after = [...after.filter(small), ...after.filter(p => !small(p))];
+      if (named && before.at(-1) === who[0] && (before.length > 1 || last.length) && after.length && small(after[0]))
+        good.add(text([...lead, ...before.slice(0, -1), after[0], ...who, ...after.slice(1), ...end, ...last]));
       const strict = after.filter(p => !has(p, 'f')), key = m => text([...lead, ...before, ...m, ...end, ...last]);
       for (const m of fixed ? [after] : permutations(after)) {
         const same = m.filter(p => !has(p, 'f')).every((p, i) => p === strict[i]);
@@ -59,7 +65,7 @@ const GrammarModel = (() => {
     if (last.length) {
       add(who, mid);
       // «weil gleich der Zug ankommt»: перед именем — можно, перед ich, er, es — нет
-      if (!/^(ich|du|er|sie|es|wir|ihr|Sie|man)$/.test(who[0][0])) for (const first of mid) if (!has(first, 'n')) {
+      if (named) for (const first of mid) if (!has(first, 'n') && !small(first)) {
         (has(first, 'f') ? good : loose).add(text([...lead, first, ...who, ...mid.filter(p => p !== first), ...end, ...last]));
       }
     } else if (ask.length) add([...ask, ...verb, ...who], mid);

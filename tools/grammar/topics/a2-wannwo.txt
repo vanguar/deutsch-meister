@@ -1,0 +1,79 @@
+group: order
+lessons: a2-01 a2-04 a2-14
+mark: heute … nach Köln
+title: Сначала когда, в конце где | Спочатку коли, у кінці де
+rule: Обычный порядок такой: когда — почему — как — где или куда. | Звичайний порядок такий: коли — чому — як — де або куди.
+note: Любой кусок можно вынести вперёд. Глагол всё равно второй. | Будь-який шматок можна винести вперед. Дієслово однаково друге.
+term: Порядок обстоятельств: temporal, kausal, modal, lokal (TeKaMoLo) | Порядок обставин: temporal, kausal, modal, lokal (TeKaMoLo)
+more: Это не закон, а привычка. Другой порядок поймут, но он звучит как особое ударение. | Це не закон, а звичка. Інший порядок зрозуміють, але він звучить як особливий наголос.
+more: По-русски можно сказать «еду в Кёльн завтра». По-немецки «завтра» обычно раньше: Ich fahre morgen nach Köln. | Українською можна сказати «їду до Кельна завтра». Німецькою «завтра» зазвичай раніше: Ich fahre morgen nach Köln.
+more: Два слова о времени: сначала большее, потом точное — morgen um acht Uhr. | Два слова про час: спочатку більше, потім точне — morgen um acht Uhr.
+more: Если действий два, второе всё равно закрывает фразу: Ich muss morgen nach Köln fahren. | Якщо дій дві, друга однаково закриває фразу: Ich muss morgen nach Köln fahren.
+table: когда? ; почему? ; как? ; где? куда? | коли? ; чому? ; як? ; де? куди?
+table: morgen ; wegen der Arbeit ; mit dem Zug ; nach Köln | morgen ; wegen der Arbeit ; mit dem Zug ; nach Köln
+table: am Abend ; aus Spaß ; mit Anna ; im Park | am Abend ; aus Spaß ; mit Anna ; im Park
+pat ort: Когда — раньше. Где или куда — в конце. | Коли — раніше. Де або куди — у кінці.
+pat wie: Сначала когда, потом как: heute mit dem Bus. | Спочатку коли, потім як: heute mit dem Bus.
+pat drei: Три куска подряд: когда, как, куда. | Три шматки поспіль: коли, як, куди.
+pat grund: Почему стоит после «когда», но раньше «где» и «куда». | Чому стоїть після «коли», але раніше за «де» і «куди».
+pat vorn: Один кусок вышел вперёд. За ним глагол, потом «кто». | Один шматок вийшов уперед. За ним дієслово, потім «хто».
+
+== toon
+ich=Ich f.v:2=fahre o:куда/куди=nach_Köln | Ich fahre nach Köln. | Еду — куда? Это в конце. | Їду — куди? Це в кінці.
+ich=Ich f.v:2=fahre z:когда/коли=morgen o:куда/куди=nach_Köln | Ich fahre morgen nach Köln. | «Когда» встаёт раньше, чем «куда». | «Коли» стає раніше, ніж «куди».
+ich=Ich f.v:2=fahre z:когда/коли=morgen w:как/як=mit_dem_Zug o:куда/куди=nach_Köln | Ich fahre morgen mit dem Zug nach Köln. | «Как» ложится между ними. | «Як» лягає між ними.
+z:когда/коли=Morgen f.v:2=fahre ich=ich w:как/як=mit_dem_Zug o:куда/куди=nach_Köln | Morgen fahre ich mit dem Zug nach Köln. | «Когда» вышло вперёд. Остальные стоят как стояли. | «Коли» вийшло вперед. Решта стоїть як стояла.
+
+== repeat
+ort | ^ich / *fahre / morgen / nach Köln. | Я еду завтра в Кёльн. | Я їду завтра до Кельна.
+drei | ^ich / *fahre / morgen / mit dem Zug / nach Köln. | Я еду завтра на поезде в Кёльн. | Я їду завтра потягом до Кельна.
+vorn | morgen / *fahre / ^ich / nach Köln. | Завтра я еду в Кёльн. | Завтра я їду до Кельна.
+
+== carousel
+ort | ^wir / *fahren / heute / nach Berlin. | Мы едем сегодня в Берлин. | Ми їдемо сьогодні до Берліна.
+ort | ^wir / *fahren / morgen / nach Berlin. | Мы едем завтра в Берлин. | Ми їдемо завтра до Берліна.
+ort | ^wir / *fahren / morgen / ans Meer. | Мы едем завтра на море. | Ми їдемо завтра на море.
+drei | ^wir / *fahren / morgen / mit dem Auto / ans Meer. | Мы едем завтра на машине на море. | Ми їдемо завтра машиною на море.
+drei | ^wir / *fahren / morgen / mit Anna / ans Meer. | Мы едем завтра с Анной на море. | Ми їдемо завтра з Анною на море.
+drei | ^wir / *fahren / im Sommer / mit Anna / ans Meer. | Мы едем летом с Анной на море. | Ми їдемо влітку з Анною на море.
+vorn | im Sommer / *fahren / ^wir / mit Anna / ans Meer. | Летом мы едем с Анной на море. | Улітку ми їдемо з Анною на море.
+vorn | im Sommer / *fahren / ^wir / mit den Kindern / ans Meer. | Летом мы едем с детьми на море. | Улітку ми їдемо з дітьми на море.
+wie | ^Anna / *arbeitet / heute / allein. | Анна работает сегодня одна. | Анна працює сьогодні сама.
+wie | ^Anna / *arbeitet / heute / mit Peter. | Анна работает сегодня с Петером. | Анна працює сьогодні з Петером.
+grund | ^ich / *bleibe / heute / wegen der Kinder / zu Hause. | Я сегодня из-за детей остаюсь дома. | Я сьогодні через дітей залишаюся вдома.
+
+== mix
+drei | ? Er fährt morgen mit dem Bus zur Arbeit. | Как он едет? ; На автобусе ; Утром | Як він їде? ; Автобусом ; Уранці
+ort | ^die Kinder / *spielen / am Nachmittag / im Garten. | Дети играют после обеда в саду. | Діти граються після обіду в садку.
+wie | ^ich / *lerne / am Abend / mit meinem Sohn. | Я занимаюсь вечером с сыном. | Я займаюся ввечері з сином.
+a2-wowohin:haus | Wir gehen jetzt {nach|zu|in} Hause. | Мы идём сейчас домой. | Ми йдемо зараз додому.
+a2-modal:er | Mein Vater {kann|kannst|können} heute nicht kommen. | Мой папа не может сегодня прийти. | Мій тато не може сьогодні прийти.
+
+== solo
+drei | ^wir / *gehen / am Sonntag / zu Fuß / in den Park. | Мы идём в воскресенье пешком в парк. | Ми йдемо в неділю пішки в парк. | x=geht
+ort | ^meine Mutter / *arbeitet / heute / im Garten. | Моя мама работает сегодня в саду. | Моя мама працює сьогодні в саду. | x=in den Garten
+vorn | am Abend / *koche / ^ich / mit Anna / Suppe. | Вечером я варю с Анной суп. | Увечері я варю з Анною суп. | x=kochen
+grund | ^wir / *fahren / heute / wegen des Regens / mit dem Bus. | Мы едем сегодня из-за дождя на автобусе. | Ми їдемо сьогодні через дощ автобусом. | x=fährt
+wie | ^der Bus / *kommt / heute / sehr spät. | Автобус сегодня придёт очень поздно. | Автобус сьогодні прийде дуже пізно. | x=kommen
+
+== extra
+ort | ^mein Vater / *war / gestern / beim Arzt. | Мой папа был вчера у врача. | Мій тато був учора в лікаря.
+ort | ^wir / *essen / am Samstag / im Restaurant. | Мы едим в субботу в ресторане. | Ми їмо в суботу в ресторані.
+ort | ^Anna / *geht / jeden Tag / in den Park. | Анна ходит каждый день в парк. | Анна ходить щодня в парк.
+ort | ^wir / *treffen / dich / um drei / am Bahnhof. | Мы встретим тебя в три на вокзале. | Ми зустрінемо тебе о третій на вокзалі.
+ort | ^ich / *muss / morgen / zum Arzt / +gehen. | Мне надо завтра пойти к врачу. | Мені треба завтра піти до лікаря.
+wie | ^ich / *fahre / immer / mit dem Fahrrad. | Я всегда езжу на велосипеде. | Я завжди їжджу на велосипеді.
+wie | ^meine Tochter / *lernt / jetzt / mit einer Freundin. | Моя дочка учится сейчас с подругой. | Моя донька вчиться зараз із подругою.
+wie | ^wir / *frühstücken / sonntags / zusammen. | Мы завтракаем по воскресеньям вместе. | Ми снідаємо в неділю разом.
+drei | ^er / *fährt / jeden Tag / mit dem Bus / in die Stadt. | Он ездит каждый день на автобусе в город. | Він їздить щодня автобусом у місто.
+drei | ^ich / *gehe / heute / mit dem Hund / in den Wald. | Я иду сегодня с собакой в лес. | Я йду сьогодні з собакою в ліс.
+drei | ^wir / *fliegen / im Mai / mit den Kindern / nach Wien. | Мы летим в мае с детьми в Вену. | Ми летимо в травні з дітьми до Відня.
+drei | ^sie / *sitzt / abends / allein / im Zimmer. | Она сидит вечерами одна в комнате. | Вона сидить вечорами сама в кімнаті.
+grund | ^er / *arbeitet / heute / wegen der Kinder / zu Hause. | Он сегодня из-за детей работает дома. | Він сьогодні через дітей працює вдома.
+grund | ^wir / *sind / jetzt / wegen der Arbeit / in Köln. | Мы сейчас из-за работы в Кёльне. | Ми зараз через роботу в Кельні.
+grund | ^Anna / *bleibt / morgen / wegen der Prüfung / zu Hause. | Анна завтра из-за экзамена останется дома. | Анна завтра через іспит залишиться вдома.
+grund | heute / *fahren / ^wir / wegen der Hitze / ans Wasser. | Сегодня мы едем из-за жары к воде. | Сьогодні ми їдемо через спеку до води.
+vorn | am Samstag / *fahre / ^ich / mit dem Zug / nach Köln. | В субботу я еду на поезде в Кёльн. | У суботу я їду потягом до Кельна.
+vorn | jeden Morgen / *trinke / ^ich / zu Hause / Kaffee. | Каждое утро я пью дома кофе. | Щоранку я п'ю вдома каву.
+vorn | am Montag / *gehe / ^ich / mit Peter / ins Kino. | В понедельник я иду с Петером в кино. | У понеділок я йду з Петером у кіно.
+vorn | zu Hause / *sprechen / ^wir / oft / Deutsch. | Дома мы часто говорим по-немецки. | Удома ми часто розмовляємо німецькою.

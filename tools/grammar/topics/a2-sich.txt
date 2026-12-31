@@ -1,0 +1,85 @@
+group: verbs
+lessons: a2-01 a2-12 a2-03
+mark: ich freue mich
+title: Радуюсь, моюсь: mich, dich, sich | Радію, миюся: mich, dich, sich
+rule: Русское -ся по-немецки отдельное слово. У каждого оно своё: ich — mich, er — sich. | Українське -ся німецькою — окреме слово. У кожного воно своє: ich — mich, er — sich.
+note: Du — dich, wir — uns, ihr — euch. Вежливое Sie — sich. | Du — dich, wir — uns, ihr — euch. Ввічливе Sie — sich.
+term: Возвратные глаголы (reflexive Verben) | Зворотні дієслова (reflexive Verben)
+more: Совпадает не всегда. Учиться — lernen, без sich. А отдыхать — sich erholen. | Збігається не завжди. Вчитися — lernen, без sich. А відпочивати — sich erholen.
+more: Меняется только маленькое слово: ich freue mich, du freust dich, er freut sich. | Змінюється лише маленьке слово: ich freue mich, du freust dich, er freut sich.
+more: Стоит оно близко к глаголу: Ich freue mich heute sehr. В вопросе — после «кто»: Freust du dich? | Стоїть воно близько до дієслова: Ich freue mich heute sehr. У запитанні — після «хто»: Freust du dich?
+more: Есть ещё «что?» — тогда mir, dir: Ich wasche mir die Hände. У остальных всё равно sich, uns, euch. | Є ще «що?» — тоді mir, dir: Ich wasche mir die Hände. В інших однаково sich, uns, euch.
+table: кто ; -ся ; пример | хто ; -ся ; приклад
+table: ich ; mich ; ich freue mich | ich ; mich ; ich freue mich
+table: du ; dich ; du freust dich | du ; dich ; du freust dich
+table: er, sie, es ; sich ; er freut sich | er, sie, es ; sich ; er freut sich
+table: wir ; uns ; wir freuen uns | wir ; uns ; wir freuen uns
+table: ihr ; euch ; ihr freut euch | ihr ; euch ; ihr freut euch
+table: sie, Sie ; sich ; sie freuen sich | sie, Sie ; sich ; sie freuen sich
+pat mich: Ich — mich, du — dich. | Ich — mich, du — dich.
+pat sich: Er, sie, es и вежливое Sie — всегда sich. | Er, sie, es та ввічливе Sie — завжди sich.
+pat uns: Wir — uns, ihr — euch. | Wir — uns, ihr — euch.
+pat platz: Маленькое слово близко к глаголу. В вопросе — сразу после «кто». | Маленьке слово близько до дієслова. У запитанні — одразу після «хто».
+pat mir: Мою что? Руки. Тогда не mich, а mir, не dich, а dir. | Мию що? Руки. Тоді не mich, а mir, не dich, а dir.
+
+== toon
+wer=Ich f.v=freue s.e=mich | Ich freue mich. | Я радуюсь: mich. | Я радію: mich.
+wer=Du f.v=freust s.e=dich | Du freust dich. | Ты радуешься: dich. | Ти радієш: dich.
+wer=Er f.v=freut s.e=sich | Er freut sich. | Он радуется: sich. | Він радіє: sich.
+wer=Wir f.v=freuen s.e=uns | Wir freuen uns. | Мы радуемся: uns. | Ми радіємо: uns.
+f.v=Freust wer=du s.e=dich q=? | Freust du dich? | Вопрос: глагол впереди, dich после du. | Запитання: дієслово попереду, dich після du.
+wer=Ich f.v=wasche s.e=mir was=die_Hände | Ich wasche mir die Hände. | Мою что? Руки. Тогда mir. | Мию що? Руки. Тоді mir.
+
+== repeat
+mich | Ich freue {mich|mir|sich} sehr. | Я очень радуюсь. | Я дуже радію.
+sich | Anna freut {sich|ihr|sie}. | Анна радуется. | Анна радіє.
+platz | *freust / ^du / _dich? | Ты радуешься? | Ти радієш?
+
+== carousel
+mich | Ich wasche {mich|mir|sich} jetzt. | Я сейчас моюсь. | Я зараз миюся.
+mich | Ich dusche {mich|mir|sich} jetzt. | Я сейчас принимаю душ. | Я зараз приймаю душ.
+sich | Er duscht {sich|ihn|ihm} jetzt. | Он сейчас принимает душ. | Він зараз приймає душ.
+sich | Anna duscht {sich|sie|ihr} jetzt. | Анна сейчас принимает душ. | Анна зараз приймає душ.
+uns | Wir treffen {uns|sich|euch} heute. | Мы сегодня встречаемся. | Ми сьогодні зустрічаємося.
+uns | Wir treffen {uns|sich|euch} morgen. | Мы завтра встречаемся. | Ми завтра зустрічаємося.
+sich | Sie treffen {sich|uns|euch} morgen. | Они встречаются завтра. | Вони зустрічаються завтра.
+platz | *treffen / ^wir / _uns / morgen? | Мы завтра встретимся? | Ми завтра зустрінемося?
+platz | *treffen / ^wir / _uns / am Montag? | Мы встретимся в понедельник? | Ми зустрінемося в понеділок?
+mir | Ich wasche {mir|mich|sich} die Hände. | Я мою руки. | Я мию руки.
+mir | Ich wasche {mir|mich|sich} die Haare. | Я мою голову. | Я мию голову.
+
+== mix
+sich | ? Anna zieht sich an. | Что делает Анна? ; Одевается ; Одевает ребёнка | Що робить Анна? ; Одягається ; Одягає дитину
+mich | Ich fühle {mich|mir|sich} heute gut. | Я сегодня хорошо себя чувствую. | Я сьогодні добре почуваюся.
+platz | ^ich / *möchte / _mich / +setzen. | Мне хочется сесть. | Мені хочеться сісти.
+a2-mirmich:mir | Können Sie {mir|mich|ich} das zeigen? | Вы можете мне это показать? | Ви можете мені це показати?
+a2-perfekt:en | Das Kind hat gut {geschlafen|geschlaft|schlafen}. | Ребёнок хорошо спал. | Дитина добре спала.
+
+== solo
+uns | Wir freuen {uns|sich|euch} auf den Urlaub. | Мы ждём отпуск с радостью. | Ми з радістю чекаємо на відпустку.
+sich | Bitte setzen Sie {sich|Ihnen|uns}! | Садитесь, пожалуйста! | Сідайте, будь ласка!
+platz | !wie / *fühlst / ^du / _dich / heute? | Как ты себя сегодня чувствуешь? | Як ти сьогодні почуваєшся? | x=mich
+mir | Putzt du {dir|dich|sich} die Zähne? | Ты чистишь зубы? | Ти чистиш зуби?
+mich | Beeil {dich|dir|sich}, der Bus kommt! | Поторопись, автобус идёт! | Поспішай, автобус їде!
+
+== extra
+mich | Ich interessiere {mich|mir|sich} für Musik. | Я интересуюсь музыкой. | Я цікавлюся музикою.
+mich | Erinnerst du {dich|dir|sich} an Peter? | Ты помнишь Петера? | Ти пам'ятаєш Петера?
+mich | Ich habe {mich|mir|sich} erkältet. | У меня простуда. | У мене застуда.
+mich | Ziehst du {dich|dir|sich} schon an? | Ты уже одеваешься? | Ти вже одягаєшся?
+sich | Meine Eltern erholen {sich|sie|ihnen} am Meer. | Мои родители отдыхают на море. | Мої батьки відпочивають на морі.
+sich | Der Chef ärgert {sich|ihn|ihm} oft. | Начальник часто сердится. | Начальник часто сердиться.
+sich | Fühlen Sie {sich|Ihnen|uns} gut? | Вы хорошо себя чувствуете? | Ви добре почуваєтеся?
+sich | Mein Sohn langweilt {sich|ihn|ihm} im Auto. | Моему сыну скучно в машине. | Моєму синові нудно в машині.
+uns | Wir müssen {uns|sich|euch} beeilen. | Нам надо поторопиться. | Нам треба поспішити.
+uns | Wo trefft ihr {euch|sich|dich}? | Где вы, друзья, встречаетесь? | Де ви, друзі, зустрічаєтеся?
+uns | Setzt {euch|sich|uns} bitte, Kinder! | Садитесь, пожалуйста, дети! | Сідайте, будь ласка, діти!
+uns | Wir haben {uns|sich|euch} lange nicht gesehen. | Мы давно не виделись. | Ми давно не бачилися.
+platz | *interessieren / ^Sie / _sich / für Sport? | Вы интересуетесь спортом? | Ви цікавитеся спортом?
+platz | ^wir / *haben / _uns / gut / +erholt. | Мы хорошо отдохнули. | Ми добре відпочили.
+platz | morgen / *treffe / ^ich / _mich / mit Anna. | Завтра я встречаюсь с Анной. | Завтра я зустрічаюся з Анною.
+platz | Es ist schön, >> &dass / ^wir / _uns / heute / $treffen. | Здорово, что мы сегодня встречаемся. | Чудово, що ми сьогодні зустрічаємося.
+mir | Ich ziehe {mir|mich|sich} die Jacke an. | Я надеваю куртку. | Я вдягаю куртку.
+mir | Kaufst du {dir|dich|sich} ein Eis? | Ты купишь себе мороженое? | Ти купиш собі морозиво?
+mir | Ich merke {mir|mich|sich} die Nummer. | Я запомню номер. | Я запам'ятаю номер.
+mir | Wäschst du {dir|dich|sich} bitte die Hände? | Помоешь, пожалуйста, руки? | Помиєш, будь ласка, руки?

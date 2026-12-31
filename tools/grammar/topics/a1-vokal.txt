@@ -1,0 +1,85 @@
+group: verbs
+lessons: a1-14 a1-06 a2-01
+mark: ich fahre, du fährst
+title: Fahre, но fährst | Fahre, але fährst
+rule: У части глаголов при du и er меняется середина: ich fahre, du fährst, er fährt. | У частини дієслів при du та er змінюється середина: ich fahre, du fährst, er fährt.
+note: При ich, wir, ihr, sie всё как обычно: wir fahren, ihr fahrt. | При ich, wir, ihr, sie усе як зазвичай: wir fahren, ihr fahrt.
+term: Сильные глаголы: чередование гласных a → ä, e → i, e → ie | Сильні дієслова: чергування голосних a → ä, e → i, e → ie
+more: Меняется только при du и er, sie, es. Больше нигде. | Змінюється лише при du та er, sie, es. Більше ніде.
+more: Какие глаголы меняются — правила нет, их запоминают: fahren, schlafen, essen, geben, helfen, nehmen, sprechen, lesen, sehen. | Які дієслова змінюються — правила немає, їх запам'ятовують: fahren, schlafen, essen, geben, helfen, nehmen, sprechen, lesen, sehen.
+more: Nehmen меняется сильнее: du nimmst, er nimmt. | Nehmen змінюється сильніше: du nimmst, er nimmt.
+more: Многие глаголы с a и e не меняются: du machst, du gehst, du lebst. | Багато дієслів з a та e не змінюються: du machst, du gehst, du lebst.
+table: кто ; fahren ; essen ; lesen ; nehmen | хто ; fahren ; essen ; lesen ; nehmen
+table: ich ; fahre ; esse ; lese ; nehme | ich ; fahre ; esse ; lese ; nehme
+table: du ; fährst ; isst ; liest ; nimmst | du ; fährst ; isst ; liest ; nimmst
+table: er, sie, es ; fährt ; isst ; liest ; nimmt | er, sie, es ; fährt ; isst ; liest ; nimmt
+table: ihr ; fahrt ; esst ; lest ; nehmt | ihr ; fahrt ; esst ; lest ; nehmt
+table: wir, sie, Sie ; fahren ; essen ; lesen ; nehmen | wir, sie, Sie ; fahren ; essen ; lesen ; nehmen
+pat a: При du и er вместо a появляется ä: fährst, schläft. | При du та er замість a з'являється ä: fährst, schläft.
+pat i: При du и er вместо e появляется i: sprichst, hilft, isst. | При du та er замість e з'являється i: sprichst, hilft, isst.
+pat ie: При du и er вместо e появляется ie: liest, sieht. | При du та er замість e з'являється ie: liest, sieht.
+pat wir: При ich, wir, ihr, sie середина не меняется. | При ich, wir, ihr, sie середина не змінюється.
+pat fest: Этот глагол не меняется: machst, gehst, lebst. | Це дієслово не змінюється: machst, gehst, lebst.
+
+== toon
+wer=Ich f.v=fahr +en.e=e bus=Bus | Ich fahre Bus. | При ich всё как обычно. | При ich усе як зазвичай.
+wer=Du f.v:ä=fähr +en.e=st bus=Bus | Du fährst Bus. | При du a превратилось в ä. | При du a перетворилося на ä.
+wer=Er f.v:ä=fähr +en.e=t bus=Bus | Er fährt Bus. | При er — тоже ä. | При er — теж ä.
+wer=Wir f.v=fahr +en.e=en bus=Bus | Wir fahren Bus. | При wir всё вернулось: fahren. | При wir усе повернулося: fahren.
+wer=Ich f.v=les +en.e=e bus=viel | Ich lese viel. | Другой глагол: lesen. | Інше дієслово: lesen.
+wer=Er f.v:ie=lies +en.e=t bus=viel | Er liest viel. | При er e превратилось в ie. | При er e перетворилося на ie.
+
+== repeat
+a | Mein Sohn {fährt|fahrt|fahren} gern Fahrrad. | Мой сын любит кататься на велосипеде. | Мій син любить кататися на велосипеді.
+i | Anna {spricht|sprecht|sprechen} gut Deutsch. | Анна хорошо говорит по-немецки. | Анна добре розмовляє німецькою.
+ie | Du {liest|lest|lesen} viel. | Ты много читаешь. | Ти багато читаєш.
+
+== carousel
+wir | Ich {fahre|fährt|fährst} heute nach Köln. | Я еду сегодня в Кёльн. | Я їду сьогодні до Кельна.
+a | Du {fährst|fahrst|fahren} heute nach Köln. | Ты едешь сегодня в Кёльн. | Ти їдеш сьогодні до Кельна.
+a | Er {fährt|fahrt|fahren} heute nach Köln. | Он едет сегодня в Кёльн. | Він їде сьогодні до Кельна.
+wir | Wir {fahren|fährt|fährst} heute nach Köln. | Мы едем сегодня в Кёльн. | Ми їдемо сьогодні до Кельна.
+wir | Wir {essen|isst|esst} heute Pizza. | Мы едим сегодня пиццу. | Ми їмо сьогодні піцу.
+i | Er {isst|esst|essen} heute Pizza. | Он ест сегодня пиццу. | Він їсть сьогодні піцу.
+i | Er {nimmt|nehmt|nehmen} heute Pizza. | Он возьмёт сегодня пиццу. | Він візьме сьогодні піцу.
+i | Du {nimmst|nehmst|nehmen} heute Pizza. | Ты возьмёшь сегодня пиццу. | Ти візьмеш сьогодні піцу.
+ie | Du {siehst|sehst|sehen} den Bus. | Ты видишь автобус. | Ти бачиш автобус.
+ie | Er {sieht|seht|sehen} den Bus. | Он видит автобус. | Він бачить автобус.
+fest | Er {macht|mächt|machen} heute Pizza. | Он готовит сегодня пиццу. | Він готує сьогодні піцу.
+
+== mix
+ie | ? Sie liest gern. | Кто любит читать? ; Она ; Они | Хто любить читати? ; Вона ; Вони
+a | Das Baby {schläft|schlaft|schlafen} schon. | Малыш уже спит. | Малюк уже спить.
+i | ^mein Mann / *hilft / _mir / oft. | Мой муж часто мне помогает. | Мій чоловік часто мені допомагає.
+a1-endungen:er | Meine Schwester {wohnt|wohnst|wohne} in Bonn. | Моя сестра живёт в Бонне. | Моя сестра живе в Бонні.
+a1-bitte:du | {Komm|Kommst|Kommen} bitte her! | Иди, пожалуйста, сюда! | Іди, будь ласка, сюди!
+
+== solo
+a | *fährst / ^du / mit dem Bus? | Ты едешь на автобусе? | Ти їдеш автобусом? | x=fahrst
+i | !was / *isst / ^du / gern? | Что ты любишь есть? | Що ти любиш їсти? | x=esst
+ie | ^meine Oma / *liest / jeden Tag. | Моя бабушка читает каждый день. | Моя бабуся читає щодня. | x=lest
+wir | Ihr {sprecht|spricht|sprichst} sehr gut Deutsch. | Вы, друзья, очень хорошо говорите по-немецки. | Ви, друзі, дуже добре розмовляєте німецькою.
+fest | Du {gehst|giehst|gehen} heute in die Schule. | Ты идёшь сегодня в школу. | Ти йдеш сьогодні до школи.
+
+== extra
+a | Wie lange {schläfst|schlafst|schlafen} du? | Сколько ты спишь? | Скільки ти спиш?
+a | Der Bus {hält|haltet|halten} hier nicht. | Автобус здесь не останавливается. | Автобус тут не зупиняється.
+a | Meine Tochter {trägt|tragt|tragen} eine Brille. | Моя дочка носит очки. | Моя донька носить окуляри.
+a | Das Kind {läuft|lauft|laufen} schnell. | Ребёнок быстро бегает. | Дитина швидко бігає.
+a | Anna {wäscht|wascht|waschen} das Auto. | Анна моет машину. | Анна миє машину.
+i | {Hilfst|Helfst|Helfen} du mir bitte? | Ты мне, пожалуйста, поможешь? | Ти мені, будь ласка, допоможеш?
+i | {Sprichst|Sprechst|Sprechen} du Englisch? | Ты говоришь по-английски? | Ти розмовляєш англійською?
+i | Hier {gibt|gebt|geben} es einen Aufzug. | Здесь есть лифт. | Тут є ліфт.
+i | Mein Bruder {trifft|trefft|treffen} heute Freunde. | Мой брат встречается сегодня с друзьями. | Мій брат зустрічається сьогодні з друзями.
+i | Er {vergisst|vergesst|vergessen} immer seinen Schlüssel. | Он всегда забывает свой ключ. | Він завжди забуває свій ключ.
+ie | {Siehst|Sehst|Sehen} du das Haus dort? | Ты видишь вон тот дом? | Ти бачиш он той будинок?
+ie | Mein Vater {sieht|seht|sehen} gern Filme. | Мой папа любит смотреть фильмы. | Мій тато любить дивитися фільми.
+ie | Was {liest|lest|lesen} du gerade? | Что ты сейчас читаешь? | Що ти зараз читаєш?
+wir | Ich {nehme|nimmt|nimmst} einen Tee. | Я возьму чай. | Я візьму чай.
+wir | {Fahrt|Fährt|Fährst} ihr auch mit? | Вы, друзья, тоже едете с нами? | Ви, друзі, теж їдете з нами?
+wir | Die Kinder {schlafen|schläft|schläfst} schon. | Дети уже спят. | Діти вже сплять.
+wir | Ich {helfe|hilft|hilfst} dir gern. | Я охотно тебе помогу. | Я охоче тобі допоможу.
+fest | Was {machst|mächst|machen} du heute? | Что ты сегодня делаешь? | Що ти сьогодні робиш?
+fest | Er {lebt|libt|leben} in Berlin. | Он живёт в Берлине. | Він живе в Берліні.
+fest | Was {kaufst|käufst|kaufen} du? | Что ты покупаешь? | Що ти купуєш?
+fest | Meine Mutter {steht|stieht|stehen} früh auf. | Моя мама рано встаёт. | Моя мама рано встає.
