@@ -1,0 +1,81 @@
+group: complex
+lessons: b1-05 b1-06
+mark: Zeit, zu kochen
+title: Нет времени готовить: zu | Немає часу готувати: zu
+rule: Второе действие стоит в самом конце, а прямо перед ним — zu. | Друга дія стоїть у самому кінці, а прямо перед нею — zu.
+note: После kann, muss, will, darf, soll никакого zu нет. | Після kann, muss, will, darf, soll жодного zu немає.
+term: Инфинитив с zu | Інфінітив із zu
+more: По-русски просто «нет времени готовить». По-немецки между ними появляется zu: keine Zeit, zu kochen. | Українською просто «немає часу готувати». Німецькою між ними з'являється zu: keine Zeit, zu kochen.
+more: Zu нужно после Zeit, Lust, Angst, es ist schön, es ist wichtig, ich versuche, ich vergesse, ich hoffe, ich beginne. | Zu потрібне після Zeit, Lust, Angst, es ist schön, es ist wichtig, ich versuche, ich vergesse, ich hoffe, ich beginne.
+more: Если есть приставка, zu прячется внутрь: aufstehen — aufzustehen, anrufen — anzurufen. | Якщо є префікс, zu ховається всередину: aufstehen — aufzustehen, anrufen — anzurufen.
+more: Без zu — после kann, muss, will, darf, soll, möchte, а ещё после gehen и lassen: Ich gehe einkaufen. | Без zu — після kann, muss, will, darf, soll, möchte, а ще після gehen і lassen: Ich gehe einkaufen.
+more: Brauchen с nicht или kein берёт zu: Du brauchst nicht zu warten. В разговоре zu тут часто пропускают. | Brauchen із nicht або kein бере zu: Du brauchst nicht zu warten. У розмові zu тут часто пропускають.
+table: с zu ; без zu | із zu ; без zu
+table: Ich habe Zeit, zu kochen. ; Ich kann kochen. | Ich habe Zeit, zu kochen. ; Ich kann kochen.
+table: Ich versuche, zu schlafen. ; Ich will schlafen. | Ich versuche, zu schlafen. ; Ich will schlafen.
+table: Es ist schön, dich zu sehen. ; Ich möchte dich sehen. | Es ist schön, dich zu sehen. ; Ich möchte dich sehen.
+pat zeit: После Zeit, Lust, Angst второе действие стоит с zu. | Після Zeit, Lust, Angst друга дія стоїть із zu.
+pat schoen: После «es ist schön, wichtig, schwer» второе действие стоит с zu. | Після «es ist schön, wichtig, schwer» друга дія стоїть із zu.
+pat verb: После versuchen, vergessen, hoffen, beginnen нужно zu. | Після versuchen, vergessen, hoffen, beginnen потрібне zu.
+pat trenn: Есть приставка — zu прячется внутрь: an-zu-rufen. | Є префікс — zu ховається всередину: an-zu-rufen.
+pat ohne: После kann, muss, will, darf и после gehen zu не нужно. | Після kann, muss, will, darf і після gehen zu не потрібне.
+
+== toon
+ich=Ich k.v=will wo=heute kochen.e=kochen | Ich will heute kochen. | После will — никакого zu. | Після will — жодного zu.
+ich=Ich k.v=habe zeit=keine_Zeit, wo=heute zu.p=zu kochen.e=kochen | Ich habe keine Zeit, heute zu kochen. | После Zeit появляется zu, прямо перед действием. | Після Zeit з'являється zu, прямо перед дією.
+ich=Ich k.v=habe zeit=keine_Zeit, wo=dich an.p=an +kochen.e=rufen | - | А если у действия есть приставка? | А якщо в дії є префікс?
+ich=Ich k.v=habe zeit=keine_Zeit, wo=dich an.p=an +zu.p=zu +kochen.e=rufen | Ich habe keine Zeit, dich anzurufen. | Тогда zu встаёт внутрь: anzurufen. | Тоді zu стає всередину: anzurufen.
+
+== repeat
+zeit | Ich habe keine Zeit, >> heute / +zu / $kochen. | У меня нет времени сегодня готовить. | У мене немає часу сьогодні готувати.
+schoen | Es ist schön, >> dich / +zu / $sehen. | Приятно тебя видеть. | Приємно тебе бачити.
+trenn | Vergiss nicht, mich {anzurufen|zu anrufen|anrufen}! | Не забудь мне позвонить! | Не забудь мені подзвонити!
+
+== carousel
+zeit | Ich habe keine Zeit, >> heute / +zu / $lesen. | У меня нет времени сегодня читать. | У мене немає часу сьогодні читати.
+zeit | Ich habe keine Lust, >> heute / +zu / $kochen. | Мне не хочется сегодня готовить. | Мені не хочеться сьогодні готувати.
+zeit | Ich habe keine Lust, >> heute / +zu / $lernen. | Мне не хочется сегодня учиться. | Мені не хочеться сьогодні вчитися.
+zeit | Ich habe keine Lust, >> allein / +zu / $lernen. | Мне не хочется учиться без компании. | Мені не хочеться вчитися без компанії.
+schoen | Es ist schwer, >> allein / +zu / $lernen. | Трудно учиться без компании. | Важко вчитися без компанії.
+schoen | Es ist schwer, >> Deutsch / +zu / $lernen. | Трудно учить немецкий. | Важко вчити німецьку.
+verb | Ich versuche, >> Deutsch / +zu / $lernen. | Я пытаюсь учить немецкий. | Я намагаюся вчити німецьку.
+verb | Ich versuche, >> Deutsch / +zu / $sprechen. | Я пытаюсь говорить по-немецки. | Я намагаюся говорити німецькою.
+ohne | Ich kann Deutsch {sprechen|zu sprechen}. | Я умею говорить по-немецки. | Я вмію говорити німецькою.
+ohne | Ich will Deutsch {sprechen|zu sprechen}. | Я хочу говорить по-немецки. | Я хочу говорити німецькою.
+trenn | Ich versuche, früh {aufzustehen|zu aufstehen|aufstehen}. | Я пытаюсь рано вставать. | Я намагаюся рано вставати.
+
+== mix
+zeit | ? Er hat Angst, zu fliegen. | Что с ним? ; Боится летать ; Не успевает на самолёт | Що з ним? ; Боїться літати ; Не встигає на літак
+ohne | Wir gehen heute {einkaufen|einzukaufen}. | Мы идём сегодня за покупками. | Ми йдемо сьогодні по покупки.
+verb | Ich hoffe, >> dich / bald / +zu / $sehen. | Надеюсь скоро тебя увидеть. | Сподіваюся скоро тебе побачити.
+a2-deshalb:deshalb | Ich bin müde, deshalb {gehe ich|ich gehe} ins Bett. | Я без сил, поэтому иду спать. | Я без сил, тому йду спати.
+a2-sich:mich | Ich freue {mich|mir|sich} auf dich. | Я жду нашей встречи. | Я чекаю на нашу зустріч.
+
+== solo
+zeit | Hast du Lust, >> ins Kino / +zu / $gehen? | Хочешь пойти в кино? | Хочеш піти в кіно? | x=gehst
+schoen | Es ist wichtig, >> viel Wasser / +zu / $trinken. | Важно пить много воды. | Важливо пити багато води. | x=trinkt
+verb | Vergiss nicht, >> die Tür / +zu / $schließen! | Не забудь закрыть дверь! | Не забудь зачинити двері! | x=schließt
+trenn | Es ist verboten, das Fenster {aufzumachen|zu aufmachen|aufmachen}. | Открывать окно запрещено. | Відчиняти вікно заборонено.
+ohne | Du musst nicht {warten|zu warten}. | Тебе не обязательно ждать. | Тобі не обов'язково чекати.
+
+== extra
+zeit | Haben Sie Zeit, >> mir / kurz / +zu / $helfen? | У Вас есть время немного мне помочь? | У Вас є час трохи мені допомогти?
+zeit | Anna hat Angst, >> allein / +zu / $fahren. | Анна боится ехать одна. | Анна боїться їхати сама.
+zeit | Wir haben Lust, >> am Meer / +zu / $wohnen. | Нам хочется жить у моря. | Нам хочеться жити біля моря.
+zeit | Ich habe keine Zeit, lange {zu warten|warten}. | У меня нет времени долго ждать. | У мене немає часу довго чекати.
+schoen | Es ist nicht leicht, >> eine Wohnung / +zu / $finden. | Нелегко найти квартиру. | Нелегко знайти квартиру.
+schoen | Es ist gesund, >> jeden Tag / +zu / $laufen. | Полезно каждый день бегать. | Корисно щодня бігати.
+schoen | Es macht Spaß, >> mit dir / +zu / $kochen. | С тобой весело готовить. | З тобою весело готувати.
+schoen | Es ist verboten, hier {zu rauchen|rauchen}. | Здесь запрещено курить. | Тут заборонено курити.
+verb | Sie hat vergessen, >> Brot / +zu / $kaufen. | Она забыла купить хлеб. | Вона забула купити хліб.
+verb | Er beginnt, >> Deutsch / +zu / $verstehen. | Он начинает понимать немецкий. | Він починає розуміти німецьку.
+verb | Wir planen, >> im Sommer / +zu / $heiraten. | Мы планируем летом пожениться. | Ми плануємо влітку одружитися.
+verb | Mein Sohn versucht, das Auto {zu reparieren|reparieren}. | Мой сын пытается починить машину. | Мій син намагається полагодити машину.
+trenn | Hast du Zeit, heute {vorbeizukommen|zu vorbeikommen|vorbeikommen}? | У тебя есть время сегодня зайти? | У тебе є час сьогодні зайти?
+trenn | Wir haben vergessen, das Licht {auszumachen|zu ausmachen|ausmachen}. | Мы забыли выключить свет. | Ми забули вимкнути світло.
+trenn | Es ist Zeit, das Zimmer {aufzuräumen|zu aufräumen|aufräumen}. | Пора убрать комнату. | Час прибрати кімнату.
+trenn | Hast du Lust, heute {mitzukommen|zu mitkommen|mitkommen}? | Хочешь сегодня пойти с нами? | Хочеш сьогодні піти з нами?
+ohne | Darf ich hier {sitzen|zu sitzen}? | Можно мне здесь сидеть? | Можна мені тут сидіти?
+ohne | Wir müssen jetzt {gehen|zu gehen}. | Нам пора идти. | Нам час іти.
+ohne | Ich möchte einen Kaffee {trinken|zu trinken}. | Мне хочется выпить кофе. | Мені хочеться випити кави.
+ohne | Gehst du heute {schwimmen|zu schwimmen}? | Ты идёшь сегодня плавать? | Ти йдеш сьогодні плавати?

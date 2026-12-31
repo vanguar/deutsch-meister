@@ -242,7 +242,7 @@ for (const lang of ['ru', 'uk']) for (const width of [320, 390, 1280]) {
   await click('[data-go]'); for (let i = 0; i < 3; i++) await click('#gmSaid');
   await check('chips');
   await goHash('#t=a1-bitte', `!!document.querySelector('.gm-rule')`); await check('rule2');
-  for (const id of IDS.filter(i => i.startsWith('a2-'))) {
+  for (const id of IDS.filter(i => !i.startsWith('a1-'))) {
     await goHash('#t=' + id, `!!document.querySelector('.gm-rule')`); await c.ev(`document.querySelector('.gm-more summary').click()`); await check(id);
     await click('[data-go]'); for (let i = 0; i < 3; i++) await click('#gmSaid'); await check(id + '-task');
     await click('#gmRule'); await c.wait(300);

@@ -1,0 +1,81 @@
+group: verbs
+lessons: b1-01 b1-06
+mark: ich würde, ich hätte
+title: Бы: würde, hätte, wäre | Б: würde, hätte, wäre
+rule: «Бы» — это würde, а действие в конце. Был бы — wäre, имел бы — hätte. | «Б» — це würde, а дія в кінці. Був би — wäre, мав би — hätte.
+note: Точки над буквой важны: hatte — «было», hätte — «было бы». | Крапки над літерою важливі: hatte — «було», hätte — «було б».
+term: Сослагательное наклонение (Konjunktiv II) | Умовний спосіб (Konjunktiv II)
+more: Почти любое «бы» собирается одинаково: würde + действие в конце. Ich würde gern kommen. | Майже будь-яке «б» збирається однаково: würde + дія в кінці. Ich würde gern kommen.
+more: Свои короткие формы у sein, haben и können: wäre, hätte, könnte. Ich würde haben почти не говорят. | Свої короткі форми в sein, haben і können: wäre, hätte, könnte. Ich würde haben майже не кажуть.
+more: Так просят вежливо: Ich hätte gern einen Kaffee. Könnten Sie mir helfen? | Так ввічливо просять: Ich hätte gern einen Kaffee. Könnten Sie mir helfen?
+more: «Если бы» — wenn, и «бы» стоит в обеих половинах: Wenn ich Zeit hätte, würde ich kommen. | «Якби» — wenn, і «б» стоїть в обох половинах: Wenn ich Zeit hätte, würde ich kommen.
+more: Совет: Du solltest mehr schlafen — «тебе стоило бы больше спать». | Порада: Du solltest mehr schlafen — «тобі варто було б більше спати».
+table: кто ; würde ; hätte ; wäre ; könnte | хто ; würde ; hätte ; wäre ; könnte
+table: ich, er, sie, es ; würde ; hätte ; wäre ; könnte | ich, er, sie, es ; würde ; hätte ; wäre ; könnte
+table: du ; würdest ; hättest ; wärst ; könntest | du ; würdest ; hättest ; wärst ; könntest
+table: ihr ; würdet ; hättet ; wärt ; könntet | ihr ; würdet ; hättet ; wärt ; könntet
+table: wir, sie, Sie ; würden ; hätten ; wären ; könnten | wir, sie, Sie ; würden ; hätten ; wären ; könnten
+pat wuerde: Würde стоит вторым, а действие — в самом конце. | Würde стоїть другим, а дія — у самому кінці.
+pat haette: Было бы у меня — hätte, с точками. | Було б у мене — hätte, з крапками.
+pat waere: Был бы, было бы — wäre, с точками. | Був би, було б — wäre, з крапками.
+pat bitte: Вежливая просьба: könnten, würden, hätte gern. | Ввічливе прохання: könnten, würden, hätte gern.
+pat wenn: «Если бы»: формы с точками в обеих половинах. | «Якби»: форми з крапками в обох половинах.
+
+== toon
+ich=Ich w.v=reise viel=viel | Ich reise viel. | Так есть на самом деле. | Так є насправді.
+ich=Ich w.v=würde viel=viel r.e=reisen | Ich würde viel reisen. | Так было бы: würde, а действие в конце. | Так було б: würde, а дія в кінці.
+ich=Ich w.v=habe viel=Zeit | Ich habe Zeit. | Время есть. | Час є.
+ich=Ich w.v:ä=hätte viel=Zeit | Ich hätte Zeit. | Время было бы: hätte, с точками. | Час був би: hätte, з крапками.
+wenn.p=Wenn ich=ich viel=Zeit w.v=hätte, wu.v=würde du=ich r.e=reisen | Wenn ich Zeit hätte, würde ich reisen. | Если бы: «бы» в обеих половинах. | Якби: «б» в обох половинах.
+
+== repeat
+wuerde | ^ich / *würde / gern / am Meer / +wohnen. | Мне хотелось бы жить у моря. | Мені хотілося б жити біля моря.
+bitte | *könnten / ^Sie / mir / bitte / +helfen? | Вы не могли бы мне, пожалуйста, помочь? | Ви не могли б мені, будь ласка, допомогти?
+wenn | Wenn wir Zeit hätten, >> *würden / ^wir / mehr / +lesen. | Если бы у нас было время, мы бы больше читали. | Якби в нас був час, ми б більше читали.
+
+== carousel
+wuerde | ^wir / *würden / gern / in Köln / +wohnen. | Мы бы с радостью жили в Кёльне. | Ми б з радістю жили в Кельні.
+wuerde | ^wir / *würden / gern / in Köln / +arbeiten. | Мы бы с радостью работали в Кёльне. | Ми б з радістю працювали в Кельні.
+wuerde | ^wir / *würden / gern / zusammen / +arbeiten. | Мы бы с радостью работали вместе. | Ми б з радістю працювали разом.
+haette | Wir {hätten|hatten|haben} gern einen Hund. | Нам хотелось бы собаку. | Нам хотілося б собаку.
+haette | Wir {hätten|hatten|haben} gern einen Garten. | Нам хотелось бы сад. | Нам хотілося б сад.
+haette | Ich {hätte|hatte|habe} gern einen Garten. | Мне хотелось бы сад. | Мені хотілося б сад.
+waere | Ich {wäre|war|bin} jetzt gern im Garten. | Оказаться бы сейчас в саду! | Опинитися б зараз у саду!
+waere | Ich {wäre|war|bin} jetzt gern im Urlaub. | Оказаться бы сейчас в отпуске! | Опинитися б зараз у відпустці!
+bitte | {Könnten|Können|Konnten} Sie das bitte wiederholen? | Вы не могли бы это, пожалуйста, повторить? | Ви не могли б це, будь ласка, повторити?
+bitte | {Würden|Werden|Wurden} Sie das bitte wiederholen? | Вы не повторили бы это, пожалуйста? | Ви не повторили б це, будь ласка?
+wenn | Wenn wir reich wären, {würden wir|wir würden} viel reisen. | Если бы мы были богаты, мы бы много путешествовали. | Якби ми були багаті, ми б багато подорожували.
+
+== mix
+wenn | ? Wenn ich Zeit hätte, würde ich kommen. | Человек придёт? ; Нет, времени нет ; Да, время есть | Людина прийде? ; Ні, часу немає ; Так, час є
+haette | Ich {hätte|hatte|hat} gern einen Kaffee, bitte. | Мне, пожалуйста, кофе. | Мені, будь ласка, каву.
+wuerde | An deiner Stelle würden {wir warten|warten wir}. | На твоём месте мы бы подождали. | На твоєму місці ми б зачекали.
+a2-warhatte:hatte | Gestern {hatte|hätte|habe} ich keine Zeit. | Вчера у меня не было времени. | Учора в мене не було часу.
+b1-praep:auf | Wir warten {auf|an|für} den Zug. | Мы ждём поезд. | Ми чекаємо на потяг.
+
+== solo
+wuerde | !was / *würdet / ^ihr / jetzt / +machen? | Что бы вы сейчас сделали, друзья? | Що б ви зараз зробили, друзі? | x=macht
+waere | Es {wäre|war|ist} schön, dich bald zu sehen. | Было бы здорово скоро тебя увидеть. | Було б чудово скоро тебе побачити.
+bitte | *könntet / ^ihr / ~bitte / das Fenster / +zumachen? | Ребята, вы не могли бы закрыть, пожалуйста, окно? | Друзі, ви не могли б зачинити, будь ласка, вікно? | x=könnt
+haette | {Hättest|Hattest|Hast} du morgen Zeit für mich? | Нашлось бы у тебя завтра время для меня? | Чи знайшовся б у тебе завтра час для мене?
+wenn | Wenn das Wetter besser wäre, >> *würden / ^wir / _draußen / +essen. | Если бы погода была лучше, мы ели бы на улице. | Якби погода була кращою, ми їли б надворі. | x=werden
+
+== extra
+wuerde | ^Anna / *würde / gern / Ärztin / +werden. | Анна хотела бы стать врачом. | Анна хотіла б стати лікаркою.
+wuerde | Mein Mann würde nie so viel Geld {bezahlen|bezahlt}. | Мой муж никогда бы не заплатил столько денег. | Мій чоловік ніколи б не заплатив стільки грошей.
+wuerde | *würdet / ^ihr / in Berlin / +leben? | Вы, друзья, жили бы в Берлине? | Ви, друзі, жили б у Берліні?
+haette | Meine Eltern {hätten|hatten|haben} gern ein Haus am Meer. | Моим родителям хотелось бы дом у моря. | Моїм батькам хотілося б будинок біля моря.
+haette | Ich {hätte|hatte|habe} eine Bitte an Sie. | У меня к Вам была бы просьба. | У мене до Вас було б прохання.
+haette | Mit einem Auto {hätten|hatten|haben} wir mehr Zeit. | С машиной у нас было бы больше времени. | З машиною в нас було б більше часу.
+waere | Das {wäre|war|ist} sehr nett von Ihnen! | Это было бы очень мило с Вашей стороны! | Це було б дуже мило з Вашого боку!
+waere | Morgen um zehn {wäre|war|waren} gut für mich. | Завтра в десять мне было бы удобно. | Завтра о десятій мені було б зручно.
+waere | Ohne dich {wäre|war|ist} das Leben langweilig. | Без тебя жизнь была бы скучной. | Без тебе життя було б нудним.
+waere | Mein Sohn {wäre|war|ist} gern Pilot. | Мой сын хотел бы быть лётчиком. | Мій син хотів би бути льотчиком.
+bitte | {Könntet|Könnt|Konntet} ihr mir kurz helfen? | Ребята, вы не могли бы мне немного помочь? | Друзі, ви не могли б мені трохи допомогти?
+bitte | *würden / ^Sie / ~bitte / hier / +unterschreiben? | Вы не подписали бы, пожалуйста, здесь? | Ви не підписали б, будь ласка, тут?
+bitte | {Hätten|Haben|Hatten} Sie kurz Zeit für mich? | Не нашлось бы у Вас для меня немного времени? | Чи не знайшлося б у Вас для мене трохи часу?
+wenn | Wenn wir ein Auto hätten, >> *würden / ^wir / dich / +abholen. | Если бы у нас была машина, мы бы тебя забрали. | Якби в нас була машина, ми б тебе забрали.
+wenn | Wenn wir mehr Geld {hätten|hatten|haben}, würden wir umziehen. | Если бы у нас было больше денег, мы бы переехали. | Якби в нас було більше грошей, ми б переїхали.
+wenn | Wenn er hier {wäre|war|ist}, würde er uns helfen. | Если бы он был здесь, он бы нам помог. | Якби він був тут, він би нам допоміг.
+wenn | Wir würden kommen, >> &wenn / ^das Kind / _gesund / $wäre. | Мы бы пришли, если бы ребёнок был здоров. | Ми б прийшли, якби дитина була здорова.
+wenn | ? Wenn er hier war, haben wir gekocht. | Так бывало на самом деле? ; Да, каждый раз ; Нет, это мечта | Так бувало насправді? ; Так, щоразу ; Ні, це мрія

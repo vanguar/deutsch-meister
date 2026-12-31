@@ -1,0 +1,86 @@
+group: verbs
+lessons: b1-12 b1-07
+mark: warten auf
+title: Ждать «на», думать «о»: warten auf | Чекати «на», думати «про»: warten auf
+rule: У глагола есть своё маленькое слово. Учите их парой: warten auf, denken an. | Дієслово має своє маленьке слово. Вчіть їх парою: warten auf, denken an.
+note: Спросить о вещи: worauf? woran? О человеке: auf wen? an wen? | Запитати про річ: worauf? woran? Про людину: auf wen? an wen?
+term: Глаголы с предлогами (Verben mit Präpositionen) | Дієслова з прийменниками (Verben mit Präpositionen)
+more: Правила нет, и перевод часто обманывает: ждать кого — warten auf, думать о — denken an, интересоваться чем — sich interessieren für. | Правила немає, і переклад часто обманює: думати про — denken an, цікавитися чим — sich interessieren für, боятися чого — Angst haben vor.
+more: После auf и an в этих парах обычно «кого? что?»: auf den Bus, an den Urlaub. После mit, von, nach, vor — «кому? чему?»: mit dem Chef. | Після auf та an у цих парах зазвичай «кого? що?»: auf den Bus, an den Urlaub. Після mit, von, nach, vor — «кому? чому?»: mit dem Chef.
+more: Sich freuen auf — о том, что будет. Sich freuen über — о том, что уже есть. | Sich freuen auf — про те, що буде. Sich freuen über — про те, що вже є.
+more: О вещи не говорят auf es. Говорят darauf: Ich warte darauf. О человеке — auf ihn. | Про річ не кажуть auf es. Кажуть darauf: Ich warte darauf. Про людину — auf ihn.
+more: Если слово начинается с гласной, вставляем r: wo + auf = worauf, da + an = daran. Но womit, dafür. | Якщо слово починається з голосної, вставляємо r: wo + auf = worauf, da + an = daran. Але womit, dafür.
+table: пара ; перевод ; вопрос о вещи | пара ; переклад ; запитання про річ
+table: warten auf ; ждать ; worauf? | warten auf ; чекати ; worauf?
+table: denken an ; думать о ; woran? | denken an ; думати про ; woran?
+table: sich interessieren für ; интересоваться ; wofür? | sich interessieren für ; цікавитися ; wofür?
+table: sprechen über ; говорить о ; worüber? | sprechen über ; говорити про ; worüber?
+table: träumen von ; мечтать о ; wovon? | träumen von ; мріяти про ; wovon?
+pat auf: Warten, sich freuen, aufpassen, antworten — с auf. | Warten, sich freuen, aufpassen, antworten — з auf.
+pat an: Denken, sich erinnern, glauben, schreiben — с an. | Denken, sich erinnern, glauben, schreiben — з an.
+pat fuer: Sich interessieren, danken, sich entschuldigen — с für. | Sich interessieren, danken, sich entschuldigen — з für.
+pat ueber: Говорить о чём-то, смеяться, сердиться — über. | Говорити про щось, сміятися, сердитися — über.
+pat von: Мечтать, рассказывать — von. Бояться — Angst haben vor. | Мріяти, розповідати — von. Боятися — Angst haben vor.
+pat wo: О вещи — worauf, woran, darauf. О человеке — auf wen, an wen. | Про річ — worauf, woran, darauf. Про людину — auf wen, an wen.
+
+== toon
+ich=Ich w.v=warte p.p:?=… b=den_Bus | - | По-русски просто «жду автобус». | Українською просто «чекаю автобус».
+ich=Ich w.v=warte p.p=auf b=den_Bus | Ich warte auf den Bus. | По-немецки всегда warten auf. | Німецькою завжди warten auf.
+ich=Ich w.v=denke p.p=an b=den_Urlaub | Ich denke an den Urlaub. | Думать о — denken an. | Думати про — denken an.
+wo.p=Wo +r=r +p.p=an w.v=denkst ich=du q=? | Woran denkst du? | Спрашиваем о вещи: wo + r + an. | Питаємо про річ: wo + r + an.
+wo.p=An p.p=wen w.v=denkst ich=du q=? | An wen denkst du? | А о человеке: an wen. | А про людину: an wen.
+
+== repeat
+auf | Ich warte {auf|an|für} den Bus. | Я жду автобус. | Я чекаю на автобус.
+an | Ich denke oft {an|auf|für} meine Eltern. | Я часто думаю о своих родителях. | Я часто думаю про своїх батьків.
+fuer | Interessierst du dich {für|auf|an} Sport? | Ты интересуешься спортом? | Ти цікавишся спортом?
+
+== carousel
+auf | Wir warten {auf|an|für} Anna. | Мы ждём Анну. | Ми чекаємо на Анну.
+auf | Wir warten {auf|an|für} Peter. | Мы ждём Петера. | Ми чекаємо на Петера.
+an | Wir denken {an|auf|für} Peter. | Мы думаем о Петере. | Ми думаємо про Петера.
+an | Wir denken {an|auf|für} den Urlaub. | Мы думаем об отпуске. | Ми думаємо про відпустку.
+ueber | Wir sprechen {über|an|auf} den Urlaub. | Мы говорим об отпуске. | Ми говоримо про відпустку.
+ueber | Wir sprechen {über|an|auf} den Film. | Мы говорим об этом фильме. | Ми говоримо про цей фільм.
+ueber | Wir lachen {über|an|auf} den Film. | Мы смеёмся над этим фильмом. | Ми сміємося з цього фільму.
+von | Wir träumen {von|an|auf} einem Haus. | Мы мечтаем о доме. | Ми мріємо про будинок.
+von | Wir träumen {von|an|auf} einem Garten. | Мы мечтаем о саде. | Ми мріємо про сад.
+fuer | Wir danken dir {für|auf|an} die Hilfe. | Мы благодарим тебя за помощь. | Ми дякуємо тобі за допомогу.
+fuer | Wir danken dir {für|auf|an} den Kuchen. | Мы благодарим тебя за пирог. | Ми дякуємо тобі за пиріг.
+
+== mix
+wo | {Worauf|Auf wen} wartest du? – Auf den Bus. | Чего ты ждёшь? – Автобус. | На що ти чекаєш? – На автобус.
+auf | ? Die Kinder freuen sich auf Weihnachten. | Рождество уже было? ; Нет, оно впереди ; Да, на днях | Різдво вже було? ; Ні, воно попереду ; Так, днями
+an | Erinnerst du dich {an|auf|für} unseren Lehrer? | Ты помнишь нашего учителя? | Ти пам'ятаєш нашого вчителя?
+b1-umzu:wahl | Ich rufe an, {um|damit} einen Termin zu machen. | Я звоню, чтобы записаться на приём. | Я телефоную, щоб записатися на прийом.
+a2-dativ:dem | Ich spreche mit {dem|den|der} Vermieter. | Я говорю с хозяином квартиры. | Я розмовляю з власником квартири.
+
+== solo
+auf | ^ich / *freue / _mich / auf das Wochenende. | Я жду выходных с радостью. | Я з радістю чекаю на вихідні. | x=an das Wochenende
+fuer | Ich interessiere mich {für|an|auf} die Wohnung. | Меня интересует эта квартира. | Мене цікавить ця квартира.
+ueber | Mein Chef ärgert sich {über|an|auf} den Fehler. | Мой начальник сердится из-за этой ошибки. | Мій начальник сердиться через цю помилку.
+von | Hast du Angst {vor|an|für} Spinnen? | Ты боишься пауков? | Ти боїшся павуків?
+wo | {An wen|Woran} denkst du? – An meine Mutter. | О ком ты думаешь? – О маме. | Про кого ти думаєш? – Про маму.
+
+== extra
+auf | Kannst du bitte {auf|an|für} das Baby aufpassen? | Можешь, пожалуйста, присмотреть за малышом? | Можеш, будь ласка, приглянути за малюком?
+auf | Er antwortet nicht {auf|an|für} meine Frage. | Он не отвечает на мой вопрос. | Він не відповідає на моє запитання.
+auf | Ich warte {auf|an|für} deine Antwort. | Я жду твоего ответа. | Я чекаю на твою відповідь.
+auf | Wie lange warten Sie schon {auf|an|für} den Arzt? | Сколько Вы уже ждёте врача? | Скільки Ви вже чекаєте на лікаря?
+an | Denk bitte {an|auf|für} die Schlüssel! | Не забудь, пожалуйста, про ключи! | Не забудь, будь ласка, про ключі!
+an | Ich schreibe eine E-Mail {an|auf|bei} die Schule. | Я пишу письмо в школу. | Я пишу листа до школи.
+an | Glaubst du {an|auf|für} Glück? | Ты веришь в удачу? | Ти віриш в удачу?
+an | Ich erinnere mich gern {an|auf|für} den Sommer. | Я с удовольствием вспоминаю лето. | Я залюбки згадую літо.
+fuer | Danke {für|auf|an} deine Hilfe! | Спасибо за твою помощь! | Дякую за твою допомогу!
+fuer | Ich möchte mich {für|auf|an} den Fehler entschuldigen. | Хочу извиниться за эту ошибку. | Хочу вибачитися за цю помилку.
+fuer | Mein Sohn interessiert sich {für|auf|an} Autos. | Мой сын интересуется машинами. | Мій син цікавиться машинами.
+ueber | Ich freue mich {über|an|für} dein Geschenk. | Я радуюсь твоему подарку, он у меня. | Я радію твоєму подарунку, він у мене.
+ueber | Die Nachbarn reden {über|an|auf} das Wetter. | Соседи говорят о погоде. | Сусіди говорять про погоду.
+ueber | Warum lachst du {über|an|für} mich? | Почему ты надо мной смеёшься? | Чому ти з мене смієшся?
+von | Erzähl mir bitte {von|an|auf} deiner Reise! | Расскажи мне, пожалуйста, о своей поездке! | Розкажи мені, будь ласка, про свою подорож!
+von | Anna hat Angst {vor|an|für} der Prüfung. | Анна боится экзамена. | Анна боїться іспиту.
+von | Ich habe heute {von|an|auf} dir geträumt. | Ты мне сегодня приснилась. | Ти мені сьогодні наснилася.
+wo | {Worüber|Über wen} sprecht ihr? – Über den Film. | О чём вы говорите? – О фильме. | Про що ви говорите? – Про фільм.
+wo | {Wofür|Für wen} interessierst du dich? – Für Musik. | Чем ты интересуешься? – Музыкой. | Чим ти цікавишся? – Музикою.
+wo | {Auf wen|Worauf} wartet ihr? – Auf Peter. | Кого вы ждёте? – Петера. | На кого ви чекаєте? – На Петера.
+wo | Bald ist Urlaub. Ich freue mich {darauf|auf ihn}! | Скоро отпуск. Жду его с радостью! | Скоро відпустка. Чекаю на неї з радістю!

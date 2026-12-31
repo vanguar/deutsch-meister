@@ -1,0 +1,83 @@
+group: complex
+lessons: b1-03 b1-04
+mark: der Mann, der …
+title: Который: der, die, das | Який: der, die, das
+rule: «Который» — это снова der, die, das. Глагол уходит в самый конец. | «Який» — це знову der, die, das. Дієслово йде в самий кінець.
+note: Ищу кого? — den. С кем? — mit dem, mit der. | Шукаю кого? — den. З ким? — mit dem, mit der.
+term: Придаточное определительное (Relativsatz) | Підрядне означальне (Relativsatz)
+more: Род берём у слова перед запятой: der Mann, der … ; die Frau, die … ; das Kind, das … | Рід беремо у слова перед комою: der Mann, der … ; die Frau, die … ; das Kind, das …
+more: А форму — по роли внутри: der Mann, der hier wohnt (кто?); der Mann, den ich suche (кого?). | А форму — за роллю всередині: der Mann, der hier wohnt (хто?); der Mann, den ich suche (кого?).
+more: Слово mit, für, auf всегда стоит перед «который»: der Kollege, mit dem ich arbeite. | Слово mit, für, auf завжди стоїть перед «який»: der Kollege, mit dem ich arbeite.
+more: Запятая обязательна с обеих сторон: Der Mann, der hier wohnt, ist Arzt. | Кома обов'язкова з обох боків: Der Mann, der hier wohnt, ist Arzt.
+more: Почти всё как обычный артикль. Своя форма только «с которыми»: die Leute, mit denen ich arbeite. И «чей»: der Mann, dessen Auto … | Майже все як звичайний артикль. Своя форма лише «з якими»: die Leute, mit denen ich arbeite. І «чий»: der Mann, dessen Auto …
+table: вопрос ; der Mann ; die Frau ; das Kind ; die Leute | запитання ; der Mann ; die Frau ; das Kind ; die Leute
+table: кто? ; der ; die ; das ; die | хто? ; der ; die ; das ; die
+table: кого? ; den ; die ; das ; die | кого? ; den ; die ; das ; die
+table: с кем? ; mit dem ; mit der ; mit dem ; mit denen | з ким? ; mit dem ; mit der ; mit dem ; mit denen
+pat wer: Он сам что-то делает — der, die, das, как у слова перед запятой. | Він сам щось робить — der, die, das, як у слова перед комою.
+pat wen: Ищу, вижу, знаю — кого? что? Der становится den. | Шукаю, бачу, знаю — кого? що? Der стає den.
+pat mit: После mit, bei, von: der и das — dem, die — der. | Після mit, bei, von: der і das — dem, die — der.
+pat ende: После «который» глагол стоит в самом конце. | Після «який» дієслово стоїть у самому кінці.
+pat viele: Их много — die. С которыми — mit denen. | Їх багато — die. З якими — mit denen.
+
+== toon
+das=Das ist.v=ist d.der=der m.der=Mann. er=Er w.v=wohnt hier=hier. | - | Две фразы об одном человеке. | Дві фрази про одну людину.
+das=Das ist.v=ist d.der=der m.der=Mann, er.der=der w.v=wohnt hier=hier | - | Точку убираем. Er превращается в der. | Крапку прибираємо. Er перетворюється на der.
+das=Das ist.v=ist d.der=der m.der=Mann, er.der=der hier=hier w.v:конец/кінець=wohnt | Das ist der Mann, der hier wohnt. | Глагол уезжает в конец. | Дієслово від'їжджає в кінець.
+das=Das ist.v=ist d.der=der m.der=Mann, er.der=den hier=ich w.v:конец/кінець=suche | Das ist der Mann, den ich suche. | Ищу кого? Тогда den. | Шукаю кого? Тоді den.
+das=Das ist.v=ist d.der=der m.der=Mann, mit.p=mit er.der=dem hier=ich w.v:конец/кінець=arbeite | Das ist der Mann, mit dem ich arbeite. | Работаю с кем? Mit dem. | Працюю з ким? Mit dem.
+
+== repeat
+wer | Das ist die Frau, {die|der|den} im Büro arbeitet. | Это женщина, которая работает в офисе. | Це жінка, яка працює в офісі.
+wen | Wo ist der Schlüssel, {den|der|dem} ich suche? | Где ключ, который я ищу? | Де ключ, який я шукаю?
+ende | Ich kenne einen Arzt, >> ^der / gut / $ist. | Я знаю врача, который хороший. | Я знаю лікаря, який хороший.
+
+== carousel
+wer | Das ist der Mann, {der|den|dem} hier wohnt. | Это мужчина, который здесь живёт. | Це чоловік, який тут живе.
+wer | Das ist die Frau, {die|der|den} hier wohnt. | Это женщина, которая здесь живёт. | Це жінка, яка тут живе.
+wer | Das ist das Kind, {das|dem|die} hier wohnt. | Это ребёнок, который здесь живёт. | Це дитина, яка тут живе.
+wer | Das ist das Kind, {das|dem|die} hier spielt. | Это ребёнок, который здесь играет. | Це дитина, яка тут грається.
+viele | Das sind die Kinder, {die|das|denen} hier spielen. | Это дети, которые здесь играют. | Це діти, які тут граються.
+wen | Das ist der Hund, {den|der|dem} ich suche. | Это собака, которую я ищу. | Це собака, якого я шукаю.
+wen | Das ist der Mann, {den|der|dem} ich suche. | Это мужчина, которого я ищу. | Це чоловік, якого я шукаю.
+wen | Das ist die Frau, {die|der|den} ich suche. | Это женщина, которую я ищу. | Це жінка, яку я шукаю.
+mit | Das ist die Frau, mit {der|die|dem} ich arbeite. | Это женщина, с которой я работаю. | Це жінка, з якою я працюю.
+mit | Das ist der Mann, mit {dem|den|der} ich arbeite. | Это мужчина, с которым я работаю. | Це чоловік, з яким я працюю.
+ende | Das ist der Mann, >> &den / ^ich / gut / $kenne. | Это мужчина, которого я хорошо знаю. | Це чоловік, якого я добре знаю.
+ende | Das ist der Mann, >> &den / ^ich / vom Kurs / $kenne. | Это мужчина, которого я знаю с курса. | Це чоловік, якого я знаю з курсу.
+
+== mix
+wen | ? Das ist die Frau, die Peter liebt. | Как это можно понять? ; И она любит, и её любят ; Петер любит двух женщин | Як це можна зрозуміти? ; І вона кохає, і її кохають ; Петер кохає двох жінок
+wer | Der Zug, {der|den|dem} nach Köln fährt, kommt später. | Поезд, который идёт в Кёльн, придёт позже. | Потяг, який їде до Кельна, прийде пізніше.
+ende | Hier ist das Buch, das {du suchst|suchst du}. | Вот книга, которую ты ищешь. | Ось книжка, яку ти шукаєш.
+a2-ob:frag | Ich weiß nicht, wo {er wohnt|wohnt er}. | Я не знаю, где он живёт. | Я не знаю, де він живе.
+a2-adjein:er | Das ist ein {guter|gute|gutes} Film. | Это хороший фильм. | Це хороший фільм.
+
+== solo
+wer | Ich suche eine Wohnung, {die|der|den} nicht teuer ist. | Я ищу квартиру, которая стоит недорого. | Я шукаю квартиру, яка коштує недорого.
+wen | Der Kuchen, {den|der|dem} Anna gebacken hat, schmeckt gut. | Пирог, который испекла Анна, вкусный. | Пиріг, який спекла Анна, смачний.
+mit | Wie heißt der Arzt, bei {dem|den|der} wir waren? | Как зовут врача, у которого мы были? | Як звати лікаря, у якого ми були?
+ende | Ich habe eine Nachbarin, >> ^die / mir / oft / $hilft. | У меня есть соседка, которая часто мне помогает. | У мене є сусідка, яка часто мені допомагає. | x=helfen
+viele | Das sind die Freunde, mit {denen|die|dem} ich Fußball spiele. | Это друзья, с которыми я играю в футбол. | Це друзі, з якими я граю у футбол.
+
+== extra
+wer | Kennst du ein Restaurant, {das|dem|die} gut ist? | Ты знаешь ресторан, который хороший? | Ти знаєш ресторан, який хороший?
+wer | Der Bus, {der|den|dem} jetzt kommt, fährt zum Bahnhof. | Автобус, который сейчас подойдёт, едет на вокзал. | Автобус, який зараз під'їде, їде на вокзал.
+wer | Die Lehrerin, {die|der|den} uns hilft, heißt Maria. | Учительницу, которая нам помогает, зовут Мария. | Учительку, яка нам допомагає, звати Марія.
+wer | Das Auto, {das|dem|die} vor der Tür steht, ist neu. | Машина, которая стоит у двери, новая. | Машина, яка стоїть біля дверей, нова.
+wen | Das ist das Kleid, {das|dem|die} ich kaufen will. | Это платье, которое я хочу купить. | Це сукня, яку я хочу купити.
+wen | Der Film, {den|der|dem} wir gesehen haben, war langweilig. | Фильм, который мы видели, был скучный. | Фільм, який ми бачили, був нудний.
+wen | Die Tasche, {die|der|den} wir gekauft haben, ist rot. | Сумка, которую мы купили, красная. | Сумка, яку ми купили, червона.
+wen | Der Brief, {den|der|dem} wir bekommen haben, ist wichtig. | Письмо, которое мы получили, важное. | Лист, який ми отримали, важливий.
+mit | Das ist die Freundin, mit {der|die|dem} wir telefoniert haben. | Это подруга, с которой мы говорили по телефону. | Це подруга, з якою ми говорили по телефону.
+mit | Der Stuhl, auf {dem|den|der} du sitzt, ist kaputt. | Стул, на котором ты сидишь, сломан. | Стілець, на якому ти сидиш, зламаний.
+mit | Das Haus, in {dem|das|der} wir wohnen, ist alt. | Дом, в котором мы живём, старый. | Будинок, у якому ми живемо, старий.
+mit | Der Zug, mit {dem|den|der} ich fahre, ist pünktlich. | Поезд, на котором я еду, идёт вовремя. | Потяг, яким я їду, прибуває вчасно.
+ende | Ich suche einen Kurs, >> ^der / am Abend / $beginnt. | Я ищу курс, который начинается вечером. | Я шукаю курс, який починається ввечері.
+ende | Das ist ein Wort, >> &das / ^ich / nicht / $verstehe. | Это слово, которое я не понимаю. | Це слово, якого я не розумію.
+ende | Hier ist die Adresse, >> &die / ^Sie / $brauchen. | Вот адрес, который Вам нужен. | Ось адреса, яка Вам потрібна.
+ende | Er hat einen Hund, der {sehr groß ist|ist sehr groß}. | У него есть собака, которая очень большая. | У нього є собака, який дуже великий.
+viele | Die Leute, {die|der|denen} hier arbeiten, sind nett. | Люди, которые здесь работают, приятные. | Люди, які тут працюють, приємні.
+viele | Wo sind die Schuhe, {die|der|denen} wir gekauft haben? | Где туфли, которые мы купили? | Де туфлі, які ми купили?
+viele | Die Kollegen, mit {denen|die|den} ich arbeite, sind jung. | Коллеги, с которыми я работаю, молодые. | Колеги, з якими я працюю, молоді.
+viele | Hier sind die Bücher, {die|der|denen} du brauchst. | Вот книги, которые тебе нужны. | Ось книжки, які тобі потрібні.

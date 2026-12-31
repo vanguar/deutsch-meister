@@ -18,8 +18,9 @@ a1-komposita. Этап 2: a1-endungen, a1-seinhaben, a1-wfragen, a1-plural,
 a1-nicht, a1-bitte и новый экран. Этап 3 (A2): a2-perfekt, a2-perfektsein,
 a2-dativ, a2-mirmich, a2-wowohin, a2-weildass. Этап 4 (A2): a2-modal, a2-warhatte,
 a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
-бесплатных тем A1), a2-adjein, a2-sich, a2-wannwo, a2-ob, a2-deshalb. Все 30
-озвучены двумя голосами. Порядок
+бесплатных тем A1), a2-adjein, a2-sich, a2-wannwo, a2-ob, a2-deshalb.
+Этап 6 (B1): b1-relativ, b1-zuinf, b1-umzu, b1-praep, b1-wuerde, b1-passiv.
+Все 36 озвучены двумя голосами. Порядок
 прохождения — TOPICS в `build.js`.
 
 ## Решения
@@ -67,7 +68,8 @@ a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
 - собрать: `heute / *trinke / ^ich / Tee.` — `*` глагол, `^` кто делает,
   `+` конец рамки, `$` глагол в самом конце (после weil, dass), `!` вопросительное слово, `_` вперёд не выносится и держит порядок, `~` стоит где
   угодно в середине, `&` союз без места; `Начало, >> куски` — готовое начало
-  (если оно с Wenn, Als или Weil и запятой, дальше первым идёт глагол);
+  («…, >> &um / hier / +zu / $arbeiten» — без «кто», но с zu;
+  если начало с Wenn, Als или Weil и запятой, дальше первым идёт глагол);
   `x=слово` — лишняя плашка;
 - выбрать: `Ich suche {den|der|das} Bus.` — верный первый;
 - понять: `? фраза | вопрос ; верный ; неверный | то же по-украински`;
@@ -78,6 +80,9 @@ a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
 `p`, `der`, `die`, `das`. Одинаковый id в соседних кадрах — плашка переезжает.
 У составного слова род ставим только последнему вагону.
 
+Новый уровень (b2-…): grammar_flow проверяет вёрстку всех тем, кроме `a1-*`;
+смотреть, что снимки новых тем действительно появились.
+
 Ловушки: у вариантов ответа проверять множественное число («Ich suche meine
 Koffer» тоже верно) и региональные слова (Taglicht). Скрытый слой с `display`
 в стилях перекрывает `hidden`: писать `:not([hidden])` и проверять нажатие
@@ -87,12 +92,11 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 
 - Слова: den Herrn, dem Kollegen; -ung, -heit, -er, -bar, -los.
 - Падежи: прилагательные без артикля; Genitiv.
-- Глаголы: Futur I; Konjunktiv II; Passiv.
-- Сложные предложения:
-  «который»; um … zu и damit; zu + Infinitiv; глаголы с предлогами.
+- Глаголы: Futur I.
 
 ## Откат
 
+Этап 6 — слияние «Merge grammar section, stage 6», тег `before-grammar-6`.
 Этап 5 — слияние «Merge grammar section, stage 5», тег `before-grammar-5`.
 Этап 4 — слияние «Merge grammar section, stage 4», тег `before-grammar-4`.
 Этап 3 — так же: слияние «Merge grammar section, stage 3», тег

@@ -20,9 +20,9 @@ const gender = {};
 for (const w of json('data/vocab/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 for (const w of json('data/compounds/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 const MORE = {
-  der: 'Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch Balkon Garten Kühlschrank Unfall Sport Schrank Mann Spielplatz Bahnhof Zug Stuhl Park Hund Bruder Vater Wald Baum Tunnel Husten Chef Lehrer Kaffee Apfel Koffer Löffel Freund Arzt Film Tag Tee',
+  der: 'Brief Kuchen Bus Schuh Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch Balkon Garten Kühlschrank Unfall Sport Schrank Mann Spielplatz Bahnhof Zug Stuhl Park Hund Bruder Vater Wald Baum Tunnel Husten Chef Lehrer Kaffee Apfel Koffer Löffel Freund Arzt Film Tag Tee',
   die: 'Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne Nachbarin Wand Stadt Post Apotheke U-Bahn Küche Tür Tochter Tante Freundin Lehrerin Schule Oma Mutter Bahn Frau Lampe Wohnung Frage Idee Schwester',
-  das: 'Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto Baby Kleid Fenster Zimmer Handy'
+  das: 'Restaurant Buch Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto Baby Kleid Fenster Zimmer Handy'
 };
 for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
   assert(!gender[w] || gender[w].has(a), `${w}: в словаре ${[...gender[w] || []]}, здесь ${a}`);
@@ -92,7 +92,8 @@ topics.forEach((t, n) => {
       assert(x.parts.split(' + ').pop().split(' ')[0] === x.art, `${say} — артикль не от последнего слова`);
     }
     // артикль в пропуске совпадает с родом слова, и только один вариант подходит
-    if (x.k === 'f') {
+    // («который» смотрит назад, на слово перед запятой: проверка ниже)
+    if (x.k === 'f' && !/^b1-relativ:/.test(x.p.includes(':') ? x.p : `${where}:${x.p}`)) {
       const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], word = o => o.toLowerCase().split(' ').pop(), bareArt = o => GLUED[word(o)] || likeEin(word(o)), art = bareArt(x.o[0]);
       const own = x.p.split(':').pop(), home = x.p.includes(':') ? x.p : `${where}:${x.p}`, base = DATIV.test(home) ? DAT : /^(a1-(akkusativ|nicht)|a2-(wowohin|perfekt|fuerohne|mein:wen))/.test(home) ? AKK : NOM, after = PREP.find(p => p[0].test(x.a));
       const map = after && !/wowohin/.test(home) ? { DAT, AKK }[after[1]] : base;
@@ -142,6 +143,17 @@ topics.forEach((t, n) => {
     assert.equal(x.o[0], want, `${where}: ${x.de}`);
   }
 
+  // «Который»: род — у слова перед запятой, форма — по роли внутри
+  if (where === 'b1-relativ') for (const x of own(t).filter(x => x.k === 'f' && /^(der|die|das|den|dem|denen)$/.test(x.o[0]))) {
+    const noun = /([A-ZÄÖÜ][a-zäöüß]+), (?:\S+ )?$/.exec(x.a)?.[1], prep = /, \S+ $/.test(x.a), say = `${where}: ${x.de}`;
+    const many = x.p === 'viele';
+    assert(noun && (many || gender[noun]), say + ' — нет рода: ' + noun);
+    const g = many ? 'viele' : [...gender[noun]][0], role = prep ? 2 : many || x.p === 'wer' ? 0 : 1;
+    const want = { der: ['der', 'den', 'dem'], die: ['die', 'die', 'der'], das: ['das', 'das', 'dem'], viele: ['die', 'die', 'denen'] }[g][role];
+    assert.equal(x.o[0], want, say);
+    assert.equal(prep, x.p === 'mit' || (many && want === 'denen'), say + ' — узор');
+  }
+
   // Карусель: от фразы к фразе меняется один кусок (артикль меняется вместе со словом)
   const bits = x => (x.k === 'b' ? [x.c.filter(c => /[vez]/.test(c[1])).map(c => c[0]).join('+'), ...x.c.filter(c => !/[vez]/.test(c[1])).map(c => c[0])]
     : x.k === 'f' ? (x.a + x.z).trim().split(/\s+/).filter(w => !/^(der|die|das|den|dem)$/i.test(w)) : null);
@@ -187,6 +199,15 @@ const mir = find('Mein Mann hilft mir oft.');
 for (const [order, verdict] of [['oft|hilft|mir|mein Mann', 'good'], ['oft|hilft|mein Mann|mir', 'good'], ['mir|hilft|mein Mann|oft', 'wrong'], ['mein Mann|mir|hilft|oft', 'wrong']]) assert.equal(M.judge(mir, order.split('|')), verdict, order);
 const mich = find('Morgen treffe ich mich mit Anna.');
 for (const [order, verdict] of [['ich|treffe|mich|morgen|mit Anna', 'good'], ['ich|treffe|morgen|mich|mit Anna', 'wrong'], ['morgen|treffe|mich|ich|mit Anna', 'wrong']]) assert.equal(M.judge(mich, order.split('|')), verdict, order);
+
+const gut = find('Ich kenne einen Arzt, der gut ist.');
+assert.equal(M.judge(gut, ['gut', 'der', 'ist']), 'wrong');
+const zu = find('Ich hoffe, dich bald zu sehen.');
+assert(!zu || M.judge(zu, ['dich', 'bald', 'sehen', 'zu']) === 'wrong');
+const um = find('Ich lerne Deutsch, um hier zu arbeiten.');
+for (const [order, verdict] of [['um|hier|zu|arbeiten', 'own'], ['um|zu|arbeiten|hier', 'wrong'], ['hier|um|zu|arbeiten', 'wrong']]) assert.equal(M.judge(um, order.split('|')), verdict, order);
+const passiv = find('Die Rechnung muss heute bezahlt werden.');
+for (const [order, verdict] of [['heute|muss|die Rechnung|bezahlt|werden', 'good'], ['die Rechnung|muss|heute|werden|bezahlt', 'wrong']]) assert.equal(M.judge(passiv, order.split('|')), verdict, order);
 
 /* ── Разминка ── */
 const now = new Date(2026, 11, 31, 12).getTime(), DAY = 86400000, day = Review.today(now);

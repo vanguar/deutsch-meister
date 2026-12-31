@@ -51,7 +51,7 @@ const GrammarModel = (() => {
     const fixed = mid.some(p => has(p, 'n'));
     // mir, mich, sich — сразу после глагола и «кто»; перед именем даже раньше «кто»
     const small = p => /^(mich|mir|dich|dir|sich|uns|euch|ihn|ihm|ihnen|Ihnen)$/.test(p[0]);
-    const named = who.length && !/^(ich|du|er|sie|es|wir|ihr|Sie|man|wer|was|das)$/.test(who[0][0]);
+    const named = who.length && !/^(ich|du|er|sie|es|wir|ihr|Sie|man|wer|was|das|der|die)$/.test(who[0][0]);
     function add(before, after) {
       after = [...after.filter(small), ...after.filter(p => !small(p))];
       if (named && before.at(-1) === who[0] && (before.length > 1 || last.length) && after.length && small(after[0]))

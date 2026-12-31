@@ -1,0 +1,80 @@
+group: complex
+lessons: b1-05 b1-04
+mark: um … zu, damit
+title: Чтобы: um … zu и damit | Щоб: um … zu і damit
+rule: Делает один и тот же — um … zu. Делают разные — damit. | Робить той самий — um … zu. Роблять різні — damit.
+note: После damit глагол в самом конце, как после weil. | Після damit дієслово в самому кінці, як після weil.
+term: Придаточные цели (Finalsätze) | Підрядні мети (Finalsätze)
+more: Ich lerne Deutsch, um hier zu arbeiten. Учу я и работать буду я — одного человека второй раз не называем. | Ich lerne Deutsch, um hier zu arbeiten. Вчу я і працюватиму я — ту саму людину вдруге не називаємо.
+more: Ich spreche langsam, damit du mich verstehst. Говорю я, понимаешь ты — нужно damit. | Ich spreche langsam, damit du mich verstehst. Говорю я, розумієш ти — потрібне damit.
+more: Damit возможно и про одного человека, но um … zu короче и привычнее. | Damit можливе і про одну людину, але um … zu коротше і звичніше.
+more: Так же устроены ohne … zu — «не сделав» и statt … zu — «вместо того чтобы»: Er geht, ohne zu fragen. | Так само побудовані ohne … zu — «не зробивши» і statt … zu — «замість того щоб»: Er geht, ohne zu fragen.
+more: Dass — не «чтобы» цели. Ich weiß, dass … — «знаю, что». | Dass — не «щоб» мети. Ich weiß, dass … — «знаю, що».
+table: кто делает ; пример | хто робить ; приклад
+table: один и тот же ; Ich spare, um ein Auto zu kaufen. | той самий ; Ich spare, um ein Auto zu kaufen.
+table: разные ; Ich spare, damit mein Sohn studieren kann. | різні ; Ich spare, damit mein Sohn studieren kann.
+table: не сделав ; Er geht, ohne zu fragen. | не зробивши ; Er geht, ohne zu fragen.
+pat um: Um стоит впереди, а zu и действие — в самом конце. | Um стоїть попереду, а zu і дія — у самому кінці.
+pat damit: Damit, потом «кто», глагол в самом конце. | Damit, потім «хто», дієслово в самому кінці.
+pat wahl: Назван второй человек — damit. Не назван — um … zu. | Названо другу людину — damit. Не названо — um … zu.
+pat trenn: Приставка впереди, zu внутри: ein-zu-kaufen. | Префікс попереду, zu всередині: ein-zu-kaufen.
+pat ohne: Не сделав чего-то — ohne … zu. Zu прямо перед действием. | Не зробивши чогось — ohne … zu. Zu прямо перед дією.
+
+== toon
+ich=Ich l.v=lerne d=Deutsch. er=Ich will.v=will hier=hier arb.e=arbeiten. | - | Кто учит? Я. Кто хочет работать? Тоже я. | Хто вчить? Я. Хто хоче працювати? Теж я.
+ich=Ich l.v=lerne d=Deutsch, um.p=um hier=hier zu.p=zu arb.e=arbeiten | Ich lerne Deutsch, um hier zu arbeiten. | Второе «я» не нужно: um … zu. | Друге «я» не потрібне: um … zu.
+ich=Ich l.v=spreche d=langsam. er=Du will.v=verstehst hier=mich. | - | Говорю я, а понимаешь ты. Нас двое. | Говорю я, а розумієш ти. Нас двоє.
+ich=Ich l.v=spreche d=langsam, um.p=damit er=du hier=mich will.v:конец/кінець=verstehst | Ich spreche langsam, damit du mich verstehst. | Двое — значит, damit. Глагол в конец. | Двоє — отже, damit. Дієслово в кінець.
+
+== repeat
+um | Ich lerne Deutsch, >> &um / hier / +zu / $arbeiten. | Я учу немецкий, чтобы здесь работать. | Я вчу німецьку, щоб тут працювати.
+damit | Ich spreche langsam, >> &damit / ^ihr / mich / $versteht. | Я говорю медленно, чтобы вы меня понимали. | Я говорю повільно, щоб ви мене розуміли.
+ohne | Er geht, >> &ohne / etwas / +zu / $sagen. | Он уходит, ничего не сказав. | Він іде, нічого не сказавши.
+
+== carousel
+um | Ich fahre in die Stadt, >> &um / Brot / +zu / $kaufen. | Я еду в город, чтобы купить хлеб. | Я їду в місто, щоб купити хліб.
+um | Ich fahre in die Stadt, >> &um / Schuhe / +zu / $kaufen. | Я еду в город, чтобы купить туфли. | Я їду в місто, щоб купити туфлі.
+um | Ich fahre in die Stadt, >> &um / ein Handy / +zu / $kaufen. | Я еду в город, чтобы купить телефон. | Я їду в місто, щоб купити телефон.
+trenn | Ich fahre in die Stadt, um {einzukaufen|zu einkaufen|einkaufen}. | Я еду в город, чтобы сделать покупки. | Я їду в місто, щоб зробити покупки.
+um | Ich nehme das Auto, >> &um / Zeit / +zu / $sparen. | Я беру машину, чтобы сэкономить время. | Я беру машину, щоб заощадити час.
+um | Ich nehme das Auto, >> &um / Geld / +zu / $sparen. | Я беру машину, чтобы сэкономить деньги. | Я беру машину, щоб заощадити гроші.
+damit | Ich mache das Licht an, >> &damit / ^ihr / besser / $seht. | Я включаю свет, чтобы вы лучше видели. | Я вмикаю світло, щоб ви краще бачили.
+damit | Ich mache das Licht an, >> &damit / ^ihr / alles / $seht. | Я включаю свет, чтобы вы всё видели. | Я вмикаю світло, щоб ви все бачили.
+damit | Ich mache das Licht an, >> &damit / ^ihr / alles / $findet. | Я включаю свет, чтобы вы всё нашли. | Я вмикаю світло, щоб ви все знайшли.
+wahl | Ich mache das Licht an, {damit|um} ihr lesen könnt. | Я включаю свет, чтобы вы могли читать. | Я вмикаю світло, щоб ви могли читати.
+um | Ich mache das Licht an, um {zu lesen|lesen}. | Я включаю свет, чтобы почитать. | Я вмикаю світло, щоб почитати.
+
+== mix
+wahl | ? Ich koche Suppe, damit Anna etwas isst. | Кто будет есть? ; Анна ; Тот, кто варит | Хто їстиме? ; Анна ; Той, хто варить
+um | Wir sparen, um ein Haus {zu kaufen|kaufen}. | Мы копим, чтобы купить дом. | Ми заощаджуємо, щоб купити будинок.
+wahl | Sie lernt viel, {um|damit} die Prüfung zu schaffen. | Она много учится, чтобы сдать экзамен. | Вона багато вчиться, щоб скласти іспит.
+b1-zuinf:ohne | Ich kann heute nicht {kommen|zu kommen}. | Я не могу сегодня прийти. | Я не можу сьогодні прийти.
+b1-relativ:wer | Das ist der Bus, {der|den|dem} zum Bahnhof fährt. | Это автобус, который идёт на вокзал. | Це автобус, який їде на вокзал.
+
+== solo
+um | Er geht zum Arzt, >> &um / ein Rezept / +zu / $holen. | Он идёт к врачу, чтобы взять рецепт. | Він іде до лікаря, щоб узяти рецепт. | x=holt
+damit | Wir sind leise, >> &damit / ^das Baby / $schläft. | Мы не шумим, чтобы малыш спал. | Ми не шумимо, щоб малюк спав. | x=schlafen
+wahl | Zieh die Jacke an, {damit|um} dir nicht kalt wird! | Надень куртку, чтобы тебе не было холодно! | Одягни куртку, щоб тобі не було холодно!
+trenn | Ich rufe an, um den Termin {abzusagen|zu absagen|absagen}. | Я звоню, чтобы отменить приём. | Я телефоную, щоб скасувати прийом.
+ohne | Anna geht aus dem Haus, >> &ohne / die Tür / +zu / $schließen. | Анна выходит из дома, не закрыв дверь. | Анна виходить із дому, не зачинивши двері. | x=um
+
+== extra
+um | Ich brauche das Handy, >> &um / dich / +zu / $sehen. | Мне нужен телефон, чтобы тебя видеть. | Мені потрібен телефон, щоб тебе бачити.
+um | Peter trinkt Kaffee, >> &um / _wach / +zu / $bleiben. | Петер пьёт кофе, чтобы не уснуть. | Петер п'є каву, щоб не заснути.
+um | Man braucht einen Ausweis, um das Paket {zu bekommen|bekommen}. | Нужно удостоверение, чтобы получить посылку. | Потрібне посвідчення, щоб отримати посилку.
+um | Wir fahren ans Meer, >> &um / uns / +zu / $erholen. | Мы едем на море, чтобы отдохнуть. | Ми їдемо на море, щоб відпочити.
+damit | Schreib es auf, >> &damit / ^du / _es / nicht / $vergisst! | Запиши, чтобы не забыть! | Запиши, щоб не забути!
+damit | Ich gebe euch den Schlüssel, damit ihr {hineinkommt|kommt hinein}. | Я дам вам ключ, чтобы вы могли войти. | Я дам вам ключ, щоб ви могли увійти.
+damit | Sie arbeitet viel, >> &damit / ^die Kinder / alles / $haben. | Она много работает, чтобы у детей всё было. | Вона багато працює, щоб діти все мали.
+damit | Ich erkläre es noch einmal, damit {alle es verstehen|alle verstehen es}. | Я объясню ещё раз, чтобы все поняли. | Я поясню ще раз, щоб усі зрозуміли.
+wahl | Mach das Fenster auf, {damit|um} frische Luft hereinkommt! | Открой окно, чтобы вошёл свежий воздух! | Відчини вікно, щоб увійшло свіже повітря!
+wahl | Ich stehe früh auf, {um|damit} pünktlich zu sein. | Я рано встаю, чтобы успеть вовремя. | Я рано встаю, щоб устигнути вчасно.
+wahl | Wir helfen ihm, {damit|um} er schneller fertig ist. | Мы ему помогаем, чтобы он закончил быстрее. | Ми йому допомагаємо, щоб він закінчив швидше.
+wahl | ? Er ruft an, um zu helfen. | Кто поможет? ; Тот, кто звонит ; Тот, кому звонят | Хто допоможе? ; Той, хто телефонує ; Той, кому телефонують
+trenn | Sie steht auf, um das Fenster {zuzumachen|zu zumachen|zumachen}. | Она встаёт, чтобы закрыть окно. | Вона встає, щоб зачинити вікно.
+trenn | Ich brauche Zeit, um mich {auszuruhen|zu ausruhen|ausruhen}. | Мне нужно время, чтобы отдохнуть. | Мені потрібен час, щоб відпочити.
+trenn | Er kommt, um uns {abzuholen|zu abholen|abholen}. | Он приедет, чтобы нас забрать. | Він приїде, щоб нас забрати.
+trenn | Wir treffen uns, um {fernzusehen|zu fernsehen|fernsehen}. | Мы встречаемся, чтобы посмотреть телевизор. | Ми зустрічаємося, щоб подивитися телевізор.
+ohne | Er arbeitet zehn Stunden, >> &ohne / eine Pause / +zu / $machen. | Он работает десять часов без перерыва. | Він працює десять годин без перерви.
+ohne | Sie nimmt mein Fahrrad, ohne {zu fragen|fragen}. | Она берёт мой велосипед, не спросив. | Вона бере мій велосипед, не спитавши.
+ohne | Iss nicht, >> &ohne / die Hände / +zu / $waschen! | Не ешь, не помыв руки! | Не їж, не помивши руки!
