@@ -1268,6 +1268,10 @@ const Reader = (() => {
     const info  = ReaderTip.lookup(st.gloss, token);
     if (!info || !info.entry) return;
 
+    if (typeof WordWatch !== 'undefined') {
+      WordWatch.open({ de: info.lemma, a: info.entry.art, pos: info.entry.pos, ru: info.entry.ru, s: WordWatch.source(st.bookId) });
+    }
+
     const bs = el.closest('.bs');
     const rec = ReaderWords.add(info, {
       form: el.textContent,

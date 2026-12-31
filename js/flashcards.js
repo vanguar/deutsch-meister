@@ -347,6 +347,10 @@ const Flashcards = (() => {
     elCard.classList.toggle('flipped', flipped);
     if (flipped) {
       setActions(true);
+      // перевод открыт (js/word-watch.js); карточки книги сообщают о себе сами
+      if (mode === 'lesson' && typeof WordWatch !== 'undefined' && typeof LessonRender !== 'undefined') {
+        WordWatch.open({ ...LessonRender.cardRef(deck[current]), s: WordWatch.source(LESSON_DATA.id) });
+      }
       // Озвучка на перевороте — поведение уроков. В произвольном режиме
       // модуль не озвучивает: там свои кнопки 🔊 у вызывающей стороны.
       if (mode === 'lesson') TTS.speak(deck[current].de, { noticeHost: elCard.closest('.flashcard-section') });
@@ -414,6 +418,29 @@ const Flashcards = (() => {
     updateDot(current, 'done');
     if (typeof cfg.onGood === 'function') safeCall(cfg.onGood, card);
     nextCard();
+  }
+
+  /* ── Убрать карточку из сессии и вернуть (произвольный режим) ── */
+
+  // Карточка уходит вместе со своим повтором в конце очереди
+  function drop() {
+    const card = deck[current];
+    if (!card || !live || mode !== 'custom') return null;
+    for (let i = deck.length - 1; i >= current; i--) if (deck[i] === card) deck.splice(i, 1);
+    tally.repeat = tally.repeat.filter(c => c !== card);
+    card.__requeued = false;
+    cardStates[card._id] = 'gone';
+    showCard(current);
+    return card;
+  }
+
+  // false — сессия уже закончилась, вернуть карточку некуда
+  function restore(card) {
+    if (!card || !live || mode !== 'custom' || deck.includes(card)) return false;
+    deck.splice(current, 0, card);
+    cardStates[card._id] = '';
+    showCard(current);
+    return true;
   }
 
   function safeCall(fn, arg) {
@@ -531,6 +558,7 @@ const Flashcards = (() => {
     Array.from(elDots.children).forEach((dot, i) => {
       dot.className = 'fc-dot' + (cardStates[i] ? ' ' + cardStates[i] : '') +
         (live && deck[current]?._id === i ? ' current' : '');
+      dot.hidden = cardStates[i] === 'gone';
     });
   }
 
@@ -561,7 +589,7 @@ const Flashcards = (() => {
   }
 
   /* Expose button handlers to HTML onclick */
-  return { init, destroy, flip, handleAgain, handleGood };
+  return { init, destroy, flip, handleAgain, handleGood, drop, restore };
 })();
 
 /* Aliases for HTML onclick attributes */

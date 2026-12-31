@@ -53,6 +53,45 @@
 .rv-ex-de { color: var(--text-strong); font-size: 16px; }
 .rv-ex-ru { margin-top: 2px; color: var(--text-muted); font-size: 14px; }
 
+/* ── Умное слово: подпись под карточкой, «Убрать» и «Вернуть» ── */
+.rv-smart, .rv-undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding-block: 6px;
+  padding-inline: 14px 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rv-smart[hidden], .rv-undo[hidden], .rv-from[hidden] { display: none; }
+.rv-undo { margin: 0 0 14px; }
+.rv-undo b { color: var(--text-strong); overflow-wrap: anywhere; }
+.rv-smart p { margin: 0; min-width: 0; }
+.rv-from { display: block; width: fit-content; color: var(--accent2-text); text-decoration: underline; text-underline-offset: 3px; }
+.rv-from b { font-weight: 600; }
+.rv-link {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  border-radius: var(--r-md);
+  color: var(--accent2-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rv-link:hover { background: var(--surface2); }
+.rv-link:focus-visible, .rv-from:focus-visible { outline: 2px solid var(--accent2-text); outline-offset: 2px; }
+.rv-note { margin: 22px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; text-align: center; }
+.rv-note + .rv-how { margin-top: 14px; }
+
 .rv-result {
   margin-top: 6px;
   padding: 26px 20px 22px;

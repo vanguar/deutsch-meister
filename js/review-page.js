@@ -11,6 +11,8 @@
    • после сессии — итог и, если остались слова, «Ещё N»;
    • слово дня (поле parts) — особая карточка: на обороте слово
      разъезжается на части, под ними перевод и пример с озвучкой;
+   • умное слово (js/word-watch.js) — под карточкой видно, сколько раз его
+     открывали и где; «Убрать» снимает его с повторения, «Вернуть» отменяет;
    • +10 XP за первую завершённую сессию дня (событие review:<день>,
      повтор не начисляет второй раз).
    ═══════════════════════════════════════════════ */
@@ -26,6 +28,8 @@
   let deck = [];
   let missed = new Set();     // «Не помню» в этой сессии
   let stats = null;
+  let left = 0;               // сколько слов было на сегодня в начале сессии
+  let removed = null;         // последнее убранное слово, пока его можно вернуть
   let screen = 'loading';     // loading | session | empty | clear | done
 
   function plural(n, one, few, many) {
@@ -77,7 +81,7 @@
     if (kind === 'empty') {
       ico = '🃏';
       title = 'Пока нечего повторять';
-      text = 'Здесь будут слова пройденных уроков. Пройдите карточки в любом уроке — и слова появятся в повторении.';
+      text = 'Здесь будут слова пройденных уроков и слова, перевод которых вы часто открываете. Пройдите карточки в любом уроке — и слова появятся в повторении.';
       course.hidden = false;
     } else if (kind === 'clear') {
       title = 'На сегодня всё';
@@ -113,15 +117,15 @@
     }
     const due = new Set(p.due.map(it => it.de));
     deck = Review.session(p).map(it => ({
-      de: it.de, ru: it.ru, ipa: it.ipa || '', a: it.a || '', w: it.w || it.de,
+      // key — ключ в dm_review, de — что на карточке и что звучит
+      key: it.de, smart: smartOf(p, it), de: it.smart ? (it.a ? it.a + ' ' : '') + it.w : it.de, ru: it.ru, ipa: it.ipa || '', a: it.a || '', w: it.w || it.de,
       fresh: !due.has(it.de),
       parts: it.parts, cut: it.cut, k: it.k, ex: it.ex, exRu: it.exRu
     }));
     missed = new Set();
     stats = { done: 0, missed: 0, xp: 0 };
-    status(p.total > deck.length
-      ? `Сегодня ${p.total} ${word(p.total)} · эта порция — ${deck.length}`
-      : `Сегодня ${p.total} ${word(p.total)} · около ${Review.minutes(p.total)} мин`);
+    left = p.total;
+    paintToday();
     screen = 'session';
     $('rvResult').hidden = true;
     $('rvSession').hidden = false;
@@ -135,18 +139,90 @@
       onShow: paintCard,
       onFlip: (card, flipped) => { $('rvCard').classList.toggle('is-open', flipped); if (flipped) speak(card.de); },
       onAgain: card => {
-        if (!missed.has(card.de)) { missed.add(card.de); stats.missed++; stats.done++; }
-        Review.answer(card.de, false);
+        if (!missed.has(card.key)) { missed.add(card.key); stats.missed++; stats.done++; }
+        forgetRemoved();
+        Review.answer(card.key, false);
       },
       onGood: card => {
         // вспомнил со второго раза — ответ «Не помню» уже записан, слово завтра
-        if (missed.has(card.de)) return;
+        forgetRemoved();
+        if (missed.has(card.key)) return;
         stats.done++;
-        Review.answer(card.de, true);
+        Review.answer(card.key, true);
       },
       onDone: finish
     });
     try { $('rvCard').focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function paintToday() {
+    status(left > deck.length
+      ? `Сегодня ${left} ${word(left)} · эта порция — ${deck.length}`
+      : `Сегодня ${left} ${word(left)} · около ${Review.minutes(left)} мин`);
+  }
+
+  /* ── умное слово: сколько раз открывали, где, «Убрать» и «Вернуть» ── */
+  const SOURCES = { book: 'Книга', news: 'Новости', history: 'История Германии', feast: 'Праздники', land: 'Земли Германии',
+    drive: 'Автошкола', lesson: 'Урок', dict: 'Словарь' };
+
+  function smartOf(p, it) {
+    const m = p.smart.get(it.de);
+    return m && (it.smart || m.ready) && m.n ? { key: m.key, n: m.n, s: m.s } : null;
+  }
+
+  function paintSmart(card) {
+    const s = card.smart;
+    $('rvSmart').hidden = !s;
+    if (!s) return;
+    $('rvSmartText').textContent = s.n >= ProgressModel.SMART.KEEP
+      ? `Вы открывали это слово ${s.n} раз или больше`
+      : plural(s.n, `Вы открывали это слово ${s.n} раз`, `Вы открывали это слово ${s.n} раза`, `Вы открывали это слово ${s.n} раз`);
+    const [kind, id] = s.s.split(/:(.*)/), link = $('rvSmartFrom');
+    link.replaceChildren();
+    link.hidden = !SOURCES[kind];
+    if (link.hidden) return;
+    link.href = WordWatch.sourceHref(s.s) || 'index.html';
+    link.append(el('span', '', SOURCES[kind]));
+    if (kind === 'lesson' && id) {
+      const n = el('b', '', id.replace('-', '·').toUpperCase());
+      n.dir = 'ltr';
+      link.append(' ', n);
+    }
+  }
+
+  function paintRemoved() {
+    $('rvUndo').hidden = !removed;
+    if (removed) $('rvUndoWord').textContent = removed.de;
+  }
+  function forgetRemoved() { removed = null; paintRemoved(); }
+
+  function removeWord() {
+    // сначала отметка, потом карточка: последняя карточка сразу считает итог
+    const card = shown;
+    if (!card || !card.smart) return;
+    stopSpeech();
+    WordWatch.remove(card.smart.key);
+    removed = card;
+    left = Math.max(0, left - 1);
+    if (missed.delete(card.key)) { stats.missed--; stats.done--; }
+    deck = deck.filter(c => c.key !== card.key);
+    if (deck.length) paintToday();
+    paintRemoved();
+    Flashcards.drop();
+    if (screen === 'session') $('rvCard').focus({ preventScroll: true });
+  }
+
+  function restoreWord() {
+    const card = removed;
+    if (!card) return;
+    WordWatch.restore(card.smart.key);
+    forgetRemoved();
+    if (screen === 'session' && Flashcards.restore(card)) {
+      left++;
+      deck.push(card);
+      paintToday();
+      $('rvCard').focus({ preventScroll: true });
+    } else start();
   }
 
   function el(tag, cls, text) {
@@ -192,9 +268,12 @@
   }
 
   // Лицо карточки; пометка «новое»
+  let shown = null;
   function paintCard(card) {
     stopSpeech();
+    shown = card;
     paintWord(card);
+    paintSmart(card);
     const de = $('rvCardDE');
     de.textContent = '';
     const w = softCut(card);
@@ -210,6 +289,8 @@
   }
 
   function finish() {
+    // все карточки сессии убраны: повторять было нечего, итога и опыта нет
+    if (!stats.done) { start(); return; }
     if (stats.done && typeof Progress !== 'undefined') {
       const before = Progress.getXP();
       Progress.addXP(XP_PER_DAY, 'review:' + Review.today());
@@ -273,7 +354,9 @@
     document.title = t(document.title);
     $('rvAgain').addEventListener('click', () => Flashcards.handleAgain());
     $('rvGood').addEventListener('click', () => Flashcards.handleGood());
-    $('rvMore').addEventListener('click', start);
+    $('rvRemove').addEventListener('click', removeWord);
+    $('rvRestore').addEventListener('click', restoreWord);
+    $('rvMore').addEventListener('click', () => { forgetRemoved(); start(); });
     $('rvRetry').addEventListener('click', load);
     // пришёл прогресс из облака (другое устройство): экран «пусто» или
     // «на сегодня всё» мог устареть. Идущую сессию и итог не трогаем.

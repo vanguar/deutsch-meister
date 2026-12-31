@@ -1789,6 +1789,72 @@ Kraft|сила|Существительное|in Kraft treten — вступат
     return String(str || '').match(/[A-Za-zÄäÖöÜüßÉé]+/g) || [];
   }
 
+  /* ── Словарная форма слова из подсказки ──
+     «ging», «gegangen» и «gehen» — одно слово для js/word-watch.js. Форму
+     приводим, только если это прямо сказано в словаре подсказок («Partizip II
+     от kaufen», «der Baum → die Bäume»), в таблицах форм урока или в LEMMAS
+     (сверено с глоссариями книг и новостей: tools/test_word_watch.js).
+     Не сказано — слово считается само по себе, без догадок.            */
+  const LEMMAS = `
+ankommen:angekommen antworten:antwortet arbeiten:arbeitete,gearbeitet backen:gebacken bauen:gebaut beginnen:beginnt bekannt:bekannter bellen:bellt
+beschließen:beschlossen bestehen:besteht bestellen:bestellt bestätigen:bestätigt betrachten:betrachtet betragen:beträgt bezahlen:bezahlte
+bleiben:bleibst brauchen:braucht das_Angebot:Angebot das_Auto:Auto das_Beispiel:Beispiel das_Bier:Bier das_Bild:Bild das_Blau:Blau das_Boot:Boot
+das_Brot:Brot das_Bruttoinlandsprodukt:Bruttoinlandsprodukt das_Buch:Buch,Bücher das_Dach:Dach das_Datum:Datum das_Deutsch:Deutsch das_Eis:Eis
+das_Ende:Ende das_Englisch:Englisch das_Ergebnis:Ergebnis,Ergebnisse das_Erstaunen:Erstaunen das_Fahrrad:Fahrrad das_Fenster:Fenster
+das_Foto:Foto,Fotos das_Gedicht:Gedicht das_Geld:Geld das_Gesetz:Gesetze das_Glas:Glas das_Haus:Haus,Hause,Häuser das_Instrument:Instrument
+das_Jahr:Jahr,Jahre das_Kind:Kind,Kinder das_Land:Ländern,Land das_Medikament:Medikamente das_Meer:Meer,Meere das_Metall:Metall das_Ohr:Ohren
+das_Oktoberfest:Oktoberfest das_Papier:Papier das_Plastik:Plastik das_Problem:Problem,Probleme das_Projekt:Projekt das_Prozent:Prozent das_Team:Team
+das_Thema:Thema das_Ticket:Ticket das_Wasser:Wasser das_Wetter:Wetter das_Wochenende:Wochenende das_Wort:Wort das_Zeichen:Zeichen das_Zentrum:Zentrum
+das_Ziel:Ziel dauern:dauert,dauerte denken:denke,denkt der_Abend:Abend der_Abschied:Abschied der_Abschluss:Abschluss der_Angriff:Angriff
+der_Aufschwung:Aufschwung der_August:August der_Bahnhof:Bahnhof der_Baum:Bäume der_Bereich:Bereich der_Druck:Druck der_Erfolg:Erfolg der_Euro:Euro
+der_Faden:Faden der_Fall:Fall der_Film:Film der_Freund:Freunde,Freunden der_Fuß:Fuß der_Garten:Garten der_Glückwunsch:Glückwunsch der_Grund:Grund
+der_Hals:Hals der_Himmel:Himmel der_Hund:Hund der_Kaffee:Kaffee der_Konsum:Konsum der_Kopf:Kopf der_Kuchen:Kuchen der_Laden:Laden der_Mann:Mann
+der_Meister:Meister der_Mensch:Mensch,Menschen der_Mindestlohn:Mindestlohn der_Moment:Moment der_Monat:Monat,Monaten der_Montag:Montag der_Platz:Platz
+der_Punkt:Punkt der_Rahmen:Rahmen der_Rand:Rande der_Rat:Rat der_Schlüssel:Schlüssel der_Schutz:Schutz der_Sonntag:Sonntag der_Spaß:Spaß
+der_Staat:Staat der_Stau:Stau der_Sturm:Sturm der_Tag:Tag,Tage der_Tisch:Tisch der_Umweltschutz:Umweltschutz der_Vergleich:Vergleich der_Wald:Wälder
+der_Zug:Zug,Züge deutsch:deutschen die_Angst:Angst die_Arbeit:Arbeit die_Aufgabe:Aufgabe,Aufgaben die_Bildung:Bildung die_Blume:Blumen die_Dame:Damen
+die_Daten:Daten die_Diskussion:Diskussion die_Ecke:Ecke die_Energie:Energien die_Entschuldigung:Entschuldigung die_Erde:Erde die_Farbe:Farben
+die_Firma:Firma die_Frau:Frau die_Gleichheit:Gleichheit die_Hilfe:Hilfe die_Inflation:Inflation die_Investition:Investitionen
+die_Jahreszeit:Jahreszeit die_Karte:Karte die_Katze:Katze die_Kraft:Kraft die_Kritik:Kritik die_Leute:Leute die_Maßnahme:Maßnahmen die_Medien:Medien
+die_Meinung:Meinung die_Minute:Minuten die_Mutter:Mutter die_Mütze:Mütze die_Nacht:Nacht die_Nase:Nase die_Natur:Natur die_Party:Party
+die_Qualifikation:Qualifikationen die_Regierung:Regierung die_Rolle:Rolle die_Rücksicht:Rücksicht die_Schlussfolgerung:Schlussfolgerung
+die_Schule:Schule die_Sprache:Sprache die_Stadt:Stadt die_Stelle:Stelle die_Steuer:Steuern die_Studie:Studie die_Stunde:Stunde,Stunden
+die_Stärke:Stärke,Stärken die_Tochter:Tochter die_Tür:Tür die_Uhr:Uhr die_Untersuchung:Untersuchung die_Veränderung:Veränderung die_Wand:Wand
+die_Woche:Woche die_Zeit:Zeit die_Zeitung:Zeitung die_Zukunft:Zukunft die_Zusammenarbeit:Zusammenarbeit die_Überzeugung:Überzeugung die_Übung:Übung
+diskutieren:diskutiert drücken:drückt dürfen:darf ergreifen:ergriffen erhöhen:erhöht erinnern:erinnere erschöpfen:erschöpft erschüttern:erschüttert
+erzählen:erzählt essen:gegessen fahren:fahre,fährt finden:gefunden folgen:folgt folgend:folgendes fotografieren:fotografiert fragen:gefragt
+freuen:freue froh:frohes fördern:fördert fühlen:fühlt führen:führt geben:gab gehen:gingen gern:gerne glauben:glaube groß:großes gut:besser,guter,gutes
+haben:hab,hätte handeln:gehandelt heißen:heißt helfen:half hoch:hohes hängen:hängt kaufen:kaufte kennen:kenne kochen:koche kosten:kostet können:konnte
+landen:landet lassen:lässt laufen:gelaufen,läuft lauten:lautet lehren:lehrt lesen:gelesen,las letzte:letzten liegen:gelegen,liegt link:linke
+lächeln:lächelte lösen:gelöst mögen:mag müssen:mussten neu:neue,neuen,neuer nächste:nächsten,nächstes planen:geplant recht:rechten regnen:regnet
+rot:roten rufen:ruf sagen:gesagt scheitern:scheiterte schlafen:schläft schlagen:schlug schwimmen:geschwommen schützen:schützt sehen:gesehen
+sein:gewesen,sei,seid sinken:gesunken sitzen:sitzt sollen:sollte,sollten sozial:soziale sparen:spart sprechen:gesprochen,spreche,spricht stark:starker
+steigen:gestiegen,steigt,steigende stoßen:gestoßen suchen:sucht treffen:getroffen trinken:getrunken vergessen:vergisst verstehen:verstehe,versteht
+verändern:verändert voll:vollem warm:warme,wärmer wenig:weniger werden:würde wichtig:wichtigen wissen:gewusst,wüsste zerstören:zerstört ärgern:ärgert
+öffentlich:öffentlichen,öffentliche öffnen:geöffnet
+`;
+  const KIND_POS = {
+    'Артикль': 'артикль', 'Предлог': 'предл.', 'Союз': 'союз', 'Частица': 'частица', 'Отрицание': 'частица',
+    'Местоимение': 'мест.', 'Притяжательное': 'мест.', 'Указательное': 'мест.', 'Вопросительное слово': 'мест.',
+    'Числительное': 'числ.', 'Название': 'геогр.', 'Имя': 'имя', 'Фамилия': 'имя'
+  };
+  const isUpper = w => /^[A-ZÄÖÜ]/.test(w);
+
+  function lemmaFrom(word, info) {
+    const detail = String(info.detail || ''), ru = String(info.ru || '');
+    let m = /(?:^|\s)(?:от|склонённая форма) ([a-zäöüß]+)/.exec(detail) || /форма (sein)/.exec(ru)
+      || /^([a-zäöüß]+): (?:Präteritum|Konjunktiv)/.exec(detail)
+      || /^(?:ich|du|er|er\/sie\/es|wir|ihr) [^()—;,]+ \(([a-zäöüß]+n)\)/.exec(detail);
+    if (m) return { de: m[1], a: '' };
+    m = /(?:^|: )(der|die|das) ([A-ZÄÖÜ][a-zäöüß]+) → (?:der|die|das|den|des|Herrn)/.exec(detail);
+    if (m) return { de: m[2], a: m[1] };
+    m = /\((der|die|das) ([A-ZÄÖÜ][a-zäöüß]+)\)/.exec(detail);
+    if (m) return { de: m[2], a: m[1] };
+    m = /^(der|die|das) ([A-ZÄÖÜ][A-Za-zäöüß]+)(?:$| —)/.exec(detail);
+    if (m && m[2] === word) return { de: word, a: m[1] };
+    return null;
+  }
+
   function addInfo(map, word, info) {
     const key = keyOf(word);
     if (!key) return;
@@ -1797,8 +1863,10 @@ Kraft|сила|Существительное|in Kraft treten — вступат
       kind: info.kind || 'Слово',
       translations: [],
       details: [],
-      conjugations: []
+      conjugations: [],
+      lemmas: []
     };
+    if (info.lemma && !current.lemmas.some(l => l.de === info.lemma.de && l.a === info.lemma.a)) current.lemmas.push(info.lemma);
 
     if (info.word && String(info.word).length > String(current.word || '').length) current.word = info.word;
     if (info.kind && current.kind === 'Слово') current.kind = info.kind;
@@ -1814,7 +1882,12 @@ Kraft|сила|Существительное|in Kraft treten — вступат
     COURSE_WORDS_RAW.trim().split(/\n+/).forEach(line => {
       const [word, ru, kind = 'Слово', detail = ''] = line.split('|').map(part => part.trim());
       if (!word || !ru) return;
-      addInfo(map, word, { word, ru, kind, detail });
+      addInfo(map, word, { word, ru, kind, detail, lemma: lemmaFrom(word, { ru, detail }) });
+    });
+    LEMMAS.trim().split(/\s+/).forEach(line => {
+      const [lemma, forms] = line.split(':');
+      const [a, de] = lemma.includes('_') ? lemma.split('_') : ['', lemma];
+      if (forms) forms.split(',').forEach(word => { if (map.has(keyOf(word))) addInfo(map, word, { word, lemma: { de, a } }); });
     });
   }
 
@@ -1833,8 +1906,10 @@ Kraft|сила|Существительное|in Kraft treten — вступат
   function addNounForms(map, term, ru, detail) {
     const headword = vocabularyHeadword(term);
     const overrideForms = NOUN_FORM_OVERRIDES[keyOf(headword)] || [];
+    const article = (/^(der|die|das) /.exec(String(term || '')) || [])[1] || '';
     overrideForms.forEach(form => addInfo(map, form.word, {
       ...form,
+      lemma: { de: headword, a: article },
       ru: form.ru || ru,
       kind: form.kind || 'Форма слова',
       detail: form.detail || detail
@@ -1849,6 +1924,7 @@ Kraft|сила|Существительное|in Kraft treten — вступат
     const overrideForms = VERB_FORM_OVERRIDES[lower] || [];
     overrideForms.forEach(form => addInfo(map, form.word, {
       word: form.word,
+      lemma: { de: headword, a: '' },
       kind: 'Форма глагола',
       ru: form.ru || ru,
       detail: form.detail || detail
@@ -1863,6 +1939,7 @@ Kraft|сила|Существительное|in Kraft treten — вступат
       { word: `${stem}t`, detail: `er/sie/es ${stem}t · ihr ${stem}t` }
     ].forEach(form => addInfo(map, form.word, {
       word: form.word,
+      lemma: { de: headword, a: '' },
       kind: 'Форма глагола',
       ru,
       detail: form.detail
@@ -1881,22 +1958,29 @@ Kraft|сила|Существительное|in Kraft treten — вступат
   function buildWordLexicon() {
     const map = new Map();
     Object.entries({ ...BASIC_WORDS, ...EXTRA_WORDS })
-      .forEach(([word, info]) => addInfo(map, word, { ...info, word }));
+      .forEach(([word, info]) => addInfo(map, word, { ...info, word, lemma: lemmaFrom(word, info) }));
     addCourseWords(map);
-    COMMON_VERB_FORMS.forEach(([word, ru, detail]) => addInfo(map, word, {
-      word,
-      kind: 'Форма глагола',
-      ru,
-      detail
-    }));
+    let verb = '';   // формы идут сразу за своим инфинитивом
+    COMMON_VERB_FORMS.forEach(([word, ru, detail]) => {
+      if (detail === 'Infinitiv' || word === 'möchten') verb = word;
+      addInfo(map, word, {
+        word,
+        lemma: lemmaFrom(word, { detail }) || { de: verb, a: '' },
+        kind: 'Форма глагола',
+        ru,
+        detail
+      });
+    });
     addPhraseNoteTerms(map);
 
     (LESSON_DATA?.vocabulary || []).forEach(w => {
       const clean = String(w.de || '').replace(/\([^)]*\)/g, '').split(',')[0].trim();
       const detail = [w.article, w.ipa, clean && clean !== w.de ? clean : ''].filter(Boolean).join(' · ');
+      const own = wordsOf(clean).filter(x => !/^(der|die|das|ein|eine|einen|sich)$/i.test(x));
       addGermanTerm(map, w.de, w.ru, {
         kind: 'Словарь урока',
-        detail
+        detail,
+        lemma: own.length === 1 ? { de: own[0], a: w.article || (/^(der|die|das) (?=[A-ZÄÖÜ])/.exec(clean) || [])[1] || '' } : null
       });
       addNounForms(map, w.de, w.ru, detail);
       addVerbForms(map, w.de, w.ru, detail);
@@ -1943,19 +2027,66 @@ Kraft|сила|Существительное|in Kraft treten — вступат
     return wordLexicon.get(keyOf(word));
   }
 
+  // Данные урока уже переведены, общий словарь ещё может быть на русском.
+  // Предпочитаем текущий язык; немецкие формы не считаем переводом.
+  function translationOf(info) {
+    const translations = (info?.translations || []).map(value =>
+      window.I18N ? I18N.t(value) : value);
+    const cyrillic = /[А-Яа-яЁёІіЇїЄєҐґ]/;
+    const alphabet = window.I18N?.lang === 'ar' ? /[\u0600-\u06ff]/ : cyrillic;
+    return translations.find(value => alphabet.test(value))
+      || translations.find(value => cyrillic.test(value)) || '';
+  }
+
+  // «ging» → { de: 'gehen', a: '' }; несколько вариантов или ни одного — само слово
+  // first — слово стоит в начале фразы; в середине заглавная буква — это
+  // существительное, и «Reise» нельзя приводить к «reisen»
+  function lemmaOf(word, first = true) {
+    const info = getWordInfo(word);
+    const noun = isUpper(word);
+    if (!info) return { de: word, a: '' };
+    const pick = upper => {
+      const list = info.lemmas.filter(l => isUpper(l.de) === upper);
+      const names = [...new Set(list.map(l => l.de))];
+      if (names.length > 1) return { de: names.includes(word) ? word : '', a: '' };
+      const articles = [...new Set(list.map(l => l.a).filter(Boolean))];
+      return names.length ? { de: names[0], a: articles.length === 1 ? articles[0] : '' } : null;
+    };
+    const found = pick(noun) || (noun && first ? pick(false) : null);
+    if (found && found.de) return found;
+    // «Sehr» в начале фразы — то же, что «sehr»
+    const nounKind = /^(Существительное|Форма (мн|Genitiv|Dativ|слова)|Название|Имя|Фамилия|Сокращение|Слово|Буква|Словарь)/.test(info.kind);
+    return { de: noun && first && !nounKind ? word.toLowerCase() : word, a: '' };
+  }
+  const posOf = word => KIND_POS[(getWordInfo(word)?.kind || '').split(' / ')[0]] || '';
+
+  // Слово под пальцем для js/word-watch.js
+  function wordRef(word, first = true) {
+    const lemma = lemmaOf(word, first), ref = { de: lemma.de, a: lemma.a, pos: posOf(word), ru: '' };
+    if (lemma.de !== word) ref.ru = translationOf(getWordInfo(lemma.de));
+    if (!ref.ru) {
+      ref.ru = translationOf(getWordInfo(word));
+      if (lemma.de.toLowerCase() !== word.toLowerCase()) ref.form = word;   // перевод — от формы
+    }
+    return ref;
+  }
+
+  // Карточка урока. «um … zu», «der (Dativ Fem.)» — служебные, если служебно каждое слово
+  function cardRef(card) {
+    const clean = String(card.de || '').replace(/\([^)]*\)/g, ' ').split('→')[0];
+    const words = wordsOf(card.article ? clean.replace(/^(der|die|das) /, '') : clean);
+    const affix = /^\s*-/.test(clean);
+    const pos = words.map(posOf);
+    return { de: card.de, a: card.article || '', ru: card.ru, ipa: card.ipa || '',
+      pos: affix || (words.length && pos.every(p => p && typeof ReaderWords !== 'undefined' && ReaderWords.isFunctionPos(p))) ? 'частица' : '' };
+  }
+
   function renderWordTip(word) {
     const info = getWordInfo(word);
     if (!info) return '';
 
     const title = info?.word || word;
-    // Данные урока уже переведены, общий словарь ещё может быть на русском.
-    // Предпочитаем текущий язык; немецкие формы не считаем переводом.
-    const translations = (info?.translations || []).map(value =>
-      window.I18N ? I18N.t(value) : value);
-    const cyrillic = /[А-Яа-яЁёІіЇїЄєҐґ]/;
-    const alphabet = window.I18N?.lang === 'ar' ? /[\u0600-\u06ff]/ : cyrillic;
-    const translation = translations.find(value => alphabet.test(value))
-      || translations.find(value => cyrillic.test(value)) || '';
+    const translation = translationOf(info);
     const kind = info?.kind || 'Слово';
     const details = (info?.details || []).filter(Boolean).slice(0, 2);
     const conjugations = (info?.conjugations || []).slice(0, 3);
@@ -2080,6 +2211,17 @@ Kraft|сила|Существительное|in Kraft treten — вступат
     // Внутри открытой подсказки: кнопка «озвучить» и наведение не закрывают её
     const inOpenTip = target => !!(activeWordTip && target?.closest && activeWordTip.tip.contains(target));
 
+    // Перевод открыли пальцем или щелчком: наведение мыши, повторный тап по
+    // открытой подсказке и кнопка звука не считаются (js/word-watch.js)
+    let tapped = null;
+    const isPinned = el => activeWordTip?.el === el && wordTipPinned;
+    const watch = el => {
+      if (typeof WordWatch === 'undefined') return;
+      const before = el.previousElementSibling ? el.previousSibling.textContent : '';
+      const first = !el.previousElementSibling || /[.!?:„“"«–…]\s*$/.test(before);
+      WordWatch.open({ ...wordRef(el.dataset.speech, first), s: WordWatch.source(LESSON_DATA?.id) });
+    };
+
     document.addEventListener('mouseover', event => {
       if (inOpenTip(event.target)) { clearTimeout(wordTipCloseTimer); return; }
       const el = wordTipTarget(event.target);
@@ -2115,7 +2257,10 @@ Kraft|сила|Существительное|in Kraft treten — вступат
       }
       const el = wordTipTarget(event.target);
       if (el) {
+        const fresh = tapped === el || !isPinned(el);
+        tapped = null;
         openWordTip(el, true);
+        if (fresh) watch(el);
       } else {
         closeWordTips();
       }
@@ -2125,6 +2270,7 @@ Kraft|сила|Существительное|in Kraft treten — вступат
       if (inOpenTip(event.target)) return;
       const el = wordTipTarget(event.target);
       if (el) {
+        if (!isPinned(el)) tapped = el;   // засчитает click: начало прокрутки — не открытие
         openWordTip(el, true);
       } else {
         closeWordTips();
@@ -2579,7 +2725,7 @@ Kraft|сила|Существительное|in Kraft treten — вступат
     renderFillBlanks();
   }
 
-  return { init, wordHtml: renderWord, initWordTips, renderNav, renderVocab, renderPhrases, conjugationRows };
+  return { init, wordRef, cardRef, wordHtml: renderWord, initWordTips, renderNav, renderVocab, renderPhrases, conjugationRows };
 })();
 
 /* ── Global helpers called from inline HTML ── */

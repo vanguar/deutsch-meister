@@ -37,12 +37,23 @@ const ReaderWords = (() => {
   // Всё остальное (сущ., гл., прил., нареч., субст. прил., прозвище,
   // выраж., геогр.) — полнозначное. Неизвестный pos тоже считается
   // полнозначным: новая часть речи не должна молча исчезать из сборника.
-  const FUNCTION_POS = ['артикль', 'предл.', 'союз', 'частица',
-                        'мест.', 'межд.', 'числ.'];
+  // Пометы — на всех языках глоссариев: запись, собранная по-украински,
+  // остаётся служебной и после смены языка. اتحاد — «союз» в арабских новостях.
+  const FUNCTION_POS = ['артикль', 'предл.', 'предлог', 'союз', 'частица',
+                        'мест.', 'местоим.', 'межд.', 'числ.'];
+  const FUNCTION_POS_TR = /^(прийм\.|прийменник|спол\.|частка|займ\.|виг\.|أداة تعريف|حرف جر|أداة ربط|اتحاد|أداة|ضمير|تعجّب|عدد)$/;
 
   function isFunctionPos(pos) {
     const value = String(pos || '').trim();
-    return FUNCTION_POS.some(item => item === value || (window.I18N && I18N.t(item) === value));
+    return FUNCTION_POS_TR.test(value) || FUNCTION_POS.some(item => item === value || (window.I18N && I18N.t(item) === value));
+  }
+
+  // Имена, прозвища и названия мест: в сборнике книги они остаются,
+  // но сами в «Повторение слов» не приходят (js/word-watch.js).
+  const NAME_POS = /^(геогр\.|имя|имя собств\.|прозвище|ім'я|власна назва|прізвисько|جغرافيا|الاسم|اسم علم|لقب)$/;
+
+  function isNamePos(pos) {
+    return NAME_POS.test(String(pos || '').trim());
   }
 
   // Список исключений ПО ЛЕММЕ, отдельно от pos. Нужен потому, что
@@ -227,7 +238,9 @@ const ReaderWords = (() => {
     return true;
   }
 
-  return { load, save, all, get, count, countContent, isMarked, isFunction,
-           isFunctionPos, isFunctionLemma, isFunctionWord,
+  function book() { return bookId; }
+
+  return { load, save, all, get, count, countContent, isMarked, isFunction, book,
+           isFunctionPos, isFunctionLemma, isFunctionWord, isNamePos,
            add, setStatus, remove };
 })();
