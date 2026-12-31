@@ -14,8 +14,9 @@ const GROUPS = [['order', 'Порядок слов', 'Порядок слів'],
 const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte', 'a1-vokal',
   'a2-perfekt', 'a2-perfektsein', 'a2-dativ', 'a2-mirmich', 'a2-wowohin', 'a2-weildass',
   'a2-modal', 'a2-warhatte', 'a2-mein', 'a2-fuerohne', 'a2-wenn', 'a2-adjektiv',
-  'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb',
-  'b1-relativ', 'b1-zuinf', 'b1-umzu', 'b1-praep', 'b1-wuerde', 'b1-passiv'];
+  'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb', 'a2-vergleich', 'a2-futur',
+  'b1-relativ', 'b1-zuinf', 'b1-umzu', 'b1-praep', 'b1-wuerde', 'b1-passiv',
+  'b1-genitiv', 'b1-ndekl', 'b1-ohneart', 'b1-woerter'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 
@@ -24,7 +25,8 @@ const ROLE = { '*': 'v', '^': 's', '+': 'e', '&': 'c', '!': 'q', '~': 'f', _: 'n
 
 function pick(pair, lang, where) {
   need(pair.length === 2 && pair.every(s => s && s.trim()), `${where}: нужны русский и украинский — ${pair.join(' | ')}`);
-  const s = pair[LANGS.indexOf(lang)].trim();
+  // «-sten» не рвётся на переносе строки: неразрывный дефис
+  const s = pair[LANGS.indexOf(lang)].trim().replace(/(^|[\s(«])-(?=\p{L})/gu, '$1\u2011');
   need(!WRONG[lang].test(s), `${where}: это не ${lang}: ${s}`);
   return s;
 }

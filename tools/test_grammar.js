@@ -20,9 +20,9 @@ const gender = {};
 for (const w of json('data/vocab/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 for (const w of json('data/compounds/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 const MORE = {
-  der: 'Brief Kuchen Bus Schuh Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch Balkon Garten Kühlschrank Unfall Sport Schrank Mann Spielplatz Bahnhof Zug Stuhl Park Hund Bruder Vater Wald Baum Tunnel Husten Chef Lehrer Kaffee Apfel Koffer Löffel Freund Arzt Film Tag Tee',
-  die: 'Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne Nachbarin Wand Stadt Post Apotheke U-Bahn Küche Tür Tochter Tante Freundin Lehrerin Schule Oma Mutter Bahn Frau Lampe Wohnung Frage Idee Schwester',
-  das: 'Restaurant Buch Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto Baby Kleid Fenster Zimmer Handy'
+  der: 'Kunde Student Appetit Honig Eintritt Dank Reißverschluss Fahrer Verkäufer Staubsauger Fernseher Brief Kuchen Bus Schuh Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch Balkon Garten Kühlschrank Unfall Sport Schrank Mann Spielplatz Bahnhof Zug Stuhl Park Hund Bruder Vater Wald Baum Tunnel Husten Chef Lehrer Kaffee Apfel Koffer Löffel Freund Arzt Film Tag Tee',
+  die: 'Chefin Gesundheit Rechnung Möglichkeit Lieferung Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne Nachbarin Wand Stadt Post Apotheke U-Bahn Küche Tür Tochter Tante Freundin Lehrerin Schule Oma Mutter Bahn Frau Lampe Wohnung Frage Idee Schwester',
+  das: 'Essen Spielzeug Öl Brötchen Tässchen Restaurant Buch Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto Baby Kleid Fenster Zimmer Handy'
 };
 for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
   assert(!gender[w] || gender[w].has(a), `${w}: в словаре ${[...gender[w] || []]}, здесь ${a}`);
@@ -35,7 +35,7 @@ const NOM = { der: 'der', die: 'die', das: 'das', ein: 'der das', eine: 'die' };
 // mein, dein, unser… меняются как ein
 const likeEin = w => w.replace(/^(?:mein|dein|sein|kein|unser|ihr|euer|eur)(e[nmr]?)?$/, (m, e) => 'ein' + (e || ''));
 const PREP = [[/\b(mit|bei|zu|von|aus|nach|seit) $/i, 'DAT'], [/\b(für|ohne|durch|gegen|um) $/i, 'AKK']];
-const PLURAL = new Set('Lampen Autos Schuhe Kinder Bücher Häuser Lehrer Nachbarn'.split(' '));
+const PLURAL = new Set('Lampen Autos Schuhe Kinder Bücher Häuser Lehrer Nachbarn Eltern Eier Äpfel Leute Möbel Haare Erdbeeren'.split(' '));
 const AKK = { den: 'der', einen: 'der', keinen: 'der', meinen: 'der', die: 'die', eine: 'die', keine: 'die', meine: 'die', das: 'das', ein: 'das', kein: 'das', mein: 'das' };
 
 // После mit, bei, zu и на вопрос «где?»
@@ -93,7 +93,7 @@ topics.forEach((t, n) => {
     }
     // артикль в пропуске совпадает с родом слова, и только один вариант подходит
     // («который» смотрит назад, на слово перед запятой: проверка ниже)
-    if (x.k === 'f' && !/^b1-relativ:/.test(x.p.includes(':') ? x.p : `${where}:${x.p}`)) {
+    if (x.k === 'f' && !/^b1-(relativ|genitiv):/.test(x.p.includes(':') ? x.p : `${where}:${x.p}`)) {
       const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], word = o => o.toLowerCase().split(' ').pop(), bareArt = o => GLUED[word(o)] || likeEin(word(o)), art = bareArt(x.o[0]);
       const own = x.p.split(':').pop(), home = x.p.includes(':') ? x.p : `${where}:${x.p}`, base = DATIV.test(home) ? DAT : /^(a1-(akkusativ|nicht)|a2-(wowohin|perfekt|fuerohne|mein:wen))/.test(home) ? AKK : NOM, after = PREP.find(p => p[0].test(x.a));
       const map = after && !/wowohin/.test(home) ? { DAT, AKK }[after[1]] : base;
@@ -141,6 +141,31 @@ topics.forEach((t, n) => {
     const s = x.a + x.z, i = x.p === 'mir' ? 1 : 0;
     const want = /\bich\b/i.test(s) ? ['mich', 'mir'][i] : /\bdu\b|^Beeil /.test(s) ? ['dich', 'dir'][i] : /\bwir\b/i.test(s) ? 'uns' : /\bihr\b|^Setzt /.test(s) ? 'euch' : 'sich';
     assert.equal(x.o[0], want, `${where}: ${x.de}`);
+  }
+
+  // Чей? der и das — des и -s, die и «их много» — der
+  if (where === 'b1-genitiv') for (const x of own(t).filter(x => x.k === 'f' && x.p !== 'name')) {
+    const say = `${where}: ${x.de}`, [, det, noun] = /(\S+) ([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.p === 's' ? /(\S+) $/.exec(x.a)[1] + ' ' + x.o[0] : x.o[0] + x.z);
+    const bare = [noun.replace(/es$/, ''), noun.replace(/s$/, '')].find(w => w !== noun && gender[w] && !gender[w].has('die'));
+    assert(/^(Wegen|Trotz|Während) $/.test(x.a) === (x.p === 'wegen'), say + ' — узор');
+    if (/es$/.test(det)) assert(bare, say + ' — нужно слово с der или das и -s');
+    else assert(/^(der|meiner|unserer)$/.test(det) && (PLURAL.has(noun) || gender[noun]?.has('die')), say + ' — нужно слово с die или много');
+  }
+  // Без артикля хвостик как у артикля
+  if (where === 'b1-ohneart') for (const x of own(t).filter(x => x.k === 'f')) {
+    const noun = /^ ([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)[1], say = `${where}: ${x.de}`, many = x.p === 'viele';
+    assert(many ? PLURAL.has(noun) : gender[noun], say + ' — нет рода: ' + noun);
+    const g = many ? '' : [...gender[noun]][0], dat = /\b(mit|bei) $/i.test(x.a);
+    assert.equal(dat, x.p === 'mit', say + ' — узор');
+    const want = many ? 'e' : dat ? (g === 'die' ? 'er' : 'em') : g === 'die' ? 'e' : g === 'das' ? 'es' : x.p === 'en' ? 'en' : 'er';
+    assert.equal(/(en|em|er|es|e)$/.exec(x.o[0])[1], want, say + ' — хвостик');
+    if (!dat && !many) assert.equal(x.p, want, say + ' — узор');
+  }
+  // Лишнее -n: только не на вопрос «кто?»
+  if (where === 'b1-ndekl') for (const x of own(t).filter(x => x.k === 'f')) {
+    const say = `${where}: ${x.de}`, bare = /^(Mein|Unser|Der|Wie heißt der|Guten Tag,|) ?$/.test(x.a);
+    assert.equal(!/(n|en)$/.test(x.o[0]), bare, say);
+    assert(x.p === 'herr' || bare === (x.p === 'wer'), say + ' — узор');
   }
 
   // «Который»: род — у слова перед запятой, форма — по роли внутри

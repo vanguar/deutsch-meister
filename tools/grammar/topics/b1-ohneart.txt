@@ -1,0 +1,83 @@
+group: cases
+lessons: b1-09
+mark: guter Kaffee
+title: Без артикля: guter Kaffee, kaltes Wasser | Без артикля: guter Kaffee, kaltes Wasser
+rule: Артикля нет — его хвостик берёт само слово: der Kaffee — guter Kaffee. | Артикля немає — його хвостик бере саме слово: der Kaffee — guter Kaffee.
+note: Так же: das Wasser — kaltes Wasser. Mit dem Wasser — mit kaltem Wasser. | Так само: das Wasser — kaltes Wasser. Mit dem Wasser — mit kaltem Wasser.
+term: Склонение прилагательных без артикля | Відмінювання прикметників без артикля
+more: Без артикля чаще всего стоят еда, напитки, вещества, погода и пожелания: Guten Appetit! | Без артикля найчастіше стоять їжа, напої, речовини, погода і побажання: Guten Appetit!
+more: Почему Guten Morgen, а не guter? Это сокращение от «Желаю доброе утро»: ich wünsche einen guten Morgen. | Чому Guten Morgen, а не guter? Це скорочення від «Бажаю доброго ранку»: ich wünsche einen guten Morgen.
+more: После чисел и viele, einige, wenige — так же, как без артикля: viele nette Leute, zwei kleine Kinder. | Після чисел і viele, einige, wenige — так само, як без артикля: viele nette Leute, zwei kleine Kinder.
+more: После alle, diese, keine — уже -en: alle netten Leute. | Після alle, diese, keine — уже -en: alle netten Leute.
+table: вопрос ; der ; das ; die ; много | запитання ; der ; das ; die ; багато
+table: кто? что? ; guter Kaffee ; kaltes Wasser ; frische Milch ; rote Äpfel | хто? що? ; guter Kaffee ; kaltes Wasser ; frische Milch ; rote Äpfel
+table: кого? что? ; guten Kaffee ; kaltes Wasser ; frische Milch ; rote Äpfel | кого? що? ; guten Kaffee ; kaltes Wasser ; frische Milch ; rote Äpfel
+table: с чем? ; mit gutem Kaffee ; mit kaltem Wasser ; mit frischer Milch ; mit roten Äpfeln | з чим? ; mit gutem Kaffee ; mit kaltem Wasser ; mit frischer Milch ; mit roten Äpfeln
+pat er: Слово с der, артикля нет — хвостик -er. | Слово з der, артикля немає — хвостик -er.
+pat es: Слово с das, артикля нет — хвостик -es. | Слово з das, артикля немає — хвостик -es.
+pat e: Слово с die, артикля нет — хвостик -e. | Слово з die, артикля немає — хвостик -e.
+pat en: Пью, покупаю, желаю что? Der стал бы den — хвостик -en. | П'ю, купую, бажаю що? Der став би den — хвостик -en.
+pat viele: Вещей много, артикля нет — хвостик -e. | Речей багато, артикля немає — хвостик -e.
+pat mit: После mit и bei: der и das — -em, die — -er. | Після mit і bei: der та das — -em, die — -er.
+
+== toon
+d.der=der g=gute k.der=Kaffee | der gute Kaffee | Артикль на месте. Он показывает род. | Артикль на місці. Він показує рід.
+g=gut +e.der=er k.der=Kaffee | guter Kaffee | Артикль ушёл — слово взяло его -er. | Артикль пішов — слово взяло його -er.
+g=kalt +e.das=es k.das=Wasser | kaltes Wasser | Было бы das — значит, -es. | Було б das — отже, -es.
+m.p=mit g=kalt +e.das=em k.das=Wasser | mit kaltem Wasser | Было бы mit dem — значит, -em. | Було б mit dem — отже, -em.
+
+== repeat
+er | Das ist {guter|gutes|gute} Kaffee. | Это хороший кофе. | Це хороша кава.
+es | Ich trinke {kaltes|kalter|kalte} Wasser. | Я пью холодную воду. | Я п'ю холодну воду.
+en | Ich mag {starken|starker|starkes} Kaffee. | Я люблю крепкий кофе. | Я люблю міцну каву.
+
+== carousel
+es | Ich trinke {warmes|warmer|warme} Wasser. | Я пью тёплую воду. | Я п'ю теплу воду.
+es | Ich trinke {deutsches|deutscher|deutsche} Bier. | Я пью немецкое пиво. | Я п'ю німецьке пиво.
+e | Ich trinke {warme|warmes|warmen} Milch. | Я пью тёплое молоко. | Я п'ю тепле молоко.
+e | Ich trinke {kalte|kaltes|kalten} Milch. | Я пью холодное молоко. | Я п'ю холодне молоко.
+e | Ich kaufe {frische|frisches|frischen} Milch. | Я покупаю свежее молоко. | Я купую свіже молоко.
+en | Ich kaufe {frischen|frischer|frisches} Fisch. | Я покупаю свежую рыбу. | Я купую свіжу рибу.
+en | Ich kaufe {frischen|frischer|frisches} Käse. | Я покупаю свежий сыр. | Я купую свіжий сир.
+viele | Ich kaufe {frische|frischer|frisches} Eier. | Я покупаю свежие яйца. | Я купую свіжі яйця.
+viele | Ich kaufe {rote|roter|rotes} Äpfel. | Я покупаю красные яблоки. | Я купую червоні яблука.
+mit | Ich backe mit {frischer|frische|frischen} Milch. | Я пеку на свежем молоке. | Я печу на свіжому молоці.
+mit | Ich backe mit {warmem|warmen|warmes} Wasser. | Я пеку на тёплой воде. | Я печу на теплій воді.
+
+== mix
+en | ? Wir kaufen frisches Brot und alten Käse. | Что свежее? ; Хлеб ; Сыр | Що свіже? ; Хліб ; Сир
+en | {Guten|Guter|Gutes} Appetit! | Приятного аппетита! | Смачного!
+viele | Ich habe zwei {kleine|kleinen|kleiner} Kinder. | У меня двое маленьких детей. | У мене двоє маленьких дітей.
+a2-adjektiv:e | Das {neue|neuer|neues} Handy ist teuer. | Новый телефон дорогой. | Новий телефон дорогий.
+b1-ndekl:herr | Ich schreibe an {Herrn|Herr|Herren} Weber. | Я пишу господину Веберу. | Я пишу пану Веберу.
+
+== solo
+er | {Frischer|Frisches|Frische} Fisch ist gesund. | Свежая рыба полезна. | Свіжа риба корисна.
+es | Heute haben wir {schönes|schöner|schöne} Wetter. | Сегодня у нас хорошая погода. | Сьогодні в нас гарна погода.
+e | Ich habe {große|großer|großes} Angst vor Spinnen. | Я очень боюсь пауков. | Я дуже боюся павуків.
+en | {Schönen|Schöner|Schönes} Tag noch! | Хорошего дня! | Гарного дня!
+mit | Ich esse Brot mit {weicher|weiche|weichen} Butter. | Я ем хлеб с мягким маслом. | Я їм хліб із м'яким маслом.
+
+== extra
+er | {Schwarzer|Schwarzes|Schwarze} Tee ist mir zu stark. | Чёрный чай для меня слишком крепкий. | Чорний чай для мене занадто міцний.
+er | Das ist {echter|echtes|echte} Honig. | Это настоящий мёд. | Це справжній мед.
+er | {Starker|Starkes|Starke} Regen kommt aus dem Westen. | С запада идёт сильный дождь. | Із заходу йде сильний дощ.
+er | Heute ist {freier|freies|freie} Eintritt. | Сегодня вход свободный. | Сьогодні вхід вільний.
+es | Das ist {frisches|frischer|frische} Brot. | Это свежий хлеб. | Це свіжий хліб.
+es | {Gutes|Guter|Gute} Essen muss nicht teuer sein. | Хорошая еда не обязательно дорогая. | Гарна їжа не обов'язково дорога.
+es | Sie hat {blondes|blonder|blonden} Haar. | У неё светлые волосы. | У неї світле волосся.
+es | Ich suche {billiges|billiger|billige} Spielzeug. | Я ищу недорогие игрушки. | Я шукаю недорогі іграшки.
+e | {Gute|Guter|Gutes} Besserung! | Выздоравливайте! | Одужуйте!
+e | {Gute|Guter|Gutes} Reise! | Счастливого пути! | Щасливої дороги!
+e | Das ist {harte|harter|hartes} Arbeit. | Это тяжёлая работа. | Це важка робота.
+en | {Guten|Guter|Gutes} Morgen, Frau Koch! | Доброе утро, госпожа Кох! | Доброго ранку, пані Кох!
+en | {Vielen|Vieler|Vieles} Dank für Ihre Hilfe! | Большое спасибо за Вашу помощь! | Дуже дякую за Вашу допомогу!
+en | Peter trinkt gern {roten|roter|rotes} Wein. | Петер любит красное вино. | Петер любить червоне вино.
+viele | Hier wohnen viele {nette|netten|netter} Leute. | Здесь живёт много приятных людей. | Тут живе багато приємних людей.
+viele | Wir brauchen {neue|neuer|neues} Möbel. | Нам нужна новая мебель. | Нам потрібні нові меблі.
+viele | Sie hat {lange|langer|langes} Haare. | У неё длинные волосы. | У неї довге волосся.
+viele | {Süße|Süßer|Süßes} Erdbeeren sind lecker. | Сладкая клубника вкусная. | Солодка полуниця смачна.
+mit | Wir essen Fisch mit {grünem|grünen|grünes} Salat. | Мы едим рыбу с зелёным салатом. | Ми їмо рибу із зеленим салатом.
+mit | Ich koche mit {gutem|guten|gutes} Öl. | Я готовлю на хорошем масле. | Я готую на добрій олії.
+mit | Bei {schlechtem|schlechten|schlechtes} Wetter bleiben wir hier. | В плохую погоду мы остаёмся здесь. | У погану погоду ми залишаємося тут.
+mit | Das ist ein Kleid mit {langem|langen|langes} Reißverschluss. | Это платье с длинной молнией. | Це сукня з довгою блискавкою.

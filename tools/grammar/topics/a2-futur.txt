@@ -1,0 +1,82 @@
+group: verbs
+lessons: a2-19
+mark: ich werde lernen
+title: Буду и стану: werden | Буду і стану: werden
+rule: «Буду» — это werde, а действие стоит в самом конце. | «Буду» — це werde, а дія стоїть у самому кінці.
+note: Есть слово «завтра» — хватит обычной формы: Ich komme morgen. | Є слово «завтра» — досить звичайної форми: Ich komme morgen.
+term: Будущее время (Futur I) | Майбутній час (Futur I)
+more: В жизни о планах чаще говорят просто: Ich komme morgen. Werden — для обещаний, прогнозов и твёрдых намерений. | У житті про плани частіше кажуть просто: Ich komme morgen. Werden — для обіцянок, прогнозів і твердих намірів.
+more: Действие в конце — в той форме, что в словаре: ich werde lernen, без zu. | Дія в кінці — у тій формі, що в словнику: ich werde lernen, без zu.
+more: Без второго действия werden значит «становиться»: Er wird Arzt. Es wird dunkel. | Без другої дії werden означає «ставати»: Er wird Arzt. Es wird dunkel.
+more: Не путайте с ich will — «я хочу». Ich will lernen — «хочу учиться», ich werde lernen — «буду учиться». | Не плутайте з ich will — «я хочу». Ich will lernen — «хочу вчитися», ich werde lernen — «буду вчитися».
+table: кто ; werden | хто ; werden
+table: ich ; werde | ich ; werde
+table: du ; wirst | du ; wirst
+table: er, sie, es ; wird | er, sie, es ; wird
+table: ihr ; werdet | ihr ; werdet
+table: wir, sie, Sie ; werden | wir, sie, Sie ; werden
+pat form: Ich werde, du wirst, er wird, wir werden, ihr werdet. | Форми такі: ich werde, du wirst, er wird, wir werden, ihr werdet.
+pat ende: Werden стоит вторым, а действие — в самом конце. | Werden стоїть другим, а дія — у самому кінці.
+pat morgen: Время уже названо — хватит обычной формы, без werden. | Час уже названо — досить звичайної форми, без werden.
+pat beruf: Второго действия нет — werden значит «становиться». | Другої дії немає — werden означає «ставати».
+
+== toon
+i=Ich w.v=lerne v=viel | Ich lerne viel. | Так есть сейчас. | Так є зараз.
+i=Ich w.v=werde v=viel l.e:конец/кінець=lernen | Ich werde viel lernen. | Буду: werde, а действие в конце. | Буду: werde, а дія в кінці.
+i=Du w.v=wirst v=viel l.e:конец/кінець=lernen | Du wirst viel lernen. | А ты — wirst. | А ти — wirst.
+i=Ich w.v=komme v=morgen | Ich komme morgen. | Сказали «завтра» — werde уже не нужно. | Сказали «завтра» — werde вже не потрібне.
+i=Ich w.v=werde v=Koch | Ich werde Koch. | Без второго действия — «стану». | Без другої дії — «стану».
+
+== repeat
+ende | ^ich / *werde / viel / +lernen. | Я буду много учиться. | Я багато вчитимуся.
+form | Morgen {wird|werdet|werden} es regnen. | Завтра будет дождь. | Завтра буде дощ.
+beruf | Meine Tochter {wird|werdet|werden} Ärztin. | Моя дочь станет врачом. | Моя донька стане лікаркою.
+
+== carousel
+form | Ich {werde|wird|bin} viel lesen. | Я буду много читать. | Я багато читатиму.
+form | Ich {werde|wird|bin} viel schlafen. | Я буду много спать. | Я багато спатиму.
+form | Wir {werden|werdet|sind} viel schlafen. | Мы будем много спать. | Ми багато спатимемо.
+form | Wir {werden|werdet|sind} viel reisen. | Мы будем много путешествовать. | Ми багато подорожуватимемо.
+form | Ihr {werdet|werden|seid} viel reisen. | Вы, друзья, будете много путешествовать. | Ви, друзі, багато подорожуватимете.
+form | Du {wirst|werdest|bist} viel reisen. | Ты будешь много путешествовать. | Ти багато подорожуватимеш.
+ende | ^wir / *werden / bald / +umziehen. | Мы скоро переедем. | Ми скоро переїдемо.
+ende | ^wir / *werden / bald / +heiraten. | Мы скоро поженимся. | Ми скоро одружимося.
+ende | ^wir / *werden / im Sommer / +heiraten. | Мы летом поженимся. | Ми влітку одружимося.
+beruf | Mein Sohn {wird|werdet|werden} Koch. | Мой сын станет поваром. | Мій син стане кухарем.
+beruf | Mein Sohn {wird|werdet|werden} Lehrer. | Мой сын станет учителем. | Мій син стане вчителем.
+
+== mix
+beruf | ? Peter wird Vater. | Что скоро будет? ; У Петера родится ребёнок ; К Петеру приедет отец | Що скоро буде? ; У Петера народиться дитина ; До Петера приїде батько
+morgen | ? Ich komme morgen. | Когда это будет? ; Завтра ; Это уже было | Коли це буде? ; Завтра ; Це вже було
+form | Wann {wirst|wird|werdest} du mich besuchen? | Когда ты навестишь меня? | Коли ти відвідаєш мене?
+a2-vergleich:als | Der Zug ist schneller {als|wie|dass} das Auto. | Поезд быстрее машины. | Потяг швидший за машину.
+a2-sich:mich | Wir freuen {uns|euch|sich} auf den Urlaub. | Мы с радостью ждём отпуска. | Ми з радістю чекаємо на відпустку.
+
+== solo
+form | Das {wird|werdet|werden} schon klappen. | Всё получится. | Усе вийде.
+ende | *wirst / ^du / mir / +helfen? | Ты мне поможешь? | Ти мені допоможеш? | x=wird
+morgen | nächste Woche / *fliegen / ^wir / nach Spanien. | На следующей неделе мы летим в Испанию. | Наступного тижня ми летимо до Іспанії. | x=sind
+beruf | Was willst du später {werden|wirst|geworden}? | Кем ты хочешь потом стать? | Ким ти хочеш потім стати?
+ende | Ich werde dich nie {vergessen|vergesse|zu vergessen}. | Я тебя никогда не забуду. | Я тебе ніколи не забуду.
+
+== extra
+form | Ich {werde|wird|bin} auf dich warten. | Я буду тебя ждать. | Я чекатиму на тебе.
+form | Morgen {wird|werdet|werden} die Sonne scheinen. | Завтра будет светить солнце. | Завтра світитиме сонце.
+form | Die Kinder {werden|wird|werdet} sich freuen. | Дети обрадуются. | Діти зрадіють.
+form | {Werdet|Werden|Wird} ihr am Samstag kommen? | Вы, друзья, придёте в субботу? | Ви, друзі, прийдете в суботу?
+form | Sie {werden|wird|werdet} das schaffen, Frau Koch! | У Вас всё получится, госпожа Кох! | У Вас усе вийде, пані Кох!
+ende | ^ich / *werde / weniger Zucker / +essen. | Я буду есть меньше сахара. | Я їстиму менше цукру.
+ende | !wo / *werdet / ^ihr / +wohnen? | Где вы, друзья, будете жить? | Де ви, друзі, житимете?
+ende | Das Paket wird morgen {ankommen|ankommt|angekommen}. | Посылка придёт завтра. | Посилка прийде завтра.
+ende | Nächstes Jahr werden wir ein Haus {kaufen|kauft|gekauft}. | В следующем году мы купим дом. | Наступного року ми купимо будинок.
+ende | ^der Chef / *wird / _das / _nicht / +verstehen. | Начальник этого не поймёт. | Начальник цього не зрозуміє.
+morgen | Morgen {arbeite|arbeitet|arbeiten} ich nicht. | Завтра я не работаю. | Завтра я не працюю.
+morgen | ^ich / *rufe / dich / später / +an. | Я позвоню тебе позже. | Я подзвоню тобі пізніше.
+morgen | am Montag / *beginnt / ^der Kurs. | В понедельник начинается курс. | У понеділок починається курс.
+morgen | Wir {sehen|seht|sieht} uns morgen! | Увидимся завтра! | Побачимося завтра!
+morgen | *kommst / ^du / morgen / zu uns? | Ты придёшь к нам завтра? | Ти прийдеш до нас завтра?
+beruf | Es {wird|werdet|werden} dunkel. | Темнеет. | Темніє.
+beruf | Mein Vater {wird|wirst|werden} morgen sechzig. | Моему отцу завтра исполнится шестьдесят. | Моєму батькові завтра виповниться шістдесят.
+beruf | Das Wetter {wird|werdet|werden} besser. | Погода становится лучше. | Погода стає кращою.
+beruf | Zieh dich warm an, sonst {wirst|werdest|wird} du krank! | Оденься теплее, иначе заболеешь! | Одягнися тепліше, інакше захворієш!
+beruf | Im Herbst {werden|wird|werdet} die Blätter gelb. | Осенью листья желтеют. | Восени листя жовтіє.

@@ -1,0 +1,85 @@
+group: words
+lessons: a2-18
+mark: schneller als
+title: Быстрее и лучше всего: schneller, am besten | Швидше і найкраще: schneller, am besten
+rule: Сравниваем — хвостик -er и слово als. Больше всех — am … -sten. | Порівнюємо — хвостик -er і слово als. Найбільше — am … -sten.
+note: Одинаково — so … wie: so groß wie du. | Однаково — so … wie: so groß wie du.
+term: Степени сравнения (Komparativ, Superlativ) | Ступені порівняння (Komparativ, Superlativ)
+more: Слова «более» по-немецки нет: не mehr schnell, а schneller. | Слова «більш» німецькою немає: не mehr schnell, а schneller.
+more: В коротких словах a, o, u часто получают точки: alt — älter, groß — größer, jung — jünger. | У коротких словах a, o, u часто отримують крапки: alt — älter, groß — größer, jung — jünger.
+more: Эти запоминаем: gut — besser — am besten, viel — mehr — am meisten, gern — lieber — am liebsten, hoch — höher — am höchsten. | Ці запам'ятовуємо: gut — besser — am besten, viel — mehr — am meisten, gern — lieber — am liebsten, hoch — höher — am höchsten.
+more: В разговоре можно услышать größer wie. В письме и на экзамене верно только größer als. | У розмові можна почути größer wie. На письмі та на іспиті правильно лише größer als.
+more: После t, d, s, ß, z вставляют e: kalt — am kältesten, kurz — am kürzesten. Но groß — am größten. | Після t, d, s, ß, z вставляють e: kalt — am kältesten, kurz — am kürzesten. Але groß — am größten.
+table: слово ; больше ; больше всего | слово ; більше ; найбільше
+table: schnell ; schneller ; am schnellsten | schnell ; schneller ; am schnellsten
+table: alt ; älter ; am ältesten | alt ; älter ; am ältesten
+table: gut ; besser ; am besten | gut ; besser ; am besten
+table: viel ; mehr ; am meisten | viel ; mehr ; am meisten
+table: gern ; lieber ; am liebsten | gern ; lieber ; am liebsten
+pat er: Сравниваем — в конце -er. Буквы a, o, u часто получают точки. | Порівнюємо — у кінці -er. Літери a, o, u часто отримують крапки.
+pat als: Старше, быстрее, больше кого-то — als. | Старший, швидший, більший за когось — als.
+pat am: Больше всех — am впереди и -sten в конце. | Найбільше — am попереду і -sten у кінці.
+pat sonder: Эти слова особые: gut — besser, viel — mehr, gern — lieber. | Ці слова особливі: gut — besser, viel — mehr, gern — lieber.
+pat wie: Одинаково или «не такой, как» — so … wie. | Однаково або «не такий, як» — so … wie.
+
+== toon
+b=Der_Bus v.v=ist s.e=schnell | Der Bus ist schnell. | Просто быстрый. | Просто швидкий.
+b=Der_Zug v.v=ist s.e=schnell +er.p=er als.p=als d=der_Bus | Der Zug ist schneller als der Bus. | Быстрее: хвостик -er и слово als. | Швидше: хвостик -er і слово als.
+b=Das_Flugzeug v.v=ist am.p=am s.e=schnell +er.p=sten | Das Flugzeug ist am schnellsten. | Быстрее всех: am впереди, -sten в конце. | Найшвидше: am попереду, -sten у кінці.
+b=Der_Bus v.v=ist am.p=so s.e=schnell als.p=wie d=das_Auto | Der Bus ist so schnell wie das Auto. | Одинаково: so … wie, без хвостика. | Однаково: so … wie, без хвостика.
+
+== repeat
+er | Der Zug ist {schneller|schnell|am schnellsten} als der Bus. | Поезд быстрее автобуса. | Потяг швидший за автобус.
+sonder | Tee schmeckt mir {besser|guter|gut} als Kaffee. | Чай мне нравится больше, чем кофе. | Чай мені смакує більше, ніж кава.
+am | Im Mai ist es hier {am schönsten|am schönste|schönsten}. | Красивее всего здесь в мае. | Найгарніше тут у травні.
+
+== carousel
+er | Mein Bruder ist {älter|alter|alt} als ich. | Мой брат старше меня. | Мій брат старший за мене.
+er | Mein Bruder ist {größer|großer|groß} als ich. | Мой брат выше меня. | Мій брат вищий за мене.
+er | Mein Bruder ist {stärker|starker|stark} als ich. | Мой брат сильнее меня. | Мій брат сильніший за мене.
+er | Mein Bruder ist {jünger|junger|jung} als du. | Мой брат моложе тебя. | Мій брат молодший за тебе.
+als | Mein Bruder ist älter {als|wie|dass} du. | Мой брат старше тебя. | Мій брат старший за тебе.
+wie | Mein Bruder ist so alt {wie|als|dass} du. | Моему брату столько же лет, сколько тебе. | Моєму братові стільки ж років, скільки тобі.
+wie | Mein Bruder ist so groß {wie|als|dass} du. | Мой брат такого же роста, как ты. | Мій брат такий самий на зріст, як ти.
+am | Unser Auto fährt {am schnellsten|am schnellste|schnellsten}. | Наша машина едет быстрее всех. | Наша машина їде найшвидше.
+am | Unser Auto ist {am kleinsten|am kleinste|kleinsten}. | Наша машина меньше всех. | Наша машина найменша.
+sonder | Der Bus ist {besser|guter|gut} als das Auto. | Автобус лучше машины. | Автобус кращий за машину.
+sonder | Der Bus ist {höher|hocher|hoch} als das Auto. | Автобус выше машины. | Автобус вищий за машину.
+
+== mix
+wie | ? Anna ist nicht so groß wie Maria. | Кто выше? ; Мария ; Анна | Хто вищий? ; Марія ; Анна
+sonder | Ich trinke {lieber|mehr gern|gern} Tee als Kaffee. | Я охотнее пью чай, чем кофе. | Я охочіше п'ю чай, ніж каву.
+am | Was isst du {am liebsten|am liebste|liebsten}? | Что ты любишь есть больше всего? | Що ти любиш їсти найбільше?
+a2-modal:er | Mein Sohn {kann|kannst|können} gut schwimmen. | Мой сын умеет хорошо плавать. | Мій син уміє добре плавати.
+a2-wenn:ende | Ich komme, >> &wenn / ^ich / Zeit / $habe. | Я приду, если будет время. | Я прийду, якщо буде час.
+
+== solo
+er | Heute ist es {kälter|kalter|kalt} als gestern. | Сегодня холоднее, чем вчера. | Сьогодні холодніше, ніж учора.
+als | ^ich / *schlafe / _länger / _als mein Mann. | Я сплю дольше, чем мой муж. | Я сплю довше, ніж мій чоловік. | x=wie
+am | Die Schuhe hier sind {am billigsten|am billigste|billigsten}. | Эта обувь дешевле всех. | Це взуття найдешевше.
+sonder | Ich möchte {mehr|vieler|mehrer} Geld verdienen. | Я хочу зарабатывать больше денег. | Я хочу заробляти більше грошей.
+wie | Deutsch ist nicht so schwer {wie|als|dass} Chinesisch. | Немецкий не такой трудный, как китайский. | Німецька не така важка, як китайська.
+
+== extra
+er | Die neue Wohnung ist {größer|großer|groß} als die alte. | Новая квартира больше старой. | Нова квартира більша за стару.
+er | Der Weg durch den Park ist {kürzer|kurzer|mehr kurz}. | Дорога через парк короче. | Дорога через парк коротша.
+er | Im Winter sind die Nächte {länger|langer|lang} als im Sommer. | Зимой ночи длиннее, чем летом. | Узимку ночі довші, ніж улітку.
+er | Können Sie bitte {langsamer|mehr langsam|langsamsten} sprechen? | Вы можете, пожалуйста, говорить медленнее? | Ви можете, будь ласка, говорити повільніше?
+er | Mein Koffer ist {schwerer|schwer|am schwersten} als deiner. | Мой чемодан тяжелее твоего. | Моя валіза важча за твою.
+als | Äpfel sind billiger {als|wie|dass} Erdbeeren. | Яблоки дешевле клубники. | Яблука дешевші за полуницю.
+als | Er arbeitet mehr {als|wie|dass} sein Chef. | Он работает больше своего начальника. | Він працює більше за свого начальника.
+als | ^Anna / *läuft / _schneller / _als ihr Bruder. | Анна бегает быстрее своего брата. | Анна бігає швидше за свого брата.
+als | ? Der Bus ist billiger als der Zug. | Что дешевле? ; Автобус ; Поезд | Що дешевше? ; Автобус ; Потяг
+als | Zu Hause ist es schöner {als|wie|dass} im Hotel. | Дома лучше, чем в гостинице. | Удома краще, ніж у готелі.
+am | Im August ist es {am wärmsten|am wärmste|wärmsten}. | Теплее всего в августе. | Найтепліше в серпні.
+am | Dieser Weg ist {am kürzesten|am kürzeste|kürzesten}. | Эта дорога короче всех. | Ця дорога найкоротша.
+am | Wer läuft {am schnellsten|am schnellste|schnellsten}? | Кто бегает быстрее всех? | Хто бігає найшвидше?
+am | Abends ist es hier {am ruhigsten|am ruhigste|ruhigsten}. | Спокойнее всего здесь вечером. | Найспокійніше тут увечері.
+sonder | Mir geht es heute {besser|guter|mehr gut}. | Мне сегодня лучше. | Мені сьогодні краще.
+sonder | Welcher Kuchen schmeckt {am besten|am gutesten|besten}? | Какой пирог вкуснее всех? | Який пиріг найсмачніший?
+sonder | Die Kirche ist {höher|hocher|hoch} als das Rathaus. | Церковь выше ратуши. | Церква вища за ратушу.
+sonder | Haben Sie noch {mehr|vieler|mehrer} Fragen? | У Вас есть ещё вопросы? | У Вас є ще запитання?
+sonder | Die Schule ist {näher|naher|nah} als mein Büro. | Школа ближе, чем мой офис. | Школа ближча, ніж мій офіс.
+wie | Meine Tochter ist schon so groß {wie|als|dass} ich. | Моя дочь уже одного роста со мной. | Моя донька вже одного зросту зі мною.
+wie | Ich verdiene nicht so viel {wie|als|dass} mein Chef. | Я зарабатываю не так много, как мой начальник. | Я заробляю не так багато, як мій начальник.
+wie | Das Hotel ist nicht so teuer {wie|als|dass} im Sommer. | Гостиница не такая дорогая, как летом. | Готель не такий дорогий, як улітку.

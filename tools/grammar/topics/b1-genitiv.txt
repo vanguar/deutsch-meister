@@ -1,0 +1,82 @@
+group: cases
+lessons: b1-10
+mark: das Auto des Chefs
+title: Чей? Das Auto des Chefs | Чий? Das Auto des Chefs
+rule: Чей? У слов с der и das — des и -s в конце. У слов с die — der. | Чий? У слів із der і das — des та -s у кінці. У слів із die — der.
+note: С именами проще: Annas Auto. Имя стоит впереди, без der и die. | З іменами простіше: Annas Auto. Ім'я стоїть попереду, без der і die.
+term: Родительный падеж (Genitiv) | Родовий відмінок (Genitiv)
+more: В разговоре чаще говорят через von: das Auto von meinem Bruder. Genitiv нужен в письмах, документах и на экзамене. | У розмові частіше кажуть через von: das Auto von meinem Bruder. Genitiv потрібен у листах, документах і на іспиті.
+more: К короткому слову обычно добавляют -es: des Kindes, des Hauses, des Arztes. К длинному -s: des Lehrers, des Vaters. | До короткого слова зазвичай додають -es: des Kindes, des Hauses, des Arztes. До довгого -s: des Lehrers, des Vaters.
+more: Если их много, тоже der, и слово не меняется: die Schuhe der Kinder. | Якщо їх багато, теж der, і слово не змінюється: die Schuhe der Kinder.
+more: После wegen, während, trotz в письме нужен Genitiv: wegen des Regens. В разговоре часто слышно wegen dem Regen. | Після wegen, während, trotz на письмі потрібен Genitiv: wegen des Regens. У розмові часто чути wegen dem Regen.
+more: Mein и ein ведут себя так же: meines Bruders, meiner Schwester, eines Tages. | Mein та ein поводяться так само: meines Bruders, meiner Schwester, eines Tages.
+table: кто ; чей | хто ; чий
+table: der Chef ; des Chefs, meines Chefs | der Chef ; des Chefs, meines Chefs
+table: das Kind ; des Kindes, meines Kindes | das Kind ; des Kindes, meines Kindes
+table: die Frau ; der Frau, meiner Frau | die Frau ; der Frau, meiner Frau
+table: die Kinder ; der Kinder, meiner Kinder | die Kinder ; der Kinder, meiner Kinder
+pat des: Чей? У слов с der и das будет des, meines, eines. | Чий? У слів із der і das буде des, meines, eines.
+pat der: Чей? У слов с die и когда их много — der, meiner. | Чий? У слів із die і коли їх багато — der, meiner.
+pat s: После des и meines само слово тоже получает -s или -es. | Після des і meines саме слово теж отримує -s або -es.
+pat name: Имя получает -s и встаёт впереди: Annas Auto. | Ім'я отримує -s і стає попереду: Annas Auto.
+pat wegen: После wegen, während, trotz — как на вопрос «чей?»: des или der. | Після wegen, während, trotz — як на запитання «чий?»: des або der.
+
+== toon
+a=Das_Auto? d.der=Der c.der=Chef? | - | Машина и начальник. Чья машина? | Машина і начальник. Чия машина?
+a=Das_Auto d.der=des c.der=Chef +s.p=s | Das Auto des Chefs. | Der стал des, и слово получило -s. | Der став des, і слово отримало -s.
+a=Das_Auto d.die=der c.die=Chefin | Das Auto der Chefin. | Начальница — просто der, без -s. | Начальниця — просто der, без -s.
+c.die=Anna +s.p=s a=Auto | Annas Auto. | А имя встаёт вперёд. | А ім'я стає вперед.
+
+== repeat
+des | Das ist das Auto {des|dem|der} Chefs. | Это машина начальника. | Це машина начальника.
+der | Das ist die Tasche {der|die|den} Lehrerin. | Это сумка учительницы. | Це сумка вчительки.
+name | {Annas|Anna|Annes} Bruder wohnt in Köln. | Брат Анны живёт в Кёльне. | Брат Анни живе в Кельні.
+
+== carousel
+des | Das ist das Büro {des|dem|der} Chefs. | Это кабинет начальника. | Це кабінет начальника.
+des | Das ist die Frau {des|dem|der} Chefs. | Это жена начальника. | Це дружина начальника.
+des | Das ist die Frau {meines|meinem|meiner} Chefs. | Это жена моего начальника. | Це дружина мого начальника.
+des | Das ist die Frau {meines|meinem|meiner} Bruders. | Это жена моего брата. | Це дружина мого брата.
+der | Das ist die Wohnung {meiner|meine|meinen} Schwester. | Это квартира моей сестры. | Це квартира моєї сестри.
+der | Das ist die Wohnung {meiner|meine|meinen} Eltern. | Это квартира моих родителей. | Це квартира моїх батьків.
+der | Das ist das Zimmer {meiner|meine|meinen} Eltern. | Это комната моих родителей. | Це кімната моїх батьків.
+s | Das ist das Zimmer meines {Sohnes|Sohn|Söhne}. | Это комната моего сына. | Це кімната мого сина.
+s | Das ist das Zimmer meines {Kindes|Kind|Kinder}. | Это комната моего ребёнка. | Це кімната моєї дитини.
+s | Das ist die Adresse meines {Arztes|Arzt|Ärzte}. | Это адрес моего врача. | Це адреса мого лікаря.
+name | Das ist {Annas|Anna|Annes} Adresse. | Это адрес Анны. | Це адреса Анни.
+
+== mix
+name | ? Das ist Peters Schwester. | Кого показывают? ; Сестру Петера ; Самого Петера | Кого показують? ; Сестру Петера ; Самого Петера
+wegen | Wegen {des|den|die} Regens bleiben wir zu Hause. | Из-за дождя мы остаёмся дома. | Через дощ ми залишаємося вдома.
+der | Am Ende {der|die|das} Woche bin ich müde. | В конце недели у меня нет сил. | У кінці тижня в мене немає сил.
+b1-relativ:wen | Der Film, {den|der|dem} ich sehe, ist lustig. | Фильм, который я смотрю, смешной. | Фільм, який я дивлюся, смішний.
+a2-mein:mit | Ich fahre mit {meinem|meinen|meiner} Bruder. | Я еду со своим братом. | Я їду зі своїм братом.
+
+== solo
+des | Wie ist der Name {des|dem|der} Kindes? | Как зовут ребёнка? | Як звати дитину?
+der | Die Farbe {der|die|das} Tür gefällt mir. | Мне нравится цвет двери. | Мені подобається колір дверей.
+s | Am Anfang des {Monats|Monat|Monate} bezahle ich die Miete. | В начале месяца я плачу за квартиру. | На початку місяця я плачу за квартиру.
+name | {Olenas|Olena|Olenes} Mann ist Arzt. | Муж Олены — врач. | Чоловік Олени — лікар.
+wegen | Während {des|den|die} Unterrichts bitte nicht telefonieren! | Во время занятия, пожалуйста, не звоните! | Під час заняття, будь ласка, не телефонуйте!
+
+== extra
+des | Das Dach {des|dem|die} Hauses ist kaputt. | Крыша дома сломана. | Дах будинку зламаний.
+des | Die Tür {des|den|die} Autos ist offen. | Дверь машины открыта. | Двері машини відчинені.
+des | Der Besitzer {des|dem|der} Restaurants kommt aus Italien. | Владелец ресторана родом из Италии. | Власник ресторану родом з Італії.
+des | Am Ende {des|dem|der} Monats habe ich wenig Geld. | В конце месяца у меня мало денег. | У кінці місяця в мене мало грошей.
+der | Der Preis {der|die|das} Wohnung ist hoch. | Цена квартиры высокая. | Ціна квартири висока.
+der | Die Schuhe {der|die|den} Kinder stehen im Flur. | Обувь детей стоит в коридоре. | Взуття дітей стоїть у коридорі.
+der | Wo ist das Büro {der|die|das} Chefin? | Где кабинет начальницы? | Де кабінет начальниці?
+der | Das Foto {meiner|meine|meinen} Oma ist sehr alt. | Фото моей бабушки очень старое. | Фото моєї бабусі дуже старе.
+der | Der Geburtstag {unserer|unsere|unseren} Tochter ist im Mai. | День рождения нашей дочери в мае. | День народження нашої доньки в травні.
+s | Das Auto meines {Vaters|Vater|Väter} ist alt. | Машина моего отца старая. | Машина мого батька стара.
+s | Der Name des {Hundes|Hund|Hunde} ist Bello. | Собаку зовут Белло. | Собаку звати Белло.
+s | Die Telefonnummer des {Vermieters|Vermieter|Vermietern} ist neu. | У хозяина квартиры новый номер телефона. | У власника квартири новий номер телефону.
+s | Das Fenster des {Zimmers|Zimmer|Zimmern} ist klein. | Окно комнаты маленькое. | Вікно кімнати маленьке.
+name | {Peters|Peter|Peteres} Handy ist weg. | Телефон Петера пропал. | Телефон Петера зник.
+name | Wann ist {Marias|Maria|Maries} Geburtstag? | Когда у Марии день рождения? | Коли в Марії день народження?
+name | Kennst du {Annas|Anna|Annes} Kinder? | Ты знаешь детей Анны? | Ти знаєш дітей Анни?
+wegen | Wegen {der|die|das} Kinder suchen wir eine größere Wohnung. | Из-за детей мы ищем квартиру побольше. | Через дітей ми шукаємо більшу квартиру.
+wegen | Trotz {des|den|die} Wetters gehen wir spazieren. | Несмотря на погоду, мы идём гулять. | Попри погоду ми йдемо гуляти.
+wegen | Während {der|die|das} Arbeit rauche ich nicht. | Во время работы я не курю. | Під час роботи я не курю.
+wegen | Wegen {eines|einen|eine} Unfalls hat der Zug Verspätung. | Из-за аварии поезд опаздывает. | Через аварію потяг запізнюється.
