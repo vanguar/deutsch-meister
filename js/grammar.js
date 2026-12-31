@@ -18,6 +18,11 @@
   const $ = id => document.getElementById(id);
   const t = s => (window.I18N ? I18N.t(s) : s);
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  /* Немецкое внутри арабской строки — отдельным островом слева направо, вместе
+     со своим дефисом и вопросительным знаком: «‑en», «ge‑», «Wo?» */
+  const RTL = !!window.I18N && I18N.lang === 'ar';
+  const RUN = /(?:\d+(?:[.:]\d+)?\s)?[-\u2011…]?[A-Za-zÄÖÜäöüß](?:[^\u0600-\u06ff():«»]*[A-Za-zÄÖÜäöüß])?(?:\([A-Za-zÄÖÜäöüß]+\))?[-\u2011…?!]*/g;
+  const tx = s => (!RTL ? esc(s) : !/[\u0600-\u06ff]/.test(s) ? `<bdi dir="ltr">${esc(s)}</bdi>` : String(s).split(RUN).map((x, i, all) => esc(x) + (i < all.length - 1 ? `<bdi dir="ltr">${esc(s.match(RUN)[i])}</bdi>` : '')).join(''));
   const de = html => `<span lang="de" dir="ltr">${html}</span>`;
   const SPEAKER = $('gmSpeaker').innerHTML;
   const XP_TOPIC = 10, XP_WARM = 10;
@@ -72,9 +77,9 @@
 
   // Слова перевода, которых не было в прошлой фразе: меняется один кусок
   function marked(x, prev) {
-    if (!prev || !prev.ru) return esc(x.ru);
-    const old = new Set(prev.ru.toLowerCase().split(/[\s,.?!]+/));
-    return x.ru.split(' ').map(w => (old.has(w.toLowerCase().replace(/[,.?!]/g, '')) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ');
+    if (!prev || !prev.ru) return tx(x.ru);
+    const old = new Set(prev.ru.toLowerCase().split(/[\s,.?!،؟؛]+/));
+    return x.ru.split(' ').map(w => (old.has(w.toLowerCase().replace(/[,.?!،؟؛]/g, '')) ? esc(w) : `<mark>${esc(w)}</mark>`)).join(' ');
   }
 
   /* ── список тем: одна главная кнопка, под ней дорожка открытого уровня ── */
@@ -94,7 +99,7 @@
     const ready = index.items.filter(i => st(i).d), next = index.items.find(i => !st(i).d && can(i.id));
     const due = Object.keys(prog.p).some(k => prog.p[k].d <= today && ready.some(i => i.id === k.split(':')[0]));
     const topicCard = (i, main) => `<a class="${main ? 'gm-hero' : 'gm-second'}" href="#t=${i.id}">
-      <small>${st(i).s ? 'Вы остановились здесь' : ready.length ? 'Следующая тема' : 'Начните отсюда'}</small><b>${esc(i.title)}</b>${main ? tiles(i.mark) : ''}
+      <small>${st(i).s ? 'Вы остановились здесь' : ready.length ? 'Следующая тема' : 'Начните отсюда'}</small><b>${tx(i.title)}</b>${main ? tiles(i.mark) : ''}
       <span class="gm-act">${st(i).s ? 'Продолжить' : 'Начать'}</span></a>`;
     const warmCard = main => `<a class="${main ? 'gm-hero' : 'gm-second'}" href="#warm">
       <small>${main ? 'Пора повторить' : 'Когда есть 3 минуты'}</small><b>Разминка</b>${main ? '<em>12 фраз из пройденных тем</em>' : ''}
@@ -123,7 +128,7 @@
       const p = st(i), now = i === next;
       return `<li class="${p.d ? 'is-done' : now ? 'is-now' : ''}${n === list.length - 1 ? ' is-end' : ''}"><a class="gm-card" href="#t=${i.id}"${now ? ' aria-current="step"' : ''}>
         <span class="gm-num" aria-hidden="true">${p.d ? '✓' : n + 1}</span>
-        <span class="gm-name"><b>${esc(i.title)}</b>${de(esc(i.mark))}</span>
+        <span class="gm-name"><b>${tx(i.title)}</b>${de(esc(i.mark))}</span>
         <span class="gm-state">${p.d ? 'Пройдена' : now ? (p.s ? 'Продолжить' : 'Начать') : '<span aria-hidden="true">›</span>'}</span></a></li>`;
     }).join('');
     // конец списка — не тупик: дальше следующий уровень, если в нём есть темы
@@ -292,7 +297,7 @@
       <div class="gm-body">${v.body}</div>
       <div class="gm-foot${run.verdict ? (run.verdict === 'wrong' ? ' is-wrong' : ' is-right') : ''}">${v.foot}</div>`;
     show('gmRun');
-    if ($('gmToon')) toon = GrammarToon.mount($('gmToon'), run.topic.toon, { say: speak, t, auto: true });
+    if ($('gmToon')) toon = GrammarToon.mount($('gmToon'), run.topic.toon, { say: speak, t, html: tx, auto: true });
     if (moved) {
       scrollTo({ top: 0, behavior: 'instant' });
       $('gmRun').querySelector('h2').focus({ preventScroll: true });
@@ -304,9 +309,9 @@
   function viewRule() {
     const tp = run.topic, x = tp.repeat[0];
     return {
-      title: esc(tp.title), foot: main('Дальше', 'data-go'),
-      body: `<div class="gm-sample">${phrase(x)}<p class="gm-ru">${esc(x.ru)}</p></div>
-        <p class="gm-rule">${esc(tp.rule)}</p>${tp.note ? `<p class="gm-note">${esc(tp.note)}</p>` : ''}${more(tp)}`
+      title: tx(tp.title), foot: main('Дальше', 'data-go'),
+      body: `<div class="gm-sample">${phrase(x)}<p class="gm-ru">${tx(x.ru)}</p></div>
+        <p class="gm-rule">${tx(tp.rule)}</p>${tp.note ? `<p class="gm-note">${tx(tp.note)}</p>` : ''}${more(tp)}`
     };
   }
 
@@ -314,7 +319,7 @@
     const x = run.topic.repeat[run.pos];
     return {
       title: 'Повторите вслух', help: 'Нажмите на динамик, послушайте и скажите сами.', foot: main('Дальше', 'id="gmSaid"'),
-      body: `<div class="gm-sample is-big">${say(x.de)}<p class="gm-de">${rich(x)}</p><p class="gm-ru">${esc(x.ru)}</p></div>`
+      body: `<div class="gm-sample is-big">${say(x.de)}<p class="gm-de">${rich(x)}</p><p class="gm-ru">${tx(x.ru)}</p></div>`
     };
   }
 
@@ -332,24 +337,24 @@
     const { x, ret, topic } = run.queue[run.pos], over = !!run.verdict, solo = run.kind === 'topic' && run.step === 5, carousel = run.kind === 'topic' && run.step === 2;
     let body = '';
     if (x.k === 'm') {
-      body = `<div class="gm-sample">${phrase(x)}</div><p class="gm-prompt">${esc(x.q)}</p><div class="gm-options is-wide">${options(x, over)}</div>`;
+      body = `<div class="gm-sample">${phrase(x)}</div><p class="gm-prompt">${tx(x.q)}</p><div class="gm-options is-wide">${options(x, over)}</div>`;
     } else if (x.k === 'c') {
-      body = `<p class="gm-prompt">${esc(x.ru)}</p><div class="gm-cut" lang="de" dir="ltr">${x.w.map((w, i) => `<span>${esc(w)}</span>${i < x.w.length - 1
+      body = `<p class="gm-prompt">${tx(x.ru)}</p><div class="gm-cut" lang="de" dir="ltr">${x.w.map((w, i) => `<span>${esc(w)}</span>${i < x.w.length - 1
         ? `<button type="button" data-cut="${i}" aria-pressed="${run.cuts.includes(i)}" aria-label="Разрезать"${over ? ' disabled' : ''}>✂</button>` : ''}`).join('')}</div>`;
     } else {
       body = `${carousel && run.prev && run.prev.ru && !ret && !over ? `<p class="gm-prev"><span>Было:</span> ${de(esc(run.prev.de))}</p>` : ''}
-        <p class="gm-prompt">${carousel && !ret ? marked(x, run.prev) : esc(x.ru)}</p>`;
+        <p class="gm-prompt">${carousel && !ret ? marked(x, run.prev) : tx(x.ru)}</p>`;
       if (x.k === 'f') body += `${over ? '' : `<p class="gm-de gm-gap">${de(`${esc(x.a)}<u>…</u>${esc(x.z)}`)}</p>`}<div class="gm-options${x.o.every(o => o.length < 7) ? ' is-short' : ''}" lang="de" dir="ltr">${options(x, over)}</div>`;
       else if (!over) {
         const want = run.guide ? (x.c[run.picked.length] || [])[0] : null;
-        body += `<div class="gm-line">${x.pre ? `<span class="gm-pre" lang="de" dir="ltr">${esc(x.pre)}</span>` : ''}${run.picked.map((i, n) =>
+        body += `<div class="gm-line"${run.picked.length || x.pre ? ' dir="ltr"' : ''}>${x.pre ? `<span class="gm-pre" lang="de" dir="ltr">${esc(x.pre)}</span>` : ''}${run.picked.map((i, n) =>
           `<button type="button" class="gm-chip is-in" lang="de" data-unchip="${n}">${esc(run.chips[i])}</button>`).join('')}${run.picked.length ? '' : `<span class="gm-empty">Здесь появится фраза</span>`}</div>
           <div class="gm-bank" lang="de" dir="ltr">${run.chips.map((w, i) => (run.picked.includes(i) ? `<button type="button" class="gm-chip is-gone" disabled>${esc(w)}</button>`
             : `<button type="button" class="gm-chip${w === want ? ' is-next' : ''}" data-chip="${i}">${esc(w)}</button>`)).join('')}</div>
           ${run.guide && !run.hint ? '<p class="gm-tip">Нажмите на слово, которое светится.</p>' : ''}`;
       }
     }
-    if (run.hint && !over) body += `<p class="gm-tip">${esc(topic.why[x.p])}</p>`;
+    if (run.hint && !over) body += `<p class="gm-tip">${tx(topic.why[x.p])}</p>`;
     let foot;
     if (over) foot = viewVerdict(x, topic);
     else {
@@ -364,7 +369,7 @@
     const out = run.hint && x.o.length > 2 ? x.o[x.o.length - 1] : null;
     return run.options.map((o, i) => {
       const mark = !over ? (o === out ? ' is-out' : '') : o === x.o[0] ? ' is-right' : i === run.choice ? ' is-wrong' : '';
-      return `<button type="button" class="gm-option${mark}" data-option="${i}"${over || o === out ? ' disabled' : ''}>${esc(o)}</button>`;
+      return `<button type="button" class="gm-option${mark}" data-option="${i}"${over || o === out ? ' disabled' : ''}>${tx(o)}</button>`;
     }).join('');
   };
 
@@ -372,29 +377,31 @@
   function viewVerdict(x, topic) {
     const wrong = run.verdict === 'wrong';
     return `<div role="status"><p class="gm-verdict">${VERDICT[run.verdict]}</p>${phrase(x)}
-      ${x.k === 'c' ? `<p class="gm-ru">${de(esc(x.parts))}</p>` : x.ru ? '' : `<p class="gm-ru">${esc(x.o[0])}</p>`}
-      ${wrong ? `<p class="gm-why">${esc(topic.why[x.p])}</p>` : ''}</div>
+      ${x.k === 'c' ? `<p class="gm-ru">${de(esc(x.parts))}</p>` : x.ru ? '' : `<p class="gm-ru">${tx(x.o[0])}</p>`}
+      ${wrong ? `<p class="gm-why">${tx(topic.why[x.p])}</p>` : ''}</div>
       ${wrong && run.wrongs >= 3 ? '<button type="button" class="gm-ask" id="gmWatch">Посмотреть мультик, 15 секунд</button>' : ''}
       ${main('Дальше', 'id="gmNext"')}`;
   }
 
   /* ── «Правило»: подсказка, мультик и «Подробнее» поверх любого экрана ── */
+  // Немецкие фразы по столбцам читаются слева направо и на арабском экране
+  const ltrTable = rows => rows.slice(1).every(r => !/[\u0600-\u06ff]/.test(r[0]));
   const more = tp => `<details class="gm-more"><summary>Подробнее</summary><div>
-    <p class="gm-term">${esc(tp.term)}</p>${tp.more.map(m => `<p>${esc(m)}</p>`).join('')}
-    <div class="gm-scroll"><table>${tp.table.map((r, i) => `<tr>${r.map(c => (i ? `<td>${esc(c)}</td>` : `<th scope="col">${esc(c)}</th>`)).join('')}</tr>`).join('')}</table></div>${lessons(tp)}</div></details>`;
+    <p class="gm-term">${tx(tp.term)}</p>${tp.more.map(m => `<p>${tx(m)}</p>`).join('')}
+    <div class="gm-scroll"><table${RTL ? ` dir="${ltrTable(tp.table) ? 'ltr' : 'rtl'}"` : ''}>${tp.table.map((r, i) => `<tr>${r.map(c => (i ? `<td>${tx(c)}</td>` : `<th scope="col">${tx(c)}</th>`)).join('')}</tr>`).join('')}</table></div>${lessons(tp)}</div></details>`;
   let sheetToon = null, sheetFrom = null;
   function openSheet() {
     const tp = topicNow(), box = $('gmSheet');
     stopSpeech();
     if (toon) toon.stop();
     sheetFrom = document.activeElement && document.activeElement.id;
-    box.innerHTML = `<div class="gm-sheet" role="dialog" aria-modal="true" aria-labelledby="gmSheetT"><h2 id="gmSheetT" tabindex="-1">${esc(tp.title)}</h2>
-      <p class="gm-rule">${esc(tp.rule)}</p>${tp.note ? `<p class="gm-note">${esc(tp.note)}</p>` : ''}<div id="gmSheetToon"></div>${more(tp)}
+    box.innerHTML = `<div class="gm-sheet" role="dialog" aria-modal="true" aria-labelledby="gmSheetT"><h2 id="gmSheetT" tabindex="-1">${tx(tp.title)}</h2>
+      <p class="gm-rule">${tx(tp.rule)}</p>${tp.note ? `<p class="gm-note">${tx(tp.note)}</p>` : ''}<div id="gmSheetToon"></div>${more(tp)}
       <div class="gm-foot">${main('Понятно, вернуться', 'id="gmSheetClose"')}</div></div>`;
     box.hidden = false;
     $('gmRun').inert = true;
     document.body.classList.add('gm-noscroll');
-    sheetToon = GrammarToon.mount($('gmSheetToon'), tp.toon, { say: speak, t, auto: true });
+    sheetToon = GrammarToon.mount($('gmSheetToon'), tp.toon, { say: speak, t, html: tx, auto: true });
     $('gmSheetT').focus({ preventScroll: true });
   }
   function closeSheet() {
@@ -552,6 +559,5 @@
   }
   $('gmRetry').addEventListener('click', () => (index ? route() : start()));
   document.title = t(document.title);
-  // По-арабски раздела ещё нет: «скоро» показывает js/ar-trial.js
-  if (window.I18N && I18N.lang === 'ar') document.querySelector('main').hidden = true; else start();
+  start();
 })();

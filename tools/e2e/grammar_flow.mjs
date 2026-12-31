@@ -16,7 +16,7 @@ const size = (width, height = 844) => c.send('Emulation.setDeviceMetricsOverride
 // Права — свои: launched/legacy меняет сценарий; звук записывается, не играет
 const stub = legacy => `(() => {
   const real = window.fetch;
-  window.fetch = (u, o) => (/\\/api\\/access$/.test(String(u && u.url || u)) ? Promise.resolve(new Response(JSON.stringify({ ok: true, launched: true, legacy: ${legacy}, products: [] }), { headers: { 'Content-Type': 'application/json' } })) : real(u, o));
+  window.fetch = (u, o) => (/\\/api\\/access$/.test(String(u && u.url || u)) ? new Promise(r => setTimeout(r, localStorage.e2e_slow ? 1200 : 0)).then(() => new Response(JSON.stringify({ ok: true, launched: true, legacy: ${legacy}, products: [] }), { headers: { 'Content-Type': 'application/json' } })) : real(u, o));
   window.__said = [];
   document.addEventListener('DOMContentLoaded', () => { if (typeof TTS === 'undefined') return;
     TTS.clips = () => []; TTS.stop = () => {}; TTS.speak = (x, o) => { __said.push(x); if (o && o.onEnd) setTimeout(o.onEnd, 5); }; });
@@ -218,6 +218,10 @@ errors.push(...c.errors());
 console.log('4. Остальные темы целиком');
 await fresh('/grammar.html#t=a2-perfekt', { dm_theme: 'light' });
 ok(await waitFor(`!!document.querySelector('.dm-modal, .dm-card')`) && !await c.ev(`!!document.querySelector('.gm-rule')`), 'тема A2 без доступа: окно с предложением, а не занятие');
+await fresh('/grammar.html#t=a2-perfekt', { e2e_slow: '1' });
+ok(!await c.ev(`!!document.querySelector('.gm-rule')`) && await waitFor(`!!document.querySelector('.dm-modal, .dm-card')`) && !await c.ev(`!!document.querySelector('.gm-rule')`), 'права пришли с опозданием: закрытая тема не мелькнула');
+await fresh('/grammar.html#t=a1-artikel', { e2e_slow: '1' });
+ok(await waitFor(`!!document.querySelector('.gm-rule')`), 'права с опозданием: бесплатная тема открылась сама');
 await c.shot('g3-paywall.png');
 errors.push(...c.errors());
 await access(true);
@@ -230,16 +234,23 @@ for (const id of IDS.slice(1)) {
 
 console.log('5. Размеры, оформление, языки');
 const some = { t: { 'a1-verb2': { s: 6, d: 1 }, 'a1-komposita': { s: 6, d: 1 }, 'a1-plural': { s: 6, d: 1 } }, p: {} };
-for (const lang of ['ru', 'uk']) for (const width of [320, 390, 1280]) {
-  const theme = (width === 390) === (lang === 'ru') ? 'dark' : 'light', bad = [];
+// по-арабски немецкий текст не перевёрнут: конец строки правее начала
+const flipped = `(() => { const bad = [], w = document.createTreeWalker(document.querySelector('main'), 4); let n;
+  while ((n = w.nextNode())) { const t = n.nodeValue, s = t.trim(); if (s.length < 2 || /[\u0600-\u06ff]/.test(s) || !/[A-Za-zÄÖÜäöüß]/.test(s) || !n.parentElement.getClientRects().length) continue;
+    const at = i => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect(); }, a = at(t.indexOf(s[0])), b = at(t.lastIndexOf(s[s.length - 1]));
+    if (a.width && b.width && Math.abs(a.top - b.top) <= 4 && b.left < a.left) bad.push(s.slice(0, 30)); }
+  return bad.slice(0, 4); })()`;
+for (const lang of (process.env.LANGS || 'ru,uk,ar').split(',')) for (const width of [320, 390, 1280]) {
+  const theme = (width === 390) === (lang !== 'uk') ? 'dark' : 'light', bad = [];
   await size(width, width === 320 ? 568 : 844);
   const check = async name => {
+    await waitFor(`!document.getAnimations().some(a => a.effect.target?.closest?.('.gt-stage'))`, 1500);
     const r = await J(`({ fit: ${noScroll}, small: [...document.querySelectorAll('main button, main a, main summary, .app-tabbar a')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.height < 43.5 || q.width < 43.5); }).map(e => e.outerHTML.slice(0, 80)),
       cut: [...document.querySelectorAll('.app-tabbar .lt-tab span, .gt-chip, .gt-btn, .gm-option, .gm-act, .gm-chip, .gm-rule-btn, .gm-go')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent),
       font: Math.min(...[...document.querySelectorAll('main *')].filter(e => !e.children.length && e.textContent.trim() && e.getClientRects().length && !e.closest('.acc-lock')).map(e => parseFloat(getComputedStyle(e).fontSize))),
-      ru: ${lang === 'uk'} ? [...document.querySelectorAll('main *')].filter(e => !e.children.length && /[ыэъё]/i.test(e.textContent)).map(e => e.textContent.trim()).slice(0, 4) : [] })`);
+      turned: ${lang === 'ar'} ? ${flipped} : [], ru: ${lang !== 'ru'} ? [...document.querySelectorAll('main *')].filter(e => !e.children.length && ${lang === 'ar' ? '/[а-яёіїєґ]/i' : '/[ыэъё]/i'}.test(e.textContent)).map(e => e.textContent.trim()).slice(0, 4) : [] })`);
     r.touch = /sheet|toon/.test(name) ? await touchable('#gmSheetClose') : await touchable('.gm-hero, .gm-levels button, .gm-option:not(:disabled), .gm-chip:not(.is-gone), .gm-foot button, .gm-foot a, .gm-bar button, .gm-cut button');
-    if (!r.touch || !r.fit || r.small.length || r.cut.length || r.ru.length || r.font < 13) bad.push([name, r]);
+    if (!r.touch || !r.fit || r.small.length || r.cut.length || r.ru.length || r.turned.length || r.font < 13) bad.push([name, r]);
     await c.shot(`g2-${lang}-${width}-${name}.png`);
   };
   const goHash = async (h, ready) => { await c.go(B + '/404.html', 50); await c.go(B + '/grammar.html' + h, 500); await waitFor(ready); };
@@ -267,9 +278,11 @@ for (const lang of ['ru', 'uk']) for (const width of [320, 390, 1280]) {
   errors.push(...c.errors());
 }
 await size(390);
-await fresh('/grammar.html', { dm_lang: { lang: 'ar', ts: Date.now() } }); await c.wait(500);
-s = await J(`({ cards: document.querySelectorAll('.gm-card').length, dir: document.documentElement.dir, text: document.body.innerText.slice(0, 200) })`);
-ok(!s.cards && s.dir === 'rtl' && !/[А-Яа-я]/.test(s.text), 'ar: «скоро» вместо раздела', s);
+await fresh('/index.html', { dm_lang: { lang: 'ar', ts: Date.now() } }); await c.wait(500);
+await c.ev(`document.querySelector('.tabbar a[href="grammar.html"]').click()`);
+await waitFor(`location.pathname.endsWith('/grammar.html') && document.querySelectorAll('.gm-card').length > 0`);
+s = await J(`({ cards: document.querySelectorAll('.gm-card').length, dir: document.documentElement.dir, soon: document.querySelectorAll('.ar-soon, .ar-trial').length })`);
+ok(s.cards === of('a1') && s.dir === 'rtl' && !s.soon, 'ar: вкладка открыта, темы на месте', s);
 
 console.log('6. legacy, меньше движения, Telegram');
 await access(true);

@@ -43,7 +43,7 @@
 .gm-count > i > i { display: block; height: 100%; border-radius: 4px; background: var(--correct); }
 .gm-list { list-style: none; }
 .gm-list li { position: relative; padding-bottom: 10px; }
-.gm-list li:not(.is-end)::before { content: ''; position: absolute; left: 37px; top: 58px; bottom: -14px; width: 4px; background: var(--surface3); }
+.gm-list li:not(.is-end)::before { content: ''; position: absolute; inset-inline-start: 37px; top: 58px; bottom: -14px; width: 4px; background: var(--surface3); }
 .gm-list li.is-done:not(.is-end)::before { background: var(--correct); }
 .gm-card { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border: 2px solid transparent; border-radius: 18px; color: var(--text); text-decoration: none; }
 .gm-num { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid var(--surface3); border-radius: 50%; background: var(--bg); color: var(--text-muted); font-size: 17px; font-weight: 800; }
@@ -57,7 +57,7 @@
 .gm-state span { font-size: 26px; }
 .is-done .gm-state { color: var(--correct); }
 .is-now .gm-state { color: var(--accent2-text); font-size: 15px; }
-@media (max-width: 359px) { .gm-card { gap: 10px; padding-inline: 10px; } .gm-list li:not(.is-end)::before { left: 31px; } }
+@media (max-width: 359px) { .gm-card { gap: 10px; padding-inline: 10px; } .gm-list li:not(.is-end)::before { inset-inline-start: 31px; } }
 .gm-page :is(a, button, summary):focus-visible { outline: 3px solid var(--accent2-text); outline-offset: 2px; }
 
 /* ── занятие: полоса сверху, кнопка снизу, между ними одно задание ── */
@@ -138,7 +138,7 @@ body.ld-focus .gm-top { display: none; }
 .gm-more .gm-term { color: var(--text-muted); }
 .gm-scroll { overflow-x: auto; }
 .gm-more table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.35; }
-.gm-more :is(th, td) { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+.gm-more :is(th, td) { padding: 8px 0; padding-inline-end: 8px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
 .gm-more th { color: var(--text-muted); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .gm-links { display: grid; gap: 4px; margin-top: 20px; font-size: 16px; text-align: start; }
 .gm-links > span { color: var(--text-muted); }
@@ -188,7 +188,16 @@ body.ld-focus .gm-top { display: none; }
 .gt-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 380px; margin: 14px auto 0; }
 .gt-btn { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 62px; padding: 4px 2px; border: 0; border-radius: 14px; background: none; color: var(--accent2-text); font: 600 14px/1.2 var(--font-body); cursor: pointer; }
 .gt-btn[data-toon="play"] { background: var(--surface3); }
+[dir="rtl"] .gt-btn:is([data-toon="back"], [data-toon="next"]) svg { transform: scaleX(-1); }
 .gt-btn:disabled { opacity: .4; cursor: default; }
 /* Низкий экран: все плашки видны сразу, без прокрутки */
 @media (max-height: 600px) { .gm-options { gap: 7px; margin-top: 12px; } .gm-option { min-height: 46px; padding-block: 6px; } .gm-chip { min-height: 46px; padding-block: 6px; } .gm-bank { gap: 7px; margin-top: 10px; } .gm-line { min-height: 60px; padding: 5px; } .gm-foot { padding-block: 8px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px))); } }
 @media (prefers-reduced-motion: reduce) { .gm-medal, .gm-chip.is-next { animation: none; } }
+
+/* ── арабский: общий шрифт, немецкие строки прижаты к своему столбцу ── */
+html[lang="ar"] .gm-page { --font-body: 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif; }
+html[lang="ar"] .gm-page :is(h1, .gm-final h2) { font-family: var(--font-body); }
+[dir="rtl"] :is(.gm-name, .gm-ru) { unicode-bidi: isolate; }
+[dir="rtl"] .gm-more table[dir="ltr"] :is(th, td) { padding: 8px 8px 8px 0; text-align: left !important; }
+[dir="rtl"] .gm-more table[dir="rtl"] :is(th, td) { padding: 8px 0 8px 8px; text-align: right !important; }
+[dir="rtl"] .gm-gap u { display: inline-block; line-height: 1; }
