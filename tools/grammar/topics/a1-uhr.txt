@@ -1,0 +1,82 @@
+group: words
+lessons: a1-08 a1-10
+mark: um acht, am Montag, im Mai
+title: В восемь, в понедельник, в мае: um, am, im | О восьмій, у понеділок, у травні: um, am, im
+rule: Час — um. День — am. Месяц и время года — im. | Година — um. День — am. Місяць і пора року — im.
+note: Утром и вечером — тоже am. Только ночью иначе: in der Nacht. | Уранці й увечері — теж am. Тільки вночі інакше: in der Nacht.
+term: Предлоги времени (temporale Präpositionen) | Прийменники часу (temporale Präpositionen)
+more: Am — это an и dem вместе, im — это in и dem вместе. | Am — це an і dem разом, im — це in і dem разом.
+more: Дата — тоже день, поэтому am: am ersten Mai. | Дата — теж день, тому am: am ersten Mai.
+more: Перед годом ничего не ставят: Ich bin 1990 geboren. | Перед роком нічого не ставлять: Ich bin 1990 geboren.
+more: От и до — von … bis: von acht bis zehn. | Від і до — von … bis: von acht bis zehn.
+table: когда ; слово ; пример | коли ; слово ; приклад
+table: час ; um ; um acht Uhr | година ; um ; um acht Uhr
+table: день ; am ; am Montag | день ; am ; am Montag
+table: утро, вечер ; am ; am Abend | ранок, вечір ; am ; am Abend
+table: ночь ; in der ; in der Nacht | ніч ; in der ; in der Nacht
+table: месяц, время года ; im ; im Mai, im Sommer | місяць, пора року ; im ; im Mai, im Sommer
+pat um: Время на часах — um. | Час на годиннику — um.
+pat am: День, утро, вечер, выходные — am. | День, ранок, вечір, вихідні — am.
+pat im: Месяц и время года — im. | Місяць і пора року — im.
+pat nacht: Ночь особая: in der Nacht. | Ніч особлива: in der Nacht.
+pat von: От и до — von … bis. | Від і до — von … bis.
+
+== toon
+i=Ich k.v=komme u.p=um z=acht | Ich komme um acht. | Время на часах — um. | Час на годиннику — um.
+i=Ich k.v=komme u.p=am z=Montag | Ich komme am Montag. | День — am. | День — am.
+i=Ich k.v=komme u.p=im z=Mai | Ich komme im Mai. | Месяц — im. | Місяць — im.
+i=Ich k.v=komme u.p=in_der z=Nacht | Ich komme in der Nacht. | А ночь особая: in der. | А ніч особлива: in der.
+
+== repeat
+um | Ich komme {um|am|im} acht Uhr. | Я приду в восемь часов. | Я прийду о восьмій годині.
+am | Wir kommen {am|um|im} Montag. | Мы придём в понедельник. | Ми прийдемо в понеділок.
+im | Anna kommt {im|am|um} Mai. | Анна приедет в мае. | Анна приїде в травні.
+
+== carousel
+um | Der Kurs beginnt {um|am|im} acht Uhr. | Курс начинается в восемь часов. | Курс починається о восьмій годині.
+um | Der Kurs beginnt {um|am|im} neun Uhr. | Курс начинается в девять часов. | Курс починається о дев'ятій годині.
+am | Der Kurs beginnt {am|um|im} Montag. | Курс начинается в понедельник. | Курс починається в понеділок.
+am | Der Kurs beginnt {am|um|im} Freitag. | Курс начинается в пятницу. | Курс починається в п'ятницю.
+am | Der Kurs beginnt {am|um|im} Abend. | Курс начинается вечером. | Курс починається ввечері.
+im | Der Kurs beginnt {im|am|um} Mai. | Курс начинается в мае. | Курс починається в травні.
+im | Der Kurs beginnt {im|am|um} Juli. | Курс начинается в июле. | Курс починається в липні.
+im | Der Kurs beginnt {im|am|um} Herbst. | Курс начинается осенью. | Курс починається восени.
+im | Die Schule beginnt {im|am|um} Herbst. | Школа начинается осенью. | Школа починається восени.
+im | Die Schule beginnt {im|am|um} September. | Школа начинается в сентябре. | Школа починається у вересні.
+am | Die Schule beginnt {am|um|im} Dienstag. | Школа начинается во вторник. | Школа починається у вівторок.
+
+== mix
+um | ? Der Bus kommt um sieben. | Когда придёт автобус? ; В семь часов ; Через семь минут | Коли прийде автобус? ; О сьомій годині ; За сім хвилин
+nacht | Peter arbeitet {in der|am|im} Nacht. | Петер работает ночью. | Петер працює вночі.
+von | Der Laden ist von acht {bis|um|am} zehn offen. | Магазин открыт с восьми до десяти. | Крамниця відчинена з восьмої до десятої.
+a1-verb2:zeit | Heute {trinke ich|ich trinke} Tee. | Сегодня я пью чай. | Сьогодні я п'ю чай.
+a1-nicht:kein | Ich habe {kein|nicht|keine} Auto. | У меня нет машины. | У мене немає машини.
+
+== solo
+um | Wir essen {um|am|im} eins. | Мы обедаем в час. | Ми обідаємо о першій.
+am | {Am|Um|Im} Wochenende schlafe ich lange. | В выходные я долго сплю. | У вихідні я довго сплю.
+im | {Im|Am|Um} Winter ist es kalt. | Зимой холодно. | Узимку холодно.
+nacht | {In der|Am|Im} Nacht ist es dunkel. | Ночью темно. | Уночі темно.
+von | Ich arbeite {von|um|am} Montag bis Freitag. | Я работаю с понедельника по пятницу. | Я працюю з понеділка до п'ятниці.
+
+== extra
+um | Der Zug fährt {um|am|im} zehn Uhr. | Поезд отправляется в десять часов. | Потяг вирушає о десятій годині.
+um | {Um|Am|Im} wie viel Uhr kommst du? | Во сколько ты придёшь? | О котрій годині ти прийдеш?
+um | Der Film beginnt {um|am|im} halb acht. | Фильм начинается в половине восьмого. | Фільм починається о пів на восьму.
+um | Der Arzt kommt {um|am|im} zwölf Uhr. | Врач придёт в двенадцать часов. | Лікар прийде о дванадцятій годині.
+am | {Am|Um|Im} Morgen trinke ich Kaffee. | Утром я пью кофе. | Уранці я п'ю каву.
+am | {Am|Um|Im} Sonntag sind die Läden zu. | В воскресенье магазины закрыты. | У неділю крамниці зачинені.
+am | Was machst du {am|um|im} Samstag? | Что ты делаешь в субботу? | Що ти робиш у суботу?
+am | Wir lernen {am|um|im} Nachmittag. | Мы учимся после обеда. | Ми вчимося після обіду.
+im | {Im|Am|Um} Sommer fahren wir ans Meer. | Летом мы едем на море. | Улітку ми їдемо на море.
+im | Mein Sohn hat {im|am|um} April Geburtstag. | У моего сына день рождения в апреле. | У мого сина день народження у квітні.
+im | {Im|Am|Um} Frühling ist es schön. | Весной красиво. | Навесні гарно.
+im | {Im|Am|Um} Dezember haben wir Urlaub. | В декабре у нас отпуск. | У грудні в нас відпустка.
+nacht | Das Baby weint {in der|am|im} Nacht. | Малыш плачет ночью. | Малюк плаче вночі.
+nacht | Der Zug fährt {in der|am|im} Nacht. | Поезд идёт ночью. | Потяг їде вночі.
+nacht | {In der|Am|Im} Nacht schlafen die Kinder. | Ночью дети спят. | Уночі діти сплять.
+nacht | Hier ist es {in der|am|im} Nacht laut. | Здесь ночью шумно. | Тут уночі гамірно.
+von | Der Kurs geht {von|um|am} neun bis elf. | Курс идёт с девяти до одиннадцати. | Курс триває з дев'ятої до одинадцятої.
+von | Wir haben von Mai {bis|um|am} Juli Zeit. | У нас есть время с мая по июль. | У нас є час із травня до липня.
+von | Der Arzt ist {von|um|am} acht bis zwölf da. | Врач на месте с восьми до двенадцати. | Лікар на місці з восьмої до дванадцятої.
+von | ? Das Büro ist von neun bis drei offen. | Когда закроется офис? ; В три ; В девять | Коли зачиниться офіс? ; О третій ; О дев'ятій

@@ -23,7 +23,8 @@ a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
 Этап 7: a2-vergleich, a2-futur, b1-genitiv, b1-ndekl, b1-ohneart, b1-woerter.
 Этап 8: b1-zeit, b1-praet, b2-je, b2-partizip, b2-laesst, b2-nomenverb.
 Этап 9: b2-haette, b2-konj1, b2-partikel, b2-vermutung, b2-indem, b2-nominal.
-Все 54 озвучены двумя голосами. Порядок
+Этап 10: a1-uhr, a2-dieser, b1-waswo, b2-zustand, b2-trotz, b2-stolz.
+Все 60 озвучены двумя голосами. Порядок
 прохождения — TOPICS в `build.js`.
 
 ## Решения
@@ -96,12 +97,14 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 ## Дальше
 
 Первоначальный план от A1 до B1 закрыт этапом 7, этап 8 добавил времена и
-начал B2, этап 9 закрыл основные темы B2. Чего ещё нет:
+начал B2, этап 9 закрыл основные темы B2, этап 10 —
+пробелы на всех уровнях. План тем выполнен. Чего ещё нет:
 
 - Арабский перевод раздела.
 
 ## Откат
 
+Этап 10 — слияние «Merge grammar section, stage 10», тег `before-grammar-10`.
 Этап 9 — слияние «Merge grammar section, stage 9», тег `before-grammar-9`.
 Этап 8 — слияние «Merge grammar section, stage 8», тег `before-grammar-8`.
 Вкладки уровней — слияние «Merge grammar level tabs», тег `before-grammar-tabs`.

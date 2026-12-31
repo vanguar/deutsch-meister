@@ -11,14 +11,15 @@ const LANGS = ['ru', 'uk'];
 const GROUPS = [['order', 'Порядок слов', 'Порядок слів'], ['words', 'Слова и артикли', 'Слова й артиклі'],
   ['cases', 'Падежи и окончания', 'Відмінки й закінчення'], ['verbs', 'Глаголы', 'Дієслова'], ['complex', 'Сложные предложения', 'Складні речення']];
 // Порядок тем: так их и проходят
-const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte', 'a1-vokal',
+const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte', 'a1-vokal', 'a1-uhr',
   'a2-perfekt', 'a2-perfektsein', 'a2-dativ', 'a2-mirmich', 'a2-wowohin', 'a2-weildass',
   'a2-modal', 'a2-warhatte', 'a2-mein', 'a2-fuerohne', 'a2-wenn', 'a2-adjektiv',
-  'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb', 'a2-vergleich', 'a2-futur',
+  'a2-adjein', 'a2-sich', 'a2-wannwo', 'a2-ob', 'a2-deshalb', 'a2-vergleich', 'a2-futur', 'a2-dieser',
   'b1-relativ', 'b1-zuinf', 'b1-umzu', 'b1-praep', 'b1-wuerde', 'b1-passiv',
-  'b1-genitiv', 'b1-ndekl', 'b1-ohneart', 'b1-woerter', 'b1-zeit', 'b1-praet',
+  'b1-genitiv', 'b1-ndekl', 'b1-ohneart', 'b1-woerter', 'b1-zeit', 'b1-praet', 'b1-waswo',
   'b2-je', 'b2-partizip', 'b2-laesst', 'b2-nomenverb',
-  'b2-haette', 'b2-konj1', 'b2-partikel', 'b2-vermutung', 'b2-indem', 'b2-nominal'];
+  'b2-haette', 'b2-konj1', 'b2-partikel', 'b2-vermutung', 'b2-indem', 'b2-nominal',
+  'b2-zustand', 'b2-trotz', 'b2-stolz'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 

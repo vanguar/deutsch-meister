@@ -1,0 +1,81 @@
+group: complex
+lessons: b1-03
+mark: alles, was du sagst
+title: Всё, что. Город, где: was, wo, dessen | Усе, що. Місто, де: was, wo, dessen
+rule: После alles и etwas — was. Место — wo. Чей — dessen, deren. | Після alles і etwas — was. Місце — wo. Чий — dessen, deren.
+note: Глагол и здесь стоит в самом конце. | Дієслово і тут стоїть у самому кінці.
+term: Относительные слова was, wo, dessen, deren | Відносні слова was, wo, dessen, deren
+more: Was стоит после alles, etwas, nichts, vieles и das Beste: Das ist das Beste, was es gibt. | Was стоїть після alles, etwas, nichts, vieles і das Beste: Das ist das Beste, was es gibt.
+more: Вместо wo можно сказать in dem, in der: die Stadt, in der ich wohne. | Замість wo можна сказати in dem, in der: die Stadt, in der ich wohne.
+more: Dessen — если хозяин он или das, deren — если она или их много. | Dessen — якщо власник він або das, deren — якщо вона або їх багато.
+more: После dessen и deren артикля нет: der Mann, dessen Auto hier steht. | Після dessen і deren артикля немає: der Mann, dessen Auto hier steht.
+table: о чём речь ; слово ; пример | про що мова ; слово ; приклад
+table: всё, что-то, ничего ; was ; alles, was du sagst | усе, щось, нічого ; was ; alles, was du sagst
+table: место ; wo ; die Stadt, wo ich wohne | місце ; wo ; die Stadt, wo ich wohne
+table: чей: он ; dessen ; der Mann, dessen Auto … | чий: він ; dessen ; der Mann, dessen Auto …
+table: чей: она, они ; deren ; die Frau, deren Auto … | чий: вона, вони ; deren ; die Frau, deren Auto …
+pat was: После alles, etwas, nichts — was. | Після alles, etwas, nichts — was.
+pat wo: Место, где что-то происходит, — wo. | Місце, де щось відбувається, — wo.
+pat dessen: Чей, а хозяин он или das, — dessen. | Чий, а власник він або das, — dessen.
+pat deren: Чей, а хозяйка она или их много, — deren. | Чий, а власниця вона або їх багато, — deren.
+pat ende: После was и wo «кто», а глагол в самом конце. | Після was і wo «хто», а дієслово в самому кінці.
+
+== toon
+a=Alles, w.p=was d=du s.v:конец/кінець=sagst | Alles, was du sagst. | Всё, что: после alles — was. | Усе, що: після alles — was.
+a=Die_Stadt, w.p=wo d=ich s.v:конец/кінець=wohne | Die Stadt, wo ich wohne. | Место — wo. | Місце — wo.
+a=Der_Mann, w.p=dessen d=Auto s.v:конец/кінець=brennt | Der Mann, dessen Auto brennt. | Его машина — dessen. | Його машина — dessen.
+a=Die_Frau, w.p=deren d=Auto s.v:конец/кінець=brennt | Die Frau, deren Auto brennt. | Её машина — deren. | Її машина — deren.
+
+== repeat
+was | Alles, {was|der|wo} er sagt, stimmt. | Всё, что он говорит, верно. | Усе, що він каже, правильно.
+wo | Das ist die Stadt, {wo|was|die} ich wohne. | Это город, где я живу. | Це місто, де я живу.
+dessen | Der Mann, {dessen|deren|was} Auto hier steht, heißt Koch. | Мужчину, чья машина стоит здесь, зовут Кох. | Чоловіка, чия машина стоїть тут, звати Кох.
+
+== carousel
+was | Das ist alles, {was|der|wo} ich habe. | Это всё, что у меня есть. | Це все, що в мене є.
+was | Das ist alles, {was|der|wo} ich weiß. | Это всё, что я знаю. | Це все, що я знаю.
+was | Das ist etwas, {was|der|wo} ich weiß. | Это то, что я знаю. | Це те, що я знаю.
+was | Das ist etwas, {was|der|wo} ich mag. | Это то, что я люблю. | Це те, що я люблю.
+wo | Das ist der Ort, {wo|was|der} ich arbeite. | Это место, где я работаю. | Це місце, де я працюю.
+wo | Das ist der Ort, {wo|was|der} ich wohne. | Это место, где я живу. | Це місце, де я живу.
+wo | Das ist das Dorf, {wo|was|das} ich wohne. | Это деревня, где я живу. | Це село, де я живу.
+wo | Das ist das Dorf, {wo|was|das} ich einkaufe. | Это деревня, где я покупаю продукты. | Це село, де я купую продукти.
+dessen | Das ist der Mann, {dessen|deren|was} Hund bellt. | Это мужчина, чья собака лает. | Це чоловік, чий собака гавкає.
+deren | Das ist die Frau, {deren|dessen|was} Hund bellt. | Это женщина, чья собака лает. | Це жінка, чий собака гавкає.
+deren | Das ist die Frau, {deren|dessen|was} Hund schläft. | Это женщина, чья собака спит. | Це жінка, чий собака спить.
+
+== mix
+was | ? Es gibt nichts, was er nicht isst. | Что ест этот человек? ; Всё ; Ничего | Що їсть ця людина? ; Усе ; Нічого
+deren | ? Anna, deren Bruder in Bonn wohnt, kommt heute. | Кто живёт в Бонне? ; Брат Анны ; Анна | Хто живе в Бонні? ; Брат Анни ; Анна
+ende | Kennst du ein Café, wo man gut {frühstücken kann|kann frühstücken}? | Знаешь кафе, где можно хорошо позавтракать? | Знаєш кафе, де можна добре поснідати?
+b1-relativ:wer | Der Mann, {der|den|dem} dort steht, ist mein Chef. | Мужчина, который там стоит, — мой начальник. | Чоловік, який там стоїть, — мій начальник.
+b1-umzu:um | Wir sparen, um ein Haus {zu kaufen|kaufen}. | Мы копим, чтобы купить дом. | Ми заощаджуємо, щоб купити будинок.
+
+== solo
+was | Gibt es etwas, {was|der|wo} du nicht magst? | Есть что-то, что тебе не нравится? | Є щось, що тобі не подобається?
+wo | Wir suchen ein Hotel, {wo|was|das} Hunde erlaubt sind. | Мы ищем гостиницу, где разрешены собаки. | Ми шукаємо готель, де дозволені собаки.
+dessen | Das Kind, {dessen|deren|was} Mutter krank ist, bleibt bei uns. | Ребёнок, чья мама болеет, побудет у нас. | Дитина, чия мама хворіє, побуде в нас.
+deren | Die Nachbarn, {deren|dessen|was} Sohn studiert, sind nett. | Соседи, чей сын учится в университете, приятные. | Сусіди, чий син навчається в університеті, приємні.
+ende | Das ist alles, was wir {gekauft haben|haben gekauft}. | Это всё, что мы купили. | Це все, що ми купили.
+
+== extra
+was | Ich habe nichts, {was|der|wo} dir passt. | У меня нет ничего, что тебе подойдёт. | У мене немає нічого, що тобі підійде.
+was | Das ist das Beste, {was|die|wo} es hier gibt. | Это лучшее, что здесь есть. | Це найкраще, що тут є.
+was | Vieles, {was|der|wo} er erzählt, ist nicht wahr. | Многое из его рассказов — неправда. | Багато з його розповідей — неправда.
+was | Alles, {was|der|wo} auf dem Tisch steht, ist für euch. | Всё, что стоит на столе, для вас. | Усе, що стоїть на столі, для вас.
+wo | Dort, {wo|was|der} der Baum steht, ist die Haltestelle. | Там, где стоит дерево, находится остановка. | Там, де стоїть дерево, розташована зупинка.
+wo | Der Laden, {wo|was|der} wir einkaufen, ist heute zu. | Магазин, где мы покупаем продукты, сегодня закрыт. | Крамниця, де ми купуємо продукти, сьогодні зачинена.
+wo | Überall, {wo|was|der} sie hinkommt, lachen die Leute. | Куда бы она ни пришла, люди смеются. | Куди б вона не прийшла, люди сміються.
+wo | Die Firma, {wo|was|die} Peter arbeitet, ist groß. | Фирма, где работает Петер, большая. | Фірма, де працює Петер, велика.
+dessen | Der Kollege, {dessen|deren|was} Büro oben ist, hat Urlaub. | Коллега, чей офис наверху, в отпуске. | Колега, чий офіс нагорі, у відпустці.
+dessen | Der Gast, {dessen|deren|was} Koffer fehlt, wartet unten. | Гость, чей чемодан пропал, ждёт внизу. | Гість, чия валіза зникла, чекає внизу.
+dessen | Wie heißt der Junge, {dessen|deren|was} Fahrrad kaputt ist? | Как зовут мальчика, чей велосипед сломан? | Як звати хлопчика, чий велосипед зламаний?
+dessen | Ein Haus, {dessen|deren|was} Dach kaputt ist, ist kalt. | Дом, крыша которого сломана, холодный. | Будинок, дах якого зламаний, холодний.
+deren | Die Kollegin, {deren|dessen|was} Tochter heiratet, freut sich. | Коллега, чья дочь выходит замуж, радуется. | Колега, чия донька виходить заміж, радіє.
+deren | Die Kinder, {deren|dessen|was} Eltern arbeiten, essen hier. | Дети, чьи родители работают, едят здесь. | Діти, чиї батьки працюють, їдять тут.
+deren | Eine Stadt, {deren|dessen|was} Straßen sauber sind, gefällt jedem. | Город с чистыми улицами нравится каждому. | Місто з чистими вулицями подобається кожному.
+ende | Weißt du etwas, was ich nicht {weiß|wissen}? | Ты знаешь что-то, чего не знаю я? | Ти знаєш щось, чого не знаю я?
+ende | Das ist etwas, was mich {interessiert|interessieren}. | Это то, что меня интересует. | Це те, що мене цікавить.
+ende | Zeig mir das Zimmer, wo du {schläfst|schlafen}! | Покажи мне комнату, где ты спишь! | Покажи мені кімнату, де ти спиш!
+ende | Es gibt vieles, was wir noch {lernen müssen|müssen lernen}. | Нам ещё многому надо научиться. | Нам ще багато чого треба навчитися.
+ende | Hier ist die Stelle, wo der Bus {hält|halten}. | Вот место, где останавливается автобус. | Ось місце, де зупиняється автобус.

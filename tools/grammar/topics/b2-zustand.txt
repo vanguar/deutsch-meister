@@ -1,0 +1,77 @@
+group: verbs
+lessons: b1-02 b2-05
+mark: ist geöffnet, wird geöffnet
+title: Открыто или открывают: ist, wird | Відчинено чи відчиняють: ist, wird
+rule: Уже готово — ist geöffnet. Делают прямо сейчас — wird geöffnet. | Уже готово — ist geöffnet. Роблять просто зараз — wird geöffnet.
+note: О прошлом так же: war geöffnet — было открыто, wurde geöffnet — открыли. | Про минуле так само: war geöffnet — було відчинено, wurde geöffnet — відчинили.
+term: Пассив состояния (Zustandspassiv) | Пасив стану (Zustandspassiv)
+more: Проверка простая. Можно сказать «уже» — значит, ist. Можно сказать «сейчас как раз» — значит, wird. | Перевірка проста. Можна сказати «вже» — отже, ist. Можна сказати «зараз саме» — отже, wird.
+more: Объявления на дверях говорят о готовом: Heute geschlossen. Reserviert. | Оголошення на дверях кажуть про готове: Heute geschlossen. Reserviert.
+more: В прошлом есть и третья форма — ist verkauft worden, «продали»: Das Haus ist 1990 verkauft worden. | У минулому є і третя форма — ist verkauft worden, «продали»: Das Haus ist 1990 verkauft worden.
+table: когда ; уже готово ; делают | коли ; вже готово ; роблять
+table: сейчас ; ist geöffnet ; wird geöffnet | зараз ; ist geöffnet ; wird geöffnet
+table: раньше ; war geöffnet ; wurde geöffnet | раніше ; war geöffnet ; wurde geöffnet
+pat ist: Уже готово, видим результат — ist или sind. | Уже готово, бачимо результат — ist або sind.
+pat wird: Кто-то делает это сейчас — wird или werden. | Хтось робить це зараз — wird або werden.
+pat war: Тогда уже было готово — war или waren. | Тоді вже було готово — war або waren.
+pat wurde: Кто-то сделал это тогда — wurde или wurden. | Хтось зробив це тоді — wurde або wurden.
+
+== toon
+t.die=Die_Tür h.v=wird g.e=geöffnet | Die Tür wird geöffnet. | Смотрите, дверь открывают. | Дивіться, двері відчиняють.
+t.die=Die_Tür h.v=ist g.e=geöffnet | Die Tür ist geöffnet. | Готово: дверь открыта. | Готово: двері відчинено.
+t.die=Die_Tür h.v=wurde g.e=geöffnet | Die Tür wurde geöffnet. | Вчера её открыли. | Учора їх відчинили.
+t.die=Die_Tür h.v=war g.e=geöffnet | Die Tür war geöffnet. | Вчера она уже была открыта. | Учора вони вже були відчинені.
+
+== repeat
+ist | Der Laden {ist|wird|hat} schon geschlossen. | Магазин уже закрыт. | Крамниця вже зачинена.
+wird | Der Laden {wird|ist|hat} gerade geschlossen. | Магазин как раз закрывают. | Крамницю саме зачиняють.
+wurde | Die Schule {wurde|war|hatte} 1990 gebaut. | Школу построили в 1990 году. | Школу збудували 1990 року.
+
+== carousel
+ist | Der Tisch {ist|wird|hat} schon gedeckt. | Стол уже накрыт. | Стіл уже накрито.
+ist | Der Tisch {ist|wird|hat} schon reserviert. | Стол уже забронирован. | Стіл уже заброньовано.
+ist | Das Zimmer {ist|wird|hat} schon reserviert. | Комната уже забронирована. | Кімнату вже заброньовано.
+ist | Das Zimmer {ist|wird|hat} schon geputzt. | Комната уже убрана. | Кімнату вже прибрано.
+wird | Das Zimmer {wird|ist|hat} gerade geputzt. | Комнату как раз убирают. | Кімнату саме прибирають.
+wird | Das Zimmer {wird|ist|hat} gerade gestrichen. | Комнату как раз красят. | Кімнату саме фарбують.
+wird | Das Haus {wird|ist|hat} gerade gestrichen. | Дом как раз красят. | Будинок саме фарбують.
+wird | Das Haus {wird|ist|hat} gerade gebaut. | Дом как раз строят. | Будинок саме будують.
+wurde | Das Haus {wurde|war|hatte} 1950 gebaut. | Дом построили в 1950 году. | Будинок збудували 1950 року.
+wurde | Das Haus {wurde|war|hatte} 1950 verkauft. | Дом продали в 1950 году. | Будинок продали 1950 року.
+wurde | Das Auto {wurde|war|hatte} 1950 verkauft. | Машину продали в 1950 году. | Машину продали 1950 року.
+
+== mix
+wird | ? Das Essen wird gerade gekocht. | Можно уже есть? ; Нет, ещё готовят ; Да, всё готово | Можна вже їсти? ; Ні, ще готують ; Так, усе готово
+ist | ? Der Platz ist besetzt. | Можно сюда сесть? ; Нет ; Да | Можна сюди сісти? ; Ні ; Так
+war | Als wir kamen, {war|wurde|hatte} alles schon verkauft. | Когда мы пришли, всё уже было продано. | Коли ми прийшли, усе вже було продано.
+b1-passiv:wird | Hier {wird|werden|ist} ein Haus gebaut. | Здесь строят дом. | Тут будують будинок.
+b2-konj1:habe | Er sagt, er {habe|haben|habt} Hunger. | Он говорит, что голоден. | Він каже, що голодний.
+
+== solo
+ist | Die Rechnung {ist|wird|hat} schon bezahlt. | Счёт уже оплачен. | Рахунок уже оплачено.
+wird | Mein Auto {wird|ist|hat} gerade repariert. | Мою машину как раз чинят. | Мою машину саме лагодять.
+war | Das Fenster {war|wurde|hatte} die ganze Nacht geöffnet. | Окно было открыто всю ночь. | Вікно було відчинене всю ніч.
+wurde | Gestern {wurde|war|hatte} mein Fahrrad gestohlen. | Вчера у меня украли велосипед. | Учора в мене вкрали велосипед.
+ist | Diese Plätze {sind|werden|haben} leider schon reserviert. | Эти места, к сожалению, уже забронированы. | Ці місця, на жаль, уже заброньовані.
+
+== extra
+ist | Der Aufzug {ist|wird|hat} seit gestern gesperrt. | Лифт закрыт со вчерашнего дня. | Ліфт закрито від учора.
+ist | Der Brief {ist|wird|hat} schon geschrieben. | Письмо уже написано. | Лист уже написано.
+ist | Die Koffer {sind|werden|haben} schon gepackt. | Чемоданы уже собраны. | Валізи вже спаковані.
+ist | Dein Handy {ist|wird|hat} schon geladen. | Твой телефон уже заряжен. | Твій телефон уже заряджений.
+ist | Alles {ist|wird|hat} schon vorbereitet. | Всё уже подготовлено. | Усе вже підготовлено.
+wird | Pst, hier {wird|ist|hat} gerade gearbeitet! | Тише, здесь сейчас работают! | Тихіше, тут зараз працюють!
+wird | Die Straße {wird|ist|hat} gerade repariert. | Дорогу как раз чинят. | Дорогу саме лагодять.
+wird | Die Pizza {wird|ist|hat} gerade gebacken. | Пиццу как раз пекут. | Піцу саме печуть.
+wird | Die Pakete {werden|sind|haben} jeden Morgen gebracht. | Посылки приносят каждое утро. | Посилки приносять щоранку.
+wird | Moment, Ihr Tisch {wird|ist|hat} gerade gedeckt. | Минуту, ваш стол как раз накрывают. | Хвилинку, ваш стіл саме накривають.
+war | Das Museum {war|wurde|hatte} die ganze Woche geschlossen. | Музей был закрыт всю неделю. | Музей був зачинений увесь тиждень.
+war | Um acht {war|wurde|hatte} der Tisch schon gedeckt. | В восемь стол уже был накрыт. | О восьмій стіл уже був накритий.
+war | Das Hotel {war|wurde|hatte} leider schon ausgebucht. | В гостинице, к сожалению, уже не было мест. | У готелі, на жаль, уже не було місць.
+war | Die Straße {war|wurde|hatte} den ganzen Tag gesperrt. | Дорога была закрыта весь день. | Дорога була закрита весь день.
+war | Die Koffer {waren|wurden|hatten} am Abend schon gepackt. | Вечером чемоданы уже были собраны. | Увечері валізи вже були спаковані.
+wurde | Der Dieb {wurde|war|hatte} gestern gefunden. | Вора нашли вчера. | Злодія знайшли вчора.
+wurde | Plötzlich {wurde|war|hatte} die Tür geöffnet. | Вдруг дверь открыли. | Раптом двері відчинили.
+wurde | Wann {wurde|war|hatte} dieses Foto gemacht? | Когда сделали это фото? | Коли зробили це фото?
+wurde | Die Gäste {wurden|waren|hatten} am Bahnhof abgeholt. | Гостей встретили на вокзале. | Гостей зустріли на вокзалі.
+wurde | ? Der Laden wurde gestern um acht geschlossen. | Что было в восемь? ; Магазин закрыли ; Магазин открыли | Що було о восьмій? ; Крамницю зачинили ; Крамницю відчинили

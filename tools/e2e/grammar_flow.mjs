@@ -49,7 +49,7 @@ const facts = ids => ids.forEach(id => { const t = topic(id); ['repeat', 'carous
 async function current() {
   const s = await J(`({ prompt: document.querySelector('.gm-prompt')?.textContent, de: document.querySelector('.gm-body .gm-de')?.textContent || '', where: document.querySelector('.gm-where').innerText.replace(/\\s+/g, ' '), bar: Number(document.querySelector('.gm-progress').getAttribute('aria-valuenow')),
     chips: [...document.querySelectorAll('[data-chip]')].map(b => b.textContent), options: [...document.querySelectorAll('[data-option]')].map(b => b.textContent), cut: !!document.querySelector('.gm-cut') })`);
-  const list = all[s.prompt] || all[s.de] || [];
+  const list = [...all[s.prompt] || [], ...all[s.de] || []];
   const x = list.find(x => (x.k === 'b' ? [...x.c.map(c => c[0]), ...(x.x || [])].sort().join() === s.chips.slice().sort().join() : x.k === 'c' ? s.cut : x.o.slice().sort().join() === s.options.slice().sort().join()));
   if (!x) throw new Error('не узнал задание ' + JSON.stringify(s));
   const no = /Фраза (\d+) из (\d+)/.exec(s.where);

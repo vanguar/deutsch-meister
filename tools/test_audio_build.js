@@ -38,7 +38,7 @@ const run = async (w, texts) => {
 const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
 
 (async () => {
-  assert.deepEqual([spend.LIMIT, spend.TOTAL_USD], [1400000, 37], 'лимиты меняются только с разрешения владельца');
+  assert.deepEqual([spend.LIMIT, spend.TOTAL_USD], [1400000, 38], 'лимиты меняются только с разрешения владельца');
 
   let w = world(0, [200]);
   await run(w, ['Hallo', 'Danke']);
@@ -104,12 +104,12 @@ const sent = w => JSON.parse(fs.readFileSync(w.file, 'utf8')).sent;
   hd.charge(40, spend.USD_PER_MILLION_HD);
   assert.equal(hd.run.usd, 0.00088);
   assert.equal(hd.usd.toFixed(5), (0.0015 + 0.00088).toFixed(5));
-  hd.chargeSeconds(368280);                                  // $36.83
+  hd.chargeSeconds((spend.TOTAL_USD - 0.172) / spend.USD_PER_HOUR * 3600);   // 17 cents below the ceiling
   assert.throws(() => hd.chargeSeconds(3600), /потолок/);
   assert.throws(() => hd.charge(10000, spend.USD_PER_MILLION_HD), /потолок/);
   hd.close();
   assert.deepEqual([spend.read(f).sent, spend.read(f).listen.requests], [140, 1], 'отказ не записан как трата');
-  assert.equal(spend.open('again', f).usd.toFixed(2), '36.83', 'потолок общий для всех запусков');
+  assert.equal(spend.open('again', f).usd.toFixed(2), (spend.TOTAL_USD - 0.17).toFixed(2), 'потолок общий для всех запусков');
 
   // What the app says
   const all = lists(), texts = new Map(all.map(l => [l.section + '/' + l.id, l]));
