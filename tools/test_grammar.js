@@ -20,15 +20,17 @@ const gender = {};
 for (const w of json('data/vocab/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 for (const w of json('data/compounds/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 const MORE = {
-  der: 'Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch',
-  die: 'Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne',
-  das: 'Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen'
+  der: 'Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch',
+  die: 'Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne',
+  das: 'Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen'
 };
 for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
   assert(!gender[w] || gender[w].has(a), `${w}: в словаре ${[...gender[w] || []]}, здесь ${a}`);
   (gender[w] ??= new Set()).add(a);
 }
 // Что говорит артикль о роде: в именительном и в винительном
+// Во множественном числе артикль всегда die
+const MANY = new Set('Kinder Bücher Autos Schuhe Tische Häuser Wohnungen'.split(' '));
 const NOM = { der: 'der', die: 'die', das: 'das' };
 const AKK = { den: 'der', einen: 'der', keinen: 'der', meinen: 'der', die: 'die', eine: 'die', keine: 'die', meine: 'die', das: 'das', ein: 'das', kein: 'das', mein: 'das' };
 
@@ -62,13 +64,13 @@ topics.forEach((t, n) => {
     const say = `${where}: ${x.de}`;
     assert(t.why[x.p], say + ' — нет объяснения');
     assert(x.de.split(/\s+/).length <= 12, say + ' — длинно');
-    assert(!/[А-Яа-яЁё]/.test(x.de) && !/ {2}|[{}|/~*^_&]/.test(x.de), say);
+    assert(!/[А-Яа-яЁё]/.test(x.de) && !/ {2}|[{}|/~*^_&]|^!/.test(x.de), say);
     if (x.k === 'b') {
       assert.equal(M.judge(x, x.c.map(c => c[0])), 'own', say);
       const { good } = M.orders(x);
       for (const o of good) {
         const words = o.split('|').filter(w => !x.c.some(c => c[1] === 'c' && c[0] === w)), verb = x.c.find(c => c[1] === 'v')[0];
-        assert.equal(words.indexOf(verb), x.end === '?' ? 0 : 1, `${say} — глагол не на месте: ${o}`);
+        assert.equal(words.indexOf(verb), x.end === '.' || x.c.some(c => c[1] === 'q') ? 1 : 0, `${say} — глагол не на месте: ${o}`);
       }
       for (const w of x.x || []) assert(!x.c.some(c => c[0] === w), say + ' — лишняя плашка совпала');
     }
@@ -82,8 +84,9 @@ topics.forEach((t, n) => {
     // артикль в пропуске совпадает с родом слова, и только один вариант подходит
     if (x.k === 'f') {
       const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], art = x.o[0].toLowerCase();
-      const own = x.p.split(':').pop(), map = where === 'a1-akkusativ' && own !== 'er' || x.p.startsWith('a1-akkusativ:') ? AKK : NOM;
-      if (noun && (NOM[art] || AKK[art])) {
+      const own = x.p.split(':').pop(), map = ['a1-akkusativ', 'a1-nicht'].includes(x.p.includes(':') ? x.p.split(':')[0] : where) ? AKK : NOM;
+      if (MANY.has(noun) && /^(der|die|das)$/.test(art)) assert.equal(art, 'die', say);
+      else if (noun && (NOM[art] || AKK[art])) {
         const nominative = own === 'wer' && art === 'der';
         const want = (nominative ? NOM : map)[art];
         assert(gender[noun], `${say} — рода «${noun}» нет в списках`);
@@ -92,7 +95,7 @@ topics.forEach((t, n) => {
         assert.equal(same.length, 1, `${say} — подходит не один вариант: ${same}`);
       }
       const full = /^(Der|Die|Das) $/.exec(x.a);
-      if (full && !/ /.test(x.o[0])) assert(gender[x.o[0]]?.has(full[1].toLowerCase()), `${say} — артикль у «${x.o[0]}»`);
+      if (full && !MANY.has(x.o[0]) && !/ /.test(x.o[0])) assert(gender[x.o[0]]?.has(full[1].toLowerCase()), `${say} — артикль у «${x.o[0]}»`);
     }
   }
 
@@ -101,7 +104,8 @@ topics.forEach((t, n) => {
     : x.k === 'f' ? (x.a + x.z).trim().split(/\s+/) : null);
   t.carousel.slice(1).forEach((x, i) => {
     const a = bits(t.carousel[i]), b = bits(x);
-    if (!a || !b) return;
+    // новый узор может начать новую цепочку
+    if (!a || !b || t.carousel[i].k !== x.k || t.carousel[i].p !== x.p) return;
     const fresh = b.filter(w => !a.includes(w));
     assert(fresh.length <= 1 && Math.abs(a.length - b.length) <= 1, `${where}: меняется не один кусок: «${t.carousel[i].de}» → «${x.de}»`);
   });

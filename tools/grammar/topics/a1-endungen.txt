@@ -1,0 +1,91 @@
+group: verbs
+lessons: a1-08 a1-12 a1-01
+mark: ich lerne, du lernst
+title: Кто делает — такой и хвостик | Хто діє — такий і хвостик
+rule: Конец глагола зависит от того, кто делает: ich lerne, du lernst. | Кінець дієслова залежить від того, хто діє: ich lerne, du lernst.
+note: Хвостики почти у всех глаголов одинаковые. | Хвостики майже в усіх дієслів однакові.
+term: Спряжение глаголов в настоящем времени (Konjugation im Präsens) | Дієвідмінювання в теперішньому часі (Konjugation im Präsens)
+more: Так же и в родном языке: учу, учишь, учит. Немецких хвостиков меньше: -e, -st, -t, -en. | Так само і в рідній мові: вчу, вчиш, вчить. Німецьких хвостиків менше: -e, -st, -t, -en.
+more: Слова ich, du, wir пропускать нельзя: «учу немецкий» — Ich lerne Deutsch. | Слова ich, du, wir пропускати не можна: «вчу німецьку» — Ich lerne Deutsch.
+more: После t и d для удобства вставляют -e-: du arbeitest, er findet. | Після t і d для зручності вставляють -e-: du arbeitest, er findet.
+more: После s, ß, z в форме du остаётся только -t: du heißt, du tanzt. | Після s, ß, z у формі du лишається тільки -t: du heißt, du tanzt.
+more: У некоторых глаголов с du и er меняется ещё и гласная: du fährst, er isst. Их запоминают отдельно. | У деяких дієслів із du та er змінюється ще й голосна: du fährst, er isst. Їх запам'ятовують окремо.
+table: кто ; хвостик ; пример | хто ; хвостик ; приклад
+table: ich ; -e ; ich lerne | ich ; -e ; ich lerne
+table: du ; -st ; du lernst | du ; -st ; du lernst
+table: er, sie, es ; -t ; er lernt | er, sie, es ; -t ; er lernt
+table: wir, sie, Sie ; -en ; wir lernen | wir, sie, Sie ; -en ; wir lernen
+table: ihr ; -t ; ihr lernt | ihr ; -t ; ihr lernt
+pat ich: Про себя — хвостик -e: ich lerne. | Про себе — хвостик -e: ich lerne.
+pat du: К слову du — хвостик -st: du lernst. | До слова du — хвостик -st: du lernst.
+pat er: Один человек или одна вещь — хвостик -t: er lernt. | Одна людина або одна річ — хвостик -t: er lernt.
+pat wir: Нас много или их много — хвостик -en. На «вы» с Sie тоже. | Нас багато або їх багато — хвостик -en. На «ви» із Sie теж.
+pat ihr: К слову ihr — хвостик -t: ihr lernt. | До слова ihr — хвостик -t: ihr lernt.
+pat laut: После t и d вставляем -e-. После s, ß, z с du только -t. | Після t і d вставляємо -e-. Після s, ß, z із du тільки -t.
+
+== toon
+w.v=lern +e.p=en | lernen | Слово «учить». Хвостик -en отцепляется. | Слово «вчити». Хвостик -en відчіплюється.
+ich=Ich w.v=lern +e.p=e | Ich lerne. | Я — и хвостик -e. | Я — і хвостик -e.
+ich=Du w.v=lern +e.p=st | Du lernst. | Ты — и хвостик -st. | Ти — і хвостик -st.
+ich=Er w.v=lern +e.p=t | Er lernt. | Он — и хвостик -t. | Він — і хвостик -t.
+ich=Wir w.v=lern +e.p=en | Wir lernen. | Мы — и хвостик снова -en. | Ми — і хвостик знову -en.
+ich=Du w.v=arbeit +f.p=e +e.p=st | Du arbeitest. | После t вставляем -e-: так легче сказать. | Після t вставляємо -e-: так легше сказати.
+
+== repeat
+ich | Ich {lerne|lernst|lernt} Deutsch. | Я учу немецкий. | Я вчу німецьку.
+du | Du {lernst|lerne|lernen} Deutsch. | Ты учишь немецкий. | Ти вчиш німецьку.
+er | Er {lernt|lerne|lernst} Deutsch. | Он учит немецкий. | Він вчить німецьку.
+
+== carousel
+ich | Ich {wohne|wohnst|wohnt} in Berlin. | Я живу в Берлине. | Я живу в Берліні.
+du | Du {wohnst|wohne|wohnen} in Berlin. | Ты живёшь в Берлине. | Ти живеш у Берліні.
+er | Er {wohnt|wohnst|wohnen} in Berlin. | Он живёт в Берлине. | Він живе в Берліні.
+wir | Wir {wohnen|wohnt|wohne} in Berlin. | Мы живём в Берлине. | Ми живемо в Берліні.
+ihr | Ihr {wohnt|wohnst|wohnen} in Berlin. | Вы, друзья, живёте в Берлине. | Ви, друзі, живете в Берліні.
+ihr | Ihr {arbeitet|arbeitest|arbeiten} in Berlin. | Вы, друзья, работаете в Берлине. | Ви, друзі, працюєте в Берліні.
+laut | Du {arbeitest|arbeitst|arbeite} in Berlin. | Ты работаешь в Берлине. | Ти працюєш у Берліні.
+laut | Er {arbeitet|arbeitt|arbeitest} in Berlin. | Он работает в Берлине. | Він працює в Берліні.
+ich | Ich {arbeite|arbeitet|arbeitest} in Berlin. | Я работаю в Берлине. | Я працюю в Берліні.
+ich | Ich {arbeite|arbeitet|arbeitest} heute. | Я работаю сегодня. | Я працюю сьогодні.
+ich | Ich {koche|kochst|kocht} heute. | Я готовлю сегодня. | Я готую сьогодні.
+wir | Wir {kochen|kocht|koche} heute. | Мы готовим сегодня. | Ми готуємо сьогодні.
+
+== mix
+er | Meine Tochter {spielt|spielst|spiele} Klavier. | Моя дочь играет на пианино. | Моя дочка грає на піаніно.
+du | ? Kochst du heute? | Кого спрашивают? ; Одного человека, на «ты» ; Нескольких человек | Кого питають? ; Одну людину, на «ти» ; Кількох людей
+ihr | ? Wohnt ihr hier? | Кого спрашивают? ; Нескольких человек ; Одного человека | Кого питають? ; Кількох людей ; Одну людину
+a1-verb2:zeit | jetzt / *kochen / ^wir / Tee. | Сейчас мы готовим чай. | Зараз ми готуємо чай.
+a1-verb2:frage | *lernen / ^Sie / Deutsch? | Вы учите немецкий? | Ви вчите німецьку?
+
+== solo
+ich | Ich {suche|suchst|sucht} eine Wohnung. | Я ищу квартиру. | Я шукаю квартиру.
+du | Du {trinkst|trinke|trinken} viel Kaffee. | Ты пьёшь много кофе. | Ти п'єш багато кави.
+er | Der Kurs {beginnt|beginnst|beginnen} um neun. | Курс начинается в девять. | Курс починається о дев'ятій.
+wir | Wir {bezahlen|bezahlt|bezahle} mit Karte. | Мы платим картой. | Ми платимо карткою.
+laut | Du {findest|findst|finde} den Weg. | Ты найдёшь дорогу. | Ти знайдеш дорогу.
+
+== extra
+ich | Ich {brauche|brauchst|braucht} Hilfe. | Мне нужна помощь. | Мені потрібна допомога.
+ich | Ich {komme|kommst|kommt} aus der Ukraine. | Я из Украины. | Я з України.
+ich | Ich {verstehe|verstehst|versteht} Sie gut. | Я вас хорошо понимаю. | Я вас добре розумію.
+ich | Ich {bleibe|bleibst|bleibt} zu Hause. | Я остаюсь дома. | Я залишаюся вдома.
+du | Du {kommst|komme|kommen} immer pünktlich. | Ты всегда приходишь вовремя. | Ти завжди приходиш вчасно.
+du | Du {kochst|koche|kochen} sehr gut. | Ты очень хорошо готовишь. | Ти дуже добре готуєш.
+du | Du {sagst|sage|sagen} die Wahrheit. | Ты говоришь правду. | Ти кажеш правду.
+du | Du {gehst|gehe|gehen} zu schnell. | Ты идёшь слишком быстро. | Ти йдеш занадто швидко.
+er | Das Brot {kostet|kostest|kosten} zwei Euro. | Хлеб стоит два евро. | Хліб коштує два євро.
+er | Der Bus {kommt|kommst|kommen} gleich. | Автобус сейчас придёт. | Автобус зараз приїде.
+er | Mein Bruder {studiert|studierst|studieren} in Kyjiw. | Мой брат учится в университете в Киеве. | Мій брат навчається в університеті в Києві.
+er | Das Kind {weint|weinst|weinen}. | Ребёнок плачет. | Дитина плаче.
+er | Es {regnet|regnest|regnen} heute. | Сегодня идёт дождь. | Сьогодні йде дощ.
+wir | Wir {warten|wartet|warte} auf den Bus. | Мы ждём автобус. | Ми чекаємо на автобус.
+wir | Die Kinder {spielen|spielt|spielst} im Hof. | Дети играют во дворе. | Діти граються у дворі.
+wir | Meine Eltern {wohnen|wohnt|wohnst} in Lwiw. | Мои родители живут во Львове. | Мої батьки живуть у Львові.
+wir | Wir {kaufen|kauft|kaufe} ein Sofa. | Мы покупаем диван. | Ми купуємо диван.
+ihr | Ihr {macht|machst|machen} viel Lärm. | Вы, дети, сильно шумите. | Ви, діти, дуже шумите.
+ihr | Ihr {sprecht|sprechen|sprechst} gut Deutsch. | Вы, друзья, хорошо говорите по-немецки. | Ви, друзі, добре розмовляєте німецькою.
+ihr | Ihr {spielt|spielst|spielen} zu laut. | Вы, дети, играете слишком громко. | Ви, діти, граєте занадто голосно.
+laut | Du {heißt|heißst|heiße} Anna, richtig? | Тебя зовут Анна, правильно? | Тебе звати Анна, правильно?
+laut | Du {tanzt|tanzst|tanze} wunderbar. | Ты чудесно танцуешь. | Ти чудово танцюєш.
+laut | Meine Mutter {redet|redt|reden} gern. | Моя мама любит поговорить. | Моя мама любить поговорити.
+laut | Der Zug {wartet|wartt|warten} nicht. | Поезд не ждёт. | Потяг не чекає.

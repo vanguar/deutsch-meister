@@ -8,7 +8,7 @@
    место, отрывается, приклеивается или меняет текст (FLIP): движение никто
    не описывает.
 
-   GrammarToon.mount(box, frames, { say, t }) → { stop }
+   GrammarToon.mount(box, frames, { say, t, auto }) → { stop }
    Звук — только по кнопке. «Меньше движения» в системе — кадры просто
    сменяются.
    ═══════════════════════════════════════════════ */
@@ -24,14 +24,14 @@ const GrammarToon = (() => {
   };
   const ART = ['der', 'die', 'das'];
 
-  function mount(box, frames, { say, t = s => s }) {
+  function mount(box, frames, { say, t = s => s, auto }) {
     let at = 0, timer = null;
     const nodes = new Map();   // id → плашка, живёт между кадрами
-    const btn = (act, label) => `<button type="button" class="gt-btn" data-toon="${act}" aria-label="${t(label)}" title="${t(label)}">${ICO[act]}</button>`;
+    const btn = (act, label) => `<button type="button" class="gt-btn" data-toon="${act}">${ICO[act]}<span>${t(label)}</span></button>`;
     box.classList.add('gt');
     box.innerHTML = `<div class="gt-stage" lang="de" dir="ltr"></div><p class="gt-text" role="status"></p>
       <div class="gt-dots" aria-hidden="true">${frames.map(() => '<i></i>').join('')}</div>
-      <div class="gt-bar">${btn('again', 'Показать сначала')}${btn('back', 'Шаг назад')}${btn('play', 'Пуск')}${btn('next', 'Шаг вперёд')}${btn('say', 'Послушать')}</div>`;
+      <div class="gt-bar">${btn('back', 'Назад')}${btn('play', 'Пуск')}${btn('next', 'Вперёд')}${btn('say', 'Послушать')}</div>`;
     const $ = s => box.querySelector(s), stage = $('.gt-stage');
 
     function chip(x) {
@@ -78,15 +78,19 @@ const GrammarToon = (() => {
       $('[data-toon="back"]').disabled = at === 0;
       $('[data-toon="next"]').disabled = at === frames.length - 1;
       $('[data-toon="say"]').disabled = !f.de;
+      if (!timer) face(false);
+    }
+
+    // Одна кнопка на всё: «Пуск», «Пауза», в конце — «Ещё раз»
+    function face(on) {
+      const end = !on && at === frames.length - 1, b = $('[data-toon="play"]');
+      b.innerHTML = `${ICO[on ? 'pause' : end ? 'again' : 'play']}<span>${t(on ? 'Пауза' : end ? 'Ещё раз' : 'Пуск')}</span>`;
     }
 
     function play(on) {
       clearInterval(timer);
       timer = on ? setInterval(() => { if (box.isConnected) { step(1); if (at === frames.length - 1) play(false); } else play(false); }, FRAME_MS) : null;
-      const b = $('[data-toon="play"]'), label = t(on ? 'Пауза' : 'Пуск');
-      b.innerHTML = ICO[on ? 'pause' : 'play'];
-      b.setAttribute('aria-label', label);
-      b.title = label;
+      face(on);
     }
     function step(by) {
       const to = Math.max(0, Math.min(frames.length - 1, at + by));
@@ -102,10 +106,11 @@ const GrammarToon = (() => {
       } else if (act === 'say') { play(false); say(frames[at].de); }
       else {
         play(false);
-        if (act === 'again') { at = 0; draw(true); play(true); } else step(act === 'next' ? 1 : -1);
+        step(act === 'next' ? 1 : -1);
       }
     };
     draw(false);
+    if (auto && !calm()) play(true);
     return { stop: () => play(false) };
   }
   return { mount };

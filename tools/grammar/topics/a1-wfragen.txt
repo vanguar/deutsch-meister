@@ -1,0 +1,86 @@
+group: order
+lessons: a1-01 a1-07 a1-08
+mark: Wer? Wo? Wann?
+title: Кто? Где? Когда? | Хто? Де? Коли?
+rule: Сначала вопросительное слово, сразу за ним глагол. | Спочатку питальне слово, одразу за ним дієслово.
+note: Почти все эти слова начинаются на W. | Майже всі ці слова починаються на W.
+term: Вопросы с вопросительным словом (W-Fragen) | Запитання з питальним словом (W-Fragen)
+more: По-русски можно сказать «Где вы живёте?». По-немецки глагол стоит раньше: Wo wohnen Sie? | Українською можна сказати «Де ви живете?». Німецькою дієслово стоїть раніше: Wo wohnen Sie?
+more: Про место есть три слова: wo — где, wohin — куда, woher — откуда. | Про місце є три слова: wo — де, wohin — куди, woher — звідки.
+more: Не путайте: wer — это «кто», а wo — «где». | Не плутайте: wer — це «хто», а wo — «де».
+more: Перед глаголом может стоять группа слов: Wie viel kostet das? Um wie viel Uhr kommst du? | Перед дієсловом може стояти група слів: Wie viel kostet das? Um wie viel Uhr kommst du?
+more: Кто делает, встаёт сразу после глагола. Но если спрашиваем wer, это слово уже впереди. | Хто діє, стає одразу після дієслова. Але якщо питаємо wer, це слово вже попереду.
+table: слово ; о чём | слово ; про що
+table: wer, was ; кто, что | wer, was ; хто, що
+table: wo, wohin, woher ; где, куда, откуда | wo, wohin, woher ; де, куди, звідки
+table: wann, wie lange ; когда, как долго | wann, wie lange ; коли, як довго
+table: warum, wie ; почему, как | warum, wie ; чому, як
+table: wie viel, wie viele ; сколько | wie viel, wie viele ; скільки
+pat platz: Вопросительное слово первое, глагол второй, потом тот, кто делает. | Питальне слово перше, дієслово друге, потім той, хто діє.
+pat ort: Запоминаем: wo — где, wohin — куда, woher — откуда. | Запам'ятовуємо: wo — де, wohin — куди, woher — звідки.
+pat person: Wer — кто, was — что. Wo — это «где». | Wer — хто, was — що. Wo — це «де».
+pat zeit: Wann — когда, wie lange — как долго. | Wann — коли, wie lange — як довго.
+pat wie: Wie — как, warum — почему. Wie viel, wie viele — сколько. | Wie — як, warum — чому. Wie viel, wie viele — скільки.
+
+== toon
+sie=Sie w.v:2=wohnen b=in_Berlin | Sie wohnen in Berlin. | Обычная фраза. Спросим про место. | Звичайна фраза. Спитаємо про місце.
+sie=Sie w.v:2=wohnen b.e:?=wo | - | Вместо места ставим wo — «где». | Замість місця ставимо wo — «де».
+b.e:1=Wo sie=Sie w.v:?=wohnen | - | Wo вышло вперёд. Но глагол стоит третьим. | Wo вийшло вперед. Але дієслово стоїть третім.
+b.e:1=Wo w.v:2=wohnen sie=Sie q=? | Wo wohnen Sie? | Глагол сразу за wo. Вопрос готов. | Дієслово одразу за wo. Запитання готове.
+b.e:1=Wann w.v:2=kommen sie=Sie q=? | Wann kommen Sie? | Другое слово — порядок тот же. | Інше слово — порядок той самий.
+
+== repeat
+platz | !wo / *wohnen / ^Sie? | Где вы живёте? | Де ви живете?
+platz | !wann / *beginnt / ^der Kurs? | Когда начинается курс? | Коли починається курс?
+platz | !was / *kostet / ^das Brot? | Сколько стоит хлеб? | Скільки коштує хліб?
+
+== carousel
+platz | !wo / *arbeitet / ^Ihr Mann? | Где работает ваш муж? | Де працює ваш чоловік?
+platz | !wann / *arbeitet / ^Ihr Mann? | Когда работает ваш муж? | Коли працює ваш чоловік?
+platz | !wann / *kommt / ^Ihr Mann? | Когда придёт ваш муж? | Коли прийде ваш чоловік?
+platz | !wann / *kommt / ^der Bus? | Когда придёт автобус? | Коли приїде автобус?
+platz | !woher / *kommt / ^der Bus? | Откуда идёт автобус? | Звідки їде автобус?
+platz | !woher / *kommt / ^der Kaffee? | Откуда привозят кофе? | Звідки привозять каву?
+ort | {Wohin|Wo|Woher} fährt der Zug? | Куда едет поезд? | Куди їде потяг?
+ort | {Woher|Wo|Wohin} kommt der Zug? | Откуда идёт поезд? | Звідки йде потяг?
+zeit | {Wann|Wer|Wo} kommt der Zug? | Когда придёт поезд? | Коли приїде потяг?
+zeit | {Wann|Warum|Was} kommt der Arzt? | Когда придёт врач? | Коли прийде лікар?
+wie | {Wie|Was|Wer} heißt der Arzt? | Как зовут врача? | Як звати лікаря?
+wie | {Wie|Was|Wer} heißt der Film? | Как называется фильм? | Як називається фільм?
+
+== mix
+person | ? Wer ist das? | О чём спрашивают? ; Кто это ; Где это | Про що питають? ; Хто це ; Де це
+ort | ? Woher kommen Sie? | Что ответить? ; Aus der Ukraine. ; Nach Berlin. | Що відповісти? ; Aus der Ukraine. ; Nach Berlin.
+zeit | {Wie lange|Wohin|Wer} dauert der Kurs? | Как долго длится курс? | Як довго триває курс?
+a1-verb2:frage | *kommen / ^Sie / aus Kyjiw? | Вы из Киева? | Ви з Києва?
+a1-seinhaben:haben | Wir {haben|sind|habt} eine Frage. | У нас есть вопрос. | У нас є питання.
+
+== solo
+platz | !was / *möchten / ^Sie / +trinken? | Что вы хотите выпить? | Що ви хочете випити?
+ort | {Wo|Wer|Wohin} ist die Toilette? | Где туалет? | Де туалет?
+person | {Wer|Wo|Was} hilft mir? | Кто мне поможет? | Хто мені допоможе?
+wie | {Wie viel|Wie viele|Wie lange} kostet das? | Сколько это стоит? | Скільки це коштує?
+zeit | {Wann|Wie lange|Wo} öffnet die Praxis? | Когда открывается кабинет врача? | Коли відчиняється кабінет лікаря?
+
+== extra
+platz | !wie / *geht / ^es / Ihnen? | Как у вас дела? | Як ваші справи?
+platz | !was / *machen / ^Sie / heute? | Что вы делаете сегодня? | Що ви робите сьогодні?
+platz | !warum / *lernen / ^Sie / Deutsch? | Почему вы учите немецкий? | Чому ви вчите німецьку?
+platz | !wo / *kann / ^ich / _hier / +parken? | Где здесь можно припарковаться? | Де тут можна припаркуватися?
+platz | !wann / *stehst / ^du / +auf? | Когда ты встаёшь? | Коли ти встаєш?
+ort | {Wo|Woher|Wohin} wohnst du? | Где ты живёшь? | Де ти живеш?
+ort | {Wohin|Wo|Woher} gehst du? | Куда ты идёшь? | Куди ти йдеш?
+ort | {Wo|Wohin|Woher} ist der Bahnhof? | Где вокзал? | Де вокзал?
+ort | {Wohin|Woher|Wo} fahren wir im Urlaub? | Куда мы поедем в отпуск? | Куди ми поїдемо у відпустку?
+person | {Wer|Was|Wo} kommt heute? | Кто сегодня придёт? | Хто сьогодні прийде?
+person | {Wer|Was|Wo} spricht hier Ukrainisch? | Кто здесь говорит по-украински? | Хто тут розмовляє українською?
+person | {Was|Wer|Wo} suchen Sie? | Что вы ищете? | Що ви шукаєте?
+person | {Was|Wer|Wo} ist das? Ein Schlüssel? | Что это? Ключ? | Що це? Ключ?
+person | {Wer|Was|Wann} sind Sie? | Кто вы? | Хто ви?
+zeit | {Wann|Was|Wer} haben Sie Zeit? | Когда у вас есть время? | Коли у вас є час?
+zeit | {Wie lange|Wie viele|Wohin} bleiben Sie hier? | Как долго вы здесь пробудете? | Як довго ви тут пробудете?
+zeit | {Wann|Wohin|Wer} hast du Geburtstag? | Когда у тебя день рождения? | Коли в тебе день народження?
+wie | {Warum|Wer|Woher} weint das Kind? | Почему плачет ребёнок? | Чому плаче дитина?
+wie | {Wie viele|Wie viel|Wie lange} Kinder haben Sie? | Сколько у вас детей? | Скільки у вас дітей?
+wie | {Wie|Was|Wer} ist Ihr Name? | Как ваше имя? | Як ваше ім'я?
+wie | {Wie|Was|Wer} schreibt man das? | Как это пишется? | Як це пишеться?
