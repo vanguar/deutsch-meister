@@ -7,7 +7,8 @@
    Фраза темы (data/grammar/<id>.json) — { p: узор, k: вид, de, ru, … }:
      k «b» — собрать из плашек: c = [[текст, роль]…], end — знак, pre — готовое
              начало, x — лишние плашки. Роли: v глагол, s кто делает, e конец
-             рамки, c союз без места, q вопросительное слово, m всё остальное; «f» — может стоять в
+             рамки, c союз без места, q вопросительное слово, z глагол в самом конце (после weil и dass),
+             m всё остальное; «f» — может стоять в
              любом месте середины, «n» — вперёд не выходит, порядок твёрдый;
      k «f» — выбрать: a + o[0] + z, верный вариант всегда первый;
      k «m» — понять: q — вопрос, o — ответы, верный первый;
@@ -41,18 +42,24 @@ const GrammarModel = (() => {
      иначе: поймут, но обычно говорят не так. */
   function orders(x) {
     const parts = x.c, pick = f => parts.filter(p => has(p, f));
-    const lead = pick('c'), ask = pick('q'), verb = pick('v'), who = pick('s'), end = pick('e');
+    const lead = pick('c'), ask = pick('q'), verb = pick('v'), who = pick('s'), end = pick('e'), last = pick('z');
     const mid = parts.filter(p => /^[mfn]+$/.test(p[1]));
     const good = new Set(), loose = new Set(), text = list => list.map(p => p[0]).join('|');
     const fixed = mid.some(p => has(p, 'n'));
     function add(before, after) {
-      const strict = after.filter(p => !has(p, 'f')), key = m => text([...lead, ...before, ...m, ...end]);
+      const strict = after.filter(p => !has(p, 'f')), key = m => text([...lead, ...before, ...m, ...end, ...last]);
       for (const m of fixed ? [after] : permutations(after)) {
         const same = m.filter(p => !has(p, 'f')).every((p, i) => p === strict[i]);
         (same ? good : loose).add(key(m));
       }
     }
-    if (ask.length) add([...ask, ...verb, ...who], mid);
+    if (last.length) {
+      add(who, mid);
+      // «weil gleich der Zug ankommt»: перед именем — можно, перед ich, er, es — нет
+      if (!/^(ich|du|er|sie|es|wir|ihr|Sie|man)$/.test(who[0][0])) for (const first of mid) if (!has(first, 'n')) {
+        (has(first, 'f') ? good : loose).add(text([...lead, first, ...who, ...mid.filter(p => p !== first), ...end, ...last]));
+      }
+    } else if (ask.length) add([...ask, ...verb, ...who], mid);
     // вопрос «да или нет» и просьба начинаются с глагола
     else if (x.end !== '.') add([...verb, ...who], mid);
     else {

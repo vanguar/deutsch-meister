@@ -11,12 +11,13 @@ const LANGS = ['ru', 'uk'];
 const GROUPS = [['order', 'Порядок слов', 'Порядок слів'], ['words', 'Слова и артикли', 'Слова й артиклі'],
   ['cases', 'Падежи и окончания', 'Відмінки й закінчення'], ['verbs', 'Глаголы', 'Дієслова'], ['complex', 'Сложные предложения', 'Складні речення']];
 // Порядок тем: так их и проходят
-const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte'];
+const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte',
+  'a2-perfekt', 'a2-perfektsein', 'a2-dativ', 'a2-mirmich', 'a2-wowohin', 'a2-weildass'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 
 const need = (ok, why) => { if (!ok) throw new Error('Грамматика: ' + why); };
-const ROLE = { '*': 'v', '^': 's', '+': 'e', '&': 'c', '!': 'q', '~': 'f', _: 'n' };
+const ROLE = { '*': 'v', '^': 's', '+': 'e', '&': 'c', '!': 'q', '~': 'f', _: 'n', $: 'z' };
 
 function pick(pair, lang, where) {
   need(pair.length === 2 && pair.every(s => s && s.trim()), `${where}: нужны русский и украинский — ${pair.join(' | ')}`);
@@ -54,7 +55,7 @@ function phrase(line, lang, where) {
   if (pre) x.pre = pre;
   if (opts) { need(opts.startsWith('x='), `${where}: ${opts}`); x.x = opts.slice(2).split(','); }
   x.de = M.join(x, x.c.map(c => c[0]));
-  need(x.c.filter(c => c[1] === 'v').length === 1 && (x.c.filter(c => c[1] === 's').length === 1 || (x.end === '!' && !x.c.some(c => c[1] === 's'))), `${where}: глагол и «кто» — по одному: ${line}`);
+  need(x.c.filter(c => /[vz]/.test(c[1])).length === 1 && (x.c.filter(c => c[1] === 's').length === 1 || (x.end === '!' && !x.c.some(c => c[1] === 's'))), `${where}: глагол и «кто» — по одному: ${line}`);
   need(M.orders(x).good.has(M.own(x)), `${where}: образец не проходит собственную проверку: ${x.de}`);
   return x;
 }

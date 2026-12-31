@@ -1,0 +1,91 @@
+group: cases
+lessons: a2-12 a2-15 a2-09
+mark: mir, mich
+title: Mir или mich? | Mir чи mich?
+rule: Кого? — mich. Кому? — mir. | Кого? — mich. Кому? — mir.
+note: Так же dich и dir, ihn и ihm, sie и ihr. | Так само dich і dir, ihn і ihm, sie і ihr.
+term: Личные местоимения в Akkusativ и Dativ | Особові займенники в Akkusativ і Dativ
+more: Вопрос обычно помогает: «видит меня» — кого? «помогает мне» — кому? | Запитання зазвичай допомагає: «бачить мене» — кого? «допомагає мені» — кому?
+more: Но бывает иначе. Звонят по-немецки «кого»: Ruf mich an! А поздравляют «кому»: Ich gratuliere dir! | Але буває інакше. Телефонують німецькою «кого»: Ruf mich an! А вітають «кому»: Ich gratuliere dir!
+more: После mit, bei, zu, von — всегда mir. После für, ohne, gegen — всегда mich. | Після mit, bei, zu, von — завжди mir. Після für, ohne, gegen — завжди mich.
+more: Uns и euch не меняются: одно слово на оба вопроса. | Uns і euch не змінюються: одне слово на обидва запитання.
+more: Вежливое Вас — Sie, вежливое Вам — Ihnen, с большой буквы. | Ввічливе Вас — Sie, ввічливе Вам — Ihnen, з великої літери.
+table: кто? ; кого? ; кому? | хто? ; кого? ; кому?
+table: ich ; mich ; mir | ich ; mich ; mir
+table: du ; dich ; dir | du ; dich ; dir
+table: er ; ihn ; ihm | er ; ihn ; ihm
+table: sie (она) ; sie ; ihr | sie (вона) ; sie ; ihr
+table: es ; es ; ihm | es ; es ; ihm
+table: wir ; uns ; uns | wir ; uns ; uns
+table: ihr ; euch ; euch | ihr ; euch ; euch
+table: sie (они) ; sie ; ihnen | sie (вони) ; sie ; ihnen
+table: Sie (Вы) ; Sie ; Ihnen | Sie (Ви) ; Sie ; Ihnen
+pat mich: Кого? Меня, тебя — mich, dich. | Кого? Мене, тебе — mich, dich.
+pat mir: Кому? Мне, тебе — mir, dir. | Кому? Мені, тобі — mir, dir.
+pat ihn: Кого? Его — ihn. Кому? Ему — ihm. | Кого? Його — ihn. Кому? Йому — ihm.
+pat ihr: Кого? Её — sie. Кому? Ей — ihr. | Кого? Її — sie. Кому? Їй — ihr.
+pat mit: После mit, bei, zu, von — mir. После für и ohne — mich. | Після mit, bei, zu, von — mir. Після für і ohne — mich.
+pat anders: Тут по-немецки не так: anrufen и stören — mich, gratulieren — mir. | Тут німецькою інакше: anrufen і stören — mich, gratulieren — mir.
+
+== toon
+er=Er s.v=sieht m.e:кого?/кого?=mich | Er sieht mich. | Видит кого? Меня. Mich. | Бачить кого? Мене. Mich.
+er=Er s.v=hilft m.e:кому?/кому?=mir | Er hilft mir. | Помогает кому? Мне. Mir. | Допомагає кому? Мені. Mir.
+er=Er s.v=kommt p.p=mit m.e=mir | Er kommt mit mir. | После mit всегда mir. | Після mit завжди mir.
+er=Er s.v=kocht p.p=für m.e=mich | Er kocht für mich. | После für всегда mich. | Після für завжди mich.
+er=Er s.v=ruft m.e=mich an.p=an | Er ruft mich an. | Звонят по-немецки «кого»: снова mich. | Телефонують німецькою «кого»: знову mich.
+
+== repeat
+mich | Meine Freundin versteht {mich|mir|ich}. | Моя подруга меня понимает. | Моя подруга мене розуміє.
+mir | Meine Freundin hilft {mir|mich|ich}. | Моя подруга мне помогает. | Моя подруга мені допомагає.
+mit | Kommst du mit {mir|mich|ich}? | Ты пойдёшь со мной? | Ти підеш зі мною?
+
+== carousel
+mich | Der Arzt fragt {mich|mir|ich}. | Врач спрашивает меня. | Лікар запитує мене.
+mich | Der Arzt sieht {mich|mir|ich}. | Врач видит меня. | Лікар бачить мене.
+mir | Der Arzt hilft {mir|mich|ich}. | Врач помогает мне. | Лікар допомагає мені.
+mir | Der Arzt antwortet {mir|mich|ich}. | Врач отвечает мне. | Лікар відповідає мені.
+ihn | Der Arzt antwortet {ihm|ihn|er}. | Врач отвечает ему. | Лікар відповідає йому.
+ihn | Der Arzt sieht {ihn|ihm|er}. | Врач видит его. | Лікар бачить його.
+ihr | Der Arzt sieht {sie|ihr}. | Врач видит её. | Лікар бачить її.
+ihr | Der Arzt hilft {ihr|sie}. | Врач помогает ей. | Лікар допомагає їй.
+mit | Der Arzt spricht mit {ihr|sie}. | Врач говорит с ней. | Лікар розмовляє з нею.
+mit | Der Arzt spricht mit {mir|mich|ich}. | Врач говорит со мной. | Лікар розмовляє зі мною.
+mit | Der Arzt spricht mit {dir|dich|du}. | Врач говорит с тобой. | Лікар розмовляє з тобою.
+
+== mix
+anders | Ruf {mich|mir|ich} bitte morgen an! | Позвони мне, пожалуйста, завтра! | Подзвони мені, будь ласка, завтра!
+ihn | ? Ihm hilft sie gern. | Кто кому помогает? ; Она помогает ему ; Он помогает ей | Хто кому допомагає? ; Вона допомагає йому ; Він допомагає їй
+mir | Geben Sie {mir|mich|ich} bitte die Karte. | Дайте мне, пожалуйста, карту. | Дайте мені, будь ласка, картку.
+a2-dativ:dem | Ich fahre mit {dem|den|der} Bus zur Arbeit. | Я езжу на работу на автобусе. | Я їжджу на роботу автобусом.
+a2-perfekt:en | Mein Freund hat mir {geholfen|gehelft|helfen}. | Мой друг мне помог. | Мій друг мені допоміг.
+
+== solo
+mir | Die Wohnung gefällt {mir|mich|ich}. | Мне нравится эта квартира. | Мені подобається ця квартира.
+mich | Meine Mutter holt {mich|mir|ich} ab. | Мама меня встретит. | Мама мене зустріне.
+ihn | Kennst du {ihn|ihm|er}? | Ты его знаешь? | Ти його знаєш?
+mit | Das Geschenk ist für {dich|dir|du}. | Этот подарок для тебя. | Цей подарунок для тебе.
+anders | Ich gratuliere {dir|dich|du} zum Geburtstag! | Поздравляю тебя с днём рождения! | Вітаю тебе з днем народження!
+
+== extra
+mich | Ich liebe {dich|dir|du}. | Я тебя люблю. | Я тебе кохаю.
+mich | Hörst du {mich|mir|ich}? | Ты меня слышишь? | Ти мене чуєш?
+mich | Ich besuche {dich|dir|du} am Sonntag. | В воскресенье я приду к тебе в гости. | У неділю я прийду до тебе в гості.
+mich | Verstehen Sie {mich|mir|ich}? | Вы меня понимаете? | Ви мене розумієте?
+mir | Der Kopf tut {mir|mich|ich} weh. | У меня болит голова. | У мене болить голова.
+mir | Schmeckt {dir|dich|du} die Suppe? | Тебе нравится суп? | Тобі смакує суп?
+mir | Können Sie {mir|mich|ich} helfen? | Вы можете мне помочь? | Ви можете мені допомогти?
+mir | Ich zeige {dir|dich|du} die Stadt. | Я покажу тебе город. | Я покажу тобі місто.
+ihn | Das Fahrrad gehört {ihm|ihn|er}. | Этот велосипед принадлежит ему. | Цей велосипед належить йому.
+ihn | Ich frage {ihn|ihm|er} morgen. | Я спрошу его завтра. | Я запитаю його завтра.
+ihn | Wir danken {ihm|ihn|er}. | Мы благодарим его. | Ми дякуємо йому.
+ihr | Ich kenne {sie|ihr} gut, sie ist nett. | Я хорошо её знаю, она милая. | Я добре її знаю, вона мила.
+ihr | Das Kleid steht {ihr|sie} gut. | Это платье ей идёт. | Ця сукня їй личить.
+ihr | Ich schreibe {ihr|sie} eine Nachricht. | Я пишу ей сообщение. | Я пишу їй повідомлення.
+mit | Ich gehe ohne {dich|dir|du} nicht. | Без тебя я не пойду. | Без тебе я не піду.
+mit | Kann ich bei {dir|dich|du} schlafen? | Можно у тебя переночевать? | Можна в тебе переночувати?
+mit | Kommst du heute zu {mir|mich|ich}? | Ты придёшь сегодня ко мне? | Ти прийдеш сьогодні до мене?
+mit | Hast du etwas für {mich|mir|ich}? | У тебя есть что-нибудь для меня? | У тебе є щось для мене?
+anders | Ich rufe {dich|dir|du} später an. | Я позвоню тебе позже. | Я подзвоню тобі пізніше.
+anders | Die Musik stört {mich|mir|ich}. | Эта музыка мне мешает. | Ця музика мені заважає.
+anders | Störe ich {dich|dir|du}? | Я тебе мешаю? | Я тобі заважаю?
+anders | Alle gratulieren {mir|mich|ich}. | Меня все поздравляют. | Мене всі вітають.

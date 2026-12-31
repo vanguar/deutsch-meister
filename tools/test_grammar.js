@@ -20,9 +20,9 @@ const gender = {};
 for (const w of json('data/vocab/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 for (const w of json('data/compounds/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
 const MORE = {
-  der: 'Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch',
-  die: 'Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne',
-  das: 'Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen'
+  der: 'Aufzug Unterricht Drucker Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch Balkon Garten Kühlschrank Unfall Sport Schrank Mann Spielplatz Bahnhof Zug Stuhl Park Hund Bruder Vater',
+  die: 'Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne Nachbarin Wand Stadt Post Apotheke U-Bahn Küche Tür Tochter Tante Freundin Lehrerin Schule Oma Mutter Bahn',
+  das: 'Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto'
 };
 for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
   assert(!gender[w] || gender[w].has(a), `${w}: в словаре ${[...gender[w] || []]}, здесь ${a}`);
@@ -33,6 +33,12 @@ for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' '))
 const MANY = new Set('Kinder Bücher Autos Schuhe Tische Häuser Wohnungen'.split(' '));
 const NOM = { der: 'der', die: 'die', das: 'das' };
 const AKK = { den: 'der', einen: 'der', keinen: 'der', meinen: 'der', die: 'die', eine: 'die', keine: 'die', meine: 'die', das: 'das', ein: 'das', kein: 'das', mein: 'das' };
+
+// После mit, bei, zu и на вопрос «где?»
+const DAT = { dem: 'der das', einem: 'der das', keinem: 'der das', meinem: 'der das', der: 'die', einer: 'die', keiner: 'die', meiner: 'die' };
+const MANY_DAT = new Set('Kindern Hunden Büchern'.split(' '));
+const GLUED = { im: 'dem', am: 'dem', zum: 'dem', beim: 'dem', vom: 'dem', zur: 'der', ins: 'das', ans: 'das' };
+const DATIV = /^a2-(dativ:(?!x)|wowohin:wo$)/;
 
 const LIFE = 40;
 topics.forEach((t, n) => {
@@ -69,8 +75,8 @@ topics.forEach((t, n) => {
       assert.equal(M.judge(x, x.c.map(c => c[0])), 'own', say);
       const { good } = M.orders(x);
       for (const o of good) {
-        const words = o.split('|').filter(w => !x.c.some(c => c[1] === 'c' && c[0] === w)), verb = x.c.find(c => c[1] === 'v')[0];
-        assert.equal(words.indexOf(verb), x.end === '.' || x.c.some(c => c[1] === 'q') ? 1 : 0, `${say} — глагол не на месте: ${o}`);
+        const words = o.split('|').filter(w => !x.c.some(c => c[1] === 'c' && c[0] === w)), verb = x.c.find(c => /[vz]/.test(c[1])), late = verb[1] === 'z';
+        assert.equal(words.indexOf(verb[0]), late ? words.length - 1 : x.end === '.' || x.c.some(c => c[1] === 'q') ? 1 : 0, `${say} — глагол не на месте: ${o}`);
       }
       for (const w of x.x || []) assert(!x.c.some(c => c[0] === w), say + ' — лишняя плашка совпала');
     }
@@ -83,15 +89,16 @@ topics.forEach((t, n) => {
     }
     // артикль в пропуске совпадает с родом слова, и только один вариант подходит
     if (x.k === 'f') {
-      const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], art = x.o[0].toLowerCase();
-      const own = x.p.split(':').pop(), map = ['a1-akkusativ', 'a1-nicht'].includes(x.p.includes(':') ? x.p.split(':')[0] : where) ? AKK : NOM;
-      if (MANY.has(noun) && /^(der|die|das)$/.test(art)) assert.equal(art, 'die', say);
-      else if (noun && (NOM[art] || AKK[art])) {
+      const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], word = o => o.toLowerCase().split(' ').pop(), bareArt = o => GLUED[word(o)] || word(o), art = bareArt(x.o[0]);
+      const own = x.p.split(':').pop(), home = x.p.includes(':') ? x.p : `${where}:${x.p}`, map = DATIV.test(home) ? DAT : /^(a1-(akkusativ|nicht)|a2-(wowohin|perfekt))/.test(home) ? AKK : NOM;
+      const fits = (m, o) => (m[bareArt(o)] || '').split(' ').some(a => a && gender[noun].has(a));
+      if (MANY_DAT.has(noun)) assert(DATIV.test(home) && art === 'den', say);
+      else if (MANY.has(noun) && /^(der|die|das)$/.test(art)) assert.equal(art, 'die', say);
+      else if (noun && (NOM[art] || AKK[art] || DAT[art])) {
         const nominative = own === 'wer' && art === 'der';
-        const want = (nominative ? NOM : map)[art];
         assert(gender[noun], `${say} — рода «${noun}» нет в списках`);
-        assert(gender[noun].has(want), `${say} — «${noun}»: ${[...gender[noun]]}`);
-        const same = x.o.filter(o => gender[noun].has((nominative ? NOM : map)[o.toLowerCase()]));
+        assert(fits(nominative ? NOM : map, x.o[0]), `${say} — «${noun}»: ${[...gender[noun]]}`);
+        const same = x.o.filter(o => fits(nominative ? NOM : map, o));
         assert.equal(same.length, 1, `${say} — подходит не один вариант: ${same}`);
       }
       const full = /^(Der|Die|Das) $/.exec(x.a);
@@ -100,7 +107,7 @@ topics.forEach((t, n) => {
   }
 
   // Карусель: от фразы к фразе меняется один кусок (артикль меняется вместе со словом)
-  const bits = x => (x.k === 'b' ? [x.c.filter(c => /[ve]/.test(c[1])).map(c => c[0]).join('+'), ...x.c.filter(c => !/[ve]/.test(c[1])).map(c => c[0])]
+  const bits = x => (x.k === 'b' ? [x.c.filter(c => /[vez]/.test(c[1])).map(c => c[0]).join('+'), ...x.c.filter(c => !/[vez]/.test(c[1])).map(c => c[0])]
     : x.k === 'f' ? (x.a + x.z).trim().split(/\s+/) : null);
   t.carousel.slice(1).forEach((x, i) => {
     const a = bits(t.carousel[i]), b = bits(x);
@@ -135,6 +142,10 @@ for (const [order, verdict] of [['heute trinke ich Kaffee', 'own'], ['ich trinke
 const kann = find('Ich kann heute nicht kommen.');
 assert.equal(M.judge(kann, ['ich', 'kann', 'nicht', 'kommen', 'heute']), 'wrong');
 assert.equal(M.judge(kann, ['heute', 'kann', 'ich', 'nicht', 'kommen']), 'good');
+
+const weil = find('Ich warte hier, weil der Zug gleich ankommt.');
+for (const [order, verdict] of [['weil|der Zug|gleich|ankommt', 'own'], ['weil|gleich|der Zug|ankommt', 'good'], ['weil|der Zug|ankommt|gleich', 'wrong'], ['weil|ankommt|der Zug|gleich', 'wrong']]) assert.equal(M.judge(weil, order.split('|')), verdict, order);
+assert.equal(M.judge(find('Ich glaube, dass er morgen kommt.'), ['dass', 'morgen', 'er', 'kommt']), 'wrong');
 
 /* ── Разминка ── */
 const now = new Date(2026, 11, 31, 12).getTime(), DAY = 86400000, day = Review.today(now);

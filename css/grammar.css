@@ -38,8 +38,9 @@
 .gm-count > i > i { display: block; height: 100%; border-radius: 4px; background: var(--correct); }
 .gm-list { list-style: none; }
 .gm-list li { position: relative; padding-bottom: 10px; }
-.gm-list li:not(:last-child)::before { content: ''; position: absolute; left: 37px; top: 58px; bottom: -14px; width: 4px; background: var(--surface3); }
-.gm-list li.is-done:not(:last-child)::before { background: var(--correct); }
+.gm-list .gm-level { padding: 14px 0 8px; color: var(--text-strong); font-size: 17px; font-weight: 700; }
+.gm-list li:not(.is-end):not(.gm-level)::before { content: ''; position: absolute; left: 37px; top: 58px; bottom: -14px; width: 4px; background: var(--surface3); }
+.gm-list li.is-done:not(.is-end)::before { background: var(--correct); }
 .gm-card { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border: 2px solid transparent; border-radius: 18px; color: var(--text); text-decoration: none; }
 .gm-num { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid var(--surface3); border-radius: 50%; background: var(--bg); color: var(--text-muted); font-size: 17px; font-weight: 800; }
 .is-done .gm-num { border-color: var(--correct); color: var(--correct); }
@@ -52,7 +53,7 @@
 .gm-state span { font-size: 26px; }
 .is-done .gm-state { color: var(--correct); }
 .is-now .gm-state { color: var(--accent2-text); font-size: 15px; }
-@media (max-width: 359px) { .gm-card { gap: 10px; padding-inline: 10px; } .gm-list li:not(:last-child)::before { left: 31px; } }
+@media (max-width: 359px) { .gm-card { gap: 10px; padding-inline: 10px; } .gm-list li:not(.is-end):not(.gm-level)::before { left: 31px; } }
 .gm-page :is(a, button, summary):focus-visible { outline: 3px solid var(--accent2-text); outline-offset: 2px; }
 
 /* ── занятие: полоса сверху, кнопка снизу, между ними одно задание ── */

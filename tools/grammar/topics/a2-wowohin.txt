@@ -1,0 +1,82 @@
+group: cases
+lessons: a2-06 a1-07 a2-16
+mark: im, ins
+title: Где или куда? | Де чи куди?
+rule: Куда? — den, die, das. Где? — dem, der, dem. | Куди? — den, die, das. Де? — dem, der, dem.
+note: Так работают in, an, auf, unter, über, vor, hinter, neben, zwischen. | Так працюють in, an, auf, unter, über, vor, hinter, neben, zwischen.
+term: Предлоги с двумя падежами (Wechselpräpositionen): Wohin? + Akkusativ, Wo? + Dativ | Прийменники з двома відмінками (Wechselpräpositionen): Wohin? + Akkusativ, Wo? + Dativ
+more: По-русски видно по концу слова: «в парк» — «в парке». По-немецки видно по артиклю: in den Park — im Park. | Українською видно з кінця слова: «у школу» — «у школі». Німецькою видно з артикля: in die Schule — in der Schule.
+more: Слова слипаются: in dem → im, in das → ins, an dem → am, an das → ans. | Слова злипаються: in dem → im, in das → ins, an dem → am, an das → ans.
+more: Движение есть, но место одно — это «где»: Wir laufen im Park. | Рух є, але місце одне — це «де»: Wir laufen im Park.
+more: Глаголы идут парами. Куда: legen, stellen, setzen. Где: liegen, stehen, sitzen. Hängen — одно на оба вопроса. | Дієслова йдуть парами. Куди: legen, stellen, setzen. Де: liegen, stehen, sitzen. Hängen — одне на обидва запитання.
+more: К городам и большинству стран едут с nach: nach Kyjiw. Домой — nach Hause, дома — zu Hause. | До міст і більшості країн їдуть із nach: nach Kyjiw. Додому — nach Hause, вдома — zu Hause.
+table: слово ; куда? ; где? | слово ; куди? ; де?
+table: der Park ; in den Park ; im Park | der Park ; in den Park ; im Park
+table: die Schule ; in die Schule ; in der Schule | die Schule ; in die Schule ; in der Schule
+table: das Kino ; ins Kino ; im Kino | das Kino ; ins Kino ; im Kino
+table: der Tisch ; auf den Tisch ; auf dem Tisch | der Tisch ; auf den Tisch ; auf dem Tisch
+pat wo: Где? Место не меняется: dem, der, im, am. | Де? Місце не змінюється: dem, der, im, am.
+pat wohin: Куда? Попадаем на новое место: den, die, ins. | Куди? Потрапляємо на нове місце: den, die, ins.
+pat paar: Куда? — legen, stellen. Где? — liegen, stehen. | Куди? — legen, stellen. Де? — liegen, stehen.
+pat haus: Домой и в Киев — nach. Дома — zu Hause, в Киеве — in. | Додому й до Києва — nach. Удома — zu Hause, у Києві — in.
+
+== toon
+ich=Ich g.v=gehe in.p=in d.der=den n.der=Park | Ich gehe in den Park. | Куда? Ещё не там. Den. | Куди? Ще не там. Den.
+ich=Ich g.v=sitze in.p=in d.der=dem n.der=Park | - | Где? Уже там. Den становится dem. | Де? Уже там. Den стає dem.
+ich=Ich g.v=sitze in.p=im n.der=Park | Ich sitze im Park. | In и dem слиплись: im. | In і dem злиплися: im.
+ich=Ich g.v=gehe in.p=in d.die=die n.die=Schule | Ich gehe in die Schule. | Куда? С die ничего не происходит. | Куди? З die нічого не відбувається.
+ich=Ich g.v=bin in.p=in d.die=der n.die=Schule | Ich bin in der Schule. | Где? Die превращается в der. | Де? Die перетворюється на der.
+ich=Ich g.v=gehe in.p=ins n.das=Kino | Ich gehe ins Kino. | Куда? In и das слиплись: ins. | Куди? In і das злиплися: ins.
+ich=Ich g.v=bin in.p=im n.das=Kino | Ich bin im Kino. | Где? Снова im. | Де? Знову im.
+
+== repeat
+wohin | Ich gehe {in den|im|ins} Park. | Я иду в парк. | Я йду в парк.
+wo | Ich bin {im|in den|ins} Park. | Я в парке. | Я в парку.
+haus | Ich gehe {nach|zu|in} Hause. | Я иду домой. | Я йду додому.
+
+== carousel
+wohin | Wir gehen {ins|im|in den} Kino. | Мы идём в кино. | Ми йдемо в кіно.
+wohin | Wir gehen {in den|im|ins} Garten. | Мы идём в сад. | Ми йдемо в садок.
+wohin | Wir gehen {in die|in der|ins} Küche. | Мы идём на кухню. | Ми йдемо на кухню.
+wo | Wir sind {in der|in die|im} Küche. | Мы на кухне. | Ми на кухні.
+wo | Wir sind {im|in den|ins} Garten. | Мы в саду. | Ми в садку.
+wo | Wir sind {im|ins|in den} Kino. | Мы в кино. | Ми в кіно.
+paar | Das Buch {liegt|legt} auf dem Tisch. | Книга лежит на столе. | Книжка лежить на столі.
+wo | Das Buch liegt auf {dem|den|der} Stuhl. | Книга лежит на стуле. | Книжка лежить на стільці.
+wohin | Ich lege das Buch auf {den|dem|der} Stuhl. | Я кладу книгу на стул. | Я кладу книжку на стілець.
+wohin | Ich lege das Buch auf {das|dem|den} Sofa. | Я кладу книгу на диван. | Я кладу книжку на диван.
+wohin | Ich lege das Buch auf {das|dem|den} Bett. | Я кладу книгу на кровать. | Я кладу книжку на ліжко.
+
+== mix
+wo | ? Die Kinder laufen im Park. | Что делают дети? ; Бегают в парке ; Бегут в парк | Що роблять діти? ; Бігають у парку ; Біжать у парк
+paar | Die Flasche {steht|stellt} auf dem Tisch. | Бутылка стоит на столе. | Пляшка стоїть на столі.
+wohin | Stell die Milch bitte in {den|dem|die} Kühlschrank! | Поставь, пожалуйста, молоко в холодильник! | Постав, будь ласка, молоко в холодильник!
+a2-dativ:kurz | Ich gehe {zum|zur|zu den} Arzt. | Я иду к врачу. | Я йду до лікаря.
+a2-mirmich:mit | Kommst du mit {mir|mich|ich} ins Kino? | Ты пойдёшь со мной в кино? | Ти підеш зі мною в кіно?
+
+== solo
+wohin | Wir fahren im Sommer {ans|am|an den} Meer. | Летом мы едем на море. | Улітку ми їдемо на море.
+wo | Mein Sohn ist noch {in der|in die|im} Schule. | Мой сын ещё в школе. | Мій син ще в школі.
+paar | Ich {lege|liege} den Schlüssel auf den Tisch. | Я кладу ключ на стол. | Я кладу ключ на стіл.
+haus | Heute bleibe ich {zu|nach|in} Hause. | Сегодня я останусь дома. | Сьогодні я залишуся вдома.
+wohin | Häng die Jacke bitte in {den|dem|die} Schrank! | Повесь, пожалуйста, куртку в шкаф! | Повісь, будь ласка, куртку в шафу!
+
+== extra
+wo | Die Jacke hängt {im|in den|ins} Schrank. | Куртка висит в шкафу. | Куртка висить у шафі.
+wo | Das Bild hängt an {der|die|dem} Wand. | Картина висит на стене. | Картина висить на стіні.
+wo | Die Katze schläft unter {dem|das|den} Bett. | Кошка спит под кроватью. | Кішка спить під ліжком.
+wo | Ich warte vor {dem|das|der} Haus. | Я жду перед домом. | Я чекаю перед будинком.
+wo | Der Hund sitzt neben {der|die|dem} Tür. | Собака сидит возле двери. | Собака сидить біля дверей.
+wo | ? Wir fahren in der Stadt. | Где они едут? ; По городу ; Из деревни в город | Де вони їдуть? ; Містом ; Із села до міста
+wohin | Ich hänge das Bild an {die|der|den} Wand. | Я вешаю картину на стену. | Я вішаю картину на стіну.
+wohin | Die Katze läuft unter {das|dem|den} Bett. | Кошка бежит под кровать. | Кішка біжить під ліжко.
+wohin | Wir gehen heute {in die|in der|ins} Stadt. | Мы идём сегодня в город. | Ми йдемо сьогодні в місто.
+wohin | Ich stelle die Blumen auf {den|dem|die} Balkon. | Я ставлю цветы на балкон. | Я ставлю квіти на балкон.
+paar | Das Handy {liegt|legt} auf dem Sofa. | Телефон лежит на диване. | Телефон лежить на дивані.
+paar | Ich {stelle|stehe} die Flasche auf den Tisch. | Я ставлю бутылку на стол. | Я ставлю пляшку на стіл.
+paar | Meine Oma {sitzt|setzt} auf dem Sofa. | Моя бабушка сидит на диване. | Моя бабуся сидить на дивані.
+paar | Anna {legt|liegt} das Baby ins Bett. | Анна кладёт малыша в кровать. | Анна кладе малюка в ліжко.
+haus | Meine Eltern sind {zu|nach|in} Hause. | Мои родители дома. | Мої батьки вдома.
+haus | Wann kommst du {nach|zu|in} Hause? | Когда ты придёшь домой? | Коли ти прийдеш додому?
+haus | Wir fahren morgen {nach|in|zu} Kyjiw. | Мы едем завтра в Киев. | Ми їдемо завтра до Києва.
+haus | Meine Schwester wohnt {in|nach|zu} Berlin. | Моя сестра живёт в Берлине. | Моя сестра живе в Берліні.

@@ -1,0 +1,94 @@
+group: verbs
+lessons: a1-18 a2-04 a2-20
+mark: habe … gemacht
+title: Что было вчера: habe gemacht | Що було вчора: habe gemacht
+rule: О прошлом говорят в два слова. Habe — второе, gemacht — в самом конце. | Про минуле кажуть двома словами. Habe — друге, gemacht — у самому кінці.
+note: У части слов вместо habe стоит bin. О них — следующая тема. | У частини слів замість habe стоїть bin. Про них — наступна тема.
+term: Прошедшее время Perfekt: haben + Partizip II | Минулий час Perfekt: haben + Partizip II
+more: По-русски одно слово: «купили». По-немецки два: wir haben gekauft. | Українською одне слово: «купили». Німецькою два: wir haben gekauft.
+more: Обычно форма такая: ge- + основа + -t. Machen — gemacht, kaufen — gekauft. | Зазвичай форма така: ge- + основа + -t. Machen — gemacht, kaufen — gekauft.
+more: У части глаголов в конце -en, и середина может измениться: trinken — getrunken. Правила нет, их запоминают. | У частини дієслів наприкінці -en, і середина може змінитися: trinken — getrunken. Правила немає, їх запам'ятовують.
+more: Без ge- всегда обходятся глаголы на be-, ver-, er-, ent-, zer- и на -ieren: bezahlt, verstanden, telefoniert. | Без ge- завжди обходяться дієслова на be-, ver-, er-, ent-, zer- та на -ieren: bezahlt, verstanden, telefoniert.
+more: В разговоре о прошлом чаще говорят так. Но у sein и haben обычно берут короткие формы: ich war, ich hatte. | У розмові про минуле частіше кажуть так. Але в sein і haben зазвичай беруть короткі форми: ich war, ich hatte.
+table: сейчас ; вчера | зараз ; вчора
+table: ich mache ; ich habe gemacht | ich mache ; ich habe gemacht
+table: ich trinke ; ich habe getrunken | ich trinke ; ich habe getrunken
+table: ich kaufe ein ; ich habe eingekauft | ich kaufe ein ; ich habe eingekauft
+table: ich bezahle ; ich habe bezahlt | ich bezahle ; ich habe bezahlt
+pat rahmen: Haben стоит вторым, а слово с ge- закрывает фразу. | Haben стоїть другим, а слово з ge- закриває фразу.
+pat vorn: Впереди время, сразу за ним haben. Слово с ge- всё равно в конце. | Попереду час, одразу за ним haben. Слово з ge- однаково в кінці.
+pat frage: В вопросе haben идёт раньше, чем «кто». Слово с ge- в конце. | У запитанні haben іде раніше, ніж «хто». Слово з ge- у кінці.
+pat t: Обычное слово: впереди ge-, в конце -t. | Звичайне слово: попереду ge-, у кінці -t.
+pat en: Это слово особое: в конце -en. Его запоминают целиком. | Це слово особливе: у кінці -en. Його запам'ятовують цілком.
+pat ohne: Начинается на be-, ver- или кончается на -ieren? Тогда ge- не нужно. | Починається на be-, ver- або закінчується на -ieren? Тоді ge- не потрібне.
+pat trenn: Приставка впереди, а ge- прячется внутри: ein-ge-kauft. | Префікс попереду, а ge- ховається всередині: ein-ge-kauft.
+
+== toon
+wir=Wir mach.v:2=machen das=das heute=heute | Wir machen das heute. | Сегодня хватает одного слова. | Сьогодні вистачає одного слова.
+wir=Wir hab.v:2=haben das=das gestern=gestern | - | Вчера на втором месте стоит haben. | Учора на другому місці стоїть haben.
+wir=Wir hab.v:2=haben das=das gestern=gestern ge.e=ge +mach.e=mach +t.e=t | Wir haben das gestern gemacht. | Machen получает ge- и -t и уходит в конец. | Machen отримує ge- і -t та йде в кінець.
+gestern=Gestern hab.v:2=haben wir=wir das=das ge.e=ge +mach.e=mach +t.e=t | Gestern haben wir das gemacht. | Gestern вышло вперёд. Рамка держится. | Gestern вийшло вперед. Рамка тримається.
+gestern=Gestern hab.v:2=haben wir=wir ein.p=ein +ge.e=ge +kauf.e=kauf +t.e=t | Gestern haben wir eingekauft. | Есть приставка? Ge- встаёт внутрь. | Є префікс? Ge- стає всередину.
+gestern=Gestern hab.v:2=haben wir=wir be.p=be +zahl.e=zahl +t.e=t | Gestern haben wir bezahlt. | Слово на be-? Тогда ge- не нужно. | Слово на be-? Тоді ge- не потрібне.
+
+== repeat
+rahmen | ^wir / *haben / gestern / einen Film / +gesehen. | Мы вчера смотрели фильм. | Ми вчора дивилися фільм.
+vorn | gestern / *haben / ^wir / Pizza / +gegessen. | Вчера мы ели пиццу. | Учора ми їли піцу.
+rahmen | ^ich / *habe / gut / +geschlafen. | Мне хорошо спалось. | Мені добре спалося.
+
+== carousel
+rahmen | ^wir / *haben / gestern / +gearbeitet. | Мы вчера работали. | Ми вчора працювали.
+rahmen | ^wir / *haben / gestern / +gekocht. | Мы вчера готовили. | Ми вчора готували.
+rahmen | ^wir / *haben / gestern / +getanzt. | Мы вчера танцевали. | Ми вчора танцювали.
+rahmen | ^wir / *haben / am Samstag / +getanzt. | Мы в субботу танцевали. | Ми в суботу танцювали.
+rahmen | ^die Kinder / *haben / am Samstag / +getanzt. | Дети в субботу танцевали. | Діти в суботу танцювали.
+vorn | am Samstag / *haben / ^die Kinder / +getanzt. | В субботу дети танцевали. | У суботу діти танцювали.
+vorn | am Samstag / *haben / ^die Kinder / +gespielt. | В субботу дети играли. | У суботу діти гралися.
+frage | *haben / ^die Kinder / am Samstag / +gespielt? | Дети играли в субботу? | Діти гралися в суботу?
+t | Meine Mutter hat Brot {gekauft|gekaufen|kaufen}. | Моя мама купила хлеб. | Моя мама купила хліб.
+en | Meine Mutter hat Brot {gegessen|gegesst|essen}. | Моя мама ела хлеб. | Моя мама їла хліб.
+trenn | Meine Mutter hat {eingekauft|geeinkauft|einkaufen}. | Моя мама сходила за покупками. | Моя мама сходила по покупки.
+ohne | Meine Mutter hat {bezahlt|gebezahlt|bezahlen}. | Моя мама заплатила. | Моя мама заплатила.
+
+== mix
+rahmen | ? Wir haben schon gegessen. | Что это значит? ; Мы уже поели ; Мы сейчас сядем есть | Що це означає? ; Ми вже поїли ; Ми зараз сядемо їсти
+ohne | Anna hat die Rechnung {bezahlt|gebezahlt|bezahlen}. | Анна оплатила счёт. | Анна оплатила рахунок.
+vorn | heute / *hat / ^mein Mann / +gekocht. | Сегодня готовил мой муж. | Сьогодні готував мій чоловік.
+a1-klammer:modal | Ich muss heute {arbeiten|gearbeitet}. | Мне надо сегодня работать. | Мені треба сьогодні працювати.
+a1-akkusativ:der | Wir haben {den|der|das} Bus verpasst. | Мы опоздали на автобус. | Ми запізнилися на автобус.
+
+== solo
+frage | !was / *habt / ^ihr / am Wochenende / +gemacht? | Что вы делали на выходных? | Що ви робили на вихідних? | x=machen
+rahmen | ^ich / *habe / einen Termin / +bekommen. | Мне назначили приём. | Мені призначили прийом. | x=bin
+vorn | letzte Woche / *haben / ^wir / viel / +gearbeitet. | На прошлой неделе мы много работали. | Минулого тижня ми багато працювали. | x=arbeiten
+trenn | Der Kurs hat schon {angefangen|geanfangen|anfangen}. | Курс уже начался. | Курс уже почався.
+en | Wir haben einen Brief {geschrieben|geschreibt|schreiben}. | Мы написали письмо. | Ми написали листа.
+
+== extra
+rahmen | ^wir / *haben / eine Wohnung / +gefunden. | Мы нашли квартиру. | Ми знайшли квартиру.
+rahmen | ^Anna / *hat / heute / lange / +geschlafen. | Анна сегодня долго спала. | Анна сьогодні довго спала.
+rahmen | ^der Arzt / *hat / mir / +geholfen. | Врач мне помог. | Лікар мені допоміг.
+rahmen | ^die Nachbarn / *haben / uns / +eingeladen. | Соседи нас пригласили. | Сусіди нас запросили.
+vorn | heute Morgen / *hat / ^der Chef / +angerufen. | Сегодня утром звонил начальник. | Сьогодні вранці телефонував начальник.
+vorn | gestern Abend / *haben / ^wir / Karten / +gespielt. | Вчера вечером мы играли в карты. | Учора ввечері ми грали в карти.
+vorn | am Montag / *hat / ^es / +geregnet. | В понедельник шёл дождь. | У понеділок ішов дощ.
+frage | *haben / ^Sie / gut / +geschlafen? | Вам хорошо спалось? | Вам добре спалося?
+frage | *habt / ^ihr / schon / +gegessen? | Вы уже поели? | Ви вже поїли?
+frage | !wo / *haben / ^Sie / Deutsch / +gelernt? | Где Вы учили немецкий? | Де Ви вчили німецьку?
+t | Wir haben lange {gewartet|gewarten|warten}. | Мы долго ждали. | Ми довго чекали.
+t | Die Kinder haben eine Frage {gestellt|gestellen|stellen}. | Дети задали вопрос. | Діти поставили запитання.
+t | Anna hat ihren Schlüssel {gesucht|gesuchen|suchen}. | Анна искала свой ключ. | Анна шукала свій ключ.
+t | Wir haben Musik {gehört|gehören|hören}. | Мы слушали музыку. | Ми слухали музику.
+en | Mein Bruder hat Tee {getrunken|getrinkt|trinken}. | Мой брат пил чай. | Мій брат пив чай.
+en | Meine Tochter hat das Buch {gelesen|gelest|lesen}. | Моя дочь прочитала эту книгу. | Моя дочка прочитала цю книгу.
+en | Die Lehrerin hat laut {gesprochen|gesprecht|sprechen}. | Учительница говорила громко. | Учителька говорила гучно.
+t | Mein Sohn hat uns ein Foto {geschickt|geschicken|schicken}. | Мой сын прислал нам фото. | Мій син надіслав нам фото.
+en | Mein Sohn hat seinen Ball {gefunden|gefindet|finden}. | Мой сын нашёл свой мяч. | Мій син знайшов свій м'яч.
+ohne | Wir haben unsere Oma {besucht|gebesucht|besuchen}. | Мы навестили нашу бабушку. | Ми відвідали нашу бабусю.
+ohne | Anna hat ihre Tasche {vergessen|gevergessen|vergesst}. | Анна забыла свою сумку. | Анна забула свою сумку.
+ohne | Meine Eltern haben lange {telefoniert|getelefoniert|telefonieren}. | Мои родители долго говорили по телефону. | Мої батьки довго говорили по телефону.
+ohne | Der Mechaniker hat das Auto {repariert|gerepariert|reparieren}. | Механик починил машину. | Механік полагодив машину.
+trenn | Die Kinder haben das Zimmer {aufgeräumt|geaufräumt|aufräumen}. | Дети убрали комнату. | Діти прибрали кімнату.
+trenn | Wir haben die Tür {zugemacht|gezumacht|zumachen}. | Мы закрыли дверь. | Ми зачинили двері.
+trenn | Mein Chef hat mich {angerufen|geanrufen|anrufen}. | Мне звонил начальник. | Мені телефонував начальник.
+trenn | Anna hat das Licht {ausgemacht|geausmacht|ausmachen}. | Анна выключила свет. | Анна вимкнула світло.
