@@ -53,10 +53,10 @@ function worker() {
   return {
     caches, requests,
     blockWrites() { return putGate = deferred(); },
-    load(file, mode = 'cors') {
+    load(file, mode = 'cors', extra = {}) {
       const jobs = [];
       let response;
-      events.fetch({ request: { url: scope + file, method: 'GET', mode },
+      events.fetch({ request: { url: scope + file, method: 'GET', mode, ...extra },
         respondWith(p) { response = p; }, waitUntil(p) { jobs.push(p); } });
       return { response, flush: () => Promise.all(jobs) };
     }
@@ -71,6 +71,30 @@ const tests = [
     assert.equal(await (await load.response).text(), 'fresh');
     await load.flush();
     assert(immediate, 'response was held until a cache write finished');
+  }],
+  ['inside the app pages and lists of this release come from memory; reopening asks the network', async () => {
+    const w = worker(), version = /const CACHE = 'deutsch-meister-v(\d+)'/.exec(source)[1];
+    const home = await w.caches.open('deutsch-meister-v' + version);
+    const page = v => new Response(`<script src="js/theme.js?v=${v}"></script>`);
+    const from = { referrer: scope + 'index.html', cache: 'default' };
+    await home.put(scope + 'grammar.html', page(version));
+    await home.put(scope + 'data/grammar/index.json', new Response('saved list'));
+    await home.put(scope + 'data/news/index.json', new Response('old news'));
+    const text = async (file, mode, extra) => { const l = w.load(file, mode, extra), t = await (await l.response).text(); await l.flush(); return t; };
+    assert.match(await text('grammar.html', 'navigate', from), /theme/);
+    assert.equal(await text('data/grammar/index.json', 'cors', from), 'saved list');
+    assert.equal(w.requests.length, 0, 'switching tabs must not wait for the network');
+    assert.equal(await text('grammar.html', 'navigate', { referrer: '', cache: 'default' }), 'fresh', 'first open');
+    assert.equal(await text('grammar.html', 'navigate', { referrer: 'https://other/', cache: 'default' }), 'fresh', 'from another site');
+    assert.equal(await text('grammar.html', 'navigate', { ...from, cache: 'no-cache' }), 'fresh', 'reload');
+    assert.equal(await text('data/news/index.json', 'cors', from), 'fresh', 'news stay live');
+    await home.put(scope + 'grammar.html', page(version - 1));
+    assert.equal(await text('grammar.html', 'navigate', from), 'fresh', 'a page of another release is not used');
+    assert.equal(await text('i18n/uk/grammar/index.json', 'cors', from), 'fresh');
+    assert.equal(w.requests.at(-1).cache, 'no-cache');
+    const n = w.requests.length;
+    assert.equal(await text('i18n/uk/grammar/index.json', 'cors', from), 'fresh');
+    assert.equal(w.requests.length, n, 'a translated list is read once per release');
   }],
   ['catalogs and HTML still revalidate; newer assets never use an older version', async () => {
     const w = worker();

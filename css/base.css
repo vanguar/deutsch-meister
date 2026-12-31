@@ -3,8 +3,6 @@
    Deutsch Meister Course
    ═══════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
-
 /* ── Design Tokens — Dark (default) ── */
 :root {
   --bg:           #16202a;
@@ -142,6 +140,10 @@ html.page-wait body { opacity: 0; }
    На время смены они выключены, а весь экран перетекает одной картинкой. */
 html.theme-switching, html.theme-switching *,
 html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+/* Вкладки и разделы: прежний экран плавно сменяется новым (js/theme.js) */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
 html.theme-switching::view-transition { pointer-events: none; }
 html.theme-switching::view-transition-old(root),
 html.theme-switching::view-transition-new(root) { animation-duration: .28s; animation-timing-function: ease-in-out; }
@@ -905,7 +907,7 @@ html.acc-page-locked .app { visibility: hidden; }
   font-size: 12px; font-weight: 600;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.app-tabbar .lt-tab.on { color: var(--accent2-text); }
+.app-tabbar .lt-tab.on, .app-tabbar .lt-tab:active { color: var(--accent2-text); }
 .app-tabbar .lt-tab:focus-visible { outline: 2px solid var(--accent2); outline-offset: -4px; border-radius: 12px; }
 .app-tabbar .lt-ico {
   width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9;

@@ -486,6 +486,11 @@ const Home = (() => {
   function init() {
     initShare();
     document.querySelectorAll('[data-tab-btn]').forEach(b => b.addEventListener('click', () => go(b.dataset.tabBtn)));
+    // «Грамматика» — отдельная страница: вкладку подсвечиваем, не дожидаясь её
+    document.querySelectorAll('.tabbar a.tab-btn').forEach(a => a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      document.querySelectorAll('.tabbar .tab-btn').forEach(b => b.classList.toggle('on', b === a));
+    }));
     document.querySelectorAll('[data-level-btn]').forEach(b => b.addEventListener('click', () => pickLevel(b.dataset.levelBtn)));
     buildLevelNext();
     document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
@@ -511,7 +516,10 @@ const Home = (() => {
     window.addEventListener('hashchange', () => showTab(tabFromHash()));
     // возврат из урока кнопкой «назад» может поднять страницу из bfcache
     window.addEventListener('pageshow', e => {
-      if (e.persisted && typeof Progress !== 'undefined') Progress.renderHomeProgress();
+      if (!e.persisted) return;
+      document.querySelectorAll('.tabbar a.tab-btn').forEach(a => a.classList.remove('on'));
+      showTab((document.querySelector('[data-tab]:not([hidden])') || { dataset: {} }).dataset.tab, true);
+      if (typeof Progress !== 'undefined') Progress.renderHomeProgress();
     });
     // telegram.js может переключить тему после загрузки SDK
     // цвета темы Telegram ставит js/tg-theme.js (общий для всех страниц)
