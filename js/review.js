@@ -24,6 +24,12 @@
    стену из сотни слов, а проходит её порциями.
    Слова, отмеченные «Знаю» во вкладке «Словарь», новыми не предлагаются.
 
+   Умные слова (js/word-watch.js) — те, чей перевод человек открывает снова
+   и снова в любом разделе. Среди новых слов дня им отдано до SMART.PER_DAY
+   мест, сначала тем, что открывали чаще; остальное — словам уроков, а
+   свободные места переходят друг к другу. Убранное слово не показывается,
+   пока его снова не откроют несколько раз.
+
    Слово дня (data/compounds/index.json, tools/compounds) — длинное или
    «непереводимое» слово: одно новое в день, по порядку файла, сверх
    лимита новых слов и независимо от пройденных уроков. Дальше оно живёт
@@ -106,6 +112,7 @@ const Review = (() => {
   // повторений из него нечего взять, хватит слова дня
   function needsCourse(words) {
     if (openedLessons().size) return true;
+    if (typeof WordWatch !== 'undefined' && WordWatch.hasReady()) return true;
     const own = new Set(words.map(it => it.de));
     return Object.keys(read()).some(de => !own.has(de));
   }
@@ -123,24 +130,32 @@ const Review = (() => {
     const map = opts.map || read();
     const lessons = opts.lessons || openedLessons();
     const known = opts.known || knownWords();
-    const list = Array.isArray(items) ? items : [];
+    const course = Array.isArray(items) ? items : [];
+    const smart = typeof WordWatch !== 'undefined' ? WordWatch.view(course, map) : { info: new Map(), items: [] };
+    const list = course.concat(smart.items);
+    const mark = de => smart.info.get(de) || {};
 
     const due = [];
     const fresh = [];
     let tomorrow = 0;
     let next = null;
     const nextDay = addDays(day, 1);
-    let introduced = 0;
+    let introduced = 0, introducedSmart = 0;
+    const often = [];         // умные слова, которых ещё не было в повторении
     const words = list.filter(it => it && it.parts);
     const own = new Set(words.map(it => it.de));
-    Object.entries(map).forEach(([de, r]) => { if (r.s === day && !own.has(de)) introduced++; });
+    Object.entries(map).forEach(([de, r]) => {
+      if (r.s !== day || own.has(de)) return;
+      introduced++;
+      if (mark(de).ready) introducedSmart++;
+    });
     const unseen = words.filter(it => !map[it.de]);
     const word = words.some(it => map[it.de] && map[it.de].s === day) ? null : unseen[0] || null;
     const newLeft = Math.max(0, NEW_PER_DAY - introduced);
     let freshTotal = 0;
 
     list.forEach(it => {
-      if (!it || !it.de) return;
+      if (!it || !it.de || mark(it.de).hidden) return;
       const rec = map[it.de];
       if (rec) {
         if (rec.d <= day) due.push(it);
@@ -150,10 +165,17 @@ const Review = (() => {
         }
         return;
       }
+      if (!it.parts && mark(it.de).ready) { often.push(it); return; }
       if (it.parts || it.news || !lessons.has(it.l) || known[it.de]) return;
       freshTotal++;
       if (fresh.length < newLeft) fresh.push(it);
     });
+    often.sort((a, b) => mark(b.de).n - mark(a.de).n || mark(b.de).last - mark(a.de).last || (a.de < b.de ? -1 : 1));
+    const perDay = often.length ? ProgressModel.SMART.PER_DAY : 0;
+    const oftenNow = Math.min(often.length, newLeft, Math.max(perDay - introducedSmart, newLeft - fresh.length, 0));
+    fresh.length = Math.min(fresh.length, newLeft - oftenNow);
+    fresh.unshift(...often.slice(0, oftenNow));
+    freshTotal += often.length;
     due.sort((a, b) => (map[a.de].d < map[b.de].d ? -1 : map[a.de].d > map[b.de].d ? 1 : map[a.de].b - map[b.de].b));
 
     // завтра придут и новые слова, если они ещё остались в открытых уроках
@@ -169,7 +191,8 @@ const Review = (() => {
       tomorrow: tomorrow + Math.min(NEW_PER_DAY, freshLeft) + (wordsLeft > 0 ? 1 : 0),
       next,
       tracked: Object.keys(map).length,
-      opened: lessons.size
+      opened: lessons.size,
+      smart: smart.info        // подпись «Вы открывали это слово …» и «Убрать»
     };
   }
 

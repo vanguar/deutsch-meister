@@ -242,7 +242,7 @@ const ReaderDict = (() => {
     if (typeof ReaderTip === 'undefined') return;
     const rec = ReaderWords.get(lemma);
     if (!rec) return;
-    ReaderTip.open(el, {
+    const opened = ReaderTip.open(el, {
       gloss: glossOf(rec),
       theme: theme,
       sentenceRu: '',          // предложения тут нет — кнопка не появится
@@ -253,6 +253,9 @@ const ReaderDict = (() => {
         ReaderSpeak.word(rec.de);
       }
     });
+    if (opened && typeof WordWatch !== 'undefined') {
+      WordWatch.open({ de: rec.de, a: rec.art, pos: rec.pos, ru: rec.ru, s: WordWatch.source(ReaderWords.book()) });
+    }
     if (typeof TTS !== 'undefined') TTS.warm(rec.de);
   }
 

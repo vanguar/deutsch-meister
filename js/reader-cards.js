@@ -81,6 +81,13 @@ const ReaderCards = (() => {
     };
   }
 
+  // Перевод открыт: слово считает js/word-watch.js
+  function watch(card) {
+    if (typeof WordWatch === 'undefined' || typeof ReaderWords === 'undefined') return;
+    const rec = ReaderWords.get(card.lemma) || {};
+    WordWatch.open({ de: card.lemma, a: rec.art, pos: rec.pos, ru: card.ru, s: WordWatch.source(ReaderWords.book()) });
+  }
+
   /* ── Кегль по длине оборота ── */
 
   // Ступень считаем по длине текста, а не замером переполнения: замер
@@ -217,7 +224,7 @@ const ReaderCards = (() => {
         if (say) say.dataset.speech = card.word;   // звук заранее, js/tts.js
       },
       // Перевернул — слово звучит сразу; динамик нужен, чтобы повторить
-      onFlip: (card, flipped) => { if (flipped) say(false); else hush(); },
+      onFlip: (card, flipped) => { if (flipped) { say(false); watch(card); } else hush(); },
       onGood: card => {
         if (typeof ReaderWords !== 'undefined') ReaderWords.setStatus(card.lemma, 'known');
         unmark(card.lemma);

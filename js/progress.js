@@ -575,6 +575,7 @@ const Progress = (() => {
       out.idioms = _readJson('dm_idioms');
       out.kino = _readJson('dm_kino');
       out.grammar = _readJson('dm_grammar');
+      out.smart = _readJson('dm_smart_words');
     } catch {}
     return ProgressModel.extra(out);
   }
@@ -588,6 +589,8 @@ const Progress = (() => {
     if (x.idioms) localStorage.setItem('dm_idioms', JSON.stringify(x.idioms));
     if (x.kino) localStorage.setItem('dm_kino', JSON.stringify(x.kino));
     if (x.grammar) localStorage.setItem('dm_grammar', JSON.stringify(x.grammar));
+    // последним: если место кончилось, остальное уже записано
+    if (x.smart) localStorage.setItem('dm_smart_words', JSON.stringify(x.smart));
   }
 
   /* ── Читалка: позиции и сборники слов ──────────────────────────
@@ -746,7 +749,10 @@ const Progress = (() => {
     if (cloud.lastLesson && !getLastLesson()) setLastLesson(cloud.lastLesson);
 
     // Читалка: снимок без books ничего не меняет — _mergeBooks вернёт локальное
-    _saveBooks(_mergeBooks(_loadBooks(), cloud.books));
+    const books = _loadBooks();
+    const newWords = Object.entries(cloud.books || {}).some(([id, b]) =>
+      Object.keys((b && b.words) || {}).some(lemma => !(books[id] && books[id].words && books[id].words[lemma])));
+    _saveBooks(_mergeBooks(books, cloud.books));
 
     // Место в уроках: снимок без lessonPos (старый клиент) ничего не меняет
     const lp = (cloud.lessonPos && typeof cloud.lessonPos === 'object') ? cloud.lessonPos : {};
@@ -762,6 +768,12 @@ const Progress = (() => {
     // Повторение слов: снимок без review (старый клиент) ничего не меняет
     const review = ProgressModel.review(_readJson('dm_review') || {}, cloud.review || {});
     const lid = ProgressModel.lid(_readJson('dm_lid') || {}, cloud.lid || {});
+    const extra = ProgressModel.extra(_loadExtra(), cloud.extra);
+    if (extra.smart) {
+      extra.smart = ProgressModel.smartPrune(extra.smart, review);
+      // новые слова книг пришли с устройства, где умных слов ещё не было: перенести и их
+      if (newWords && !cloud.extra?.smart) extra.smart.m = 0;
+    }
     try {
       localStorage.setItem('dm_vocab_status', JSON.stringify(vocab));
       localStorage.setItem('dm_vocab_known', JSON.stringify(Object.fromEntries(Object.entries(vocab).filter(([,v]) => v.status === 'known').map(([k]) => [k, 1]))));
@@ -769,9 +781,9 @@ const Progress = (() => {
       localStorage.setItem('dm_fs_exam', JSON.stringify(exam));
       localStorage.setItem('dm_review', JSON.stringify(review));
       localStorage.setItem('dm_lid', JSON.stringify(lid));
-      _saveExtra(ProgressModel.extra(_loadExtra(), cloud.extra));
       const last = _mergePos(_readJson('dm_fs_last_pos'), cloud.drivingLast);
       if (last) { localStorage.setItem('dm_fs_last_pos', JSON.stringify(last)); localStorage.setItem('dm_fs_last', last.id); }
+      _saveExtra(extra);
     } catch {}
     const changed = JSON.stringify(exportAll()) !== before;
     if (changed) window.dispatchEvent(new Event('dm:progress-import'));

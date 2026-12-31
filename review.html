@@ -11,17 +11,17 @@
   <title>Повторение слов | German Morning</title>
   <meta name="description" content="Повторение слов из пройденных уроков немецкого по интервалам и слово дня: длинное немецкое слово по частям.">
   <link rel="canonical" href="https://vanguar.github.io/deutsch-meister/review.html">
-  <script src="js/i18n.js?v=321"></script>
+  <script src="js/i18n.js?v=322"></script>
   <!-- платный доступ: сразу после языка, до данных и первой отрисовки -->
-  <script src="js/access.js?v=321"></script>
-  <script src="js/tg-theme.js?v=321"></script>
-  <link rel="stylesheet" href="css/base.css?v=321">
-  <link rel="stylesheet" href="css/lesson.css?v=321">
-  <link rel="stylesheet" href="css/exercises.css?v=321">
-  <link rel="stylesheet" href="css/news.css?v=321">
-  <link rel="stylesheet" href="css/review.css?v=321">
-  <script src="js/theme.js?v=321"></script>
-<script src="js/image-reveal.js?v=321"></script>
+  <script src="js/access.js?v=322"></script>
+  <script src="js/tg-theme.js?v=322"></script>
+  <link rel="stylesheet" href="css/base.css?v=322">
+  <link rel="stylesheet" href="css/lesson.css?v=322">
+  <link rel="stylesheet" href="css/exercises.css?v=322">
+  <link rel="stylesheet" href="css/news.css?v=322">
+  <link rel="stylesheet" href="css/review.css?v=322">
+  <script src="js/theme.js?v=322"></script>
+<script src="js/image-reveal.js?v=322"></script>
 </head>
 <body>
 
@@ -39,6 +39,9 @@
 
   <p class="rv-status" id="rvStatus" role="status">Загружаем слова…</p>
   <button class="news-btn rv-retry" type="button" id="rvRetry" hidden>Повторить</button>
+
+  <!-- «Убрать» нажали: слово можно сразу вернуть -->
+  <p class="rv-undo" id="rvUndo" role="status" hidden><span><span>Убрано:</span> <b id="rvUndoWord" lang="de" dir="ltr"></b></span> <button type="button" class="rv-link" id="rvRestore">Вернуть</button></p>
 
   <!-- сессия: движок js/flashcards.js в произвольном режиме -->
   <section class="rv-session" id="rvSession" aria-label="Карточки" hidden>
@@ -74,6 +77,11 @@
       <button type="button" class="card-btn again" id="rvAgain"><span class="card-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><span>Не помню</span></button>
       <button type="button" class="card-btn good" id="rvGood"><span class="card-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Помню</span></button>
     </div>
+    <!-- умное слово (js/word-watch.js): сколько раз открывали перевод и где -->
+    <div class="rv-smart" id="rvSmart" hidden>
+      <p><span id="rvSmartText"></span><a class="rv-from" id="rvSmartFrom"></a></p>
+      <button type="button" class="rv-link" id="rvRemove">Убрать</button>
+    </div>
   </section>
 
   <!-- итог сессии и состояния «пусто» / «на сегодня всё» -->
@@ -89,8 +97,11 @@
     </div>
   </section>
 
+  <p class="rv-note">Слова, которые вы часто открываете, приходят сюда сами.</p>
+
   <details class="rv-how">
     <summary>Как это работает</summary>
+    <p>Если открыть перевод одного слова три раза за месяц — в книге, новости, уроке или словаре, — оно придёт сюда само. «Убрать» снимает такое слово с повторения.</p>
     <p>Сюда попадают слова уроков, в которых вы прошли карточки. Каждый день — повторение и до 10 новых слов.</p>
     <p>Слово дня — одно длинное или «непереводимое» немецкое слово в день. Оно собрано из простых слов: поняв части, вы поймёте и целое. Потом оно повторяется вместе с остальными.</p>
     <p>«Помню» — слово вернётся позже: через 1, 3, 7, 16, 35 и 90 дней. «Не помню» — ещё раз в конце этой сессии и снова завтра.</p>
@@ -98,17 +109,19 @@
   </details>
 </main>
 
-<script src="js/progress-model.js?v=321"></script>
-<script src="js/progress.js?v=321"></script>
-<script src="js/cloud-sync.js?v=321"></script>
-<script src="js/sw-register.js?v=321"></script>
-<script src="js/voice.js?v=321"></script>
-<script src="js/tts.js?v=321"></script>
-<script src="js/flashcards.js?v=321"></script>
-<script src="js/review.js?v=321"></script>
-<script src="js/review-page.js?v=321"></script>
-<script src="js/tabbar.js?v=321"></script>
-<script src="js/telegram.js?v=321"></script>
+<script src="js/progress-model.js?v=322"></script>
+<script src="js/progress.js?v=322"></script>
+<script src="js/reader-words.js?v=322"></script>
+<script src="js/word-watch.js?v=322"></script>
+<script src="js/cloud-sync.js?v=322"></script>
+<script src="js/sw-register.js?v=322"></script>
+<script src="js/voice.js?v=322"></script>
+<script src="js/tts.js?v=322"></script>
+<script src="js/flashcards.js?v=322"></script>
+<script src="js/review.js?v=322"></script>
+<script src="js/review-page.js?v=322"></script>
+<script src="js/tabbar.js?v=322"></script>
+<script src="js/telegram.js?v=322"></script>
 <script>initTheme();</script>
 </body>
 </html>

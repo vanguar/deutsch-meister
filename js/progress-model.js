@@ -118,12 +118,115 @@ const ProgressModel = (() => {
     Object.keys(all).sort((i, j) => Number(j) - Number(i)).slice(0, 50).sort().forEach(k => { x[k] = all[k]; });
     return { q, x };
   }
+  // ── Умные слова (dm_smart_words, js/word-watch.js): что человек часто открывает ──
+  //   { m, w: { слово: { o, x, r, ru, ipa, de, p, s } } }
+  //   ключ — словарная форма, у существительного с артиклем: «der See», «gehen»;
+  //   o — последние открытия: время (мс) или [время, сколько мс длилось], если
+  //       открывали несколько раз подряд; x / r — когда убрали и когда вернули;
+  //   ru, ipa — перевод и произношение, de — как показать, если не как ключ,
+  //   p: 1 — de и ru пока от формы, а не от словарной формы;
+  //   s — откуда последнее открытие («book:bremer»); m — когда перенесли слова книг.
+  // Все пороги повторения умных слов — здесь.
+  const SMART = {
+    OPENS: 3,                      // столько открытий…
+    WINDOW: 30 * 86400000,         // …за столько времени — и слово идёт в повторение
+    GAP: 60000,                    // открытия чаще — это одно открытие
+    KEEP: 5,                       // сколько последних открытий хранить
+    MAX: 500,                      // сколько слов ждут повторения
+    PER_DAY: 7,                    // мест для умных слов среди новых слов дня
+    QUIET: 10 * 60000              // после ответа подглядывание не считается
+  };
+  const text = v => (typeof v === 'string' ? v.trim() : '');
+  // «sich freuen», «anziehen (sich)», «gehen → gegangen» → freuen, anziehen, gehen.
+  // Артикль остаётся: «der See» и «die See» — разные слова.
+  const keys = new Map();
+  function wordKey(de) {
+    de = text(de);
+    if (keys.has(de)) return keys.get(de);
+    const key = de.split('→')[0].replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().replace(/^sich (?=\S)/, '') || de;
+    keys.set(de, key);
+    return key;
+  }
+  const bareWord = key => key.replace(/^(der|die|das) (?=[A-ZÄÖÜ])/, '');
+  // Слово без артикля («Montag») — то же, что единственное с артиклем («der Montag»)
+  function sameWord(key, pool) {
+    if (!/^[A-ZÄÖÜ]/.test(key)) return key;
+    const found = ['der ', 'die ', 'das '].map(a => a + key).filter(k => pool.has(k));
+    return found.length === 1 ? found[0] : key;
+  }
+  function smartOpens(a, b) {
+    const all = [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]
+      .map(v => (Array.isArray(v) ? [Math.trunc(number(v[0])), Math.trunc(number(v[1]))] : [Math.trunc(number(v)), 0]))
+      .filter(v => v[0] > 0).sort((i, j) => i[0] - j[0]);
+    const out = [];
+    all.forEach(([at, len]) => {
+      const last = out[out.length - 1];
+      if (last && at - (last[0] + last[1]) < SMART.GAP) last[1] = Math.max(last[1], at + len - last[0]);
+      else out.push([at, len]);
+    });
+    return out.slice(-SMART.KEEP).map(([at, len]) => (len ? [at, len] : at));
+  }
+  const openedAt = v => (Array.isArray(v) ? v[0] : v);
+  function smartRec(a, b) {
+    a = object(a); b = object(b);
+    const o = smartOpens(a.o, b.o), rec = { o };
+    const x = Math.trunc(Math.max(number(a.x), number(b.x))), r = Math.trunc(Math.max(number(a.r), number(b.r)));
+    if (x) rec.x = x;
+    if (r) rec.r = r;
+    // текст — полный важнее перевода формы, дальше более поздний; при равенстве порядок устройств не важен
+    const last = v => openedAt(smartOpens(v.o).at(-1) || 0);
+    const newest = (i, j) => last(j) - last(i) || (JSON.stringify([i.ru, i.de, i.ipa, i.s]) < JSON.stringify([j.ru, j.de, j.ipa, j.s]) ? -1 : 1);
+    const both = [a, b].filter(v => text(v.ru)).sort((i, j) => (i.p ? 1 : 0) - (j.p ? 1 : 0) || newest(i, j));
+    if (both[0]) {
+      rec.ru = text(both[0].ru);
+      if (text(both[0].de)) rec.de = text(both[0].de);
+      if (both[0].p) rec.p = 1;
+    }
+    const ipa = both.map(v => text(v.ipa)).find(Boolean);
+    if (ipa) rec.ipa = ipa;
+    const from = [a, b].filter(v => text(v.s)).sort(newest)[0];
+    if (from) rec.s = text(from.s);
+    return rec;
+  }
+  // Убрано и с тех пор не возвращено — время, когда убрали
+  const smartRemoved = rec => (number(rec.x) > number(rec.r) ? number(rec.x) : 0);
+  // Сколько раз открывали после since, если порог набран; иначе 0
+  function smartReady(rec, since = 0) {
+    const at = (rec.o || []).map(openedAt).filter(t => t > since);
+    const hit = at.some((t, i) => i >= SMART.OPENS - 1 && t - at[i - SMART.OPENS + 1] <= SMART.WINDOW);
+    return hit ? at.length : 0;
+  }
+  function smart(a = {}, b = {}) {
+    a = object(a); b = object(b);
+    const wa = object(a.w), wb = object(b.w), w = {};
+    union(Object.keys(wa), Object.keys(wb)).sort().forEach(k => {
+      const rec = smartRec(wa[k], wb[k]);
+      if (k && (rec.o.length || rec.x)) w[k] = rec;
+    });
+    return { m: Math.trunc(Math.max(number(a.m), number(b.m))), w };
+  }
+  // Лишнее — вон: порог за 30 дней не набран или ждущих слов больше MAX.
+  // Слова, которые уже повторяются (dm_review), остаются всегда.
+  function smartPrune(data, reviewed, now = Date.now()) {
+    const inReview = new Set();
+    Object.keys(object(reviewed)).forEach(de => { const k = wordKey(de); inReview.add(k); inReview.add(bareWord(k)); });
+    const w = {}, waiting = [];
+    Object.entries(data.w).forEach(([k, rec]) => {
+      if (inReview.has(k) || inReview.has(bareWord(k))) { w[k] = rec; return; }
+      const last = Math.max(openedAt(rec.o.at(-1) || 0), number(rec.x)), ready = smartReady(rec, smartRemoved(rec));
+      if (!ready && !rec.x && now - last > SMART.WINDOW) return;
+      waiting.push([k, rec, ready ? 1 : 0, last]);
+    });
+    waiting.sort((i, j) => j[2] - i[2] || j[3] - i[3] || (i[0] < j[0] ? -1 : 1)).slice(0, SMART.MAX).forEach(([k, rec]) => { w[k] = rec; });
+    return { m: data.m, w: Object.fromEntries(Object.keys(w).sort().map(k => [k, w[k]])) };
+  }
   // Остальное, что жалко потерять вместе с телефоном: scenes — роли и лучший
   // счёт «Сцен» (dm_scn_done), news — открытые статьи (dm_news_seen:*),
   // landQuiz и landGame — лучшие результаты земель, lidLand — своя земля,
   // idioms — открытые идиомы и лучший счёт теста (dm_idioms),
   // kino — просмотренные сцены (dm_kino), grammar — темы и узоры (dm_grammar:
-  // шаги и дата — максимум, узоры — по правилу повторения слов).
+  // шаги и дата — максимум, узоры — по правилу повторения слов),
+  // smart — слова, которые часто открывают (dm_smart_words).
   // Сервер хранит это поле как есть, поэтому слияние — только здесь.
   function extra(a = {}, b = {}) {
     a = object(a); b = object(b);
@@ -152,8 +255,11 @@ const ProgressModel = (() => {
     });
     const patterns = review(ga.p, gb.p);
     if (Object.keys(topics).length || Object.keys(patterns).length) out.grammar = { t: topics, p: patterns };
+    const words = smart(a.smart, b.smart);
+    if (words.m || Object.keys(words.w).length) out.smart = words;
     return out;
   }
-  return { global, status, vocab, driving, exam, review, lid, extra };
+  return { global, status, vocab, driving, exam, review, lid, extra,
+    SMART, wordKey, bareWord, sameWord, openedAt, smart, smartRec, smartRemoved, smartReady, smartPrune };
 })();
 if (typeof module !== 'undefined') module.exports = ProgressModel;

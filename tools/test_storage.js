@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 
-const now = 1798100000000;
+const now = Date.now();   // умные слова старше 30 дней чистятся
 // Ключ → пример значения. Ключ с «:» — префикс, пример — { хвост: значение }.
 const CLOUD = {
   'dm_progress': { schema: 2, xp: 118, xpBase: 100, xpEvents: { 'a1-01:fill:x': 18 }, activeDays: ['2026-12-23', '2026-12-24'], lastActive: '2026-12-24', streak: 2, completedLessons: ['a1-01'], lessonScores: { 'a1-01': 87 } },
@@ -33,7 +33,8 @@ const CLOUD = {
   'dm_lid_land': 'by',
   'dm_idioms': { seen: { wurst: now }, best: 8 },
   'dm_kino': { seen: { 'tos-herz': now } },
-  'dm_grammar': { t: { 'a1-verb2': { s: 6, d: now }, 'a1-klammer': { s: 2, d: 0 } }, p: { 'a1-verb2:zeit': { b: 1, d: '2026-12-30', t: now, n: 4, s: '2026-12-29' } } }
+  'dm_grammar': { t: { 'a1-verb2': { s: 6, d: now }, 'a1-klammer': { s: 2, d: 0 } }, p: { 'a1-verb2:zeit': { b: 1, d: '2026-12-30', t: now, n: 4, s: '2026-12-29' } } },
+  'dm_smart_words': { m: now, w: { 'der See': { o: [now - 900000, [now - 600000, 20000], now], ru: 'озеро', s: 'book:storm' }, gehen: { o: [now], x: now, r: now, ru: 'шёл', de: 'ging', p: 1, s: 'lesson:a1-18' } } }
 };
 const DEVICE = {
   'dm_exercise:': 'начатые упражнения урока; сданные секции — в облаке',

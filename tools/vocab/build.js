@@ -10,6 +10,8 @@
    Из tools/vocab/news.json берём выбранные леммы и IPA. Артикли,
    переводы и уровень берём из глоссариев и метаданных статей.
 
+   Поле fn: 1 — служебное слово, оно не идёт в умное повторение.
+
    Анимации (A1–A2): tools/vocab/anim.json — какое слово чем показать.
    В словаре это поле x: «n:1f985» — анимированный эмодзи Google Noto
    (Lottie, data/vocab/anim/1f985.json, CC BY 4.0) или «e:🚶:walk» —
@@ -43,6 +45,16 @@ function lessonData(lv, file) {
   return ctx.__D;
 }
 
+// Служебные слова (und, der, zwei): поле fn, чтобы вкладка «Словарь» не
+// отправляла их в умное повторение. Правило — общее: подсказки уроков +
+// ReaderWords.isFunctionWord.
+const isFunction = (() => {
+  const doc = { documentElement: { dataset: {} }, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
+  const ctx = vm.createContext({ window: { addEventListener() {} }, document: doc, console, LESSON_DATA: {}, localStorage: { getItem: () => null } });
+  vm.runInContext(['js/reader-words.js', 'js/lesson-render.js'].map(f => fs.readFileSync(rel(f), 'utf8')).join('\n') + '\n;this.__L = LessonRender; this.__R = ReaderWords;', ctx);
+  return (de, article) => ctx.__R.isFunctionWord(ctx.__L.cardRef({ de, article }).pos, de);
+})();
+
 const ANIM = JSON.parse(fs.readFileSync(rel('tools/vocab/anim.json'), 'utf8'));
 const MOTIONS = ['walk', 'run', 'swim'];
 
@@ -71,6 +83,7 @@ function collect() {
         const art = w.article || (m ? m[1] : '');
         const word = m && m[1] === art ? de.slice(m[0].length) : de;
         const it = { de, w: word, a: art, ipa: w.ipa || '', ru: String(w.ru || '').trim(), l: D.id };
+        if (isFunction(de, art)) it.fn = 1;
         const x = animOf(de);
         if (x) it.x = x;
         items.push(it);

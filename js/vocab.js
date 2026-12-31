@@ -321,6 +321,8 @@ const Vocab = (() => {
     playAnim(it);
     haptic();
     say(it);
+    // перевод открыт: слово считает js/word-watch.js; fn — служебное слово
+    if (typeof WordWatch !== 'undefined') WordWatch.open({ de: it.de, a: it.a, ru: it.ru, ipa: it.ipa, pos: it.fn ? 'частица' : '', s: WordWatch.source() });
     try { bg.querySelector('.v-sheet-x').focus({ preventScroll: true }); } catch (e) {}
   }
 

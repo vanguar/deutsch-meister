@@ -2340,6 +2340,7 @@ const Fahrschule = (() => {
       }
     });
     tipFor = opened ? w : null;
+    watched = null;
     if (opened) { if (s) TTS.warm(s.de, s.who); TTS.warm(w.textContent); }
   }
 
@@ -2383,14 +2384,25 @@ const Fahrschule = (() => {
     });
   }
 
+  // Перевод открыт нажатием (js/word-watch.js). В экзамене и тесте не считаем
+  let watched = null;
+  function watch(w) {
+    if (typeof WordWatch === 'undefined' || !unit || unit.kind === 'exam' || w.closest('.fs-quiz') || !tipOpenFor(w) || watched === w) return;
+    watched = w;     // повторные щелчки по той же подсказке — это звук
+    const info = ReaderTip.lookup(unit.gloss, w.dataset.t || w.textContent.toLowerCase());
+    if (info && info.entry) WordWatch.open({ de: info.lemma, a: info.entry.art, pos: info.entry.pos, ru: info.entry.ru, s: WordWatch.source(unit.id) });
+  }
+
   function onWord(w) {
     if (pointerKind === 'mouse' && canHover) {
       // мышью: подсказка уже открыта наведением, щелчок — озвучка слова
       if (!tipOpenFor(w)) openTip(w);
+      watch(w);
       speak([w.textContent], 'tip');
       return;
     }
     openTip(w);   // пальцем: тап открывает и закрывает подсказку
+    watch(w);
   }
 
   /* ── События ── */

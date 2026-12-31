@@ -49,6 +49,7 @@ commands = [
     ['node', 'tools/test_first_paint.js'],
     ['node', 'tools/test_image_reveal.js'],
     ['node', 'tools/test_review.js'],
+    ['node', 'tools/test_word_watch.js'],
     ['node', 'tools/test_referral.js'],
     PY + ['tools/lid/build.py', '--check'],
     ['node', 'tools/test_lid.js'],
