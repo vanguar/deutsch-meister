@@ -1,0 +1,89 @@
+group: words
+lessons: a1-13 a1-11 a1-02
+mark: ein Kind, zwei Kinder
+title: Один и много | Один і багато
+rule: Когда вещей много, у слова обычно другой конец: ein Kind, zwei Kinder. | Коли речей багато, у слова зазвичай інший кінець: ein Kind, zwei Kinder.
+note: Общего правила нет, учите сразу пару. Артикль для многих — die. | Загального правила немає, вчіть одразу пару. Артикль для багатьох — die.
+term: Множественное число (Plural) | Множина (Plural)
+more: По-немецки есть несколько хвостиков: -e, -en, -er, -s — или никакого. | Німецькою є кілька хвостиків: -e, -en, -er, -s — або жодного.
+more: Почти всегда: слова на -e получают -n, а на -ung и -heit получают -en. | Майже завжди: слова на -e отримують -n, а на -ung і -heit отримують -en.
+more: Всегда без хвостика: слова на -chen и -lein. Обычно без хвостика и слова на -er с der и das. | Завжди без хвостика: слова на -chen і -lein. Зазвичай без хвостика й слова на -er із der і das.
+more: Обычно -s получают слова на -o, -a, -i: Autos, Kinos. Но die Firma — die Firmen. | Зазвичай -s отримують слова на -o, -a, -i: Autos, Kinos. Але die Firma — die Firmen.
+more: После чисел форма одна: zwei Tische, fünf Tische. Не как «два стола» и «пять столов». | Після чисел форма одна: zwei Tische, fünf Tische. Не як «два столи» і «п'ять столів».
+table: один ; много | один ; багато
+table: die Lampe ; die Lampen | die Lampe ; die Lampen
+table: die Wohnung ; die Wohnungen | die Wohnung ; die Wohnungen
+table: der Lehrer ; die Lehrer | der Lehrer ; die Lehrer
+table: das Auto ; die Autos | das Auto ; die Autos
+table: das Kind ; die Kinder | das Kind ; die Kinder
+table: der Stuhl ; die Stühle | der Stuhl ; die Stühle
+pat en: Слово на -e почти всегда получает -n. Слово на -ung получает -en. | Слово на -e майже завжди отримує -n. Слово на -ung отримує -en.
+pat gleich: Слова на -chen не меняются. Слова на -er с der и das обычно тоже. | Слова на -chen не змінюються. Слова на -er із der і das зазвичай теж.
+pat s: Слова на -o, -a, -i обычно получают -s. Handy и Café тоже. | Слова на -o, -a, -i зазвичай отримують -s. Handy і Café теж.
+pat merk: Здесь правила нет. Запомните пару: один и много. | Тут правила немає. Запам'ятайте пару: один і багато.
+pat die: Когда вещей много, артикль всегда die. | Коли речей багато, артикль завжди die.
+
+== toon
+a=eine w=Lampe | eine Lampe | Одна лампа. | Одна лампа.
+a=zwei w=Lampe +e.p=n | zwei Lampen | Две лампы: прицепили -n. | Дві лампи: причепили -n.
+a=ein v=Auto | ein Auto | Одна машина. | Одна машина.
+a=zwei v=Auto +e.p=s | zwei Autos | Две машины: хвостик другой, -s. | Дві машини: хвостик інший, -s.
+a=ein u=Stuhl | ein Stuhl | Один стул. | Один стілець.
+a=zwei u=Stühl +e.p=e | zwei Stühle | Два стула: хвостик -e, а u стало ü. | Два стільці: хвостик -e, а u стало ü.
+
+== repeat
+en | Wir brauchen zwei {Lampen|Lampe|Lamper}. | Нам нужны две лампы. | Нам потрібні дві лампи.
+s | Hier stehen zwei {Autos|Auto|Autoen}. | Здесь стоят две машины. | Тут стоять дві машини.
+merk | Wir haben zwei {Kinder|Kind|Kinds}. | У нас двое детей. | У нас двоє дітей.
+
+== carousel
+en | Ich brauche zwei {Lampen|Lampe|Lampes}. | Мне нужны две лампы. | Мені потрібні дві лампи.
+en | Ich brauche zwei {Tassen|Tasse|Tasser}. | Мне нужны две чашки. | Мені потрібні дві чашки.
+en | Ich brauche drei {Tassen|Tasse|Tasser}. | Мне нужны три чашки. | Мені потрібні три чашки.
+en | Ich kaufe drei {Tassen|Tasse|Tasser}. | Я покупаю три чашки. | Я купую три чашки.
+merk | Ich kaufe drei {Stühle|Stuhl|Stuhle}. | Я покупаю три стула. | Я купую три стільці.
+merk | Ich kaufe drei {Äpfel|Apfel|Apfels}. | Я покупаю три яблока. | Я купую три яблука.
+merk | Ich kaufe drei {Bücher|Buch|Buche}. | Я покупаю три книги. | Я купую три книги.
+gleich | Ich kaufe drei {Brötchen|Brötchens|Brötchene}. | Я покупаю три булочки. | Я купую три булочки.
+gleich | Ich kaufe drei {Koffer|Koffers|Kofferen}. | Я покупаю три чемодана. | Я купую три валізи.
+gleich | Ich sehe drei {Koffer|Koffers|Kofferen}. | Я вижу три чемодана. | Я бачу три валізи.
+s | Ich sehe drei {Autos|Auto|Autoen}. | Я вижу три машины. | Я бачу три машини.
+s | Ich sehe drei {Fotos|Foto|Fotoen}. | Я вижу три фотографии. | Я бачу три фотографії.
+
+== mix
+die | {Die|Der|Das} Kinder spielen im Park. | Дети играют в парке. | Діти граються в парку.
+gleich | ? Die Lehrer kommen gleich. | Сколько учителей? ; Несколько ; Один | Скільки вчителів? ; Кілька ; Один
+merk | Zwei {Männer|Mann|Manns} warten draußen. | Двое мужчин ждут на улице. | Двоє чоловіків чекають надворі.
+a1-artikel:ung | {Die|Der|Das} Heizung ist kalt. | Батарея холодная. | Батарея холодна.
+a1-wfragen:wie | {Wie viele|Wie viel|Wie lange} Zimmer hat die Wohnung? | Сколько комнат в квартире? | Скільки кімнат у квартирі?
+
+== solo
+en | Die {Wohnungen|Wohnung|Wohnunge} sind teuer. | Квартиры дорогие. | Квартири дорогі.
+s | Die Stadt hat zwei {Kinos|Kino|Kinoen}. | В городе два кинотеатра. | У місті два кінотеатри.
+merk | Meine {Freunde|Freund|Freunds} kommen heute. | Мои друзья придут сегодня. | Мої друзі прийдуть сьогодні.
+gleich | Hier wohnen zwei {Mädchen|Mädchene|Mädchener}. | Здесь живут две девочки. | Тут живуть дві дівчинки.
+die | {Die|Der|Das} Häuser sind alt. | Дома старые. | Будинки старі.
+
+== extra
+en | Ich habe viele {Fragen|Frage|Frager}. | У меня много вопросов. | У мене багато запитань.
+en | Wir warten zwei {Stunden|Stunde|Stunder}. | Мы ждём два часа. | Ми чекаємо дві години.
+en | Meine Mutter hat zwei {Katzen|Katze|Katzer}. | У моей мамы две кошки. | У моєї мами дві кішки.
+en | Ich bezahle zwei {Rechnungen|Rechnung|Rechnunge}. | Я оплачиваю два счёта. | Я оплачую два рахунки.
+en | Der Laden hat viele {Zeitungen|Zeitung|Zeitunge}. | В магазине много газет. | У магазині багато газет.
+gleich | Das Haus hat zehn {Fenster|Fensters|Fensteren}. | В доме десять окон. | У будинку десять вікон.
+gleich | Die Wohnung hat drei {Zimmer|Zimmers|Zimmeren}. | В квартире три комнаты. | У квартирі три кімнати.
+gleich | Zwei {Verkäufer|Verkäufers|Verkäuferen} arbeiten hier. | Здесь работают два продавца. | Тут працюють два продавці.
+gleich | Heute kommen zwei {Päckchen|Päckchens|Päckchene}. | Сегодня придут две бандероли. | Сьогодні прийдуть дві бандеролі.
+s | Wir nehmen zwei {Taxis|Taxi|Taxien}. | Мы возьмём два такси. | Ми візьмемо два таксі.
+s | Ich habe zwei {Handys|Handy|Handyen}. | У меня два телефона. | У мене два телефони.
+s | Hier gibt es viele {Cafés|Café|Caféen}. | Здесь много кафе. | Тут багато кафе.
+s | Wir kaufen zwei {Sofas|Sofa|Sofaen}. | Мы покупаем два дивана. | Ми купуємо два дивани.
+merk | Ich esse zwei {Eier|Ei|Eien}. | Я ем два яйца. | Я їм два яйця.
+merk | Der Kurs dauert zwei {Tage|Tag|Tager}. | Курс длится два дня. | Курс триває два дні.
+merk | Ich habe zwei {Brüder|Bruder|Bruders}. | У меня два брата. | У мене два брати.
+merk | Im Haus wohnen vier {Frauen|Frau|Fraus}. | В доме живут четыре женщины. | У будинку живуть чотири жінки.
+merk | Wir haben zwei {Söhne|Sohn|Sohne}. | У нас два сына. | У нас два сини.
+die | {Die|Der|Das} Bücher sind neu. | Книги новые. | Книги нові.
+die | {Die|Der|Das} Autos sind laut. | Машины шумные. | Машини гучні.
+die | {Die|Der|Das} Schuhe sind nass. | Ботинки мокрые. | Черевики мокрі.
+die | {Die|Der|Das} Tische sind frei. | Столики свободны. | Столики вільні.

@@ -7,7 +7,7 @@
    Фраза темы (data/grammar/<id>.json) — { p: узор, k: вид, de, ru, … }:
      k «b» — собрать из плашек: c = [[текст, роль]…], end — знак, pre — готовое
              начало, x — лишние плашки. Роли: v глагол, s кто делает, e конец
-             рамки, c союз без места, m всё остальное; «f» — может стоять в
+             рамки, c союз без места, q вопросительное слово, m всё остальное; «f» — может стоять в
              любом месте середины, «n» — вперёд не выходит, порядок твёрдый;
      k «f» — выбрать: a + o[0] + z, верный вариант всегда первый;
      k «m» — понять: q — вопрос, o — ответы, верный первый;
@@ -41,7 +41,7 @@ const GrammarModel = (() => {
      иначе: поймут, но обычно говорят не так. */
   function orders(x) {
     const parts = x.c, pick = f => parts.filter(p => has(p, f));
-    const lead = pick('c'), verb = pick('v'), who = pick('s'), end = pick('e');
+    const lead = pick('c'), ask = pick('q'), verb = pick('v'), who = pick('s'), end = pick('e');
     const mid = parts.filter(p => /^[mfn]+$/.test(p[1]));
     const good = new Set(), loose = new Set(), text = list => list.map(p => p[0]).join('|');
     const fixed = mid.some(p => has(p, 'n'));
@@ -52,7 +52,9 @@ const GrammarModel = (() => {
         (same ? good : loose).add(key(m));
       }
     }
-    if (x.end === '?') add([...verb, ...who], mid);
+    if (ask.length) add([...ask, ...verb, ...who], mid);
+    // вопрос «да или нет» и просьба начинаются с глагола
+    else if (x.end !== '.') add([...verb, ...who], mid);
     else {
       add([...who, ...verb], mid);
       for (const first of mid) if (!has(first, 'n')) add([first, ...verb, ...who], mid.filter(p => p !== first));

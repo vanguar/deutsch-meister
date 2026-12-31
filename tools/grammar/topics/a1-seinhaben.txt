@@ -1,0 +1,88 @@
+group: verbs
+lessons: a1-01 a1-04 a1-09
+mark: ich bin, ich habe
+title: Быть и иметь | Бути і мати
+rule: Ich bin — я есть. Ich habe — у меня есть. | Ich bin — я є. Ich habe — я маю.
+note: Правила для этих форм нет, запоминайте их фразами. | Правила для цих форм немає, запам'ятовуйте їх фразами.
+term: Глаголы sein и haben в настоящем времени (Präsens) | Дієслова sein і haben у теперішньому часі (Präsens)
+more: По-русски говорят «я дома», без глагола. По-немецки глагол нужен всегда: Ich bin zu Hause. | Українською кажуть «я вдома», без дієслова. Німецькою дієслово потрібне завжди: Ich bin zu Hause.
+more: «У меня есть» по-немецки — «я имею»: Ich habe ein Auto. | «У мене є» німецькою — «я маю»: Ich habe ein Auto.
+more: Возраст говорят с sein: Ich bin 30 Jahre alt. | Вік кажуть із sein: Ich bin 30 Jahre alt.
+more: Голод, жажда, страх, время, температура — с haben: Ich habe Hunger. | Голод, спрага, страх, час, температура — з haben: Ich habe Hunger.
+more: С sie будьте внимательны: sie ist — «она», sie sind — «они», Sie sind — вежливое «вы». | Із sie будьте уважні: sie ist — «вона», sie sind — «вони», Sie sind — ввічливе «ви».
+table: кто ; sein ; haben | хто ; sein ; haben
+table: ich ; bin ; habe | ich ; bin ; habe
+table: du ; bist ; hast | du ; bist ; hast
+table: er, sie, es ; ist ; hat | er, sie, es ; ist ; hat
+table: wir, sie, Sie ; sind ; haben | wir, sie, Sie ; sind ; haben
+table: ihr ; seid ; habt | ihr ; seid ; habt
+pat sein: Запоминаем: ich bin, du bist, er ist, wir sind, ihr seid. | Запам'ятовуємо: ich bin, du bist, er ist, wir sind, ihr seid.
+pat haben: Запоминаем: ich habe, du hast, er hat, wir haben, ihr habt. | Запам'ятовуємо: ich habe, du hast, er hat, wir haben, ihr habt.
+pat alter: Возраст, усталость, болезнь: здесь нужно sein. | Вік, утома, хвороба: тут потрібне sein.
+pat hunger: Голод, время, температура, боль: здесь нужно haben. | Голод, час, температура, біль: тут потрібне haben.
+pat da: По-русски глагола нет, а по-немецки он обязателен. | Українською дієслова немає, а німецькою воно обов'язкове.
+
+== toon
+ich=Ich zu=zu_Hause | - | «Я дома». По-немецки чего-то не хватает. | «Я вдома». Німецькою чогось бракує.
+ich=Ich v.v=bin zu=zu_Hause | Ich bin zu Hause. | Вставляем bin. Теперь фраза целая. | Вставляємо bin. Тепер фраза ціла.
+ich=Du v.v=bist zu=zu_Hause | Du bist zu Hause. | Ты — и слово совсем другое: bist. | Ти — і слово зовсім інше: bist.
+ich=Er v.v=ist zu=zu_Hause | Er ist zu Hause. | Он — и слово ist. | Він — і слово ist.
+ich=Er h.v=hat hu=Hunger | Er hat Hunger. | А «он голоден» — это «он имеет голод»: hat Hunger. | А «він голодний» — це «він має голод»: hat Hunger.
+
+== repeat
+sein | Ich {bin|ist|habe} in Berlin. | Я в Берлине. | Я в Берліні.
+haben | Ich {habe|bin|hat} einen Hund. | У меня есть собака. | У мене є собака.
+hunger | Ich {habe|bin|hast} Hunger. | Мне хочется есть. | Мені хочеться їсти.
+
+== carousel
+sein | Ich {bin|bist|ist} zu Hause. | Я дома. | Я вдома.
+sein | Du {bist|bin|ist} zu Hause. | Ты дома. | Ти вдома.
+sein | Er {ist|bist|sind} zu Hause. | Он дома. | Він удома.
+sein | Wir {sind|seid|ist} zu Hause. | Мы дома. | Ми вдома.
+alter | Wir {sind|haben|seid} müde. | Мы устали. | Ми втомилися.
+alter | Er {ist|hat|bin} müde. | Он устал. | Він утомився.
+hunger | Er {hat|ist|habe} Hunger. | Он голоден. | Він голодний.
+hunger | Er {hat|ist|haben} Zeit. | У него есть время. | У нього є час.
+hunger | Du {hast|bist|habt} Zeit. | У тебя есть время. | У тебе є час.
+haben | Ihr {habt|hast|seid} Zeit. | У вас, друзья, есть время. | У вас, друзі, є час.
+haben | Ihr {habt|hast|seid} Kinder. | У вас, друзья, есть дети. | У вас, друзі, є діти.
+haben | Wir {haben|sind|habt} Kinder. | У нас есть дети. | У нас є діти.
+
+== mix
+alter | Meine Oma {ist|hat|sind} 80 Jahre alt. | Моей бабушке 80 лет. | Моїй бабусі 80 років.
+haben | ? Sie hat einen Hund. | У кого собака? ; У неё ; У них | У кого собака? ; У неї ; У них
+da | das / *ist / ^mein Bruder. | Это мой брат. | Це мій брат.
+a1-endungen:er | Mein Sohn {lernt|lernst|lerne} Englisch. | Мой сын учит английский. | Мій син вчить англійську.
+a1-verb2:zeit | heute / *haben / ^wir / Besuch. | Сегодня у нас гости. | Сьогодні в нас гості.
+
+== solo
+sein | Die Geschäfte {sind|ist|haben} heute zu. | Магазины сегодня закрыты. | Магазини сьогодні зачинені.
+haben | Meine Schwester {hat|ist|habe} zwei Kinder. | У моей сестры двое детей. | Моя сестра має двох дітей.
+hunger | Das Kind {hat|ist|haben} Fieber. | У ребёнка температура. | У дитини температура.
+alter | Ich {bin|habe|ist} erkältet. | У меня простуда. | У мене застуда.
+da | ^die Tür / *ist / _offen. | Дверь открыта. | Двері відчинені.
+
+== extra
+sein | Ihr {seid|sind|habt} sehr nett. | Вы, друзья, очень милые. | Ви, друзі, дуже милі.
+sein | Du {bist|bin|hast} mein Freund. | Ты мой друг. | Ти мій друг.
+sein | Meine Eltern {sind|ist|seid} in Kyjiw. | Мои родители в Киеве. | Мої батьки в Києві.
+sein | Wir {sind|haben|seid} Nachbarn. | Мы соседи. | Ми сусіди.
+sein | Der Bus {ist|hat|sind} voll. | Автобус полный. | Автобус повний.
+haben | Ich {habe|bin|hat} eine Frage. | У меня есть вопрос. | У мене є питання.
+haben | Du {hast|bist|hat} eine neue Nachricht. | У тебя новое сообщение. | У тебе нове повідомлення.
+haben | Wir {haben|sind|hat} einen Termin. | У нас назначена встреча. | У нас призначена зустріч.
+haben | Die Wohnung {hat|ist|haben} einen Balkon. | В квартире есть балкон. | У квартирі є балкон.
+haben | Ihr {habt|hast|haben} ein schönes Haus. | У вас, друзья, красивый дом. | У вас, друзі, гарний будинок.
+alter | Mein Sohn {ist|hat|sind} fünf Jahre alt. | Моему сыну пять лет. | Моєму синові п'ять років.
+alter | Meine Frau {ist|hat|bin} krank. | Моя жена болеет. | Моя дружина хворіє.
+alter | Die Kinder {sind|haben|seid} müde. | Дети устали. | Діти втомилися.
+alter | Wie alt {bist|hast|bin} du? | Сколько тебе лет? | Скільки тобі років?
+hunger | Ich {habe|bin|hat} Durst. | Мне хочется пить. | Мені хочеться пити.
+hunger | Ich {habe|bin|hast} Kopfschmerzen. | У меня болит голова. | У мене болить голова.
+hunger | Die Katze {hat|ist|haben} Angst. | Кошке страшно. | Кішці страшно.
+hunger | Heute {habe|bin|hat} ich keine Zeit. | Сегодня у меня нет времени. | Сьогодні в мене немає часу.
+da | ^das Wasser / *ist / _kalt. | Вода холодная. | Вода холодна.
+da | ^mein Vater / *ist / ~zu Hause. | Мой отец дома. | Мій батько вдома.
+da | ^die Kinder / *sind / ~in der Schule. | Дети в школе. | Діти в школі.
+da | ^meine Schwester / *ist / _Ärztin. | Моя сестра врач. | Моя сестра лікарка.
+da | *ist / ^der Kaffee / _heiß? | Кофе горячий? | Кава гаряча?

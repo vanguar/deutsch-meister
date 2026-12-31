@@ -1,0 +1,83 @@
+group: order
+lessons: a1-06 a1-13 a1-15
+mark: nicht, kein
+title: Нет! nicht или kein? | Ні! nicht чи kein?
+rule: Нет предмета — kein. В остальных случаях обычно nicht. | Немає предмета — kein. В інших випадках зазвичай nicht.
+note: Перед der, die, das и mein — тоже nicht. | Перед der, die, das і mein — теж nicht.
+term: Отрицание с nicht и kein (Negation) | Заперечення з nicht і kein (Negation)
+more: По-русски «не» и «нет» стоят почти везде одинаково. По-немецки слов два, и место у них разное. | Українською «не» і «немає» стоять майже скрізь однаково. Німецькою слів два, і місце в них різне.
+more: Kein заменяет ein: ein Auto — kein Auto. Если артикля не было, тоже kein: Zeit — keine Zeit. | Kein замінює ein: ein Auto — kein Auto. Якщо артикля не було, теж kein: Zeit — keine Zeit.
+more: Перед der, die, das, mein, dein ставят nicht: Das ist nicht mein Koffer. | Перед der, die, das, mein, dein ставлять nicht: Das ist nicht mein Koffer.
+more: Nicht стоит перед качеством, местом и последним действием: nicht teuer, nicht in Berlin, nicht kommen. | Nicht стоїть перед якістю, місцем і останньою дією: nicht teuer, nicht in Berlin, nicht kommen.
+more: Если ничего такого нет, nicht уходит в самый конец: Ich arbeite heute nicht. | Якщо нічого такого немає, nicht іде в самий кінець: Ich arbeite heute nicht.
+table: да ; нет | так ; ні
+table: ein Auto ; kein Auto | ein Auto ; kein Auto
+table: Zeit ; keine Zeit | Zeit ; keine Zeit
+table: mein Koffer ; nicht mein Koffer | mein Koffer ; nicht mein Koffer
+table: teuer ; nicht teuer | teuer ; nicht teuer
+table: ich komme ; ich komme nicht | ich komme ; ich komme nicht
+pat kein: Нет предмета — kein. Хвостик как у ein: keinen, keine, kein. | Немає предмета — kein. Хвостик як у ein: keinen, keine, kein.
+pat mein: Перед der, die, das, mein стоит nicht, а не kein. | Перед der, die, das, mein стоїть nicht, а не kein.
+pat wie: Какой? Как? Где? Отрицаем с nicht, прямо перед этим словом. | Який? Як? Де? Заперечуємо з nicht, просто перед цим словом.
+pat ende: Не делаю — nicht. В такой короткой фразе оно в самом конце. | Не роблю — nicht. У такій короткій фразі воно в самому кінці.
+
+== toon
+ich=Ich v.v=habe a=ein n=Auto | Ich habe ein Auto. | Машина есть. | Машина є.
+ich=Ich v.v=habe k.p=k +a=ein n=Auto | Ich habe kein Auto. | Машины нет: к ein приклеилась буква k. | Машини немає: до ein приклеїлася літера k.
+ich=Das v.v=ist m=mein n=Auto | Das ist mein Auto. | «Моя машина». Здесь стоит mein. | «Моя машина». Тут стоїть mein.
+ich=Das v.v=ist nn.p=nicht m=mein n=Auto | Das ist nicht mein Auto. | Перед mein ставим nicht. | Перед mein ставимо nicht.
+ich=Ich v.v=arbeite h=heute nn.p:конец/кінець=nicht | Ich arbeite heute nicht. | «Не работаю»: nicht ушло в самый конец. | «Не працюю»: nicht пішло в самий кінець.
+
+== repeat
+kein | Ich habe {kein|keine|nicht} Auto. | У меня нет машины. | У мене немає машини.
+ende | ^ich / *arbeite / heute / _nicht. | Я сегодня не работаю. | Я сьогодні не працюю.
+wie | Das ist {nicht|kein|keine} teuer. | Это недорого. | Це недорого.
+
+== carousel
+kein | Ich habe {kein|keine|nicht} Fahrrad. | У меня нет велосипеда. | У мене немає велосипеда.
+kein | Ich habe {keine|kein|nicht} Katze. | У меня нет кошки. | У мене немає кішки.
+kein | Ich habe {keinen|kein|nicht} Hund. | У меня нет собаки. | У мене немає собаки.
+kein | Ich habe {keine|keinen|nicht} Zeit. | У меня нет времени. | У мене немає часу.
+kein | Ich habe {keine|keinen|nicht} Arbeit. | У меня нет работы. | У мене немає роботи.
+kein | Ich habe {keine|keinen|nicht} Milch. | У меня нет молока. | У мене немає молока.
+kein | Ich habe {kein|keine|nicht} Brot. | У меня нет хлеба. | У мене немає хліба.
+mein | Das ist {nicht|kein|keine} mein Brot. | Это не мой хлеб. | Це не мій хліб.
+mein | Das ist {nicht|kein|keine} mein Koffer. | Это не мой чемодан. | Це не моя валіза.
+wie | Das ist {nicht|kein|keine} richtig. | Это неправильно. | Це неправильно.
+wie | Das ist {nicht|kein|keine} weit. | Это недалеко. | Це недалеко.
+wie | Das ist {nicht|kein|keine} hier. | Это не здесь. | Це не тут.
+
+== mix
+kein | ? Ich habe keine Kinder. | Есть ли дети? ; Нет ; Да | Чи є діти? ; Ні ; Так
+mein | ? Das ist nicht mein Hund. | Чья собака? ; Чужая ; Моя | Чий собака? ; Чужий ; Мій
+ende | ^wir / *kommen / heute / _nicht. | Мы сегодня не придём. | Ми сьогодні не прийдемо.
+a1-klammer:nicht | ^ich / *kann / dich / _nicht / +hören. | Я тебя не слышу. | Я тебе не чую.
+a1-plural:merk | Wir haben drei {Stühle|Stuhl|Stuhle}. | У нас три стула. | У нас три стільці.
+
+== solo
+kein | Ich trinke {keinen|keine|nicht} Kaffee. | Я не пью кофе. | Я не п'ю каву.
+mein | Das ist {nicht|kein|keine} der Bus nach Köln. | Это не автобус в Кёльн. | Це не автобус до Кельна.
+wie | Die Suppe ist {nicht|keine|kein} heiß. | Суп не горячий. | Суп не гарячий.
+ende | ^der Drucker / *funktioniert / _nicht. | Принтер не работает. | Принтер не працює.
+kein | Hier gibt es {keinen|keine|nicht} Aufzug. | Здесь нет лифта. | Тут немає ліфта.
+
+== extra
+kein | Ich habe {kein|keine|nicht} Problem damit. | Мне это не мешает. | Мені це не заважає.
+kein | Ich esse {kein|keinen|nicht} Fleisch. | Я не ем мяса. | Я не їм м'яса.
+kein | Mein Sohn hat {keine|keinen|nicht} Lust. | Моему сыну не хочется. | Моєму синові не хочеться.
+kein | Ich brauche {keine|keinen|nicht} Tüte. | Мне не нужен пакет. | Мені не потрібен пакет.
+kein | Heute haben wir {keinen|keine|nicht} Unterricht. | Сегодня у нас нет занятий. | Сьогодні в нас немає занять.
+mein | Das ist {nicht|kein|keine} die Lösung. | Это не решение. | Це не рішення.
+mein | Das ist {nicht|kein|keine} meine Tasche. | Это не моя сумка. | Це не моя сумка.
+mein | Er ist {nicht|kein|keine} mein Bruder. | Он мне не брат. | Він мені не брат.
+mein | Das sind {nicht|kein|keine} unsere Kinder. | Это не наши дети. | Це не наші діти.
+wie | Ich bin {nicht|kein|keine} müde. | Мне не хочется спать. | Мені не хочеться спати.
+wie | Der Film ist {nicht|kein|keine} langweilig. | Фильм не скучный. | Фільм не нудний.
+wie | Ich wohne {nicht|kein|keine} in Berlin. | Я живу не в Берлине. | Я живу не в Берліні.
+wie | Das Wasser ist {nicht|kein|keine} kalt. | Вода не холодная. | Вода не холодна.
+ende | ^ich / *weiß / _es / _nicht. | Я этого не знаю. | Я цього не знаю.
+ende | ^das Kind / *schläft / _nicht. | Ребёнок не спит. | Дитина не спить.
+ende | ^ich / *rauche / _nicht. | Я не курю. | Я не курю.
+ende | ^der Bus / *kommt / heute / _nicht. | Автобус сегодня не придёт. | Автобус сьогодні не приїде.
+ende | ^ich / *kenne / den Mann / _nicht. | Я не знаю этого мужчину. | Я не знаю цього чоловіка.
+ende | ^die Heizung / *geht / _nicht. | Отопление не работает. | Опалення не працює.

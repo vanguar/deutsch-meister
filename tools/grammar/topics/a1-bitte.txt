@@ -1,0 +1,86 @@
+group: verbs
+lessons: a1-07 a1-13 a1-15
+mark: Warten Sie! Warte!
+title: Попросить и приказать | Попросити й наказати
+rule: Просим — глагол первый: Warten Sie! Warte! Wartet! | Просимо — дієслово перше: Warten Sie! Warte! Wartet!
+note: На «вы» — глагол и Sie. На «ты» слово du пропадает. | На «ви» — дієслово і Sie. На «ти» слово du зникає.
+term: Повелительное наклонение (Imperativ) | Наказовий спосіб (Imperativ)
+more: На «ты»: берём du kommst, убираем du и -st. Остаётся Komm! | На «ти»: беремо du kommst, прибираємо du і -st. Лишається Komm!
+more: Нескольким людям на «ты»: берём ihr kommt, убираем ihr. Остаётся Kommt! | Кільком людям на «ти»: беремо ihr kommt, прибираємо ihr. Лишається Kommt!
+more: Буква i остаётся: du nimmst — Nimm! А точки над a исчезают: du fährst — Fahr! | Літера i лишається: du nimmst — Nimm! А крапки над a зникають: du fährst — Fahr!
+more: Глагол sein особенный: Sei ruhig! Seid ruhig! Seien Sie ruhig! | Дієслово sein особливе: Sei ruhig! Seid ruhig! Seien Sie ruhig!
+more: Слово bitte делает просьбу вежливой. Оно может стоять в начале, в середине или в конце. | Слово bitte робить прохання ввічливим. Воно може стояти на початку, у середині або в кінці.
+table: кому ; kommen ; nehmen ; sein | кому ; kommen ; nehmen ; sein
+table: на «ты» ; Komm! ; Nimm! ; Sei! | на «ти» ; Komm! ; Nimm! ; Sei!
+table: нескольким ; Kommt! ; Nehmt! ; Seid! | кільком ; Kommt! ; Nehmt! ; Seid!
+table: на «вы» ; Kommen Sie! ; Nehmen Sie! ; Seien Sie! | на «ви» ; Kommen Sie! ; Nehmen Sie! ; Seien Sie!
+pat sie: На «вы» глагол первый, сразу за ним Sie. | На «ви» дієслово перше, одразу за ним Sie.
+pat du: На «ты» убираем du и хвостик -st: du kommst — Komm! | На «ти» прибираємо du і хвостик -st: du kommst — Komm!
+pat ihr: Нескольким людям: форма как с ihr, но без самого ihr. | Кільком людям: форма як з ihr, але без самого ihr.
+pat vokal: Nimm, lies, iss, gib: здесь буква i остаётся. | Nimm, lies, iss, gib: тут літера i лишається.
+pat trenn: Приставка и в просьбе убегает в конец. | Префікс і в проханні тікає в кінець.
+
+== toon
+du=Du k.v=komm +st.p=st | Du kommst. | Обычная фраза: ты приходишь. | Звичайна фраза: ти приходиш.
+k.v=Komm q=! | Komm! | Просим. Слово du и хвостик -st исчезли. | Просимо. Слово du і хвостик -st зникли.
+k.v=Komm +st.p=t q=! | Kommt! | Просим нескольких: добавился хвостик -t. | Просимо кількох: додався хвостик -t.
+k.v:1=Komm +st.p=en sie=Sie q=! | Kommen Sie! | На «вы»: сначала глагол, потом Sie. | На «ви»: спочатку дієслово, потім Sie.
+m.v:1=Machen sie=Sie t=die_Tür zu.p:конец/кінець=zu q=! | Machen Sie die Tür zu! | Приставка, как всегда, убегает в конец. | Префікс, як завжди, тікає в кінець.
+
+== repeat
+sie | Bitte >> *warten / ^Sie / ~hier! | Пожалуйста, подождите здесь! | Будь ласка, зачекайте тут!
+du | {Komm|Kommst|Kommen} bitte! | Иди сюда, пожалуйста! | Йди сюди, будь ласка!
+vokal | {Nimm|Nehm|Nimmst} den Bus! | Поезжай на автобусе! | Їдь автобусом!
+
+== carousel
+sie | *warten / ^Sie / ~hier! | Подождите здесь! | Зачекайте тут!
+sie | *unterschreiben / ^Sie / ~hier! | Распишитесь здесь! | Розпишіться тут!
+sie | *unterschreiben / ^Sie / das Formular! | Подпишите бланк! | Підпишіть бланк!
+trenn | *machen / ^Sie / das Fenster / +auf! | Откройте окно! | Відчиніть вікно!
+trenn | *machen / ^Sie / das Fenster / +zu! | Закройте окно! | Зачиніть вікно!
+trenn | *machen / ^Sie / die Tür / +zu! | Закройте дверь! | Зачиніть двері!
+trenn | *mach / die Tür / +zu! | Закрой дверь! | Зачини двері!
+trenn | *mach / die Tür / +auf! | Открой дверь! | Відчини двері!
+du | {Komm|Kommst|Kommen} nach Hause! | Возвращайся домой! | Повертайся додому!
+du | {Geh|Gehst|Gehen} nach Hause! | Иди домой! | Іди додому!
+ihr | {Geht|Gehst|Gehen} nach Hause! | Дети, идите домой! | Діти, йдіть додому!
+
+== mix
+ihr | ? Kommt schnell! | Кого зовут? ; Нескольких человек ; Одного человека | Кого кличуть? ; Кількох людей ; Одну людину
+vokal | {Lies|Les|Liest} den Brief! | Прочитай письмо! | Прочитай листа!
+sie | *sprechen / ^Sie / langsam! | Говорите медленно! | Говоріть повільно!
+a1-nicht:kein | Ich habe {keine|keinen|nicht} Karte. | У меня нет карточки. | У мене немає картки.
+a1-akkusativ:der | Ich nehme {den|der|das} Zug. | Я поеду на поезде. | Я поїду потягом.
+
+== solo
+sie | *zeigen / ^Sie / _mir / _den Weg! | Покажите мне дорогу! | Покажіть мені дорогу!
+du | {Ruf|Rufst|Rufen} mich an! | Позвони мне! | Зателефонуй мені!
+ihr | {Räumt|Räumst|Räumen} das Zimmer auf! | Дети, уберите комнату! | Діти, приберіть кімнату!
+vokal | {Iss|Ess|Isst} deine Suppe! | Ешь свой суп! | Їж свій суп!
+trenn | *steigen / ^Sie / ~hier / +aus! | Выходите здесь! | Виходьте тут!
+
+== extra
+sie | *nehmen / ^Sie / ~Platz! | Садитесь, пожалуйста! | Сідайте, будь ласка!
+sie | *bezahlen / ^Sie / ~an der Kasse! | Оплатите на кассе! | Сплатіть на касі!
+sie | *wiederholen / ^Sie / das bitte! | Повторите это, пожалуйста! | Повторіть це, будь ласка!
+sie | *gehen / ^Sie / geradeaus! | Идите прямо! | Ідіть прямо!
+sie | *helfen / ^Sie / mir! | Помогите мне! | Допоможіть мені!
+du | {Trink|Trinkst|Trinken} viel Wasser! | Пей много воды! | Пий багато води!
+du | {Mach|Machst|Machen} deine Hausaufgaben! | Делай уроки! | Роби уроки!
+du | {Fahr|Fähr|Fährst} langsam! | Езжай медленно! | Їдь повільно!
+du | {Schlaf|Schläf|Schläfst} gut! | Спи хорошо! | Спи добре!
+du | {Sei|Bist|Bin} vorsichtig! | Будь осторожнее! | Будь обережніше!
+ihr | {Wartet|Wartest|Warten} auf mich! | Дети, подождите меня! | Діти, зачекайте на мене!
+ihr | {Esst|Isst|Essen} mehr Obst! | Дети, ешьте больше фруктов! | Діти, їжте більше фруктів!
+ihr | {Seid|Sind|Bist} bitte leise! | Дети, потише, пожалуйста! | Діти, тихіше, будь ласка!
+ihr | {Macht|Machst|Machen} die Musik aus! | Дети, выключите музыку! | Діти, вимкніть музику!
+vokal | {Gib|Geb|Gibst} mir die Hand! | Дай мне руку! | Дай мені руку!
+vokal | {Hilf|Helf|Hilfst} mir bitte! | Помоги мне, пожалуйста! | Допоможи мені, будь ласка!
+vokal | {Sprich|Sprech|Sprichst} langsam! | Говори медленно! | Говори повільно!
+vokal | {Vergiss|Vergess|Vergisst} den Schlüssel nicht! | Не забудь ключ! | Не забудь ключ!
+trenn | *füllen / ^Sie / das Formular / +aus! | Заполните бланк! | Заповніть бланк!
+trenn | *mach / das Licht / +aus! | Выключи свет! | Вимкни світло!
+trenn | *stell / das Radio / +an! | Включи радио! | Увімкни радіо!
+trenn | *kommen / ^Sie / ~morgen / +vorbei! | Зайдите завтра! | Зайдіть завтра!
+trenn | *ziehen / ^Sie / die Schuhe / +aus! | Снимите обувь! | Зніміть взуття!
+trenn | *steh / ~bitte / +auf! | Встань, пожалуйста! | Встань, будь ласка!

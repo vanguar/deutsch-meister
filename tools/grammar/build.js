@@ -11,12 +11,12 @@ const LANGS = ['ru', 'uk'];
 const GROUPS = [['order', 'Порядок слов', 'Порядок слів'], ['words', 'Слова и артикли', 'Слова й артиклі'],
   ['cases', 'Падежи и окончания', 'Відмінки й закінчення'], ['verbs', 'Глаголы', 'Дієслова'], ['complex', 'Сложные предложения', 'Складні речення']];
 // Порядок тем: так их и проходят
-const TOPICS = ['a1-verb2', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-akkusativ', 'a1-komposita'];
+const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 
 const need = (ok, why) => { if (!ok) throw new Error('Грамматика: ' + why); };
-const ROLE = { '*': 'v', '^': 's', '+': 'e', '&': 'c', '~': 'f', _: 'n' };
+const ROLE = { '*': 'v', '^': 's', '+': 'e', '&': 'c', '!': 'q', '~': 'f', _: 'n' };
 
 function pick(pair, lang, where) {
   need(pair.length === 2 && pair.every(s => s && s.trim()), `${where}: нужны русский и украинский — ${pair.join(' | ')}`);
@@ -54,7 +54,7 @@ function phrase(line, lang, where) {
   if (pre) x.pre = pre;
   if (opts) { need(opts.startsWith('x='), `${where}: ${opts}`); x.x = opts.slice(2).split(','); }
   x.de = M.join(x, x.c.map(c => c[0]));
-  need(x.c.filter(c => c[1] === 'v').length === 1 && x.c.filter(c => c[1] === 's').length === 1, `${where}: глагол и «кто» — по одному: ${line}`);
+  need(x.c.filter(c => c[1] === 'v').length === 1 && (x.c.filter(c => c[1] === 's').length === 1 || (x.end === '!' && !x.c.some(c => c[1] === 's'))), `${where}: глагол и «кто» — по одному: ${line}`);
   need(M.orders(x).good.has(M.own(x)), `${where}: образец не проходит собственную проверку: ${x.de}`);
   return x;
 }
@@ -82,6 +82,7 @@ function topic(id, lang) {
     need(m, `${id}: ${line}`);
     const [, name, arg, value] = m, tr = () => pick(value.split(' | '), lang, `${id} ${name}`);
     if (name === 'group') out.g = value;
+    else if (name === 'mark') out.mark = value;
     else if (name === 'lessons') out.lessons = value.split(' ').map(l => { need(previews(lang)[l], `${id}: урок ${l}`); return { id: l, t: previews(lang)[l].title }; });
     else if (name === 'more') out.more.push(tr());
     else if (name === 'table') out.table.push(tr().split(' ; '));
@@ -113,7 +114,7 @@ function files() {
     const list = all(lang), dir = (lang === 'ru' ? 'data' : 'i18n/' + lang) + '/grammar/';
     out[dir + 'index.json'] = JSON.stringify({
       groups: GROUPS.filter(g => list.some(t => t.g === g[0])).map(g => ({ id: g[0], title: g[1 + LANGS.indexOf(lang)] })),
-      items: list.map(t => ({ id: t.id, g: t.g, title: t.title, de: t.repeat[0].de }))
+      items: list.map(t => ({ id: t.id, g: t.g, title: t.title, mark: t.mark }))
     }) + '\n';
     for (const t of list) out[dir + t.id + '.json'] = JSON.stringify(t) + '\n';
   }
