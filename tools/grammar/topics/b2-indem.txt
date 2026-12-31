@@ -1,0 +1,83 @@
+group: complex
+lessons: b2-03 b1-04
+mark: indem, sodass, falls
+title: Так что и если вдруг: indem, sodass, falls | Так що і якщо раптом: indem, sodass, falls
+rule: Слова новые, а правило старое: глагол стоит в самом конце. | Слова нові, а правило старе: дієслово стоїть у самому кінці.
+note: Indem — «каким способом». Sodass — «и в результате». Falls — «если вдруг». | Indem — «яким способом». Sodass — «і в результаті». Falls — «якщо раптом».
+term: Придаточные способа, следствия, условия и причины | Підрядні способу, наслідку, умови та причини
+more: Indem отвечает на вопрос «как?»: Man lernt, indem man spricht — «учатся, когда говорят». | Indem відповідає на запитання «як?»: Man lernt, indem man spricht — «вчаться, коли говорять».
+more: Sodass всегда стоит во второй части: сначала причина, потом результат. | Sodass завжди стоїть у другій частині: спочатку причина, потім результат.
+more: Falls похоже на wenn, но мы сомневаемся: Falls es regnet — «если вдруг пойдёт дождь». | Falls схоже на wenn, але ми сумніваємося: Falls es regnet — «якщо раптом піде дощ».
+more: Da — то же, что weil, но чаще в письме и чаще в начале: Da er krank ist, bleibt er im Bett. | Da — те саме, що weil, але частіше на письмі й частіше на початку: Da er krank ist, bleibt er im Bett.
+more: Statt … zu — «вместо того чтобы»: Er spielt, statt zu arbeiten. | Statt … zu — «замість того щоб»: Er spielt, statt zu arbeiten.
+table: слово ; перевод | слово ; переклад
+table: indem ; тем, что | indem ; тим, що
+table: sodass ; так что | sodass ; так що
+table: falls ; если вдруг | falls ; якщо раптом
+table: da ; так как | da ; оскільки
+table: statt … zu ; вместо того чтобы | statt … zu ; замість того щоб
+pat indem: Каким способом? Indem, потом «кто», глагол в конце. | Яким способом? Indem, потім «хто», дієслово в кінці.
+pat sodass: И вот результат — sodass, глагол в конце. | І ось результат — sodass, дієслово в кінці.
+pat falls: Если вдруг — falls. Глагол этой части в конце. | Якщо раптом — falls. Дієслово цієї частини в кінці.
+pat da: Так как — da. Стоит первой — после запятой сразу глагол. | Оскільки — da. Стоїть першою — після коми одразу дієслово.
+pat statt: Вместо того чтобы — statt, а в конце zu и действие. | Замість того щоб — statt, а в кінці zu і дія.
+
+== toon
+a=Ich l.v=lerne. b=Ich r.v=lese. | - | Я учусь. Каким способом? Читаю. | Я вчуся. Яким способом? Читаю.
+a=Ich l.v=lerne, c.p=indem b=ich r.v:конец/кінець=lese | Ich lerne, indem ich lese. | Способ — indem. Глагол уехал в конец. | Спосіб — indem. Дієслово поїхало в кінець.
+a=Es l.v=regnet, c.p=sodass b=wir h=hier r.v:конец/кінець=bleiben | Es regnet, sodass wir hier bleiben. | Результат — sodass. | Результат — sodass, «так що».
+c.p=Falls a=es l.v=regnet, r.v=bleiben b=wir h=hier | Falls es regnet, bleiben wir hier. | Если вдруг — falls. После запятой сразу глагол. | Якщо раптом — falls. Після коми одразу дієслово.
+
+== repeat
+indem | Man lernt Deutsch, >> &indem / ^man / viel / $spricht. | Немецкий учат, когда много говорят. | Німецьку вчать, коли багато говорять.
+sodass | Es war laut, >> &sodass / ^wir / _nichts / $hörten. | Было шумно, так что мы ничего не слышали. | Було гамірно, так що ми нічого не чули.
+falls | Falls es regnet, >> *bleiben / ^wir / zu Hause. | Если вдруг пойдёт дождь, мы останемся дома. | Якщо раптом піде дощ, ми залишимося вдома.
+
+== carousel
+indem | Ich lerne, >> &indem / ^ich / $lese. | Я учусь, читая. | Я вчуся, читаючи.
+indem | Ich lerne, >> &indem / ^ich / $schreibe. | Я учусь на письме: пишу и запоминаю. | Я вчуся на письмі: пишу і запам'ятовую.
+indem | Ich lerne, >> &indem / ^ich / $frage. | Я учусь, задавая вопросы. | Я вчуся, ставлячи запитання.
+sodass | Es ist spät, >> &sodass / ^ich / _müde / $bin. | Уже поздно, так что я хочу спать. | Уже пізно, так що я хочу спати.
+sodass | Es ist spät, >> &sodass / ^ich / _müde / $werde. | Уже поздно, так что меня клонит в сон. | Уже пізно, так що мене хилить на сон.
+da | Ich bleibe hier, >> &da / ^ich / _müde / $bin. | Я остаюсь здесь, так как у меня нет сил. | Я залишаюся тут, оскільки в мене немає сил.
+da | Ich bleibe hier, >> &da / ^ich / _krank / $bin. | Я остаюсь здесь, так как болею. | Я залишаюся тут, оскільки хворію.
+falls | Ruf mich an, >> &falls / ^du / _krank / $bist! | Позвони мне, если вдруг заболеешь! | Подзвони мені, якщо раптом захворієш!
+falls | Ruf mich an, >> &falls / ^du / _allein / $bist! | Позвони мне, если вдруг останешься без компании! | Подзвони мені, якщо раптом залишишся без компанії!
+statt | Er spielt, >> &statt / +zu / $arbeiten. | Он играет, вместо того чтобы работать. | Він грає, замість того щоб працювати.
+statt | Er spielt, >> &statt / +zu / $lernen. | Он играет, вместо того чтобы учиться. | Він грає, замість того щоб учитися.
+
+== mix
+sodass | ? Es regnete, sodass wir zu Hause blieben. | Что было причиной? ; Дождь ; Дом | Що було причиною? ; Дощ ; Дім
+falls | {Falls|Sodass|Indem} du Zeit hast, komm vorbei! | Если вдруг будет время, заходи! | Якщо раптом буде час, заходь!
+da | Da er krank ist, {bleibt er|er bleibt} im Bett. | Так как он болен, он лежит в постели. | Оскільки він хворий, він лежить у ліжку.
+b1-umzu:ohne | Er geht, ohne die Tür {zu schließen|schließen}. | Он уходит, не закрыв дверь. | Він іде, не зачинивши двері.
+b2-vermutung:soll | Das Konzert {soll|muss|könnte} toll sein. | Говорят, концерт отличный. | Кажуть, концерт чудовий.
+
+== solo
+indem | Du hilfst mir, >> &indem / ^du / _ruhig / $bleibst. | Ты поможешь мне, если сохранишь спокойствие. | Ти допоможеш мені, якщо збережеш спокій. | x=bleib
+sodass | Der Bus kam nicht, >> &sodass / ^wir / zu Fuß / $gingen. | Автобус не пришёл, так что мы пошли пешком. | Автобус не прийшов, так що ми пішли пішки. | x=gehen
+falls | {Falls|Sodass|Indem} Sie Fragen haben, rufen Sie uns an! | Если вдруг возникнут вопросы, позвоните нам! | Якщо раптом виникнуть запитання, зателефонуйте нам!
+da | {Da|Falls|Sodass} heute Sonntag ist, sind die Läden zu. | Так как сегодня воскресенье, магазины закрыты. | Оскільки сьогодні неділя, крамниці зачинені.
+statt | Statt {zu warten|warten|zu gewartet}, gingen wir los. | Вместо того чтобы ждать, мы пошли. | Замість того щоб чекати, ми пішли.
+
+== extra
+indem | Man spart Strom, indem man das Licht {ausmacht|macht aus}. | Электричество экономят, когда выключают свет. | Електрику заощаджують, коли вимикають світло.
+indem | Sie öffnen die Tür, >> &indem / ^Sie / hier / $drücken. | Чтобы открыть дверь, нажмите здесь. | Щоб відчинити двері, натисніть тут.
+indem | Wir sparen Geld, {indem|sodass|falls} wir selbst kochen. | Мы экономим тем, что готовим сами. | Ми заощаджуємо тим, що готуємо самі.
+indem | Er bleibt fit, >> &indem / ^er / viel / $läuft. | Он держит себя в форме тем, что много бегает. | Він тримає себе у формі тим, що багато бігає.
+sodass | Das Kind schlief, sodass wir leise {waren|sein|war}. | Ребёнок спал, так что мы не шумели. | Дитина спала, так що ми не шуміли.
+sodass | Sie sprach leise, {sodass|indem|falls} niemand sie verstand. | Она говорила тихо, так что её никто не понял. | Вона говорила тихо, так що її ніхто не зрозумів.
+sodass | Der Zug fiel aus, >> &sodass / ^wir / lange / $warteten. | Поезд отменили, так что мы долго ждали. | Потяг скасували, так що ми довго чекали.
+sodass | Er lernte viel, sodass er die Prüfung {bestand|bestehen|bestanden}. | Он много учился, так что сдал экзамен. | Він багато вчився, так що склав іспит.
+falls | Nimm einen Schirm mit, >> &falls / ^es / $regnet! | Возьми зонт на случай дождя! | Візьми парасольку на випадок дощу!
+falls | Falls der Arzt nicht kommt, >> *rufen / ^wir / Sie / +an. | Если вдруг врач не придёт, мы Вам позвоним. | Якщо раптом лікар не прийде, ми Вам зателефонуємо.
+falls | Falls der Bus nicht kommt, {nehmen wir|wir nehmen} ein Taxi. | Если вдруг автобус не придёт, мы возьмём такси. | Якщо раптом автобус не прийде, ми візьмемо таксі.
+falls | ? Falls Anna kommt, kochen wir Suppe. | Анна точно придёт? ; Нет, это неизвестно ; Да, точно | Анна точно прийде? ; Ні, це невідомо ; Так, точно
+da | Da es kalt ist, >> *trage / ^ich / eine Jacke. | Так как холодно, я ношу куртку. | Оскільки холодно, я ношу куртку.
+da | Wir gehen jetzt, >> &da / ^es / _spät / $ist. | Мы уходим, так как уже поздно. | Ми йдемо, оскільки вже пізно.
+da | Da der Aufzug kaputt ist, {nehmen wir|wir nehmen} die Treppe. | Так как лифт сломан, мы идём по лестнице. | Оскільки ліфт зламаний, ми йдемо сходами.
+da | {Da|Falls|Sodass} ich kein Auto habe, fahre ich Bus. | Так как у меня нет машины, я езжу на автобусе. | Оскільки в мене немає машини, я їжджу автобусом.
+statt | Er telefoniert, >> &statt / uns / +zu / $helfen. | Он говорит по телефону, вместо того чтобы нам помочь. | Він говорить по телефону, замість того щоб нам допомогти.
+statt | Statt Fleisch {zu essen|essen|zu gegessen}, isst sie Gemüse. | Вместо мяса она ест овощи. | Замість м'яса вона їсть овочі.
+statt | Statt {anzurufen|zu anrufen|anrufen}, schreibt er immer. | Вместо того чтобы звонить, он всегда пишет. | Замість того щоб телефонувати, він завжди пише.
+statt | Wir laufen, >> &statt / den Bus / +zu / $nehmen. | Мы идём пешком, вместо того чтобы ехать на автобусе. | Ми йдемо пішки, замість того щоб їхати автобусом.

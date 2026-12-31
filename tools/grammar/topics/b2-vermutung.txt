@@ -1,0 +1,81 @@
+group: verbs
+lessons: b2-09
+mark: er muss krank sein
+title: Наверняка, возможно, говорят: muss, könnte, soll | Напевно, можливо, кажуть: muss, könnte, soll
+rule: Знакомые muss, könnte, soll показывают, насколько мы уверены. | Знайомі muss, könnte, soll показують, наскільки ми впевнені.
+note: Наверняка — muss. Возможно — könnte. Не может быть — kann nicht. Говорят — soll. | Напевно — muss. Можливо — könnte. Не може бути — kann nicht. Кажуть — soll.
+term: Предположение (subjektive Modalverben) | Припущення (subjektive Modalverben)
+more: Er muss krank sein — я сужу по признакам и почти уверен. Приказа здесь нет. | Er muss krank sein — я суджу за ознаками і майже впевнений. Наказу тут немає.
+more: Есть и середина, «скорее всего» — dürfte: Er dürfte zu Hause sein. | Є і середина, «найімовірніше» — dürfte: Er dürfte zu Hause sein.
+more: Soll — это чужие слова: Er soll reich sein — «говорят, он богат». | Soll — це чужі слова: Er soll reich sein — «кажуть, він багатий».
+more: О прошлом в конце стоят два слова: Er muss geschlafen haben. Er muss gegangen sein. | Про минуле в кінці стоять два слова: Er muss geschlafen haben. Er muss gegangen sein.
+table: насколько уверены ; пример | наскільки впевнені ; приклад
+table: наверняка ; Er muss zu Hause sein. | напевно ; Er muss zu Hause sein.
+table: скорее всего ; Er dürfte zu Hause sein. | найімовірніше ; Er dürfte zu Hause sein.
+table: возможно ; Er könnte zu Hause sein. | можливо ; Er könnte zu Hause sein.
+table: не может быть ; Er kann nicht zu Hause sein. | не може бути ; Er kann nicht zu Hause sein.
+table: говорят ; Er soll zu Hause sein. | кажуть ; Er soll zu Hause sein.
+pat muss: «Наверняка», «должно быть» — muss. | «Напевно», «мабуть, так і є» — muss.
+pat koennte: «Возможно», «может быть» — könnte. | «Можливо», «може бути» — könnte.
+pat kann: «Не может быть» — kann nicht. | «Не може бути» — kann nicht.
+pat soll: «Говорят», «пишут» — soll. | «Кажуть», «пишуть» — soll.
+pat war: Догадка о прошлом: в конце haben или sein. Geschlafen haben, gegangen sein. | Здогад про минуле: у кінці haben або sein. Geschlafen haben, gegangen sein.
+
+== toon
+i=Er m.v=ist k=krank | Er ist krank. | Знаем точно. | Знаємо точно.
+i=Er m.v=muss k=krank s.e=sein | Er muss krank sein. | Наверняка: muss, а sein в конце. | Напевно: muss, а sein у кінці.
+i=Er m.v=könnte k=krank s.e=sein | Er könnte krank sein. | Возможно: könnte. | Можливо: könnte.
+i=Er m.v=soll k=krank s.e=sein | Er soll krank sein. | Так говорят другие: soll. | Так кажуть інші: soll.
+
+== repeat
+muss | Er {muss|könnte|soll} krank sein. | Он наверняка болен. | Він напевно хворий.
+koennte | Das {könnte|muss|soll} Anna sein. | Возможно, это Анна. | Можливо, це Анна.
+soll | Der Film {soll|muss|könnte} gut sein. | Говорят, фильм хороший. | Кажуть, фільм хороший.
+
+== carousel
+muss | Er {muss|könnte|soll} müde sein. | Он наверняка устал. | Він напевно втомився.
+muss | Er {muss|könnte|soll} reich sein. | Он наверняка богат. | Він напевно багатий.
+soll | Er {soll|muss|könnte} reich sein. | Говорят, он богат. | Кажуть, він багатий.
+soll | Er {soll|muss|könnte} berühmt sein. | Говорят, он знаменит. | Кажуть, він відомий.
+soll | Sie {soll|muss|könnte} berühmt sein. | Говорят, она знаменита. | Кажуть, вона відома.
+koennte | Sie {könnte|muss|soll} müde sein. | Возможно, она устала. | Можливо, вона втомилася.
+koennte | Sie {könnte|muss|soll} krank sein. | Возможно, она больна. | Можливо, вона хвора.
+kann | Das {kann nicht|muss|soll} stimmen. | Не может быть, что это правда. | Не може бути, що це правда.
+kann | Das {kann nicht|muss|soll} sein. | Не может этого быть. | Не може цього бути.
+war | Er muss geschlafen {haben|sein|hat}. | Он наверняка спал. | Він напевно спав.
+war | Er muss gearbeitet {haben|sein|hat}. | Он наверняка работал. | Він напевно працював.
+
+== mix
+soll | ? Er soll sehr reich sein. | Откуда мы это знаем? ; Так говорят люди ; Мы это проверили | Звідки ми це знаємо? ; Так кажуть люди ; Ми це перевірили
+muss | ? Das Licht ist an. Anna muss zu Hause sein. | Что здесь значит muss? ; Она наверняка дома ; Ей нельзя выходить | Що тут означає muss? ; Вона напевно вдома ; Їй не можна виходити
+kann | Das {kann nicht|muss|soll} Peter sein, er ist in Berlin. | Это не может быть Петер, он в Берлине. | Це не може бути Петер, він у Берліні.
+b2-partikel:denn | Wo ist {denn|eben|halt} mein Schlüssel? | Ну где же мой ключ? | Ну де ж мій ключ?
+b2-haette:soll | Wir hätten früher {losfahren sollen|sollen losfahren|losgefahren sollen}. | Нам надо было выехать раньше. | Нам треба було виїхати раніше.
+
+== solo
+muss | Es klingelt. Das {muss|könnte|soll} die Post sein. | Звонят в дверь. Это наверняка почта. | Дзвонять у двері. Це напевно пошта.
+koennte | Morgen {könnte|muss|soll} es regnen. | Возможно, завтра пойдёт дождь. | Можливо, завтра піде дощ.
+kann | ^er / *kann / _nicht / so alt / +sein. | Не может быть, что он такой старый. | Не може бути, що він такий старий. | x=soll
+soll | Das Restaurant {soll|muss|könnte} sehr teuer sein. | Говорят, ресторан очень дорогой. | Кажуть, ресторан дуже дорогий.
+war | Der Schlüssel muss hier gewesen {sein|haben|ist}. | Ключ наверняка был здесь. | Ключ напевно був тут.
+
+== extra
+muss | Das {muss|könnte|soll} ein Fehler sein. | Это наверняка ошибка. | Це напевно помилка.
+muss | Der Kuchen {muss|könnte|soll} jetzt fertig sein. | Пирог наверняка уже готов. | Пиріг напевно вже готовий.
+muss | Hier {muss|könnte|soll} irgendwo ein Café sein. | Где-то здесь наверняка есть кафе. | Десь тут напевно є кафе.
+muss | So ein Haus {muss|könnte|soll} teuer sein. | Такой дом наверняка дорогой. | Такий будинок напевно дорогий.
+koennte | Der Zug {könnte|muss|soll} Verspätung haben. | Возможно, поезд опаздывает. | Можливо, потяг запізнюється.
+koennte | Das {könnte|muss|soll} teuer werden. | Возможно, это выйдет дорого. | Можливо, це вийде дорого.
+koennte | Der Brief {könnte|muss|soll} morgen kommen. | Возможно, письмо придёт завтра. | Можливо, лист прийде завтра.
+koennte | Die Schuhe {könnten|müssen|sollen} zu klein sein. | Возможно, эти туфли малы. | Можливо, ці туфлі замалі.
+kann | Das {kann nicht|muss|soll} dein Ernst sein! | Не может быть, что ты это всерьёз! | Не може бути, що ти це серйозно!
+kann | So viel {kann|muss|soll} das nicht kosten! | Не может это столько стоить! | Не може це стільки коштувати!
+kann | Der Chef {kann nicht|muss|soll} zu Hause sein, sein Auto ist hier. | Начальник не может быть дома, его машина здесь. | Начальник не може бути вдома, його машина тут.
+soll | Morgen {soll|muss|könnte} es schneien. | Говорят, завтра пойдёт снег. | Кажуть, завтра піде сніг.
+soll | Die neue Lehrerin {soll|muss|könnte} sehr nett sein. | Говорят, новая учительница очень приятная. | Кажуть, нова вчителька дуже приємна.
+soll | In Köln {soll|muss|könnte} es schöne Cafés geben. | Говорят, в Кёльне есть красивые кафе. | Кажуть, у Кельні є гарні кафе.
+soll | Der Winter {soll|muss|könnte} kalt werden. | Говорят, зима будет холодной. | Кажуть, зима буде холодною.
+war | In der Nacht muss es geregnet {haben|sein|hat}. | Ночью наверняка шёл дождь. | Уночі напевно йшов дощ.
+war | Er muss schon gegangen {sein|haben|ist}. | Он наверняка уже ушёл. | Він напевно вже пішов.
+war | Anna könnte den Bus verpasst {haben|sein|hat}. | Возможно, Анна опоздала на автобус. | Можливо, Анна запізнилася на автобус.
+war | ? Die Straße ist nass. Es muss geregnet haben. | Как мы узнали о дожде? ; Догадались по мокрой улице ; Видели его сами | Як ми дізналися про дощ? ; Здогадалися за мокрою вулицею ; Бачили його самі

@@ -1,0 +1,84 @@
+group: words
+lessons: b2-02
+mark: komm doch, warte mal
+title: Живая речь: doch, mal, ja, denn | Жива мова: doch, mal, ja, denn
+rule: Маленькие слова меняют не смысл, а тон: мягче, живее, теплее. | Маленькі слова змінюють не зміст, а тон: м'якше, живіше, тепліше.
+note: Стоят после глагола. Первыми во фразе не бывают. | Стоять після дієслова. Першими у фразі не бувають.
+term: Модальные частицы (Modalpartikeln) | Модальні частки (Modalpartikeln)
+more: На русский их часто переводят словами «же», «ну», «ведь», «-ка»: Komm doch! — «Ну приходи!» | Українською їх часто перекладають словами «ж», «ну», «адже»: Komm doch! — «Ну приходь!»
+more: Фраза верна и без них. Но без них вопрос и просьба звучат суше. | Фраза правильна і без них. Але без них запитання і прохання звучать сухіше.
+more: Denn бывает только в вопросах. Eben и halt — «что поделать», halt чаще говорят на юге. | Denn буває лише в запитаннях. Eben і halt — «що вдієш», halt частіше кажуть на півдні.
+more: Те же слова имеют и обычный смысл: ja — «да», denn — «потому что», mal — «раз». Здесь речь только о тоне. | Ті самі слова мають і звичайний зміст: ja — «так», denn — «бо», mal — «раз». Тут ідеться лише про тон.
+table: слово ; тон ; пример | слово ; тон ; приклад
+table: mal ; просьба мягче ; Warte mal! | mal ; прохання м'якше ; Warte mal!
+table: denn ; живой вопрос ; Wo bist du denn? | denn ; живе запитання ; Wo bist du denn?
+table: ja ; удивление ; Da bist du ja! | ja ; подив ; Da bist du ja!
+table: doch ; уговор или возражение ; Komm doch! | doch ; умовляння або заперечення ; Komm doch!
+table: eben ; что поделать ; Das ist eben so. | eben ; що вдієш ; Das ist eben so.
+pat mal: Просьба мягче и короче — mal. | Прохання м'якше і коротше — mal.
+pat denn: Вопрос живой, с интересом — denn. | Запитання живе, з цікавістю — denn.
+pat ja: Удивились или обрадовались — ja. | Здивувалися або зраділи — ja.
+pat doch: Уговариваем или возражаем — doch. | Умовляємо або заперечуємо — doch.
+pat eben: Ничего не поделаешь — eben. | Нічого не вдієш — eben.
+
+== toon
+k.v=Komm h=her! | Komm her! | Звучит как приказ. | Звучить як наказ.
+k.v=Komm m.p=mal h=her! | Komm mal her! | Добавили mal — стало мягче. | Додали mal — стало м'якше.
+k.v=Komm m.p=doch h=mit! | Komm doch mit! | Doch — уговариваем. | Doch — умовляємо.
+w=Wo k.v=bist d=du m.p=denn? | Wo bist du denn? | Denn — живой вопрос. | Denn — живе запитання.
+w=Da k.v=bist d=du m.p=ja! | Da bist du ja! | Ja — обрадовались. | Ja — зраділи.
+
+== repeat
+mal | Warte {mal|denn|sehr} kurz! | Подожди-ка минутку! | Зачекай-но хвилинку!
+denn | Wie heißt du {denn|eben|halt}? | А как тебя зовут? | А як тебе звати?
+ja | Du bist {ja|denn|nein} schon da! | О, ты уже здесь! | О, ти вже тут!
+
+== carousel
+denn | Wo wohnst du {denn|eben|halt}? | А где ты живёшь? | А де ти живеш?
+denn | Wo arbeitest du {denn|eben|halt}? | А где ты работаешь? | А де ти працюєш?
+denn | Wo bleibst du {denn|eben|halt}? | Ну где же ты? | Ну де ж ти?
+mal | Komm {mal|denn|sehr} her! | Подойди-ка сюда! | Підійди-но сюди!
+mal | Schau {mal|denn|sehr} her! | Посмотри-ка сюда! | Подивися-но сюди!
+doch | Komm {doch|denn|sehr} mit! | Ну пойдём с нами! | Ну ходімо з нами!
+doch | Fahr {doch|denn|sehr} mit! | Ну поехали с нами! | Ну поїхали з нами!
+ja | Das ist {ja|denn|nein} toll! | Ух ты, здорово! | Ого, чудово!
+ja | Das ist {ja|denn|nein} lustig! | Ух ты, как смешно! | Ого, як смішно!
+eben | Das ist {eben|denn|sehr} so. | Что поделать, это так. | Що вдієш, це так.
+eben | Das bleibt {eben|denn|sehr} so. | Что поделать, так и останется. | Що вдієш, так і залишиться.
+
+== mix
+doch | ? Das ist doch nicht dein Auto! | Что делает человек? ; Возражает ; Спокойно спрашивает | Що робить людина? ; Заперечує ; Спокійно запитує
+ja | ? Es regnet ja! | Что чувствует человек? ; Удивление ; Скуку | Що відчуває людина? ; Подив ; Нудьгу
+eben | Er ist {eben|denn|sehr} noch ein Kind. | Что поделать, он ещё ребёнок. | Що вдієш, він ще дитина.
+b2-konj1:sei | Im Brief steht, er {sei|seid|sein} krank. | В письме сказано, что он болен. | У листі сказано, що він хворий.
+b1-zeit:vor | Ruf mich an, >> &bevor / ^du / $kommst! | Позвони мне, прежде чем прийти! | Подзвони мені, перш ніж прийти!
+
+== solo
+mal | *kannst / ^du / mir / _mal / +helfen? | Можешь мне помочь? | Можеш мені допомогти? | x=hilfst
+denn | Warum weinst du {denn|eben|halt}? | Ну почему ты плачешь? | Ну чому ти плачеш?
+ja | Da seid ihr {ja|denn|nein}! | А вот и вы! | А ось і ви!
+doch | Das weißt du {doch|denn|sehr}! | Ты же это знаешь! | Ти ж це знаєш!
+eben | Dann nehmen wir {eben|denn|sehr} den Bus. | Ну что ж, тогда поедем на автобусе. | Ну що ж, тоді поїдемо автобусом.
+
+== extra
+mal | Gib mir {mal|denn|sehr} das Salz! | Дай-ка мне соль! | Дай-но мені сіль!
+mal | Probier {mal|denn|sehr} die Suppe! | Попробуй-ка суп! | Скуштуй-но суп!
+mal | Moment {mal|denn|sehr}! | Минуточку! | Хвилиночку!
+mal | Lass mich {mal|denn|sehr} sehen! | Дай-ка мне посмотреть! | Дай-но мені подивитися!
+denn | Wie spät ist es {denn|eben|halt}? | А который час? | А котра година?
+denn | Was kostet das {denn|eben|halt}? | А сколько это стоит? | А скільки це коштує?
+denn | Wann kommt {denn|eben|halt} der Bus? | Ну когда же придёт автобус? | Ну коли ж прийде автобус?
+denn | Woher kommst du {denn|eben|halt}? | А откуда ты? | А звідки ти?
+ja | Das Baby kann {ja|denn|nein} schon laufen! | Ого, малыш уже ходит! | Ого, малюк уже ходить!
+ja | Hier ist es {ja|denn|nein} kalt! | Ой, как здесь холодно! | Ой, як тут холодно!
+ja | Sie sprechen {ja|denn|nein} gut Deutsch! | О, Вы хорошо говорите по-немецки! | О, Ви добре говорите німецькою!
+ja | Du hast {ja|denn|nein} neue Schuhe! | О, у тебя новые туфли! | О, у тебе нові туфлі!
+doch | Setzen Sie sich {doch|denn|sehr}! | Да садитесь же! | Та сідайте ж!
+doch | Nimm {doch|denn|sehr} noch ein Stück! | Ну возьми ещё кусочек! | Ну візьми ще шматочок!
+doch | Wir haben es dir {doch|denn|sehr} gesagt! | Мы же тебе говорили! | Ми ж тобі казали!
+doch | Das ist {doch|denn|sehr} kein Problem! | Да это же не проблема! | Та це ж не проблема!
+doch | Frag {doch|denn|sehr} deinen Lehrer! | Ну спроси своего учителя! | Ну запитай свого вчителя!
+eben | Deutsch braucht {eben|denn|sehr} Zeit. | Что поделать, немецкому нужно время. | Що вдієш, німецькій потрібен час.
+eben | Dann machen wir es {eben|denn|sehr} morgen. | Ну что ж, тогда сделаем завтра. | Ну що ж, тоді зробимо завтра.
+eben | Ohne Auto dauert es {eben|denn|nein} länger. | Что поделать, без машины дольше. | Що вдієш, без машини довше.
+eben | ? So ist das Leben eben. | Что имеет в виду человек? ; Тут ничего не поделаешь ; Жизнь только началась | Що має на увазі людина? ; Тут нічого не вдієш ; Життя щойно почалося
