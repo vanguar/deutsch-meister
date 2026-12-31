@@ -48,6 +48,25 @@ function appear(el) {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
 }
+/* Шрифты Google не держат страницу: таблица подключается отсюда, а не из
+   css/base.css, где без неё браузер ничего не рисовал. */
+const fontSheet = (function loadFonts() {
+  const head = document.head;
+  if (!head || !head.appendChild) return { ready: true };
+  const link = document.createElement('link'), state = { ready: false };
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Unbounded:wght@700;800&display=swap';
+  link.onload = link.onerror = () => { state.ready = true; };
+  head.appendChild(link);
+  return state;
+})();
+/* Перешли внутри приложения (вкладка, ссылка), а не открыли его заново */
+function cameFromApp() {
+  try {
+    const nav = performance.getEntriesByType('navigation')[0];
+    return !!nav && nav.type === 'navigate' && document.referrer.startsWith(location.origin + '/');
+  } catch (_) { return false; }
+}
 (function pageIn() {
   const FONTS_MS = 250;     // столько ждём шрифты после готовности разметки
   const DATA_MS = 600;      // и столько — список раздела
@@ -86,13 +105,29 @@ function appear(el) {
     mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-busy', 'hidden'] });
     setTimeout(() => mo.disconnect(), 20000);
   }
+  const inside = cameFromApp();
+  /* Внутри приложения прежний экран остаётся, пока новый не готов, и плавно
+     сменяется им (@view-transition в css/base.css): первый кадр ждёт конца
+     разметки. Пустого экрана между ними нет, прятать страницу не нужно. */
+  if (inside && 'onpagereveal' in window && document.head) {
+    const hold = document.createElement('link');
+    hold.rel = 'expect';
+    hold.setAttribute('blocking', 'render');
+    hold.setAttribute('href', '#dm-page-end');
+    document.head.appendChild(hold);
+    const free = setTimeout(() => hold.remove(), MAX_MS);
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => {
+      clearTimeout(free); hold.remove(); watch(pending());
+    }, 0));
+    return;
+  }
   let open = false;
   function reveal() {
     if (open || !document.body) return;
     open = true;
     clearTimeout(limit);
     root.classList.remove('page-wait');
-    appear(document.body);
+    if (!inside) appear(document.body);
     watch(pending());
   }
   root.classList.add('page-wait');
@@ -103,7 +138,7 @@ function appear(el) {
     setTimeout(function step() {
       if (open) return;
       const t = Date.now() - t0;
-      const fonts = t < FONTS_MS && document.fonts && document.fonts.status === 'loading';
+      const fonts = !inside && t < FONTS_MS && document.fonts && (!fontSheet.ready || document.fonts.status === 'loading');
       if (fonts || (t < DATA_MS && pending().length)) setTimeout(step, 16);
       else reveal();
     }, 0);

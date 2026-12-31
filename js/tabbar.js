@@ -32,6 +32,15 @@
   document.body.appendChild(nav);
   document.body.classList.add('tabbar-on');
 
+  // Нажатая вкладка подсвечена сразу, не дожидаясь новой страницы
+  const mark = tab => nav.querySelectorAll('.lt-tab').forEach(a => a.classList.toggle('on', a === tab));
+  const own = nav.querySelector('.lt-tab.on');
+  nav.addEventListener('click', e => {
+    const tab = e.target.closest('.lt-tab');
+    if (tab && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey) mark(tab);
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) mark(own); });
+
   // Всплывает: листаем вниз — уезжает и не занимает экран, листаем вверх,
   // вернулись к началу или дошли до конца — выезжает. На главной панель
   // своя и закреплена.

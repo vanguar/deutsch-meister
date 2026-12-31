@@ -1,4 +1,4 @@
-const CACHE = 'deutsch-meister-v319';
+const CACHE = 'deutsch-meister-v320';
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
 const BASE = SCOPE_PATH === '' ? '' : SCOPE_PATH;
 
@@ -7,111 +7,111 @@ const STATIC = [
   BASE + '/',
   BASE + '/index.html',
   BASE + '/manifest.json',
-  BASE + '/css/base.css?v=319',
-  BASE + '/css/sidebar.css?v=319',
-  BASE + '/css/home.css?v=319',
-  BASE + '/css/lesson.css?v=319',
-  BASE + '/css/exercises.css?v=319',
-  BASE + '/js/i18n.js?v=319',
-  BASE + '/js/access.js?v=319',
-  BASE + '/i18n/uk/ui.js?v=319',
-  BASE + '/i18n/ar/ui.js?v=319',
-  BASE + '/js/tg-theme.js?v=319',
-  BASE + '/js/theme.js?v=319',
-  BASE + '/js/progress-model.js?v=319',
-  BASE + '/js/progress.js?v=319',
-  BASE + '/js/offline.js?v=319',
-  BASE + '/css/offline.css?v=319',
-  BASE + '/js/tabbar.js?v=319',
-  BASE + '/js/lesson-render.js?v=319',
+  BASE + '/css/base.css?v=320',
+  BASE + '/css/sidebar.css?v=320',
+  BASE + '/css/home.css?v=320',
+  BASE + '/css/lesson.css?v=320',
+  BASE + '/css/exercises.css?v=320',
+  BASE + '/js/i18n.js?v=320',
+  BASE + '/js/access.js?v=320',
+  BASE + '/i18n/uk/ui.js?v=320',
+  BASE + '/i18n/ar/ui.js?v=320',
+  BASE + '/js/tg-theme.js?v=320',
+  BASE + '/js/theme.js?v=320',
+  BASE + '/js/progress-model.js?v=320',
+  BASE + '/js/progress.js?v=320',
+  BASE + '/js/offline.js?v=320',
+  BASE + '/css/offline.css?v=320',
+  BASE + '/js/tabbar.js?v=320',
+  BASE + '/js/lesson-render.js?v=320',
   BASE + '/data/course/previews.json',
   BASE + '/i18n/uk/course/previews.json',
   BASE + '/i18n/ar/course/previews.json',
-  BASE + '/js/exercises.js?v=319',
-  BASE + '/js/flashcards.js?v=319',
-  BASE + '/js/tts.js?v=319',
-  BASE + '/js/telegram.js?v=319',
-  BASE + '/js/cloud-sync.js?v=319',
-  BASE + '/js/install-app.js?v=319',
-  BASE + '/js/support.js?v=319',
-  BASE + '/js/feasts.js?v=319',
-  BASE + '/js/home.js?v=319',
-  BASE + '/js/referral.js?v=319',
-  BASE + '/js/vocab.js?v=319',
-  BASE + '/js/sw-register.js?v=319',
+  BASE + '/js/exercises.js?v=320',
+  BASE + '/js/flashcards.js?v=320',
+  BASE + '/js/tts.js?v=320',
+  BASE + '/js/telegram.js?v=320',
+  BASE + '/js/cloud-sync.js?v=320',
+  BASE + '/js/install-app.js?v=320',
+  BASE + '/js/support.js?v=320',
+  BASE + '/js/feasts.js?v=320',
+  BASE + '/js/home.js?v=320',
+  BASE + '/js/referral.js?v=320',
+  BASE + '/js/vocab.js?v=320',
+  BASE + '/js/sw-register.js?v=320',
   // Читалка: оболочка библиотеки и её движок. Каталог книг — маленький
   // и нужен сразу, поэтому он в прекеше; ?v= у .json нет намеренно:
   // bump_version.py версионирует только .js/.css, а запросы всё равно
   // идут network-first, так что свежее приходит из сети.
   BASE + '/books.html',
   BASE + '/news.html',
-  BASE + '/css/reader.css?v=319',
-  BASE + '/js/image-reveal.js?v=319',
-  BASE + '/js/library.js?v=319',
-  BASE + '/js/reader.js?v=319',
-  BASE + '/js/tip-swipe.js?v=319',
-  BASE + '/js/reader-tip.js?v=319',
-  BASE + '/js/reader-gloss.js?v=319',
-  BASE + '/js/reader-words.js?v=319',
-  BASE + '/js/reader-speak.js?v=319',
-  BASE + '/js/voice.js?v=319',
-  BASE + '/js/reader-cards.js?v=319',
-  BASE + '/js/reader-dict.js?v=319',
-  BASE + '/css/news.css?v=319',
-  BASE + '/js/news.js?v=319',
+  BASE + '/css/reader.css?v=320',
+  BASE + '/js/image-reveal.js?v=320',
+  BASE + '/js/library.js?v=320',
+  BASE + '/js/reader.js?v=320',
+  BASE + '/js/tip-swipe.js?v=320',
+  BASE + '/js/reader-tip.js?v=320',
+  BASE + '/js/reader-gloss.js?v=320',
+  BASE + '/js/reader-words.js?v=320',
+  BASE + '/js/reader-speak.js?v=320',
+  BASE + '/js/voice.js?v=320',
+  BASE + '/js/reader-cards.js?v=320',
+  BASE + '/js/reader-dict.js?v=320',
+  BASE + '/css/news.css?v=320',
+  BASE + '/js/news.js?v=320',
   // Диалоги: оболочка, движок и оглавление; сами диалоги (data/dialogs/*.json)
   // и фото кладутся в кеш при первом открытии, как главы книг
   BASE + '/dialogs.html',
-  BASE + '/css/dialogs.css?v=319',
-  BASE + '/js/scenes.js?v=319',
-  BASE + '/js/dialogs.js?v=319',
+  BASE + '/css/dialogs.css?v=320',
+  BASE + '/js/scenes.js?v=320',
+  BASE + '/js/dialogs.js?v=320',
   // Автошкола: оболочка, движок и оглавление; уроки и знаки — при открытии
   BASE + '/fahrschule.html',
-  BASE + '/css/fahrschule.css?v=319',
-  BASE + '/js/fahrschule.js?v=319',
+  BASE + '/css/fahrschule.css?v=320',
+  BASE + '/js/fahrschule.js?v=320',
   // Земли Германии: оболочка, движок, витрина и карта; тексты — при открытии
   BASE + '/history.html',
-  BASE + '/css/history.css?v=319',
-  BASE + '/js/history.js?v=319',
+  BASE + '/css/history.css?v=320',
+  BASE + '/js/history.js?v=320',
   BASE + '/data/history/index.json',
-  BASE + '/js/reader-shell.js?v=319',
+  BASE + '/js/reader-shell.js?v=320',
   BASE + '/holidays.html',
-  BASE + '/css/holidays.css?v=319',
-  BASE + '/js/holidays.js?v=319',
+  BASE + '/css/holidays.css?v=320',
+  BASE + '/js/holidays.js?v=320',
   BASE + '/icons/holidays.svg',
   BASE + '/data/holidays/index.json',
   BASE + '/i18n/uk/holidays/index.json',
   BASE + '/i18n/ar/holidays/index.json',
   // Повторение слов: оболочка и движок; словарь — data/vocab/index.json ниже
   BASE + '/review.html',
-  BASE + '/css/review.css?v=319',
-  BASE + '/js/review.js?v=319',
-  BASE + '/js/review-page.js?v=319',
+  BASE + '/css/review.css?v=320',
+  BASE + '/js/review.js?v=320',
+  BASE + '/js/review-page.js?v=320',
   BASE + '/data/compounds/index.json',
   // Идиомы: оболочка, движок и тексты; рисунки — при открытии
   BASE + '/idioms.html',
-  BASE + '/css/idioms.css?v=319',
-  BASE + '/js/idioms.js?v=319',
+  BASE + '/css/idioms.css?v=320',
+  BASE + '/js/idioms.js?v=320',
   BASE + '/data/idioms/index.json',
   // Грамматика: оболочка, движок и оглавление; темы — при открытии
   BASE + '/grammar.html',
-  BASE + '/css/grammar.css?v=319',
-  BASE + '/js/grammar-model.js?v=319',
-  BASE + '/js/grammar-toon.js?v=319',
-  BASE + '/js/grammar.js?v=319',
+  BASE + '/css/grammar.css?v=320',
+  BASE + '/js/grammar-model.js?v=320',
+  BASE + '/js/grammar-toon.js?v=320',
+  BASE + '/js/grammar.js?v=320',
   BASE + '/data/grammar/index.json',
   BASE + '/kino.html',
-  BASE + '/css/kino.css?v=319',
-  BASE + '/js/kino.js?v=319',
+  BASE + '/css/kino.css?v=320',
+  BASE + '/js/kino.js?v=320',
   BASE + '/data/kino/index.json',
   // Leben in Deutschland: оболочка, движок, оглавление; вопросы и картинки — при открытии
   BASE + '/lid.html',
-  BASE + '/css/lid.css?v=319',
-  BASE + '/js/lid.js?v=319',
+  BASE + '/css/lid.css?v=320',
+  BASE + '/js/lid.js?v=320',
   BASE + '/data/lid/index.json',
   BASE + '/laender.html',
-  BASE + '/css/laender.css?v=319',
-  BASE + '/js/laender.js?v=319',
+  BASE + '/css/laender.css?v=320',
+  BASE + '/js/laender.js?v=320',
   BASE + '/data/laender/lands.json',
   BASE + '/data/laender/map.json',
   BASE + '/data/books/index.json',
@@ -127,6 +127,27 @@ const SHARED_ASSETS = new Map();
 for (const asset of STATIC) {
   const versioned = /^(.*\.(?:js|css))\?v=(\d+)$/.exec(asset);
   if (versioned) SHARED_ASSETS.set(versioned[1], { url: asset, version: Number(versioned[2]) });
+}
+
+// Прекеш — цельный выпуск: страницы, скрипты и списки одной версии. Новый
+// выпуск ставит новый воркер с новым CACHE, поэтому внутри версии эти файлы
+// не меняются и идут из памяти сразу, без сети. Новости обновляются чаще.
+const PRECACHED = new Set(STATIC.map(asset => new URL(asset, self.location.origin).href));
+const LIVE = new Set([BASE + '/data/news/index.json']);
+// Переведённые списки слов и тем нужны не всем: в кеш выпуска — при первом чтении
+const RELEASE_LIST = new RegExp('^' + BASE + '/i18n/(?:uk|ar)/(?:grammar|vocab)/index\\.json$');
+
+// Первое открытие и перезагрузка берут страницу из сети, чтобы выпуск был
+// свежим; переход внутри приложения (вкладки, «назад») — из памяти.
+async function released(req, u) {
+  if (['no-cache', 'reload', 'no-store'].includes(req.cache) || LIVE.has(u.pathname)) return null;
+  if (req.mode === 'navigate' && !(req.referrer || '').startsWith(self.location.origin + BASE + '/')) return null;
+  if (!PRECACHED.has(ownedUrl(req.url)) && !RELEASE_LIST.test(u.pathname)) return null;
+  const hit = await caches.match(ownedUrl(req.url), { cacheName: CACHE }).catch(() => null);
+  if (!hit || req.mode !== 'navigate') return hit || null;
+  // Сеть доставки могла при установке отдать страницу прошлого выпуска: такую не берём
+  const own = /js\/theme\.js\?v=(\d+)/.exec(await hit.clone().text());
+  return own && 'deutsch-meister-v' + own[1] === CACHE ? hit : null;
 }
 
 // Главы (data/books/*/ch-NN.json) и glossary.json НЕ прекешируются:
@@ -325,6 +346,7 @@ async function savedSpeech(url, waitUntil) {
 
 async function rememberResponse(req, response) {
   try {
+    if (RELEASE_LIST.test(new URL(req.url).pathname)) { await (await caches.open(CACHE)).put(ownedUrl(req.url), response); return; }
     const cache = await caches.open(RUNTIME);
     await cache.put(ownedUrl(req.url), response);
     const entries = await cache.keys();
@@ -354,9 +376,11 @@ self.addEventListener('fetch', e => {
         const fresh = await caches.match(current.url, { cacheName: CACHE }).catch(() => null);
         if (fresh) return fresh;
       }
+      const ready = !speech && await released(req, u);
+      if (ready) return ready;
       // The host caches HTML for ten minutes. Revalidate it on navigation so
       // an online reopen gets the latest versioned scripts along with the page.
-      const res = await fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined);
+      const res = await fetch(req, req.mode === 'navigate' || RELEASE_LIST.test(u.pathname) ? { cache: 'no-cache' } : undefined);
       // Keep the worker alive for persistence without holding the response
       // behind disk writes and a full runtime-cache enumeration.
       // Speech has its own cache: it would push visited pages out of this one
