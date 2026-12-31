@@ -19,7 +19,7 @@ await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
 await c.go(B + '/404.html', 300);
 await c.ev(`localStorage.setItem('dm_theme','light');localStorage.setItem('tg_welcomed','1');sessionStorage.setItem('dm_install_banner_hidden','1')`);
 const only = process.argv.slice(2);
-const PAGES = ['index.html', 'index.html#course', 'index.html#dict', 'index.html#more', 'lessons/a1/lesson-05/index.html', 'lessons/b2/lesson-04/index.html', 'books.html', 'news.html', 'dialogs.html', 'fahrschule.html', 'laender.html', 'history.html', 'holidays.html', 'idioms.html', 'kino.html', 'lid.html', 'review.html'];
+const PAGES = ['index.html', 'index.html#course', 'index.html#dict', 'index.html#more', 'lessons/a1/lesson-05/index.html', 'lessons/b2/lesson-04/index.html', 'books.html', 'news.html', 'dialogs.html', 'fahrschule.html', 'laender.html', 'history.html', 'holidays.html', 'idioms.html', 'grammar.html', 'kino.html', 'lid.html', 'review.html'];
 for (const p of only.length ? only : PAGES) {
   await c.go(B + '/404.html', 100);
   await c.go(B + '/' + p, process.env.LAT ? 5000 : 2200);

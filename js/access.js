@@ -4,7 +4,7 @@
    Одна точка проверки на клиенте: Access.can(key) / Access.allow(key).
    Ключ контента — «<раздел>:<id>»: lesson:a1-01, dialog:a1-01, book:kafka,
    news:<slug>, history:<slug>, holiday:<slug>, land:<земля>, fs:<юнит>,
-   lid:<режим>, idiom:<id>, vocab, review. Правила бесплатного — data/access.json
+   lid:<режим>, idiom:<id>, grammar:<тема>, vocab, review. Правила бесплатного — data/access.json
    (тот же файл читает api/payments.py).
 
    Права и платежи — только на сервере (/api/access, /api/invoice): доступ
@@ -58,7 +58,7 @@
   var src = me ? me.getAttribute('src') : 'js/access.js';
   var base = src.replace(/js\/access\.js.*$/, '');
   var path = location.pathname;
-  var page = /\/(books|news|history|holidays|laender|fahrschule|dialogs|lid|idioms)\.html$/.exec(path);
+  var page = /\/(books|news|history|holidays|laender|fahrschule|dialogs|lid|idioms|grammar)\.html$/.exec(path);
   page = page ? page[1] : '';
   var READER = { books: 'book', news: 'news', history: 'history', holidays: 'holiday', laender: 'land' };
 
@@ -281,6 +281,7 @@
     if (d.unit) return 'fs:' + d.unit;
     if (page === 'lid' && d.mode) return 'lid:' + d.mode;
     if (page === 'idioms' && /^#i=/.test(el.getAttribute('href') || '')) return 'idiom:' + el.getAttribute('href').slice(3);
+    if (page === 'grammar' && /^#t=/.test(el.getAttribute('href') || '')) return 'grammar:' + el.getAttribute('href').slice(3);
     // el.href — уже разрешённый адрес: в меню урока ссылки своего уровня
     // относительные (../lesson-05/index.html), уровня в них нет
     if (el.tagName === 'A') return lessonKey(el.href);

@@ -122,7 +122,8 @@ const ProgressModel = (() => {
   // счёт «Сцен» (dm_scn_done), news — открытые статьи (dm_news_seen:*),
   // landQuiz и landGame — лучшие результаты земель, lidLand — своя земля,
   // idioms — открытые идиомы и лучший счёт теста (dm_idioms),
-  // kino — просмотренные сцены (dm_kino).
+  // kino — просмотренные сцены (dm_kino), grammar — темы и узоры (dm_grammar:
+  // шаги и дата — максимум, узоры — по правилу повторения слов).
   // Сервер хранит это поле как есть, поэтому слияние — только здесь.
   function extra(a = {}, b = {}) {
     a = object(a); b = object(b);
@@ -144,6 +145,13 @@ const ProgressModel = (() => {
     if (Object.keys(seen).length || best) out.idioms = { seen, best };
     const films = maxMap(object(a.kino).seen, object(b.kino).seen);
     if (Object.keys(films).length) out.kino = { seen: films };
+    const ga = object(a.grammar), gb = object(b.grammar), ta = object(ga.t), tb = object(gb.t), topics = {};
+    union(Object.keys(ta), Object.keys(tb)).sort().forEach(k => {
+      const x = object(ta[k]), y = object(tb[k]);
+      topics[k] = { s: Math.max(number(x.s), number(y.s)), d: Math.max(number(x.d), number(y.d)) };
+    });
+    const patterns = review(ga.p, gb.p);
+    if (Object.keys(topics).length || Object.keys(patterns).length) out.grammar = { t: topics, p: patterns };
     return out;
   }
   return { global, status, vocab, driving, exam, review, lid, extra };

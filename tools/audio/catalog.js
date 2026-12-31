@@ -144,6 +144,14 @@ function idioms() {
     { section: 'idioms', id: 'lines', stage: 5, cast: cast({ a: { g: 'f' }, b: { g: 'm' } }), clips: items.flatMap(i => ['a', 'b'].map(who => ({ text: i[who].de, who, kind: 'text' }))) }];
 }
 
+// Грамматика: каждая тема — свой список, фразу говорят оба голоса
+function grammar() {
+  return json('data/grammar/index.json').items.map(({ id }) => {
+    const t = json(`data/grammar/${id}.json`), xs = [t.repeat, t.carousel, t.mix, t.solo, t.extra].flat();
+    return { section: 'grammar', id, stage: 5, clips: [...xs.map(x => ({ text: x.de, kind: x.k === 'c' ? 'word' : 'text' })), ...t.toon.filter(f => f.de).map(f => ({ text: f.de, kind: /[.?]$/.test(f.de) ? 'text' : 'word' }))] };
+  });
+}
+
 // Реплики фильма — голосом своего героя (из них же media.py делает дубляж), слова — обоими
 function kino() {
   const items = json('data/kino/index.json').items;
@@ -152,7 +160,7 @@ function kino() {
 }
 
 function lists() {
-  const all = [...lessons(), ...vocab(), ...dialogs(), ...Object.entries(READER).flatMap(([s, d]) => reader(s, d)), ...fahrschule(), ...lid(), ...compounds(), ...idioms(), ...kino()];
+  const all = [...lessons(), ...vocab(), ...dialogs(), ...Object.entries(READER).flatMap(([s, d]) => reader(s, d)), ...fahrschule(), ...lid(), ...compounds(), ...idioms(), ...grammar(), ...kino()];
   for (const list of all) {
     const seen = new Set();
     list.clips = list.clips.map(c => ({ ...c, text: clean(c.text), stage: c.stage || list.stage }))

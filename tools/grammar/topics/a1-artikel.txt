@@ -1,0 +1,100 @@
+group: words
+lessons: a1-04 a1-13 a1-12
+title: der, die или das? | der, die чи das?
+rule: Конец слова часто подсказывает артикль: die Wohnung, das Mädchen. | Кінець слова часто підказує артикль: die Wohnung, das Mädchen.
+note: Нет подсказки — запоминайте слово сразу с артиклем. | Немає підказки — запам'ятовуйте слово одразу з артиклем.
+term: Род существительных и артикль (Genus, bestimmter Artikel) | Рід іменників і артикль (Genus, bestimmter Artikel)
+more: Род немецкого слова не зависит от родного: «квартира» и die Wohnung совпали, «книга» и das Buch — нет. | Рід німецького слова не залежить від рідного: «квартира» і die Wohnung збіглися, «книга» і das Buch — ні.
+more: Почти всегда die: -ung, -heit, -keit, -schaft, -ion, -tät. Исключения редкие: der Sprung, der Spion, das Stadion. | Майже завжди die: -ung, -heit, -keit, -schaft, -ion, -tät. Винятки рідкісні: der Sprung, der Spion, das Stadion.
+more: Всегда das: уменьшительные на -chen и -lein, даже das Mädchen. Но der Kuchen не уменьшительное. Всегда der: -ismus, почти всегда -ling. | Завжди das: зменшувальні на -chen і -lein, навіть das Mädchen. Але der Kuchen не зменшувальне. Завжди der: -ismus, майже завжди -ling.
+more: Кто что делает, на -er — это der: der Lehrer, der Fahrer. Но die Mutter, die Schwester, die Tochter. | Хто що робить, на -er — це der: der Lehrer, der Fahrer. Але die Mutter, die Schwester, die Tochter.
+more: На -e чаще die, но не всегда: der Name, der Junge, das Ende. Для остальных слов правила нет. | На -e частіше die, але не завжди: der Name, der Junge, das Ende. Для решти слів правила немає.
+table: конец слова ; артикль ; пример | кінець слова ; артикль ; приклад
+table: -ung, -heit, -keit ; die ; die Zeitung | -ung, -heit, -keit ; die ; die Zeitung
+table: -schaft, -ion, -tät ; die ; die Information | -schaft, -ion, -tät ; die ; die Information
+table: -chen, -lein ; das ; das Brötchen | -chen, -lein ; das ; das Brötchen
+table: -ismus, -ling ; der ; der Schmetterling | -ismus, -ling ; der ; der Schmetterling
+table: -e ; чаще die ; die Lampe | -e ; частіше die ; die Lampe
+pat ung: Слова на -ung, -heit, -keit, -schaft, -ion, -tät почти всегда с die. | Слова на -ung, -heit, -keit, -schaft, -ion, -tät майже завжди з die.
+pat chen: Маленькое на -chen или -lein — всегда das. | Маленьке на -chen або -lein — завжди das.
+pat er: Кто что делает, на -er — это der. Слова на -ling и -ismus тоже с der. | Хто що робить, на -er — це der. Слова на -ling і -ismus теж із der.
+pat e: На -e чаще всего die. Это «обычно», а не «всегда». | На -e найчастіше die. Це «зазвичай», а не «завжди».
+pat lern: Здесь подсказки нет. Запомните слово вместе с артиклем. | Тут підказки немає. Запам'ятайте слово разом з артиклем.
+
+== toon
+w=wohn +ung.p=en | wohnen | Wohnen — «жить». Это не предмет, артикля нет. | Wohnen — «жити». Це не предмет, артикля немає.
+w.die:die=Wohn +ung.p=ung | - | Приклеиваем хвостик -ung. Он тянет за собой die. | Приклеюємо хвостик -ung. Він тягне за собою die.
+die.die=die w.die=Wohn +ung.p=ung | die Wohnung | Die Wohnung — «квартира». | Die Wohnung — «квартира».
+der.der=der b.der=Tisch | der Tisch | Der Tisch — «стол». Подсказки нет, просто запоминаем. | Der Tisch — «стіл». Підказки немає, просто запам'ятовуємо.
+der.das=das b.das=Tisch +c.p=chen | das Tischchen | Стал маленьким с хвостиком -chen — и артикль уже das. | Став маленьким із хвостиком -chen — і артикль уже das.
+der.der=der b.der=Lehr +c.p=er | der Lehrer | Хвостик -er: тот, кто учит. Это der. | Хвостик -er: той, хто навчає. Це der.
+
+== repeat
+ung | {Die|Der|Das} Wohnung ist groß. | Квартира большая. | Квартира велика.
+chen | {Das|Der|Die} Mädchen lernt Deutsch. | Девочка учит немецкий. | Дівчинка вчить німецьку.
+er | {Der|Die|Das} Lehrer erklärt die Regel. | Учитель объясняет правило. | Учитель пояснює правило.
+
+== carousel
+ung | {Die|Der|Das} Wohnung ist neu. | Квартира новая. | Квартира нова.
+ung | {Die|Der|Das} Zeitung ist neu. | Газета новая. | Газета нова.
+ung | {Die|Der|Das} Rechnung ist neu. | Счёт новый. | Рахунок новий.
+ung | {Die|Der|Das} Rechnung ist wichtig. | Счёт важен. | Рахунок важливий.
+ung | {Die|Der|Das} Information ist wichtig. | Информация важна. | Інформація важлива.
+ung | {Die|Der|Das} Sicherheit ist wichtig. | Безопасность важна. | Безпека важлива.
+er | {Der|Die|Das} Lehrer ist wichtig. | Учитель важен. | Учитель важливий.
+er | {Der|Die|Das} Lehrer ist nett. | Учитель приятный. | Учитель приємний.
+er | {Der|Die|Das} Verkäufer ist nett. | Продавец приятный. | Продавець приємний.
+chen | {Das|Der|Die} Mädchen ist nett. | Девочка приятная. | Дівчинка приємна.
+chen | {Das|Der|Die} Mädchen ist klein. | Девочка маленькая. | Дівчинка маленька.
+chen | {Das|Der|Die} Brötchen ist klein. | Булочка маленькая. | Булочка маленька.
+
+== mix
+ung | {Die|Der|Das} Einladung ist für dich. | Приглашение для тебя. | Запрошення для тебе.
+e | {Die|Der|Das} Karte ist im Auto. | Карта в машине. | Карта в машині.
+lern | ? Der Junge und das Mädchen spielen. | Кто играет? ; Мальчик и девочка ; Два мальчика | Хто грається? ; Хлопчик і дівчинка ; Двоє хлопчиків
+a1-trennbar:weg | Ich {mache das Licht aus|ausmache das Licht}. | Я выключаю свет. | Я вимикаю світло.
+a1-klammer:nicht | ^ich / *kann / die Tür / _nicht / +öffnen. | Я не могу открыть дверь. | Я не можу відчинити двері.
+
+== solo
+ung | {Die|Der|Das} Reinigung ist um die Ecke. | Химчистка за углом. | Хімчистка за рогом.
+chen | {Das|Der|Die} Päckchen ist da. | Бандероль пришла. | Бандероль прийшла.
+er | {Der|Die|Das} Vermieter ruft an. | Звонит хозяин квартиры. | Телефонує власник квартири.
+e | {Die|Der|Das} Adresse ist falsch. | Адрес неверный. | Адреса неправильна.
+lern | {Der|Die|Das} Termin ist morgen. | Приём завтра. | Прийом завтра.
+
+== extra
+ung | {Die|Der|Das} Versicherung kostet viel. | Страховка стоит дорого. | Страховка коштує дорого.
+ung | {Die|Der|Das} Mannschaft spielt heute. | Команда играет сегодня. | Команда грає сьогодні.
+ung | {Die|Der|Das} Universität ist groß. | Университет большой. | Університет великий.
+ung | {Die|Der|Das} Prüfung beginnt um neun. | Экзамен начинается в девять. | Іспит починається о дев'ятій.
+ung | {Die|Der|Das} Krankheit dauert lange. | Болезнь длится долго. | Хвороба триває довго.
+chen | {Das|Der|Die} Kätzchen schläft. | Котёнок спит. | Кошеня спить.
+chen | {Das|Der|Die} Häuschen steht im Wald. | Домик стоит в лесу. | Будиночок стоїть у лісі.
+chen | {Das|Der|Die} Märchen ist schön. | Сказка красивая. | Казка гарна.
+chen | {Das|Der|Die} Büchlein ist alt. | Книжечка старая. | Книжечка стара.
+chen | {Das|Der|Die} Kaninchen frisst Salat. | Кролик ест салат. | Кролик їсть салат.
+er | {Der|Die|Das} Bäcker öffnet um sechs. | Пекарь открывает магазин в шесть. | Пекар відчиняє крамницю о шостій.
+er | {Der|Die|Das} Fahrer wartet draußen. | Водитель ждёт на улице. | Водій чекає надворі.
+er | {Der|Die|Das} Schmetterling ist bunt. | Бабочка пёстрая. | Метелик барвистий.
+er | {Der|Die|Das} Tourismus bringt Geld. | Туризм приносит деньги. | Туризм приносить гроші.
+er | {Der|Die|Das} Mieter zahlt die Miete. | Съёмщик платит за квартиру. | Орендар платить за квартиру.
+e | {Die|Der|Das} Lampe ist kaputt. | Лампа сломана. | Лампа зламана.
+e | {Die|Der|Das} Straße ist laut. | Улица шумная. | Вулиця гучна.
+e | {Die|Der|Das} Schule beginnt um acht. | Школа начинается в восемь. | Школа починається о восьмій.
+e | {Die|Der|Das} Küche ist sauber. | Кухня чистая. | Кухня чиста.
+e | {Die|Der|Das} Tasche ist schwer. | Сумка тяжёлая. | Сумка важка.
+e | {Die|Der|Das} Suppe ist heiß. | Суп горячий. | Суп гарячий.
+lern | {Der|Die|Das} Name ist lang. | Имя длинное. | Ім'я довге.
+lern | {Das|Der|Die} Ende ist traurig. | Конец грустный. | Кінець сумний.
+lern | {Der|Die|Das} Junge spielt Fußball. | Мальчик играет в футбол. | Хлопчик грає у футбол.
+lern | {Der|Die|Das} Käse ist lecker. | Сыр вкусный. | Сир смачний.
+lern | {Das|Der|Die} Auge tut weh. | Глаз болит. | Око болить.
+lern | {Das|Der|Die} Stadion ist voll. | Стадион полон. | Стадіон повний.
+lern | {Der|Die|Das} Tisch ist frei. | Стол свободен. | Стіл вільний.
+lern | {Das|Der|Die} Fenster ist offen. | Окно открыто. | Вікно відчинене.
+lern | {Die|Der|Das} Tür ist zu. | Дверь закрыта. | Двері зачинені.
+lern | {Das|Der|Die} Auto ist teuer. | Машина дорогая. | Машина дорога.
+lern | {Der|Die|Das} Schlüssel ist weg. | Ключ пропал. | Ключ зник.
+lern | {Das|Der|Die} Kind schläft. | Ребёнок спит. | Дитина спить.
+lern | {Die|Der|Das} Butter ist hart. | Масло твёрдое. | Масло тверде.
+lern | {Das|Der|Die} Zimmer ist hell. | Комната светлая. | Кімната світла.

@@ -27,7 +27,7 @@
 
 Ключ контента — «<раздел>:<id>»: lesson:a1-01, dialog:a1-01, book:kafka,
 news:<slug>, history:<slug>, holiday:<slug>, land:<земля>, fs:<юнит>,
-lid:<режим> (b0…bN, land, exam, miss), vocab, review.
+lid:<режим> (b0…bN, land, exam, miss), grammar:<тема>, vocab, review.
 """
 import json
 import os
@@ -41,7 +41,7 @@ DAY_MS = 24 * 60 * 60 * 1000
 EVENTS = ("paywall_view", "paywall_click", "invoice_open", "invoice_paid",
           "invoice_cancelled", "invoice_failed")
 SECTIONS = ("lesson", "dialog", "book", "news", "history", "holiday", "land",
-            "fs", "lid", "vocab", "review", "idiom")
+            "fs", "lid", "vocab", "review", "idiom", "grammar")
 DONATE = "donate"
 
 # Где лежит порядок элементов для правила {"first": N}

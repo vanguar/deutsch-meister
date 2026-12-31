@@ -64,7 +64,7 @@ function appear(el) {
     const list = Array.from(document.querySelectorAll('[aria-busy="true"]'));
     document.querySelectorAll(LOADING).forEach(c => { if (!list.includes(c.parentNode)) list.push(c.parentNode); });
     list.splice(0, list.length, ...list.filter(shown));
-    const status = document.querySelector('#idStatus,#knStatus,#ldStatus,#rvStatus');
+    const status = document.querySelector('#idStatus,#gmStatus,#knStatus,#ldStatus,#rvStatus');
     if (status && !opened(status)) list.push(status);
     return list;
   }

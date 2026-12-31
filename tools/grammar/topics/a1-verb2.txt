@@ -1,0 +1,89 @@
+group: order
+lessons: a1-05 a1-20 a2-01
+title: Глагол всегда второй | Дієслово завжди друге
+rule: В обычной фразе глагол всегда второй. Что бы ни стояло впереди. | У звичайній фразі дієслово завжди друге. Що б не стояло попереду.
+note: В вопросе «да или нет» и в просьбе он первый. | У запитанні «так чи ні» і в проханні воно перше.
+term: Порядок слов в главном предложении (Verbzweitstellung) | Порядок слів у головному реченні (Verbzweitstellung)
+more: По-русски слова можно переставлять почти как угодно, по-немецки глагол в обычной фразе всегда второй. | Українською слова можна переставляти майже як завгодно, німецькою дієслово у звичайній фразі завжди друге.
+more: Место — это не одно слово, а целая группа: am Montag, in der Küche, mein Mann. | Місце — це не одне слово, а ціла група: am Montag, in der Küche, mein Mann.
+more: Если вперёд вышло время или место, тот, кто делает, встаёт сразу после глагола. | Якщо вперед вийшов час або місце, той, хто діє, стає одразу після дієслова.
+more: Слова und, aber, oder, denn места не занимают: после них счёт начинается заново. После weil и dass порядок другой, это отдельная тема. | Слова und, aber, oder, denn місця не займають: після них лік починається заново. Після weil і dass порядок інший, це окрема тема.
+more: В вопросе «да или нет» глагол первый: Trinkst du Kaffee? С обычным порядком так переспрашивают только в разговоре. | У запитанні «так чи ні» дієслово перше: Trinkst du Kaffee? Зі звичайним порядком так перепитують лише в розмові.
+table: 1 ; 2 ; дальше | 1 ; 2 ; далі
+table: Ich ; trinke ; heute Kaffee. | Ich ; trinke ; heute Kaffee.
+table: Heute ; trinke ; ich Kaffee. | Heute ; trinke ; ich Kaffee.
+table: Am Montag ; arbeite ; ich. | Am Montag ; arbeite ; ich.
+pat zeit: Впереди стоит время — это первое место. Сразу за ним идёт глагол. | Попереду стоїть час — це перше місце. Одразу за ним іде дієслово.
+pat ort: Впереди стоит место: где? Сразу за ним идёт глагол. | Попереду стоїть місце: де? Одразу за ним іде дієслово.
+pat objekt: Вперёд вышло то, о чём речь. Глагол всё равно второй. | Уперед вийшло те, про що мова. Дієслово однаково друге.
+pat frage: В вопросе «да или нет» глагол выходит на первое место. | У запитанні «так чи ні» дієслово виходить на перше місце.
+pat konj: und, aber, oder, denn места не занимают. Считаем после них: первое, глагол. | und, aber, oder, denn місця не займають. Рахуємо після них: перше, дієслово.
+
+== toon
+ich:1=Ich trinke.v:2=trinke heute=heute k=Kaffee | Ich trinke heute Kaffee. | Обычная фраза. Глагол на втором месте. | Звичайна фраза. Дієслово на другому місці.
+heute:1=Heute ich:?=ich trinke.v=trinke k=Kaffee | - | Вперёд вышло слово heute. Два слова перед глаголом — нельзя. | Уперед вийшло слово heute. Два слова перед дієсловом — не можна.
+heute:1=Heute trinke.v:2=trinke ich=ich k=Kaffee | Heute trinke ich Kaffee. | Слово ich уступает: глагол снова второй. | Слово ich поступається: дієслово знову друге.
+mo:1=Am_Montag trinke.v:2=trinke ich=ich k=Kaffee | Am Montag trinke ich Kaffee. | Am Montag — два слова, но место одно. | Am Montag — два слова, але місце одне.
+k:1=Kaffee trinke.v:2=trinke ich=ich mo=am_Montag | Kaffee trinke ich am Montag. | Впереди может стоять что угодно. Глагол не двигается. | Попереду може стояти що завгодно. Дієслово не рухається.
+trinke.v:1=Trinke ich=ich mo=am_Montag k=Kaffee q=? | Trinke ich am Montag Kaffee? | А в вопросе «да или нет» глагол первый. | А в запитанні «так чи ні» дієслово перше.
+
+== repeat
+zeit | heute / *trinke / ^ich / Kaffee. | Сегодня я пью кофе. | Сьогодні я п'ю каву.
+zeit | morgen / *fahre / ^ich / nach Berlin. | Завтра я еду в Берлин. | Завтра я їду до Берліна.
+zeit | am Montag / *arbeite / ^ich. | В понедельник я работаю. | У понеділок я працюю.
+
+== carousel
+zeit | heute / *trinke / ^ich / Tee. | Сегодня я пью чай. | Сьогодні я п'ю чай.
+zeit | morgen / *trinke / ^ich / Tee. | Завтра я пью чай. | Завтра я п'ю чай.
+zeit | morgen / *kaufe / ^ich / Tee. | Завтра я куплю чай. | Завтра я куплю чай.
+zeit | morgen / *kaufe / ^ich / Brot. | Завтра я куплю хлеб. | Завтра я куплю хліб.
+zeit | am Samstag / *kaufe / ^ich / Brot. | В субботу я куплю хлеб. | У суботу я куплю хліб.
+ort | im Supermarkt / *kaufe / ^ich / Brot. | В супермаркете я покупаю хлеб. | У супермаркеті я купую хліб.
+ort | im Supermarkt / *kaufe / ^ich / Milch. | В супермаркете я покупаю молоко. | У супермаркеті я купую молоко.
+ort | am Bahnhof / *kaufe / ^ich / Milch. | На вокзале я покупаю молоко. | На вокзалі я купую молоко.
+ort | am Bahnhof / *kaufe / ^ich / eine Fahrkarte. | На вокзале я покупаю билет. | На вокзалі я купую квиток.
+ort | im Zug / *kaufe / ^ich / eine Fahrkarte. | В поезде я покупаю билет. | У поїзді я купую квиток.
+ort | im Zug / *brauche / ^ich / eine Fahrkarte. | В поезде мне нужен билет. | У поїзді мені потрібен квиток.
+frage | *brauche / ^ich / im Zug / eine Fahrkarte? | Мне нужен в поезде билет? | Мені потрібен у поїзді квиток?
+
+== mix
+zeit | ? Morgen arbeite ich, heute habe ich frei. | Когда выходной? ; Сегодня ; Завтра | Коли вихідний? ; Сьогодні ; Завтра
+zeit | Heute {trinke ich|ich trinke} den Kaffee im Büro. | Сегодня я пью кофе в офисе. | Сьогодні я п'ю каву в офісі.
+frage | *haben / ^Sie / einen Termin? | У вас назначено время? | Вам призначено час?
+konj | Ich bin müde, denn {ich arbeite|arbeite ich} viel. | Я без сил, потому что много работаю. | Я без сил, бо багато працюю.
+objekt | ? Den Kuchen isst mein Bruder. | Кто ест? ; Мой брат ; Пирог | Хто їсть? ; Мій брат ; Пиріг
+
+== solo
+zeit | am Freitag / *gehe / ^ich / ~ins Kino. | В пятницу я иду в кино. | У п'ятницю я йду в кіно. | x=geht
+ort | im Büro / *trinken / ^wir / viel Kaffee. | В офисе мы пьём много кофе. | В офісі ми п'ємо багато кави. | x=trinkt
+objekt | die Rechnung / *bezahle / ^ich / ~morgen. | Счёт я оплачу завтра. | Рахунок я оплачу завтра.
+frage | *sprechen / ^Sie / Englisch? | Вы говорите по-английски? | Ви розмовляєте англійською? | x=spricht
+konj | Ich komme später, >> &denn / ^der Zug / *hat / Verspätung. | Я приду позже, потому что поезд опаздывает. | Я прийду пізніше, бо поїзд запізнюється.
+
+== extra
+zeit | jetzt / *lerne / ^ich / Deutsch. | Сейчас я учу немецкий. | Зараз я вчу німецьку.
+zeit | heute Abend / *koche / ^ich / eine Suppe. | Сегодня вечером я варю суп. | Сьогодні ввечері я варю суп.
+zeit | am Wochenende / *besuche / ^ich / ~meine Eltern. | В выходные я навещу родителей. | На вихідних я відвідаю батьків.
+zeit | im Juli / *haben / ^die Kinder / Ferien. | В июле у детей каникулы. | У липні в дітей канікули.
+zeit | um acht Uhr / *beginnt / ^der Kurs. | В восемь часов начинается курс. | О восьмій годині починається курс.
+zeit | jeden Tag / *fährt / ^mein Mann / ~mit dem Bus. | Каждый день мой муж ездит на автобусе. | Щодня мій чоловік їздить автобусом.
+ort | zu Hause / *sprechen / ^wir / Ukrainisch. | Дома мы говорим по-украински. | Удома ми розмовляємо українською.
+ort | in Berlin / *wohnt / ^meine Schwester. | В Берлине живёт моя сестра. | У Берліні живе моя сестра.
+ort | hier / *ist / ^die Haltestelle. | Здесь остановка. | Тут зупинка.
+ort | in der Küche / *steht / ^ein Tisch. | На кухне стоит стол. | На кухні стоїть стіл.
+ort | in Deutschland / *trennt / ^man / ~den Müll. | В Германии мусор сортируют. | У Німеччині сміття сортують.
+objekt | Fleisch / *esse / ^ich / ~selten. | Мясо я ем редко. | М'ясо я їм рідко.
+objekt | den Schlüssel / *habe / ^ich. | Ключ у меня. | Ключ у мене.
+objekt | Deutsch / *lerne / ^ich / ~jeden Tag. | Немецкий я учу каждый день. | Німецьку я вчу щодня.
+objekt | das Formular / *brauche / ^ich / ~heute. | Бланк мне нужен сегодня. | Бланк мені потрібен сьогодні.
+objekt | diesen Film / *kenne / ^ich. | Этот фильм я знаю. | Цей фільм я знаю.
+frage | *hast / ^du / heute / Zeit? | У тебя сегодня есть время? | Ти маєш сьогодні час?
+frage | *wohnen / ^Sie / in Köln? | Вы живёте в Кёльне? | Ви живете в Кельні?
+frage | *kommt / ^der Bus / bald? | Автобус скоро придёт? | Автобус скоро приїде?
+frage | *brauchen / ^Sie / eine Tüte? | Вам нужен пакет? | Вам потрібен пакет?
+frage | *ist / ^der Platz / _frei? | Это место свободно? | Це місце вільне?
+konj | Ich trinke Tee, >> &aber / ^mein Mann / *trinkt / Kaffee. | Я пью чай, а мой муж пьёт кофе. | Я п'ю чай, а мій чоловік п'є каву.
+konj | Heute arbeite ich >> &und / morgen / *habe / ^ich / _frei. | Сегодня я работаю, а завтра у меня выходной. | Сьогодні я працюю, а завтра в мене вихідний.
+konj | Ich bleibe zu Hause, >> &denn / ^ich / *bin / _krank. | Я остаюсь дома, потому что болею. | Я залишаюся вдома, бо хворію.
+konj | Wir fahren mit dem Zug >> &oder / ^wir / *nehmen / das Auto. | Мы поедем на поезде или возьмём машину. | Ми поїдемо поїздом або візьмемо машину.
+konj | Ich wohne in Bonn, >> &aber / ^ich / *arbeite / in Köln. | Я живу в Бонне, но работаю в Кёльне. | Я живу в Бонні, але працюю в Кельні.
