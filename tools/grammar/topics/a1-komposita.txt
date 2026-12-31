@@ -1,0 +1,93 @@
+group: words
+lessons: a1-14 a1-13 a2-06
+title: Слова-поезда | Слова-потяги
+rule: Длинное слово — это поезд. Артикль даёт последний вагон: die Haustür. | Довге слово — це потяг. Артикль дає останній вагон: die Haustür.
+note: Он же говорит, что это за вещь. Начинайте читать с конца. | Він же каже, що це за річ. Починайте читати з кінця.
+term: Сложные существительные (Komposita) и соединительные элементы (Fugenelemente) | Складні іменники (Komposita) і сполучні елементи (Fugenelemente)
+more: По-русски говорят «дверь квартиры», по-немецки слова сцепляют в одно: die Wohnungstür. | Українською кажуть «двері квартири», німецькою слова зчіплюють в одне: die Wohnungstür.
+more: Последний вагон даёт и артикль, и множественное число: die Tür — die Türen, die Haustür — die Haustüren. | Останній вагон дає й артикль, і множину: die Tür — die Türen, die Haustür — die Haustüren.
+more: Вставка -s- почти всегда стоит после -ung, -heit, -keit, -schaft, -ion, -tät, -ling, -tum. | Вставка -s- майже завжди стоїть після -ung, -heit, -keit, -schaft, -ion, -tät, -ling, -tum.
+more: Бывают и другие вставки или никакой. Общего правила нет: запоминайте первое слово вместе со вставкой. | Бувають й інші вставки або жодної. Загального правила немає: запам'ятовуйте перше слово разом зі вставкою.
+more: Даже одно слово ведёт себя по-разному: Arbeitszeit и Arbeitsamt, но Arbeitgeber. | Навіть одне слово поводиться по-різному: Arbeitszeit і Arbeitsamt, але Arbeitgeber.
+table: вставка ; пример | вставка ; приклад
+table: нет ; Haus + Tür = die Haustür | немає ; Haus + Tür = die Haustür
+table: -s- ; Wohnung + Tür = die Wohnungstür | -s- ; Wohnung + Tür = die Wohnungstür
+table: -n- ; Küche + Tisch = der Küchentisch | -n- ; Küche + Tisch = der Küchentisch
+table: -en- ; krank + Haus = das Krankenhaus | -en- ; krank + Haus = das Krankenhaus
+table: -er- ; Kind + Zimmer = das Kinderzimmer | -er- ; Kind + Zimmer = das Kinderzimmer
+table: -e- ; Hund + Hütte = die Hundehütte | -e- ; Hund + Hütte = die Hundehütte
+table: -es- ; Tag + Licht = das Tageslicht | -es- ; Tag + Licht = das Tageslicht
+pat kopf: Смотрим на последнее слово: оно даёт артикль и главный смысл. | Дивимося на останнє слово: воно дає артикль і головний зміст.
+pat fuge: После -ung, -heit, -keit, -schaft, -ion, -tät между вагонами почти всегда -s-. | Після -ung, -heit, -keit, -schaft, -ion, -tät між вагонами майже завжди -s-.
+pat merk: Правила нет. Запомните это слово целиком, вместе со вставкой. | Правила немає. Запам'ятайте це слово цілком, разом зі вставкою.
+pat cut: Ищите слова, которые знаете. Вставка -s-, -n-, -en- остаётся у первого вагона. | Шукайте слова, які знаєте. Вставка -s-, -n-, -en- лишається в першого вагона.
+
+== toon
+a.das=das h.das=Haus b.die=die t.die=Tür | - | Два слова: дом и дверь. | Два слова: будинок і двері.
+b.die=die h=Haus +t.die=tür | die Haustür | Сцепились. Артикль дал последний вагон: die. | Зчепилися. Артикль дав останній вагон: die.
+b.der=der h=Haus +t=tür +k.der=schlüssel | der Haustürschlüssel | Добавим ключ. Последний вагон новый — и артикль новый: der. | Додамо ключ. Останній вагон новий — і артикль новий: der.
+b.die=die h.die=Wohnung t.die=Tür | - | Теперь «квартира» и «дверь». | Тепер «квартира» і «двері».
+b.die=die h=Wohnung +s.p=s +t.die=tür | die Wohnungstür | После -ung между вагонами нужна сцепка -s-. | Після -ung між вагонами потрібне зчеплення -s-.
+b.das=das h=Kind +s.p=er +t.das=zimmer | das Kinderzimmer | А здесь сцепка -er-. Такое слово запоминаем целиком. | А тут зчеплення -er-. Таке слово запам'ятовуємо цілком.
+
+== repeat
+kopf | {Die|Der|Das} Haustür ist offen. | Входная дверь открыта. | Вхідні двері відчинені.
+merk | Der {Küchentisch|Küchetisch} ist neu. | Кухонный стол новый. | Кухонний стіл новий.
+fuge | Die {Wohnungstür|Wohnungtür} ist zu. | Дверь квартиры закрыта. | Двері квартири зачинені.
+
+== carousel
+kopf | {Die|Der|Das} Haustür ist neu. | Входная дверь новая. | Вхідні двері нові.
+kopf | {Die|Der|Das} Wohnungstür ist neu. | Дверь квартиры новая. | Двері квартири нові.
+kopf | {Der|Die|Das} Wohnungsschlüssel ist neu. | Ключ от квартиры новый. | Ключ від квартири новий.
+kopf | {Der|Die|Das} Autoschlüssel ist neu. | Ключ от машины новый. | Ключ від машини новий.
+kopf | {Das|Der|Die} Autoradio ist neu. | Радио в машине новое. | Радіо в машині нове.
+kopf | {Das|Der|Die} Küchenradio ist neu. | Радио на кухне новое. | Радіо на кухні нове.
+kopf | {Der|Die|Das} Küchenschrank ist neu. | Кухонный шкаф новый. | Кухонна шафа нова.
+kopf | {Der|Die|Das} Kleiderschrank ist neu. | Платяной шкаф новый. | Шафа для одягу нова.
+cut | die Woh·nungs/tür | дверь квартиры | двері квартири | parts=die Wohnung + s + die Tür
+cut | das Kran·ken/haus | больница | лікарня | parts=krank + en + das Haus
+cut | die Ar·beits/zeit | рабочее время | робочий час | parts=die Arbeit + s + die Zeit
+cut | der Kin·der/arzt | детский врач | дитячий лікар | parts=das Kind + er + der Arzt
+
+== mix
+kopf | ? Ich trinke einen Milchkaffee. | Что в чашке? ; Кофе с молоком ; Просто молоко | Що в чашці? ; Кава з молоком ; Просто молоко
+fuge | Die {Zeitungsseite|Zeitungseite} ist leer. | Газетная страница пустая. | Газетна сторінка порожня.
+cut | der Kühl/schrank | холодильник | холодильник | parts=kühl + der Schrank
+a1-akkusativ:der | Ich finde {den|der|das} Hausschlüssel nicht. | Я не могу найти ключ от дома. | Я не можу знайти ключ від дому.
+a1-artikel:ung | {Die|Der|Das} Quittung ist im Auto. | Чек в машине. | Чек у машині.
+
+== solo
+kopf | {Die|Der|Das} Kinderärztin ist nett. | Детский врач — приятная женщина. | Дитяча лікарка приємна.
+kopf | {Das|Der|Die} Fahrradschloss ist kaputt. | Велосипедный замок сломан. | Велосипедний замок зламаний.
+fuge | Die {Einladungskarte|Einladungkarte} ist schön. | Пригласительная открытка красивая. | Запрошення-листівка гарна.
+merk | Das {Tageslicht|Tagslicht} ist besser. | Дневной свет лучше. | Денне світло краще.
+cut | die Stra·ßen/bahn | трамвай | трамвай | parts=die Straße + n + die Bahn
+
+== extra
+kopf | {Die|Der|Das} Handtasche ist teuer. | Дамская сумка дорогая. | Жіноча сумка дорога.
+kopf | {Das|Der|Die} Krankenhaus ist groß. | Больница большая. | Лікарня велика.
+kopf | {Die|Der|Das} Bushaltestelle ist hier. | Автобусная остановка здесь. | Автобусна зупинка тут.
+kopf | {Der|Die|Das} Apfelsaft ist kalt. | Яблочный сок холодный. | Яблучний сік холодний.
+kopf | {Der|Die|Das} Regenschirm ist nass. | Зонт мокрый. | Парасолька мокра.
+kopf | {Das|Der|Die} Wörterbuch ist dick. | Словарь толстый. | Словник товстий.
+kopf | {Der|Die|Das} Führerschein ist teuer. | Права стоят дорого. | Права коштують дорого.
+kopf | ? Das ist ein Apfelkuchen. | Что это? ; Пирог с яблоками ; Яблоко | Що це? ; Пиріг із яблуками ; Яблуко
+kopf | ? Ich brauche eine Kuchengabel. | Что нужно? ; Вилка для пирога ; Пирог | Що потрібно? ; Виделка для пирога ; Пиріг
+fuge | Die {Gesundheitskarte|Gesundheitkarte} ist neu. | Карточка медицинской страховки новая. | Картка медичної страховки нова.
+fuge | Der {Freundschaftspreis|Freundschaftpreis} ist gut. | Цена для друзей хорошая. | Ціна для друзів добра.
+fuge | Die {Versicherungsnummer|Versicherungnummer} steht hier. | Номер страховки указан здесь. | Номер страховки вказано тут.
+fuge | Der {Informationsabend|Informationabend} ist am Montag. | Информационный вечер в понедельник. | Інформаційний вечір у понеділок.
+merk | Die {Arbeitszeit|Arbeitzeit} beginnt um acht. | Рабочее время начинается в восемь. | Робочий час починається о восьмій.
+merk | Der {Arbeitgeber|Arbeitsgeber} zahlt pünktlich. | Работодатель платит вовремя. | Роботодавець платить вчасно.
+merk | Das {Arbeitsamt|Arbeitamt} ist geschlossen. | Биржа труда закрыта. | Біржа праці зачинена.
+merk | Der {Geburtstagskuchen|Geburtstagkuchen} schmeckt gut. | Пирог на день рождения вкусный. | Пиріг на день народження смачний.
+merk | Die {Hundehütte|Hundhütte} steht im Garten. | Собачья будка стоит в саду. | Собача будка стоїть у саду.
+merk | Das {Kinderzimmer|Kindzimmer} ist hell. | Детская комната светлая. | Дитяча кімната світла.
+merk | Das {Krankenhaus|Krankhaus} hat einen Park. | У больницы есть парк. | Лікарня має парк.
+cut | der Hand/schuh | перчатка | рукавичка | parts=die Hand + der Schuh
+cut | die Pfand/fla·sche | бутылка под залог | пляшка із заставою | parts=das Pfand + die Flasche
+cut | die Müll/tren·nung | сортировка мусора | сортування сміття | parts=der Müll + die Trennung
+cut | der Not/aus·gang | запасной выход | запасний вихід | parts=die Not + der Ausgang
+cut | die Schild/krö·te | черепаха | черепаха | parts=der Schild + die Kröte
+cut | die Kün·di·gungs/frist | срок уведомления об уходе | строк попередження про звільнення | parts=die Kündigung + s + die Frist
+cut | der Schie·nen/er·satz/verkehr | автобусы вместо поездов | автобуси замість поїздів | parts=die Schiene + n + der Ersatz + der Verkehr

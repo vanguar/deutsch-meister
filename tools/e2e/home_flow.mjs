@@ -75,9 +75,11 @@ const PROG = {
   dm_last_lesson: 'a1-04',
   'dm_sections:a1-04': { done: ['flashcards', 'fill'], scores: {} }
 };
+// в праздник вместо «Guten Tag» — его приветствие (js/feasts.js)
+const FEASTS = [...(await (await fetch(B + '/js/feasts.js')).text()).matchAll(/"greet": "([^"]+)"/g)].map(m => m[1]);
 await fresh(PROG);
 s = await J(SNAP);
-ok(/^(Доброе утро|Добрый день|Добрый вечер)$/.test(s.greet) && /^(Guten (Morgen|Tag|Abend)|Frohe Weihnachten)!$/.test(s.greetDe), `приветствие по времени: ${s.greet} / ${s.greetDe}`);
+ok(/^(Доброе утро|Добрый день|Добрый вечер)$/.test(s.greet) && (/^Guten (Morgen|Tag|Abend)!$/.test(s.greetDe) || FEASTS.includes(s.greetDe)), `приветствие по времени: ${s.greet} / ${s.greetDe}`);
 ok(s.btn === 'Продолжить урок' && /lessons\/a1\/lesson-04\//.test(s.href), `«Продолжить урок» → ${s.href}`);
 ok(s.nowTitle === 'Семья' && s.nowNum === '04' && s.nowBg === 'Familie', `карточка: ${s.nowNum} ${s.nowTitle} (${s.nowBg})`);
 // шаги в порядке урока: теория (позади — упражнения уже сданы), пропуски ✓,
@@ -438,7 +440,7 @@ s = await J(SNAP);
 const ru = await J(`[...document.querySelectorAll('.home-main *, .tabbar *')].filter(e => !e.children.length && /[ыэъЫЭЪёЁ]/.test(e.textContent)).map(e => e.textContent.trim()).slice(0, 10)`);
 ok(s.lang === 'uk' && ru.length === 0, 'uk: нет русских слов (ы/э/ъ/ё)', ru);
 const ukT = await J(`[...document.querySelectorAll('.tab-btn span')].map(e => e.textContent)`);
-ok(ukT.join() === 'Головна,Курс,Словник,Профіль', `uk: вкладки ${ukT}`);
+ok(ukT.join() === 'Головна,Курс,Граматика,Словник,Профіль', `uk: вкладки ${ukT}`);
 await c.ev(`document.querySelector('[data-tab-btn="dict"]').click()`);
 await waitFor(`document.querySelectorAll('.v-item').length > 0`);
 await c.ev(`(() => { const i = document.getElementById('vocabQuery'); i.value = 'собака'; i.dispatchEvent(new Event('input')); })()`); await c.wait(400);
@@ -453,7 +455,7 @@ await c.shot('home-uk.png');
 await c.ev(`document.querySelector('[data-tab-btn="more"]').click()`); await c.wait(200);
 ok(await c.ev(`document.querySelector('[data-set-lang].on').dataset.setLang`) === 'uk', 'в профиле отмечен UA');
 await c.ev(`document.querySelector('[data-set-lang="ru"]').click()`);
-ok(await waitFor(`I18N.lang === 'ru' && typeof Home !== 'undefined'`, 6000), 'RU в профиле переключает язык на русский');
+ok(await waitFor(`typeof I18N !== 'undefined' && I18N.lang === 'ru' && typeof Home !== 'undefined'`, 6000), 'RU в профиле переключает язык на русский');
 
 // ── 9. Арабский ──
 console.log('9. Арабский RTL');

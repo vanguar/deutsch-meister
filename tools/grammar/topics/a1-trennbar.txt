@@ -1,0 +1,92 @@
+group: verbs
+lessons: a1-08 a1-14 a2-01
+title: Убегающая приставка | Префікс-утікач
+rule: Ударная приставка отрывается и убегает в самый конец. | Наголошений префікс відривається і тікає в самий кінець.
+note: Безударная сидит на месте. | Ненаголошений сидить на місці.
+term: Отделяемые и неотделяемые приставки (trennbare und untrennbare Verben) | Відокремлювані й невідокремлювані префікси (trennbare und untrennbare Verben)
+more: По-русски приставка не отрывается никогда: «встаю». По-немецки aufstehen распадается: ich stehe auf. | Українською префікс ніколи не відривається: «встаю». Німецькою aufstehen розпадається: ich stehe auf.
+more: Слушайте ударение. áufstehen — приставка ударная, она убегает. verstéhen — безударная, она остаётся. | Слухайте наголос. áufstehen — префікс наголошений, він тікає. verstéhen — ненаголошений, він лишається.
+more: Никогда не отрываются be-, emp-, ent-, er-, ge-, miss-, ver-, zer-. | Ніколи не відриваються be-, emp-, ent-, er-, ge-, miss-, ver-, zer-.
+more: После kann, muss, will слово стоит в конце целым: Ich muss aufstehen. | Після kann, muss, will слово стоїть у кінці цілим: Ich muss aufstehen.
+more: У приставок um-, über-, durch-, unter-, wieder- бывает и так и так, смысл разный. Правила нет, запоминайте слово целиком. | У префіксів um-, über-, durch-, unter-, wieder- буває і так, і так, зміст різний. Правила немає, запам'ятовуйте слово цілком.
+table: слово ; фраза | слово ; фраза
+table: aufstehen ; Ich stehe auf. | aufstehen ; Ich stehe auf.
+table: einkaufen ; Ich kaufe ein. | einkaufen ; Ich kaufe ein.
+table: verstehen ; Ich verstehe. | verstehen ; Ich verstehe.
+table: bezahlen ; Ich bezahle. | bezahlen ; Ich bezahle.
+pat weg: Приставка ударная: она отрывается и встаёт в самый конец. | Префікс наголошений: він відривається і стає в самий кінець.
+pat frage: Глагол первый, а приставка всё равно убегает в конец. | Дієслово перше, а префікс однаково тікає в кінець.
+pat ganz: Рядом есть kann, muss или will — слово стоит в конце целым. | Поруч є kann, muss або will — слово стоїть у кінці цілим.
+pat fest: Приставки be-, ver-, er-, ge- безударные и никогда не отрываются. | Префікси be-, ver-, er-, ge- ненаголошені й ніколи не відриваються.
+pat um: Решает ударение. Ударная приставка убегает, безударная остаётся, и смысл другой. | Вирішує наголос. Наголошений префікс тікає, ненаголошений лишається, і зміст інший.
+
+== toon
+auf.p=auf +stehe.v=stehen | aufstehen | Слово «вставать». Auf ударная. | Слово «вставати». Auf наголошений.
+ich=Ich auf.p:?=auf +stehe.v=stehe um=um_sieben_Uhr | - | Ставим его в фразу. Auf не держится. | Ставимо його у фразу. Auf не тримається.
+ich=Ich stehe.v:2=stehe um=um_sieben_Uhr auf.p:конец/кінець=auf | Ich stehe um sieben Uhr auf. | Приставка оторвалась и убежала в конец. | Префікс відірвався і втік у кінець.
+ich=Ich muss.v:2=muss um=um_sieben_Uhr auf.p=auf +stehe.e=stehen | Ich muss um sieben Uhr aufstehen. | Пришло muss — и слово снова целое. | Прийшло muss — і слово знову ціле.
+ich=Ich ver.p=ver +stehe.v=stehe das=das | Ich verstehe das. | А ver безударная. Она не отрывается никогда. | А ver ненаголошений. Він не відривається ніколи.
+
+== repeat
+weg | ^ich / *stehe / ~um sieben Uhr / +auf. | Я встаю в семь часов. | Я встаю о сьомій годині.
+ganz | ^ich / *muss / ~um sieben Uhr / +aufstehen. | Мне надо встать в семь часов. | Мені треба встати о сьомій годині.
+fest | ^ich / *bezahle / die Rechnung. | Я оплачиваю счёт. | Я оплачую рахунок.
+
+== carousel
+weg | ^ich / *stehe / ~um acht Uhr / +auf. | Я встаю в восемь часов. | Я встаю о восьмій годині.
+weg | ^ich / *stehe / ~früh / +auf. | Я встаю рано. | Я встаю рано.
+weg | ^ich / *stehe / ~jetzt / +auf. | Я встаю сейчас. | Я встаю зараз.
+weg | ^ich / *kaufe / ~jetzt / +ein. | Я иду за покупками сейчас. | Я йду по покупки зараз.
+weg | ^ich / *kaufe / ~heute / +ein. | Я иду за покупками сегодня. | Я йду по покупки сьогодні.
+weg | ^ich / *kaufe / ~am Samstag / +ein. | Я иду за покупками в субботу. | Я йду по покупки в суботу.
+weg | ^ich / *räume / ~am Samstag / +auf. | Я убираю в субботу. | Я прибираю в суботу.
+weg | ^ich / *räume / die Küche / +auf. | Я убираю кухню. | Я прибираю кухню.
+weg | ^ich / *räume / das Zimmer / +auf. | Я убираю комнату. | Я прибираю кімнату.
+ganz | ^ich / *muss / das Zimmer / +aufräumen. | Мне надо убрать комнату. | Мені треба прибрати кімнату.
+ganz | ^ich / *muss / die Wohnung / +aufräumen. | Мне надо убрать квартиру. | Мені треба прибрати квартиру.
+fest | ^ich / *bezahle / die Wohnung. | Я оплачиваю квартиру. | Я оплачую квартиру.
+
+== mix
+um | ? Ich fahre das Schild um. | Что со знаком? ; Я его сбиваю ; Я его объезжаю | Що зі знаком? ; Я його збиваю ; Я його об'їжджаю
+um | ? Ich umfahre das Schild. | Что со знаком? ; Я его объезжаю ; Я его сбиваю | Що зі знаком? ; Я його об'їжджаю ; Я його збиваю
+weg | Der Kurs {fängt um neun an|anfängt um neun}. | Курс начинается в девять. | Курс починається о дев'ятій.
+a1-klammer:modal | Ich muss {heute einkaufen|einkaufen heute}. | Мне надо сегодня сходить за покупками. | Мені треба сьогодні піти по покупки.
+a1-verb2:ort | im Bad / *steht / ^die Waschmaschine. | В ванной стоит стиральная машина. | У ванній стоїть пральна машина.
+
+== solo
+weg | ^die Kinder / *stehen / ~spät / +auf. | Дети встают поздно. | Діти встають пізно. | x=ver
+weg | ^ich / *fülle / das Formular / +aus. | Я заполняю бланк. | Я заповнюю бланк.
+ganz | ^wir / *wollen / ~am Sonntag / +fernsehen. | Мы хотим в воскресенье смотреть телевизор. | Ми хочемо в неділю дивитися телевізор.
+fest | ^meine Mutter / *bezahlt / das Essen. | Моя мама оплачивает еду. | Моя мама оплачує їжу.
+frage | *holst / ^du / das Paket / +ab? | Ты заберёшь посылку? | Ти забереш посилку?
+
+== extra
+weg | ^ich / *rufe / dich / morgen / +an. | Я позвоню тебе завтра. | Я зателефоную тобі завтра.
+weg | ^der Zug / *kommt / ~um neun Uhr / +an. | Поезд прибывает в девять часов. | Поїзд прибуває о дев'ятій годині.
+weg | ^der Zug / *fährt / ~um zehn Uhr / +ab. | Поезд отправляется в десять часов. | Поїзд відправляється о десятій годині.
+weg | ^ich / *mache / das Fenster / +auf. | Я открываю окно. | Я відчиняю вікно.
+weg | ^wir / *laden / unsere Nachbarn / +ein. | Мы приглашаем наших соседей. | Ми запрошуємо наших сусідів.
+weg | ^der Film / *fängt / ~gleich / +an. | Фильм сейчас начнётся. | Фільм зараз почнеться.
+weg | ^meine Frau / *holt / die Kinder / +ab. | Моя жена забирает детей. | Моя дружина забирає дітей.
+weg | ^ich / *ziehe / eine Jacke / +an. | Я надеваю куртку. | Я вдягаю куртку.
+frage | *kommst / ^du / heute / +mit? | Ты пойдёшь сегодня со мной? | Ти підеш сьогодні зі мною?
+frage | *rufst / ^du / mich / heute / +an? | Ты мне сегодня позвонишь? | Ти мені сьогодні зателефонуєш?
+frage | *macht / ^ihr / das Licht / +aus? | Вы выключите свет? | Ви вимкнете світло?
+frage | *kaufst / ^du / heute / +ein? | Ты сегодня пойдёшь за покупками? | Ти сьогодні підеш по покупки?
+ganz | ^ich / *möchte / dich / +einladen. | Мне хочется тебя пригласить. | Мені хочеться тебе запросити.
+ganz | ^wir / *müssen / ~in Köln / +umsteigen. | Нам надо сделать пересадку в Кёльне. | Нам треба зробити пересадку в Кельні.
+ganz | ^ich / *kann / dich / am Abend / +anrufen. | Я могу позвонить тебе вечером. | Я можу зателефонувати тобі ввечері.
+ganz | ^du / *musst / das Formular / +ausfüllen. | Тебе надо заполнить бланк. | Тобі треба заповнити бланк.
+ganz | *können / ^Sie / das Fenster / +zumachen? | Вы можете закрыть окно? | Ви можете зачинити вікно?
+ganz | ^ich / *muss / das Paket / +abholen. | Мне надо забрать посылку. | Мені треба забрати посилку.
+fest | ^ich / *verstehe / das / _nicht. | Я этого не понимаю. | Я цього не розумію.
+fest | ^wir / *besuchen / unsere Oma. | Мы навещаем нашу бабушку. | Ми відвідуємо нашу бабусю.
+fest | ^ich / *bekomme / ~jeden Monat / Kindergeld. | Я получаю каждый месяц детское пособие. | Я отримую щомісяця дитячу допомогу.
+fest | ^ich / *vergesse / ~immer / den Schlüssel. | Я всегда забываю ключ. | Я завжди забуваю ключ.
+fest | ^mein Opa / *erzählt / eine Geschichte. | Мой дедушка рассказывает историю. | Мій дідусь розповідає історію.
+fest | ^wir / *verkaufen / unser Auto. | Мы продаём нашу машину. | Ми продаємо нашу машину.
+fest | Ich {verstehe dich|stehe dich ver}. | Я тебя понимаю. | Я тебе розумію.
+um | Achtung, Baustelle! Ich {umfahre sie|fahre sie um}. | Внимание, стройка! Я её объезжаю. | Увага, будівництво! Я його об'їжджаю.
+um | Oh nein, ich {fahre die Mülltonne um|umfahre die Mülltonne}! | О нет, я сбиваю мусорный бак! | О ні, я збиваю сміттєвий бак!
+um | Ich {übersetze den Brief|setze den Brief über}. | Я перевожу письмо на немецкий. | Я перекладаю листа німецькою.
+um | Ich {wiederhole das Wort|hole das Wort wieder}. | Я повторяю слово. | Я повторюю слово.

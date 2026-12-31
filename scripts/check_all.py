@@ -58,6 +58,8 @@ commands = [
     ['node', 'tools/compounds/build.js', '--check'],
     ['node', 'tools/idioms/build.js', '--check'],
     ['node', 'tools/test_idioms.js'],
+    ['node', 'tools/grammar/build.js', '--check'],
+    ['node', 'tools/test_grammar.js'],
     ['node', 'tools/kino/build.js', '--check'],
     ['node', 'tools/test_kino.js'],
     ['node', 'tools/i18n.js', 'check'],

@@ -1,0 +1,169 @@
+'use strict';
+/* Грамматика: строение тем, верные ответы, артикли, порядок слов, разминка.
+   Запуск: node tools/test_grammar.js */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const M = require('../js/grammar-model.js');
+const Review = require('../js/review.js');
+const { PARTS } = require('./grammar/build.js');
+const root = path.resolve(__dirname, '..');
+const json = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+
+const index = json('data/grammar/index.json'), ukIndex = json('i18n/uk/grammar/index.json');
+const topics = index.items.map(i => json(`data/grammar/${i.id}.json`));
+const uk = index.items.map(i => json(`i18n/uk/grammar/${i.id}.json`));
+const own = t => PARTS.flatMap(p => t[p]).filter(x => !x.p.includes(':'));
+
+/* ── Род слов: словарь курса, а чего там нет — проверенный список ── */
+const gender = {};
+for (const w of json('data/vocab/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
+for (const w of json('data/compounds/index.json').items) if (w.a) (gender[w.w] ??= new Set()).add(w.a);
+const MORE = {
+  der: 'Vermieter Mieter Bäcker Schmetterling Tourismus Junge Weg Führerschein Ball Stift Hausschlüssel Opa Enkel Patient Schüler Ausweis Haustürschlüssel Küchentisch Küchenschrank Kleiderschrank Autoschlüssel Wohnungsschlüssel Apfelsaft Kinderarzt Freundschaftspreis Informationsabend Arbeitgeber Geburtstagskuchen Milchkaffee Apfelkuchen Schlüssel Tisch',
+  die: 'Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne',
+  das: 'Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen'
+};
+for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
+  assert(!gender[w] || gender[w].has(a), `${w}: в словаре ${[...gender[w] || []]}, здесь ${a}`);
+  (gender[w] ??= new Set()).add(a);
+}
+// Что говорит артикль о роде: в именительном и в винительном
+const NOM = { der: 'der', die: 'die', das: 'das' };
+const AKK = { den: 'der', einen: 'der', keinen: 'der', meinen: 'der', die: 'die', eine: 'die', keine: 'die', meine: 'die', das: 'das', ein: 'das', kein: 'das', mein: 'das' };
+
+const LIFE = 40;
+topics.forEach((t, n) => {
+  const where = t.id;
+  assert.deepEqual([t.repeat.length, t.mix.length, t.solo.length], [3, 5, 5], where);
+  assert(t.carousel.length >= 10 && t.carousel.length <= 12, where + ': карусель');
+  assert(own(t).length >= LIFE, `${where}: своих фраз ${own(t).length}, нужно ${LIFE}`);
+  assert(t.more.length >= 3 && t.more.length <= 5 && t.table.length > 2 && t.term, where + ': подробнее');
+  assert(t.table.every(r => r.length === t.table[0].length), where + ': таблица');
+  assert(t.toon.length >= 4 && t.toon.length <= 7, where + ': мультик около 15 секунд');
+  assert(t.lessons.length >= 1 && t.lessons.length <= 3, where);
+  for (const l of t.lessons) assert(fs.existsSync(path.join(root, `lessons/${l.id.replace('-', '/lesson-')}/index.html`)), l.id);
+  // со второй темы треть «Не перепутай» — из прошлых
+  assert.equal(t.mix.filter(x => x.p.includes(':')).length, n ? 2 : 0, where + ': прошлые темы');
+  assert(t.mix.some(x => x.k === 'm'), where + ': задание на понимание');
+
+  // в мультике звучит то, что показано
+  for (const f of t.toon) if (f.de) {
+    const shown = f.t.map(c => (c.j ? '' : ' ') + c.s).join('').trim(), bare = v => v.replace(/[.?!]/g, '').trim();
+    assert.equal(bare(shown), bare(f.de), where + ': кадр и озвучка');
+  }
+
+  const texts = own(t).filter(x => x.k !== 'm').map(x => x.de);
+  assert.equal(new Set(texts).size, texts.length, where + ': повтор: ' + texts.filter((x, i) => texts.indexOf(x) !== i));
+  // после ошибки и в разминке хватает других фраз
+  for (const p of Object.keys(t.why).filter(p => !p.includes(':'))) assert(M.pool(t, p).length >= 4, `${where} ${p}: мало фраз`);
+
+  for (const x of PARTS.flatMap(p => t[p])) {
+    const say = `${where}: ${x.de}`;
+    assert(t.why[x.p], say + ' — нет объяснения');
+    assert(x.de.split(/\s+/).length <= 12, say + ' — длинно');
+    assert(!/[А-Яа-яЁё]/.test(x.de) && !/ {2}|[{}|/~*^_&]/.test(x.de), say);
+    if (x.k === 'b') {
+      assert.equal(M.judge(x, x.c.map(c => c[0])), 'own', say);
+      const { good } = M.orders(x);
+      for (const o of good) {
+        const words = o.split('|').filter(w => !x.c.some(c => c[1] === 'c' && c[0] === w)), verb = x.c.find(c => c[1] === 'v')[0];
+        assert.equal(words.indexOf(verb), x.end === '?' ? 0 : 1, `${say} — глагол не на месте: ${o}`);
+      }
+      for (const w of x.x || []) assert(!x.c.some(c => c[0] === w), say + ' — лишняя плашка совпала');
+    }
+    if (x.k === 'f' || x.k === 'm') assert.equal(new Set(x.o).size, x.o.length, say);
+    if (x.k === 'f') assert(x.de === x.a + x.o[0] + x.z && x.o.length >= 2, say);
+    if (x.k === 'c') {
+      assert(x.cut.length && x.w.length - 1 <= 4 && x.cut.every(i => i < x.w.length - 1), say);
+      assert(gender[x.w.join('')]?.has(x.art), `${say} — артикль`);
+      assert(x.parts.split(' + ').pop().split(' ')[0] === x.art, `${say} — артикль не от последнего слова`);
+    }
+    // артикль в пропуске совпадает с родом слова, и только один вариант подходит
+    if (x.k === 'f') {
+      const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], art = x.o[0].toLowerCase();
+      const own = x.p.split(':').pop(), map = where === 'a1-akkusativ' && own !== 'er' || x.p.startsWith('a1-akkusativ:') ? AKK : NOM;
+      if (noun && (NOM[art] || AKK[art])) {
+        const nominative = own === 'wer' && art === 'der';
+        const want = (nominative ? NOM : map)[art];
+        assert(gender[noun], `${say} — рода «${noun}» нет в списках`);
+        assert(gender[noun].has(want), `${say} — «${noun}»: ${[...gender[noun]]}`);
+        const same = x.o.filter(o => gender[noun].has((nominative ? NOM : map)[o.toLowerCase()]));
+        assert.equal(same.length, 1, `${say} — подходит не один вариант: ${same}`);
+      }
+      const full = /^(Der|Die|Das) $/.exec(x.a);
+      if (full && !/ /.test(x.o[0])) assert(gender[x.o[0]]?.has(full[1].toLowerCase()), `${say} — артикль у «${x.o[0]}»`);
+    }
+  }
+
+  // Карусель: от фразы к фразе меняется один кусок (артикль меняется вместе со словом)
+  const bits = x => (x.k === 'b' ? [x.c.filter(c => /[ve]/.test(c[1])).map(c => c[0]).join('+'), ...x.c.filter(c => !/[ve]/.test(c[1])).map(c => c[0])]
+    : x.k === 'f' ? (x.a + x.z).trim().split(/\s+/) : null);
+  t.carousel.slice(1).forEach((x, i) => {
+    const a = bits(t.carousel[i]), b = bits(x);
+    if (!a || !b) return;
+    const fresh = b.filter(w => !a.includes(w));
+    assert(fresh.length <= 1 && Math.abs(a.length - b.length) <= 1, `${where}: меняется не один кусок: «${t.carousel[i].de}» → «${x.de}»`);
+  });
+
+  // Украинский: то же строение, всё переведено
+  const shape = v => JSON.parse(JSON.stringify(v, (k, y) => (['ru', 'q', 'title', 'rule', 'note', 'term', 'more', 'table', 'why', 'c', 't', 'g'].includes(k) && k !== 'c' ? (Array.isArray(y) ? y.length : undefined) : k === 'c' && typeof y === 'string' ? undefined : k === 'o' && y.some(s => /[А-Яа-яіїє]/.test(s)) ? y.length : y)));
+  assert.deepEqual(shape(uk[n]), shape(t), where + ': украинский другой формы');
+  const strings = v => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+  for (const s of strings(uk[n])) assert(!/[ыэъё]/i.test(s), `${where} uk: ${s}`);
+  const ruText = [t.rule, t.note, t.term, ...t.more, ...Object.values(t.why), ...t.toon.map(f => f.c)];
+  const ukText = [uk[n].rule, uk[n].note, uk[n].term, ...uk[n].more, ...Object.values(uk[n].why), ...uk[n].toon.map(f => f.c)];
+  ruText.forEach((s, i) => { if (s && s.length > 40) assert.notEqual(s, ukText[i], `${where} uk не переведено: ${s}`); });
+  // Термины — только в «Подробнее»
+  for (const s of [t.title, t.rule, t.note, ...Object.values(t.why), ...t.toon.map(f => f.c)]) {
+    assert(!/akkusativ|dativ|nominativ|imperativ|винительн|именительн|падеж|модальн|инфинитив/i.test(s || ''), `${where}: термин — ${s}`);
+    assert((s || '').split(/[.!?:](?:\s|$)/).every(p => p.split(/\s+/).filter(w => /[\p{L}]/u.test(w)).length <= 12), `${where}: предложение длиннее 12 слов — ${s}`);
+  }
+});
+assert.deepEqual(ukIndex.items.map(i => i.id), index.items.map(i => i.id));
+assert(index.groups.every(g => index.items.some(i => i.g === g.id)), 'пустых подвкладок нет');
+
+/* ── Порядок слов ── */
+const find = de => topics.flatMap(own).find(x => x.de === de);
+const heute = find('Heute trinke ich Kaffee.');
+for (const [order, verdict] of [['heute trinke ich Kaffee', 'own'], ['ich trinke heute Kaffee', 'good'], ['Kaffee trinke ich heute', 'good'],
+  ['ich trinke Kaffee heute', 'loose'], ['heute ich trinke Kaffee', 'wrong'], ['trinke ich heute Kaffee', 'wrong'], ['heute trinke Kaffee ich', 'wrong']]) assert.equal(M.judge(heute, order.split(' ')), verdict, order);
+const kann = find('Ich kann heute nicht kommen.');
+assert.equal(M.judge(kann, ['ich', 'kann', 'nicht', 'kommen', 'heute']), 'wrong');
+assert.equal(M.judge(kann, ['heute', 'kann', 'ich', 'nicht', 'kommen']), 'good');
+
+/* ── Разминка ── */
+const now = new Date(2026, 11, 31, 12).getTime(), DAY = 86400000, day = Review.today(now);
+const two = topics.slice(0, 2), prog = { t: {}, p: {} };
+for (const t of two) for (const p of Object.keys(t.why).filter(p => !p.includes(':'))) prog.p[t.id + ':' + p] = M.answer(undefined, p !== 'frage', now);
+assert.equal(prog.p['a1-verb2:zeit'].d, Review.addDays(day, 1));
+let shown = [];
+for (let d = 1; d <= 3; d++) {
+  const at = now + d * DAY, list = M.warmup(two, prog, Review.today(at));
+  assert.equal(list.length, 12);
+  assert.equal(new Set(list.map(o => o.x.de)).size, 12, 'в разминке повтор');
+  assert(list.every((o, i) => !i || o.topic + o.x.p !== list[i - 1].topic + list[i - 1].x.p), 'один узор подряд');
+  assert(!list.some(o => shown.includes(o.x.de)), 'день ' + d + ': те же фразы');
+  shown.push(...list.map(o => o.x.de));
+  for (const o of list) { const k = o.topic + ':' + o.x.p; prog.p[k] = M.answer(prog.p[k], true, at); }
+}
+assert.equal(M.warmup(topics.slice(0, 1), { p: {} }, day).length, 12, 'хватает и одной темы');
+// Срок растёт раз в день, ошибка возвращает узор завтра
+let rec = M.answer(undefined, true, now);
+const same = M.answer(rec, true, now);
+assert.deepEqual([same.b, same.d, same.n], [rec.b, rec.d, 2]);
+rec = M.answer(rec, true, now + DAY);
+assert.equal(rec.d, Review.addDays(day, 1 + Review.INTERVALS[2]));
+rec = M.answer(rec, false, now + DAY);
+assert.deepEqual([rec.b, rec.d], [0, Review.addDays(day, 2)]);
+// После ошибки — тот же узор и другая фраза
+const used = new Set([heute.de]), back = M.another(topics[0], 'zeit', used);
+assert(back.p === 'zeit' && back.de !== heute.de);
+
+/* ── Вес: страница и тема без звука, сжатые, как их отдаёт GitHub Pages ── */
+const gz = f => require('node:zlib').gzipSync(fs.readFileSync(path.join(root, f))).length;
+const html = fs.readFileSync(path.join(root, 'grammar.html'), 'utf8');
+const files = ['grammar.html', 'i18n/uk/ui.js', 'data/access.json', 'data/grammar/index.json', ...[...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)/g)].map(m => m[1])];
+const page = files.reduce((s, f) => s + gz(f), 0), heavy = Math.max(...index.items.map(i => gz(`data/grammar/${i.id}.json`)));
+assert(page + heavy < 200 * 1024, `страница и тема: ${Math.round((page + heavy) / 1024)} КБ`);
+console.log(`PASS ${topics.length} grammar topics, ${topics.flatMap(own).length} phrases; page with a topic ${Math.round((page + heavy) / 1024)} KB`);

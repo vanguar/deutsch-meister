@@ -1,0 +1,88 @@
+group: cases
+lessons: a1-04 a1-06 a1-11
+title: Кого? Что? | Кого? Що?
+rule: Меняется только der: он становится den. | Змінюється лише der: він стає den.
+note: Так же ein → einen, kein → keinen, mein → meinen. Die и das не меняются. | Так само ein → einen, kein → keinen, mein → meinen. Die і das не змінюються.
+term: Винительный падеж (Akkusativ) | Знахідний відмінок (Akkusativ)
+more: По-русски меняется конец слова: «папа» — «папу». По-немецки меняется артикль: der Vater — den Vater. | Українською змінюється кінець слова: «тато» — «тата». Німецькою змінюється артикль: der Vater — den Vater.
+more: Den показывает, на кого направлено действие. Поэтому слова можно поменять местами: Den Vater sucht der Sohn. | Den показує, на кого спрямована дія. Тому слова можна поміняти місцями: Den Vater sucht der Sohn.
+more: После ist артикль не меняется: Das ist der Schlüssel. | Після ist артикль не змінюється: Das ist der Schlüssel.
+more: После es gibt и für тоже den: Es gibt einen Balkon. | Після es gibt і für теж den: Es gibt einen Balkon.
+more: У нескольких мужских слов растёт и хвостик: der Herr — den Herrn, der Kollege — den Kollegen. | У кількох чоловічих слів росте й хвостик: der Herr — den Herrn, der Kollege — den Kollegen.
+table: кто? что? ; кого? что? | хто? що? ; кого? що?
+table: der Schlüssel ; den Schlüssel | der Schlüssel ; den Schlüssel
+table: ein, kein, mein Schlüssel ; einen, keinen, meinen Schlüssel | ein, kein, mein Schlüssel ; einen, keinen, meinen Schlüssel
+table: die, eine Lampe ; die, eine Lampe | die, eine Lampe ; die, eine Lampe
+table: das, ein Haus ; das, ein Haus | das, ein Haus ; das, ein Haus
+pat der: Ищу, вижу, беру — кого? что? Здесь der превращается в den. | Шукаю, бачу, беру — кого? що? Тут der перетворюється на den.
+pat ein: Кого? что? У слов с der хвостик -en: einen, keinen, meinen. | Кого? що? У слів із der хвостик -en: einen, keinen, meinen.
+pat gleich: Die и das не меняются. Eine и ein при них тоже остаются как были. | Die і das не змінюються. Eine та ein при них теж лишаються як були.
+pat wer: Кто делает — der. Кого, что — den. Место в фразе не важно. | Хто діє — der. Кого, що — den. Місце у фразі не важливе.
+
+== toon
+d.der=Der s.der=Sohn sucht.v:2=sucht e.der=den v.der=Vater | Der Sohn sucht den Vater. | Сын ищет отца. Der — кто ищет, den — кого. | Син шукає батька. Der — хто шукає, den — кого.
+e.der=Den v.der=Vater sucht.v:2=sucht d.der=der s.der=Sohn | Den Vater sucht der Sohn. | Слова поменялись местами. Но ищет всё равно сын. | Слова помінялися місцями. Але шукає однаково син.
+d.der=Der v.der=Vater sucht.v:2=sucht e.der=den s.der=Sohn | Der Vater sucht den Sohn. | А теперь поменялись der и den. Ищет уже отец. | А тепер помінялися der і den. Шукає вже батько.
+d.der=Der v.der=Vater sucht.v:2=sucht e.die=die s.die=Tochter | Der Vater sucht die Tochter. | С die ничего не происходит. | З die нічого не відбувається.
+d.der=Der v.der=Vater sucht.v:2=sucht e.das=das s.das=Kind | Der Vater sucht das Kind. | С das тоже. Меняется только der. | З das теж. Змінюється лише der.
+
+== repeat
+der | Ich suche {den|der|das} Schlüssel. | Я ищу ключ. | Я шукаю ключ.
+ein | Ich habe {einen|ein|eine} Termin. | У меня назначена встреча. | У мене призначена зустріч.
+gleich | Ich kaufe {die|den|der} Lampe. | Я покупаю лампу. | Я купую лампу.
+
+== carousel
+der | Ich suche {den|der|die} Bus. | Я ищу автобус. | Я шукаю автобус.
+der | Ich sehe {den|der|die} Bus. | Я вижу автобус. | Я бачу автобус.
+gleich | Ich sehe {die|den|der} Straßenbahn. | Я вижу трамвай. | Я бачу трамвай.
+gleich | Ich sehe {das|den|der} Haus. | Я вижу дом. | Я бачу будинок.
+gleich | Ich kaufe {das|den|der} Haus. | Я покупаю дом. | Я купую будинок.
+der | Ich kaufe {den|der|das} Tisch. | Я покупаю этот стол. | Я купую цей стіл.
+ein | Ich kaufe {einen|ein|eine} Tisch. | Я покупаю стол, какой-нибудь. | Я купую стіл, якийсь.
+ein | Ich brauche {einen|ein|eine} Tisch. | Мне нужен стол. | Мені потрібен стіл.
+ein | Ich brauche {einen|ein|eine} Termin. | Мне нужно назначить встречу. | Мені потрібно призначити зустріч.
+gleich | Ich brauche {eine|einen|ein} Lampe. | Мне нужна лампа. | Мені потрібна лампа.
+gleich | Ich habe {eine|einen|ein} Lampe. | У меня есть лампа. | У мене є лампа.
+gleich | Ich habe {keine|keinen|kein} Lampe. | У меня нет лампы. | У мене немає лампи.
+
+== mix
+wer | ? Den Vater sucht der Sohn. | Кто кого ищет? ; Сын ищет отца ; Отец ищет сына | Хто кого шукає? ; Син шукає батька ; Батько шукає сина
+ein | Ich habe {einen|ein|eine} Bruder. | У меня есть брат. | У мене є брат.
+gleich | Die Mutter sucht {das|den|der} Kind. | Мама ищет ребёнка. | Мама шукає дитину.
+a1-artikel:er | {Der|Die|Das} Kellner bringt den Kaffee. | Официант приносит кофе. | Офіціант приносить каву.
+a1-verb2:objekt | den Kaffee / *trinke / ^ich / ~zu Hause. | Кофе я пью дома. | Каву я п'ю вдома.
+
+== solo
+der | Ich kenne {den|der|das} Weg. | Я знаю дорогу. | Я знаю дорогу.
+ein | Ich brauche {einen|ein|eine} Arzt. | Мне нужен врач. | Мені потрібен лікар.
+ein | Ich habe {keinen|kein|keine} Führerschein. | У меня нет водительских прав. | Я не маю водійських прав.
+gleich | Wir kaufen {eine|einen|ein} Waschmaschine. | Мы покупаем стиральную машину. | Ми купуємо пральну машину.
+wer | {Den|Der} Ball fängt der Hund. | Мяч ловит собака. | М'яч ловить собака.
+
+== extra
+der | Siehst du {den|der|das} Hund? | Ты видишь собаку? | Ти бачиш собаку?
+der | Ich nehme {den|der|das} Kuchen. | Я возьму пирог. | Я візьму пиріг.
+der | Wir besuchen {den|der|das} Onkel. | Мы навещаем дядю. | Ми відвідуємо дядька.
+der | Kennst du {den|der|das} Film? | Ты знаешь этот фильм? | Ти знаєш цей фільм?
+der | Das Kind isst {den|der|das} Apfel. | Ребёнок ест яблоко. | Дитина їсть яблуко.
+der | Ich bringe {den|der|das} Müll raus. | Я выношу мусор. | Я виношу сміття.
+ein | Ich möchte {einen|ein|eine} Kaffee. | Мне, пожалуйста, кофе. | Мені, будь ласка, каву.
+ein | Hast du {einen|ein|eine} Stift? | У тебя есть ручка? | У тебе є ручка?
+ein | Ich habe {keinen|kein|keine} Hunger. | Мне не хочется есть. | Мені не хочеться їсти.
+ein | Wir haben {keinen|kein|keine} Balkon. | У нас нет балкона. | У нас немає балкона.
+ein | Ich suche {meinen|mein} Koffer. | Я ищу свой чемодан. | Я шукаю свою валізу.
+ein | Ich rufe {meinen|mein|meine} Bruder an. | Я звоню своему брату. | Я телефоную своєму братові.
+ein | Haben Sie {einen|ein|eine} Ausweis? | У вас есть удостоверение? | У вас є посвідчення?
+gleich | Ich bezahle {die|den|der} Rechnung. | Я оплачиваю счёт. | Я оплачую рахунок.
+gleich | Wir mieten {eine|einen|ein} Wohnung. | Мы снимаем квартиру. | Ми винаймаємо квартиру.
+gleich | Ich lese {das|den|der} Buch. | Я читаю книгу. | Я читаю книгу.
+gleich | Meine Schwester hat {ein|einen|eine} Kind. | У моей сестры есть ребёнок. | Моя сестра має дитину.
+gleich | Ich habe {keine|keinen|kein} Zeit. | У меня нет времени. | Я не маю часу.
+gleich | Machst du {das|den|der} Fenster zu? | Ты закроешь окно? | Ти зачиниш вікно?
+gleich | Ich finde {meine|meinen|mein} Brille nicht. | Я не могу найти свои очки. | Я не можу знайти свої окуляри.
+wer | ? Den Hund sieht der Mann. | Кто кого видит? ; Мужчина видит собаку ; Собака видит мужчину | Хто кого бачить? ; Чоловік бачить собаку ; Собака бачить чоловіка
+wer | ? Der Hund sieht den Mann. | Кто кого видит? ; Собака видит мужчину ; Мужчина видит собаку | Хто кого бачить? ; Собака бачить чоловіка ; Чоловік бачить собаку
+wer | ? Den Chef fragt der Kollege. | Кто спрашивает? ; Коллега ; Начальник | Хто питає? ; Колега ; Начальник
+wer | {Den|Der} Arzt ruft der Patient an. | Врачу звонит пациент. | Лікареві телефонує пацієнт.
+wer | {Der|Den} Lehrer fragt den Schüler. | Учитель спрашивает ученика. | Учитель запитує учня.
+wer | {Den|Der} Opa besucht der Enkel. | Дедушку навещает внук. | Дідуся відвідує онук.

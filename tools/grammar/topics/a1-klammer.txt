@@ -1,0 +1,86 @@
+group: order
+lessons: a1-17 a1-06 a2-02
+title: Второе действие — в самый конец | Друга дія — у самий кінець
+rule: Kann, muss, will стоят вторыми. А само действие уходит в самый конец. | Kann, muss, will стоять другими. А сама дія йде в самий кінець.
+term: Рамка предложения (Satzklammer) с модальными глаголами | Рамка речення (Satzklammer) з модальними дієсловами
+more: По-русски «могу прийти» стоит рядом: «Я могу прийти сегодня». По-немецки эти слова расходятся: Ich kann heute kommen. | Українською «можу прийти» стоїть поруч: «Я можу прийти сьогодні». Німецькою ці слова розходяться: Ich kann heute kommen.
+more: Получается рамка: kann открывает её, kommen закрывает. Всё остальное лежит внутри. | Виходить рамка: kann відкриває її, kommen закриває. Усе решта лежить усередині.
+more: Слово в конце не меняется: kommen, arbeiten, bezahlen. Меняется только первое: ich kann, wir können. | Слово в кінці не змінюється: kommen, arbeiten, bezahlen. Змінюється лише перше: ich kann, wir können.
+more: Частица zu здесь не нужна: ich muss arbeiten. | Частка zu тут не потрібна: ich muss arbeiten.
+more: du musst nicht — «тебе не обязательно», а «тебе нельзя» — du darfst nicht. | du musst nicht — «тобі не обов'язково», а «тобі не можна» — du darfst nicht.
+table: кто ; können ; müssen ; wollen ; möchte | хто ; können ; müssen ; wollen ; möchte
+table: ich ; kann ; muss ; will ; möchte | ich ; kann ; muss ; will ; möchte
+table: du ; kannst ; musst ; willst ; möchtest | du ; kannst ; musst ; willst ; möchtest
+table: er, sie, es ; kann ; muss ; will ; möchte | er, sie, es ; kann ; muss ; will ; möchte
+table: ihr ; könnt ; müsst ; wollt ; möchtet | ihr ; könnt ; müsst ; wollt ; möchtet
+table: wir, sie, Sie ; können ; müssen ; wollen ; möchten | wir, sie, Sie ; können ; müssen ; wollen ; möchten
+pat modal: Kann, muss, will стоят вторыми, а действие закрывает фразу в самом конце. | Kann, muss, will стоять другими, а дія закриває фразу в самому кінці.
+pat nicht: Слово nicht стоит перед действием, а действие — в самом конце. | Слово nicht стоїть перед дією, а дія — у самому кінці.
+pat vorn: Впереди другое слово, но kann или muss всё равно второе. Действие — в конце. | Попереду інше слово, але kann або muss однаково друге. Дія — у кінці.
+pat frage: В вопросе kann или darf первое, а действие остаётся в конце. | У запитанні kann або darf перше, а дія залишається в кінці.
+
+== toon
+ich=Ich komme.v:2=komme heute=heute | Ich komme heute. | Одно действие. Оно второе. | Одна дія. Вона друга.
+ich=Ich kann.v:2=kann komme.e:?=kommen heute=heute | - | Приходит kann и занимает второе место. | Приходить kann і займає друге місце.
+ich=Ich kann.v:2=kann heute=heute komme.e:конец/кінець=kommen | Ich kann heute kommen. | Kommen уезжает в самый конец. | Kommen від'їжджає в самий кінець.
+ich=Ich kann.v:2=kann heute=heute um=um_acht_Uhr komme.e:конец/кінець=kommen | Ich kann heute um acht Uhr kommen. | Новые слова ложатся внутрь. Конец не сдвинуть. | Нові слова лягають усередину. Кінець не зрушити.
+heute=Heute kann.v:2=kann ich=ich um=um_acht_Uhr komme.e:конец/кінець=kommen | Heute kann ich um acht Uhr kommen. | Heute вышло вперёд. Рамка держится. | Heute вийшло вперед. Рамка тримається.
+kann.v:1=Kann ich=ich heute=heute komme.e:конец/кінець=kommen q=? | Kann ich heute kommen? | Вопрос: kann первое, kommen всё равно последнее. | Запитання: kann перше, kommen однаково останнє.
+
+== repeat
+nicht | ^ich / *kann / heute / _nicht / +kommen. | Я не могу сегодня прийти. | Я не можу сьогодні прийти.
+modal | ^ich / *muss / morgen / +arbeiten. | Мне надо завтра работать. | Мені треба завтра працювати.
+modal | ^ich / *möchte / einen Kaffee / +bestellen. | Мне хочется заказать кофе. | Мені хочеться замовити каву.
+
+== carousel
+modal | ^ich / *muss / heute / +arbeiten. | Мне надо сегодня работать. | Мені треба сьогодні працювати.
+modal | ^ich / *muss / heute / +lernen. | Мне надо сегодня учиться. | Мені треба сьогодні вчитися.
+modal | ^ich / *muss / heute / +kochen. | Мне надо сегодня готовить. | Мені треба сьогодні готувати.
+modal | ^ich / *muss / am Abend / +kochen. | Мне надо вечером готовить. | Мені треба ввечері готувати.
+modal | ^ich / *will / am Abend / +kochen. | Я хочу вечером готовить. | Я хочу ввечері готувати.
+modal | ^ich / *will / am Abend / +tanzen. | Я хочу вечером танцевать. | Я хочу ввечері танцювати.
+modal | ^ich / *will / am Samstag / +tanzen. | Я хочу в субботу танцевать. | Я хочу в суботу танцювати.
+modal | ^ich / *möchte / am Samstag / +tanzen. | Мне хотелось бы в субботу потанцевать. | Мені хотілося б у суботу потанцювати.
+modal | ^ich / *möchte / am Samstag / +ausschlafen. | Мне хотелось бы в субботу выспаться. | Мені хотілося б у суботу виспатися.
+vorn | am Samstag / *möchte / ^ich / +ausschlafen. | В субботу мне хотелось бы выспаться. | У суботу мені хотілося б виспатися.
+vorn | am Samstag / *kann / ^ich / +ausschlafen. | В субботу я могу выспаться. | У суботу я можу виспатися.
+frage | *kann / ^ich / am Samstag / +ausschlafen? | Могу я в субботу выспаться? | Чи можу я в суботу виспатися?
+
+== mix
+modal | Ich muss heute {lange arbeiten|arbeiten lange}. | Мне надо сегодня долго работать. | Мені треба сьогодні довго працювати.
+frage | ? Darf ich hier parken? | О чём спрашивают? ; Можно ли здесь поставить машину ; Где находится парковка | Про що питають? ; Чи можна тут поставити машину ; Де розташована парковка
+nicht | ^mein Sohn / *kann / _noch / _nicht / +lesen. | Мой сын ещё не умеет читать. | Мій син ще не вміє читати.
+a1-verb2:zeit | nächste Woche / *habe / ^ich / Urlaub. | На следующей неделе у меня отпуск. | Наступного тижня в мене відпустка.
+a1-verb2:konj | Ich möchte kommen, aber {ich habe|habe ich} keine Zeit. | Мне хочется прийти, но у меня нет времени. | Мені хочеться прийти, але я не маю часу.
+
+== solo
+modal | ^ich / *muss / ~zur Post / +gehen. | Мне надо сходить на почту. | Мені треба сходити на пошту. | x=gehe
+vorn | um acht Uhr / *müssen / ^die Kinder / +schlafen. | В восемь часов дети должны спать. | О восьмій годині діти мають спати. | x=muss
+frage | *können / ^Sie / bitte / langsam / +sprechen? | Вы можете, пожалуйста, говорить медленно? | Ви можете, будь ласка, говорити повільно?
+nicht | ^ich / *kann / die Adresse / _nicht / +finden. | Я не могу найти адрес. | Я не можу знайти адресу. | x=finde
+modal | ^wir / *möchten / eine Wohnung / +mieten. | Мы хотели бы снять квартиру. | Ми хотіли б винайняти квартиру.
+
+== extra
+modal | ^ich / *muss / ~um sechs Uhr / +aufstehen. | Мне надо встать в шесть часов. | Мені треба встати о шостій годині.
+modal | ^wir / *wollen / eine Pizza / +bestellen. | Мы хотим заказать пиццу. | Ми хочемо замовити піцу.
+modal | ^du / *kannst / hier / +sitzen. | Ты можешь здесь сидеть. | Ти можеш тут сидіти.
+modal | ^ich / *soll / viel Wasser / +trinken. | Мне велели пить много воды. | Мені сказали пити багато води.
+modal | ^meine Tochter / *möchte / _Ärztin / +werden. | Моя дочь хочет стать врачом. | Моя дочка хоче стати лікаркою.
+modal | ^ich / *muss / ~zum Arzt / +gehen. | Мне надо пойти к врачу. | Мені треба піти до лікаря.
+nicht | ^ich / *kann / _nicht / +schlafen. | Я не могу спать. | Я не можу спати.
+nicht | ^wir / *können / ~am Montag / _nicht / +kommen. | Мы не можем прийти в понедельник. | Ми не можемо прийти в понеділок.
+nicht | ^du / *musst / heute / _nicht / +kochen. | Тебе сегодня не обязательно готовить. | Тобі сьогодні не обов'язково готувати.
+nicht | ^Sie / *dürfen / hier / _nicht / +rauchen. | Вам нельзя здесь курить. | Вам не можна тут курити.
+nicht | ^ich / *will / _nicht / +warten. | Я не хочу ждать. | Я не хочу чекати.
+nicht | ^man / *darf / hier / _nicht / +parken. | Здесь нельзя парковаться. | Тут не можна паркуватися.
+vorn | heute / *muss / ^ich / +einkaufen. | Сегодня мне надо сходить за покупками. | Сьогодні мені треба піти по покупки.
+vorn | am Wochenende / *wollen / ^wir / +wandern. | В выходные мы хотим пойти в поход. | На вихідних ми хочемо піти в похід.
+vorn | hier / *kann / ^man / gut / +essen. | Здесь можно вкусно поесть. | Тут можна смачно поїсти.
+vorn | sonntags / *darf / ^man / _nicht / +bohren. | По воскресеньям нельзя сверлить. | У неділю не можна свердлити.
+vorn | morgen / *soll / ^es / +regnen. | Завтра, говорят, будет дождь. | Завтра, кажуть, буде дощ.
+frage | *können / ^Sie / mir / +helfen? | Вы можете мне помочь? | Ви можете мені допомогти?
+frage | *darf / ^ich / hier / +sitzen? | Можно мне здесь сидеть? | Можна мені тут сидіти?
+frage | *möchten / ^Sie / etwas / +trinken? | Хотите что-нибудь выпить? | Хочете чогось випити?
+frage | *kann / ^ich / mit Karte / +bezahlen? | Могу я заплатить картой? | Чи можу я заплатити карткою?
+frage | *müssen / ^wir / lange / +warten? | Нам придётся долго ждать? | Нам доведеться довго чекати?
+frage | *wollt / ^ihr / auch / +mitkommen? | Вы тоже хотите пойти с нами? | Ви теж хочете піти з нами?

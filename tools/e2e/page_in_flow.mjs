@@ -15,7 +15,7 @@ await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
     if (performance.now() < 3000) requestAnimationFrame(f); })(); })()` });
 await c.go(B + '/404.html', 300);
 await c.ev(`localStorage.setItem('dm_theme','light');localStorage.setItem('tg_welcomed','1')`);
-for (const p of ['index.html', 'lessons/a1/lesson-05/index.html', 'books.html', 'news.html', 'dialogs.html', 'fahrschule.html', 'laender.html', 'history.html', 'holidays.html', 'idioms.html', 'kino.html', 'lid.html', 'review.html']) {
+for (const p of ['index.html', 'lessons/a1/lesson-05/index.html', 'books.html', 'news.html', 'dialogs.html', 'fahrschule.html', 'laender.html', 'history.html', 'holidays.html', 'idioms.html', 'grammar.html', 'kino.html', 'lid.html', 'review.html']) {
   await c.go(B + '/' + p, 1500);                 // первый заход наполняет кэш
   c.events.length = 0;
   await c.send('Page.reload'); await c.wait(3300);

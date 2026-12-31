@@ -57,7 +57,7 @@
   var isDialogs = /(dialogs|fahrschule|laender|history|lid|review|idioms|kino)\.html$/.test(path);
   var isBooks = /books\.html$/.test(path);
   var isNews = /news\.html$/.test(path);
-  var isHome = !isLesson && !isDialogs && !/(books|news)\.html$/.test(path);
+  var isHome = !isLesson && !isDialogs && !/(books|news|grammar)\.html$/.test(path);
 
   var me = document.currentScript;
   var base = me ? me.getAttribute('src').replace(/js\/ar-trial\.js.*$/, '') : '';
@@ -207,6 +207,7 @@
     if (id) return !isReady(id);
     if (/(^|\/)books\.html(\?|#|$)/.test(href)) return !READY_BOOKS.length;
     if (/(^|\/)news\.html(\?|#|$)/.test(href)) return !READY_NEWS.length;
+    if (/(^|\/)grammar\.html(\?|#|$)/.test(href)) return true;   // раздел ещё не переведён
     return false;
   }
 

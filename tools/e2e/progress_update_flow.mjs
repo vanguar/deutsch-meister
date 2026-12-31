@@ -20,7 +20,7 @@ await c.go(B + '/404.html', 500);
 await c.ev(`(o => { localStorage.clear(); for (const k in o) localStorage.setItem(k, o[k]); localStorage.setItem('tg_welcomed', '1'); })(${JSON.stringify(seed)})`);
 
 console.log('1. Всё накопленное');
-for (const page of ['index', 'books', 'news', 'dialogs', 'fahrschule', 'laender', 'lid', 'review', 'holidays', 'history']) { await c.go(`${B}/${page}.html`, 1200); await update(); }
+for (const page of ['index', 'books', 'news', 'dialogs', 'fahrschule', 'laender', 'lid', 'review', 'holidays', 'history', 'grammar']) { await c.go(`${B}/${page}.html`, 1200); await update(); }
 const now = await J(`({ ...localStorage })`);
 const lost = Object.keys(seed).filter(k => !(k in now));
 ok(!lost.length, 'ни один ключ не пропал', lost);

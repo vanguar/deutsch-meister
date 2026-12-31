@@ -32,7 +32,8 @@ const CLOUD = {
   'dm_land_game': '12',
   'dm_lid_land': 'by',
   'dm_idioms': { seen: { wurst: now }, best: 8 },
-  'dm_kino': { seen: { 'tos-herz': now } }
+  'dm_kino': { seen: { 'tos-herz': now } },
+  'dm_grammar': { t: { 'a1-verb2': { s: 6, d: now }, 'a1-klammer': { s: 2, d: 0 } }, p: { 'a1-verb2:zeit': { b: 1, d: '2026-12-30', t: now, n: 4, s: '2026-12-29' } } }
 };
 const DEVICE = {
   'dm_exercise:': 'начатые упражнения урока; сданные секции — в облаке',
@@ -97,6 +98,11 @@ const M = require('../js/progress-model.js');
 const a = { scenes: { x: { roles: { A: 1 }, quiz: '2 / 5' } }, news: { n: 5 }, landQuiz: { by: 3 }, landGame: 4, lidLand: 'by' };
 const b = { scenes: { x: { roles: { B: 1 }, quiz: '4 / 5' } }, news: { n: 2, m: 1 }, landQuiz: { by: 8 }, landGame: 1 };
 assert.deepEqual(M.extra({ idioms: { seen: { a: 5 }, best: 3 } }, { idioms: { seen: { a: 2, b: 1 }, best: 9 } }).idioms, { seen: { a: 5, b: 1 }, best: 9 });
+{
+  const rec = (b, t, n) => ({ b, d: '2027-01-0' + (b + 1), t, n, s: '2026-12-31' });
+  assert.deepEqual(M.extra({ grammar: { t: { x: { s: 6, d: 5 } }, p: { 'x:a': rec(2, 10, 3) } } }, { grammar: { t: { x: { s: 2, d: 0 }, y: { s: 1, d: 0 } }, p: { 'x:a': rec(0, 20, 4) } } }).grammar,
+    { t: { x: { s: 6, d: 5 }, y: { s: 1, d: 0 } }, p: { 'x:a': rec(0, 20, 4) } }, 'грамматика: шаги — максимум, узор — последний ответ');
+}
 assert.deepEqual(M.extra(a, b), { scenes: { x: { roles: { A: 1, B: 1 }, quiz: '4 / 5' } }, news: { m: 1, n: 5 }, landQuiz: { by: 8 }, landGame: 4, lidLand: 'by' });
 assert.deepEqual(M.extra(M.extra(a, b), b), M.extra(b, a));
 console.log('PASS best results of two devices are kept');

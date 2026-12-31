@@ -897,7 +897,8 @@ html.acc-page-locked .app { visibility: hidden; }
   border-top: 1px solid var(--border);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
 }
-.app-tabbar .lt-in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.app-tabbar .lt-in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.app-tabbar .lt-tab span { white-space: nowrap; }
 .app-tabbar .lt-tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   height: 64px; color: var(--text-muted); text-decoration: none;

@@ -19,7 +19,7 @@ const PAGES = [
   ['dialogs', `document.querySelectorAll('.dlg-tile').length > 0`], ['fahrschule', `!!document.querySelector('[data-unit="x-01"]')`],
   ['laender', `document.querySelectorAll('.ld-card').length === 16`], ['lid', `!document.getElementById('ldHub').hidden`],
   ['review', `!!document.querySelector('.app-tabbar')`], ['holidays', `document.querySelectorAll('.hd-days [data-holiday]').length > 0`],
-  ['history', `document.querySelectorAll('[data-history-open]').length > 0`]
+  ['history', `document.querySelectorAll('[data-history-open]').length > 0`], ['grammar', `document.querySelectorAll('.gm-card').length > 0`]
 ];
 await open('/404.html', 'true');
 await c.ev(`localStorage.setItem('dm_theme', 'dark'); localStorage.setItem('tg_welcomed', '1')`);
@@ -39,8 +39,8 @@ for (const [page, ready] of PAGES) for (const width of [320, 390, 1280]) {
       count: document.querySelectorAll('.app-tabbar').length, on: bar.querySelector('.on').textContent,
       tabs: [...bar.querySelectorAll('a')].map(a => a.getAttribute('href')).join(), hit: bar.contains(document.elementFromPoint(innerWidth / 2, r.top + 30)) };
   })()`);
-  ok(s.shown && s.bottom && s.hit && s.count === 1 && !s.hscroll && s.on === 'Главная' && s.gap >= 0
-    && s.tabs === 'index.html,index.html#course,index.html#dict,index.html#more', `${page} ${width}: панель внизу, текст над ней (зазор ${s.gap}px)`, s);
+  ok(s.shown && s.bottom && s.hit && s.count === 1 && !s.hscroll && s.on === (page === 'grammar' ? 'Грамматика' : 'Главная') && s.gap >= 0
+    && s.tabs === 'index.html,index.html#course,grammar.html,index.html#dict,index.html#more', `${page} ${width}: панель внизу, текст над ней (зазор ${s.gap}px)`, s);
   if (width === 390) await c.shot(`tabbar_${page}.png`);
   errors.push(...c.errors());
 }
@@ -84,7 +84,7 @@ for (const lang of ['uk', 'ar']) {
 }
 await c.ev(`localStorage.setItem('dm_lang', JSON.stringify({ lang: 'ru', ts: 1 }))`);
 await open('/news.html', PAGES[1][1]);
-await c.ev(`document.querySelectorAll('.lt-tab')[2].click()`);
+await c.ev(`document.querySelectorAll('.lt-tab')[3].click()`);
 ok(await waitFor(`location.pathname.endsWith('/index.html') && document.querySelector('[data-tab="dict"]')?.hidden === false`), '«Словарь» из новостей открывает словарь');
 errors.push(...c.errors());
 ok(errors.length === 0, 'нет ошибок JS', errors);
