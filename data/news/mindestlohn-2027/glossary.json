@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "w": {
+    "ab": "ab",
+    "aber": "aber",
+    "alle": "alle/alles",
+    "als": "als",
+    "angaben": "Angabe",
+    "auch": "auch",
+    "auf": "auf",
+    "ausnahmen": "Ausnahme",
+    "auszubildende": "Auszubildende",
+    "beispiel": "Beispiel",
+    "beschäftigten": "Beschäftigte",
+    "bis": "bis",
+    "bisher": "bisher",
+    "brutto": "brutto",
+    "bundesregierung": "Bundesregierung",
+    "cent": "Cent",
+    "danach": "danach",
+    "darf": "dürfen",
+    "das": "der/die/das",
+    "davon": "davon",
+    "dem": "der/die/das",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deutschland": "Deutschland",
+    "die": "der/die/das",
+    "durchschnitt": "Durchschnitt",
+    "ehrenamtliche": "Ehrenamtliche",
+    "einen": "ein/eine",
+    "einer": "ein/eine",
+    "es": "es",
+    "euro": "Euro",
+    "für": "für",
+    "gesetzliche": "gesetzlich",
+    "gibt": "geben",
+    "gilt": "gelten",
+    "grenze": "Grenze",
+    "grundsätzlich": "grundsätzlich",
+    "hat": "haben",
+    "höher": "hoch",
+    "ihn": "er",
+    "im": "in",
+    "in": "in",
+    "jahr": "Jahr",
+    "januar": "Januar",
+    "juni": "Juni",
+    "können": "können",
+    "lohn": "Lohn",
+    "machte": "machen",
+    "mehr": "mehr",
+    "menschen": "Mensch",
+    "millionen": "Million",
+    "mindestlohn": "Mindestlohn",
+    "mindestlohnkommission": "Mindestlohnkommission",
+    "minijob": "Minijob",
+    "minijobs": "Minijob",
+    "mit": "mit",
+    "monat": "Monat",
+    "nach": "nach",
+    "pro": "pro",
+    "profitieren": "profitieren",
+    "schritten": "Schritt",
+    "seit": "seit",
+    "selbstständige": "Selbstständige",
+    "setzte": "umsetzen (воплощать)",
+    "sieben": "sieben",
+    "sind": "sein",
+    "steigt": "steigen",
+    "stunde": "Stunde",
+    "um": "um",
+    "unabhängige": "unabhängig",
+    "und": "und",
+    "verdienen": "verdienen",
+    "verordnung": "Verordnung",
+    "vorschlag": "Vorschlag",
+    "waren": "sein",
+    "wer": "wer",
+    "wird": "werden",
+    "zu": "zu",
+    "zum": "zu",
+    "zwei": "zwei"
+  },
+  "l": {
+    "ab": {
+      "note": "Тж. отделяемая приставка: absteigen «слезать», abnehmen",
+      "pos": "предл.",
+      "ru": "от, с; прочь"
+    },
+    "aber": {
+      "ru": "но, однако",
+      "pos": "союз"
+    },
+    "alle/alles": {
+      "ru": "все; всё",
+      "pos": "мест."
+    },
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
+    },
+    "Angabe": {
+      "ru": "данные, сведения",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Angaben",
+      "note": "nach Angaben — по данным"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "Ausnahme": {
+      "ru": "исключение",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Ausnahmen"
+    },
+    "Auszubildende": {
+      "ru": "ученик на производстве",
+      "pos": "субст. прил.",
+      "decl": "der/die Auszubildende · ein Auszubildender / eine Auszubildende · die Auszubildenden",
+      "note": "разговорное сокращение — Azubi"
+    },
+    "Beispiel": {
+      "ru": "пример",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Beispiele",
+      "note": "zum Beispiel — например"
+    },
+    "Beschäftigte": {
+      "ru": "работник, занятый",
+      "pos": "субст. прил.",
+      "decl": "der/die Beschäftigte · ein Beschäftigter / eine Beschäftigte · die Beschäftigten"
+    },
+    "bis": {
+      "ru": "до; пока не",
+      "pos": "союз"
+    },
+    "bisher": {
+      "ru": "до сих пор, до этого",
+      "pos": "нареч."
+    },
+    "brutto": {
+      "ru": "до вычета налогов, брутто",
+      "pos": "нареч."
+    },
+    "Bundesregierung": {
+      "ru": "федеральное правительство",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Bundesregierungen"
+    },
+    "Cent": {
+      "ru": "цент",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Cent"
+    },
+    "danach": {
+      "ru": "затем, после этого",
+      "pos": "нареч."
+    },
+    "davon": {
+      "ru": "от этого, об этом",
+      "pos": "нареч."
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "Deutschland": {
+      "ru": "Германия",
+      "pos": "геогр."
+    },
+    "Durchschnitt": {
+      "ru": "среднее (значение)",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Durchschnitte",
+      "note": "im Durchschnitt — в среднем"
+    },
+    "dürfen": {
+      "ru": "сметь, иметь право",
+      "pos": "гл.",
+      "forms": "durfte · hat gedurft"
+    },
+    "Ehrenamtliche": {
+      "ru": "волонтёр",
+      "pos": "субст. прил.",
+      "decl": "der/die Ehrenamtliche · ein Ehrenamtlicher / eine Ehrenamtliche · die Ehrenamtlichen"
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "er": {
+      "ru": "он",
+      "pos": "мест.",
+      "note": "ihn — его, ihm — ему"
+    },
+    "es": {
+      "ru": "оно; это",
+      "pos": "мест."
+    },
+    "Euro": {
+      "ru": "евро",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Euro"
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "geben": {
+      "ru": "давать",
+      "pos": "гл.",
+      "forms": "gab · hat gegeben"
+    },
+    "gelten": {
+      "ru": "считаться; быть действительным",
+      "pos": "гл.",
+      "forms": "galt · hat gegolten",
+      "note": "als … gelten — считаться кем-то"
+    },
+    "gesetzlich": {
+      "ru": "установленный законом",
+      "pos": "прил."
+    },
+    "Grenze": {
+      "ru": "граница",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Grenzen"
+    },
+    "grundsätzlich": {
+      "ru": "в принципе, как правило",
+      "pos": "нареч."
+    },
+    "haben": {
+      "ru": "иметь; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "hoch": {
+      "ru": "высокий",
+      "pos": "прил.",
+      "forms": "hoch · höher · am höchsten"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "Jahr": {
+      "ru": "год",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Jahre"
+    },
+    "Januar": {
+      "ru": "январь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Januare"
+    },
+    "Juni": {
+      "ru": "июнь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "können": {
+      "ru": "мочь, уметь",
+      "pos": "гл.",
+      "forms": "konnte · hat gekonnt"
+    },
+    "Lohn": {
+      "ru": "зарплата",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Löhne"
+    },
+    "machen": {
+      "ru": "делать",
+      "pos": "гл.",
+      "forms": "machte · hat gemacht",
+      "note": "sich auf den Weg machen — отправиться в путь"
+    },
+    "mehr": {
+      "ru": "больше",
+      "pos": "нареч.",
+      "note": "В nicht/kein … mehr — больше не. Формально компаратив от viel"
+    },
+    "Mensch": {
+      "ru": "человек",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Menschen",
+      "decl": "n-Deklination: des Menschen · dem/den Menschen"
+    },
+    "Million": {
+      "ru": "миллион",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Millionen"
+    },
+    "Mindestlohn": {
+      "ru": "минимальная зарплата",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Mindestlöhne"
+    },
+    "Mindestlohnkommission": {
+      "ru": "комиссия по минимальной зарплате",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": null
+    },
+    "Minijob": {
+      "ru": "мини-джоб, подработка с небольшим заработком",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Minijobs"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "Monat": {
+      "ru": "месяц",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Monate"
+    },
+    "nach": {
+      "ru": "в, на, после, по",
+      "pos": "предл."
+    },
+    "pro": {
+      "ru": "в, за (на единицу)",
+      "pos": "предл.",
+      "note": "3,5 Kilometer pro Sekunde — 3,5 км в секунду"
+    },
+    "profitieren": {
+      "ru": "извлекать выгоду",
+      "pos": "гл.",
+      "forms": "profitierte · hat profitiert",
+      "note": "von etwas profitieren — выигрывать от чего-то"
+    },
+    "Schritt": {
+      "ru": "шаг",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Schritte"
+    },
+    "sein": {
+      "ru": "быть; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "war · ist gewesen"
+    },
+    "seit": {
+      "ru": "с (какого-то времени)",
+      "pos": "предл."
+    },
+    "Selbstständige": {
+      "ru": "самозанятый, предприниматель",
+      "pos": "субст. прил.",
+      "decl": "der/die Selbstständige · ein Selbstständiger / eine Selbstständige · die Selbstständigen"
+    },
+    "sieben": {
+      "ru": "семь",
+      "pos": "числ."
+    },
+    "steigen": {
+      "forms": "stieg · ist gestiegen",
+      "note": "im Zimmer auf und ab steigen — шагать по комнате взад-вперёд",
+      "pos": "гл.",
+      "ru": "подниматься; слезать"
+    },
+    "Stunde": {
+      "art": "die",
+      "note": "eine halbe Stunde — тж. о расстоянии: полчаса ходу",
+      "pl": "die Stunden",
+      "pos": "сущ.",
+      "ru": "час"
+    },
+    "um": {
+      "ru": "вокруг, в (о времени)",
+      "pos": "предл.",
+      "note": "um … zu — чтобы. Тж. отделяемая приставка: sich umsehen «оглядеться»"
+    },
+    "umsetzen (воплощать)": {
+      "ru": "воплощать, осуществлять",
+      "pos": "гл.",
+      "forms": "setzte um · hat umgesetzt"
+    },
+    "unabhängig": {
+      "ru": "независимый",
+      "pos": "прил."
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "verdienen": {
+      "ru": "зарабатывать; заслуживать",
+      "pos": "гл.",
+      "forms": "verdiente · hat verdient"
+    },
+    "Verordnung": {
+      "ru": "постановление",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Verordnungen"
+    },
+    "Vorschlag": {
+      "ru": "предложение",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Vorschläge"
+    },
+    "wer": {
+      "ru": "кто",
+      "pos": "мест."
+    },
+    "werden": {
+      "ru": "становиться",
+      "pos": "гл.",
+      "forms": "wurde · ist geworden",
+      "note": "Вспомогательный глагол будущего времени и пассива"
+    },
+    "zu": {
+      "ru": "к, в; слишком",
+      "pos": "предл.",
+      "note": "zur = zu der, zum = zu dem"
+    },
+    "zwei": {
+      "ru": "два",
+      "pos": "числ."
+    }
+  }
+}

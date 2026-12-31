@@ -1104,3 +1104,93 @@ META['koeln-karnevalsauftakt-2026'] = {
     },
 }
 ORDER.append('koeln-karnevalsauftakt-2026')
+
+
+META['roman-erste-bilder-2026'] = {
+    'title': 'Das Roman-Teleskop zeigt seine ersten Bilder',
+    'titleRu': 'Телескоп «Роман» показал первые снимки',
+    'rubric': 'astronomy',
+    'level': 'B1',
+    'levelNote': 'Перфект и претерит, Konjunktiv II в прошедшем (hätten … gebraucht), большие числа, лексика космоса.',
+    'published': '2026-12-07',
+    'added': '2026-12-31',
+    'source': 'NASA',
+    'sourceUrl': 'https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/',
+    'blurb': 'НАСА показало семь первых снимков нового космического телескопа. То, на что раньше ушло бы больше месяца, «Роман» снимает за девять часов.',
+    'license': 'Текст — адаптированный пересказ; фото и кадрированная обложка — NASA, STScI, Caltech/IPAC; обработка: Joseph DePasquale, Alyssa Pagan, Robert Hurt, Dario Fadda, Maxime Rizzo · https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/',
+    'figs': {
+        'carina': {'w': 1100, 'h': 619,
+                   'cap': 'Фрагмент первого снимка туманности Киля, сделанного телескопом «Роман».',
+                   'credit': 'NASA, STScI, Caltech/IPAC'},
+        'orion': {'w': 1100, 'h': 619,
+                  'cap': 'Туманность Ориона на снимке телескопа «Роман».',
+                  'credit': 'NASA, STScI, Caltech/IPAC'},
+    },
+}
+ORDER.append('roman-erste-bilder-2026')
+
+
+META['velociraptor-arten-2026'] = {
+    'title': 'Nicht eine, sondern vier Arten: Forschende ordnen den Velociraptor neu',
+    'titleRu': 'Не один вид, а четыре: учёные пересмотрели велоцираптора',
+    'rubric': 'science',
+    'level': 'B1–B2',
+    'levelNote': 'Придаточные с ob и относительные, сравнение als würde man …, лексика биологии.',
+    'published': '2026-12-07',
+    'added': '2026-12-31',
+    'source': 'PNAS · phys.org · Sci.News',
+    'sourceUrl': 'https://phys.org/news/2026-12-gobi-fossils-reveal-multiple-velociraptor.html',
+    'blurb': 'Окаменелости из пустыни Гоби десятилетиями считали одним видом. Новый статистический метод показал: за именем «велоцираптор», вероятно, скрывались четыре разных вида.',
+    'license': 'Текст — адаптированный пересказ; фото и кадрированная обложка «сражающихся динозавров» — Yuya Tamai · CC BY 2.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Fighting_dinosaurs_(2).jpg ; фото черепа — Thomas Cowart · CC BY 2.0 · Wikimedia Commons · https://commons.wikimedia.org/wiki/File:Velociraptor_skull_AMNH_6515.jpg · https://creativecommons.org/licenses/by/2.0/',
+    'figs': {
+        'kampf': {'w': 1100, 'h': 768,
+                  'cap': '«Сражающиеся динозавры»: велоцираптор и протоцератопс. Архивный снимок с выставки, 2014 год.',
+                  'credit': 'Yuya Tamai · CC BY 2.0 · Wikimedia Commons'},
+        'schaedel': {'w': 1080, 'h': 524,
+                     'cap': 'Череп Velociraptor mongoliensis из Американского музея естественной истории. Архивный снимок, 2008 год.',
+                     'credit': 'Thomas Cowart · CC BY 2.0 · Wikimedia Commons'},
+    },
+}
+ORDER.append('velociraptor-arten-2026')
+
+
+META['mindestlohn-2027'] = {
+    'title': 'Mindestlohn steigt 2027 auf 14,60 Euro',
+    'titleRu': 'Минимальная зарплата в Германии в 2027 году вырастет до 14,60 евро',
+    'rubric': 'economy',
+    'level': 'B1',
+    'levelNote': 'Сравнения с als, steigen auf, модальные глаголы dürfen и können, лексика работы и зарплаты.',
+    'published': '2026-12-21',
+    'added': '2026-12-31',
+    'source': 'Bundesregierung · Haufe',
+    'sourceUrl': 'https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010',
+    'blurb': 'С 1 января час работы в Германии стоит не меньше 14,60 евро. Вместе с минимальной зарплатой вырос и предел заработка для мини-джобов.',
+    'license': 'Текст — адаптированный пересказ; график — Deutsch Meister по данным правительства Германии.',
+    'figs': {
+        'bild': {'w': 960, 'h': 540,
+                 'cap': 'Минимальная зарплата в Германии: 13,90 евро в час в 2026 году и 14,60 евро в 2027 году.',
+                 'credit': 'Deutsch Meister · Bundesregierung'},
+    },
+}
+ORDER.append('mindestlohn-2027')
+
+
+META['merz-neujahrsansprache-2027'] = {
+    'title': 'Merz ruft in seiner Neujahrsansprache zu Geduld und Zuversicht auf',
+    'titleRu': 'Мерц в новогоднем обращении призвал к терпению и уверенности в будущем',
+    'rubric': 'events',
+    'level': 'B1–B2',
+    'levelNote': 'Косвенная речь с Konjunktiv I (erreiche, verstehe, dürfe), конструкция nicht … sondern, лексика политики.',
+    'published': '2026-12-31',
+    'added': '2026-12-31',
+    'source': 'ZDFheute · dpa · Reuters · AFP',
+    'sourceUrl': 'https://www.zdfheute.de/politik/deutschland/friedrich-merz-bundeskanzler-neujahrsansprache-fuer-2027-100.html',
+    'blurb': 'Канцлер Германии говорит о реформах, тревоге после земельных выборов и поддержке Украины и просит граждан набраться терпения.',
+    'license': 'Текст — адаптированный пересказ; фото и кадрированная обложка — Sandro Halank, Wikimedia Commons · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_–_Wahlabend_CDU_by_Sandro_Halank–025.jpg · https://creativecommons.org/licenses/by-sa/4.0/',
+    'figs': {
+        'merz': {'w': 675, 'h': 900,
+                 'cap': 'Фридрих Мерц в вечер выборов в бундестаг, 23 февраля 2025 года. Архивный снимок.',
+                 'credit': 'Sandro Halank, Wikimedia Commons · CC BY-SA 4.0'},
+    },
+}
+ORDER.append('merz-neujahrsansprache-2027')

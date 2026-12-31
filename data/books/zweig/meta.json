@@ -1,0 +1,24 @@
+{
+  "id": "zweig",
+  "title": "Die Legende der dritten Taube",
+  "titleRu": "Легенда о третьей голубке",
+  "author": "Stefan Zweig",
+  "level": "B2–C1",
+  "year": 1916,
+  "chapters": 4,
+  "words": 1284,
+  "minutes": 10,
+  "cover": "🕊️",
+  "source": "Projekt Gutenberg-DE, сборник «Legenden» (projekt-gutenberg.org), орфография приведена к современной норме",
+  "sourceUrl": "https://projekt-gutenberg.org/authors/stefan-zweig/books/legenden/chapter/5",
+  "license": "public domain",
+  "yearNote": "1916 — написана в феврале и впервые напечатана в декабре 1916 года в журнале «Der Bildermann» (Берлин). Стефан Цвейг умер 22 февраля 1942 года: в Германии и ЕС его тексты в общественном достоянии с 1 января 2013 года.",
+  "levelNote": "B2–C1: текст короткий, но это поэтическая проза — длинные предложения, перестановки (der dritten Taube Reise und Geschick), книжные слова (künden, harren, Schwinge, Woge), Konjunktiv I в пересказе и сравнения als bräche / als wolle. Сюжет простой. Устаревшие слова и формы помечены old.",
+  "normalizedNote": "Правилась орфография, а не язык Цвейга.",
+  "normalized": [
+    "ß и ss по современной норме: daß → dass, wußte → wusste, schloß → schloss, Schuß → Schuss, gepreßten → gepressten",
+    "слитное и раздельное написание, заглавные буквы: mit einemmal → mit einem Mal, vor Tausenden Jahren → vor tausenden Jahren",
+    "деление на главы и их названия наши; абзац о лесе разделён перед словами «Einmal aber in diesen Tagen», потому что там начинается четвёртая глава; текст приведён полностью"
+  ],
+  "notNormalized": "Лексика и грамматика Цвейга не тронуты: ward вместо wurde, hub … an вместо hob … an, erkoren, gen Osten, старые дательные с -e (in dem Buche, vom Maste, im Gezweige), erspähn, einstens. Устаревшее помечено полем old в glossary."
+}

@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "w": {
+    "als": "als",
+    "alten": "alt",
+    "am": "an",
+    "andere": "ander",
+    "art": "Art (вид)",
+    "arten": "Art (вид)",
+    "auch": "auch",
+    "auf": "auf",
+    "aus": "aus",
+    "behält": "behalten",
+    "beispiel": "Beispiel",
+    "bekam": "bekommen",
+    "bekanntesten": "bekannt",
+    "berühmtes": "berühmt",
+    "bisher": "bisher",
+    "blutgefäße": "Blutgefäß",
+    "das": "der/die/das",
+    "davon": "davon",
+    "den": "der/die/das",
+    "der": "der/die/das",
+    "deutsch": "Deutsch",
+    "dezember": "Dezember",
+    "die": "der/die/das",
+    "dinosaurier": "Dinosaurier",
+    "djadokhtari": "djadokhtari",
+    "drei": "drei",
+    "eigenen": "eigen",
+    "ein": "ein/eine",
+    "eine": "ein/eine",
+    "einem": "ein/eine",
+    "einen": "ein/eine",
+    "einer": "ein/eine",
+    "einzige": "einzig",
+    "einzigen": "einzig",
+    "entscheiden": "entscheiden",
+    "ergebnisse": "Ergebnis",
+    "erklärt": "erklären",
+    "erschienen": "erscheinen",
+    "es": "es",
+    "etwa": "etwa",
+    "fachzeitschrift": "Fachzeitschrift",
+    "federdieb": "Federdieb",
+    "forschenden": "Forschende",
+    "fossil": "Fossil",
+    "fossilien": "Fossil",
+    "früheren": "früher (прежний)",
+    "für": "für",
+    "galtuul": "galtuul",
+    "gattung": "Gattung",
+    "gattungsnamen": "Gattungsname",
+    "gehören": "gehören",
+    "gehörten": "gehören",
+    "gobi": "Gobi",
+    "half": "helfen",
+    "halten": "halten",
+    "hat": "haben",
+    "im": "in",
+    "in": "in",
+    "irrtum": "Irrtum",
+    "ist": "sein",
+    "james": "James",
+    "kampf": "Kampf",
+    "kleine": "klein",
+    "kämpfenden": "kämpfen",
+    "leoparden": "Leopard",
+    "löwen": "Löwe",
+    "man": "man",
+    "meisten": "die meisten",
+    "merkmale": "Merkmal",
+    "methode": "Methode",
+    "mit": "mit",
+    "mongolei": "Mongolei",
+    "namen": "Name",
+    "napoli": "Napoli",
+    "nerven": "Nerv",
+    "neu": "neu",
+    "nun": "nun",
+    "ob": "ob",
+    "pnas": "PNAS",
+    "protoceratops": "Protoceratops",
+    "pterolestes": "Pterolestes",
+    "schädel": "Schädel",
+    "seinen": "sein (его, свой)",
+    "selben": "derselbe",
+    "sind": "sein",
+    "so": "so",
+    "sogar": "sogar",
+    "stammen": "stammen",
+    "statistische": "statistisch",
+    "studie": "Studie",
+    "team": "Team",
+    "tier": "Tier",
+    "tiere": "Tier",
+    "tiger": "Tiger",
+    "um": "um",
+    "und": "und",
+    "untersuchen": "untersuchen",
+    "velociraptor": "Velociraptor",
+    "verglich": "vergleichen",
+    "verschiedenen": "verschieden",
+    "vier": "vier",
+    "vierte": "viert",
+    "weiter": "weit",
+    "welt": "Welt",
+    "will": "wollen",
+    "wohl": "wohl",
+    "würde": "werden",
+    "wüste": "Wüste",
+    "zeigt": "zeigen",
+    "zu": "zu",
+    "zugeordnet": "zuordnen",
+    "zum": "zu",
+    "zur": "zu",
+    "zwei": "zwei",
+    "zählen": "zählen (относить)",
+    "öffnungen": "Öffnung"
+  },
+  "l": {
+    "als": {
+      "ru": "когда; как; чем",
+      "pos": "союз"
+    },
+    "alt": {
+      "ru": "старый",
+      "pos": "прил.",
+      "forms": "alt · älter · am ältesten"
+    },
+    "an": {
+      "ru": "у, к, на",
+      "pos": "предл.",
+      "note": "am = an dem. Тж. отделяемая приставка: anfangen «начинать», annehmen, ansehen, anzünden"
+    },
+    "ander": {
+      "pos": "прил.",
+      "ru": "другой, иной"
+    },
+    "Art (вид)": {
+      "ru": "вид (биологический)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Arten"
+    },
+    "auch": {
+      "ru": "тоже, также; даже",
+      "pos": "частица"
+    },
+    "auf": {
+      "ru": "на, в",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: aufspringen «вскочить», sich aufmachen"
+    },
+    "aus": {
+      "ru": "из",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: auslöschen «погасить»"
+    },
+    "behalten": {
+      "ru": "оставлять себе, хранить",
+      "pos": "гл.",
+      "forms": "behielt · hat behalten"
+    },
+    "Beispiel": {
+      "ru": "пример",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Beispiele",
+      "note": "zum Beispiel — например"
+    },
+    "bekannt": {
+      "ru": "известный, знакомый",
+      "pos": "прил."
+    },
+    "bekommen": {
+      "ru": "получать",
+      "pos": "гл.",
+      "forms": "bekam · hat bekommen"
+    },
+    "berühmt": {
+      "ru": "знаменитый",
+      "pos": "прил."
+    },
+    "bisher": {
+      "ru": "до сих пор, до этого",
+      "pos": "нареч."
+    },
+    "Blutgefäß": {
+      "ru": "кровеносный сосуд",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Blutgefäße"
+    },
+    "davon": {
+      "ru": "от этого, об этом",
+      "pos": "нареч."
+    },
+    "der/die/das": {
+      "ru": "определённый артикль",
+      "pos": "артикль",
+      "note": "Тж. относительное местоимение «который»"
+    },
+    "derselbe": {
+      "note": "склоняется по частям: desselben, derselben, dasselbe",
+      "pos": "мест.",
+      "ru": "тот же самый"
+    },
+    "Deutsch": {
+      "ru": "немецкий язык",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": null,
+      "note": "auf Deutsch — по-немецки; Deutsch verstehen — понимать по-немецки"
+    },
+    "Dezember": {
+      "ru": "декабрь",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "die meisten": {
+      "ru": "большинство",
+      "pos": "мест."
+    },
+    "Dinosaurier": {
+      "ru": "динозавр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Dinosaurier"
+    },
+    "djadokhtari": {
+      "ru": "джадохтари (часть научного названия)",
+      "pos": "имя собств.",
+      "note": "по названию геологической свиты Джадохта в Монголии"
+    },
+    "drei": {
+      "ru": "три",
+      "pos": "числ."
+    },
+    "eigen": {
+      "ru": "собственный",
+      "pos": "прил."
+    },
+    "ein/eine": {
+      "ru": "неопределённый артикль",
+      "pos": "артикль",
+      "note": "einer — «один, некто»"
+    },
+    "einzig": {
+      "ru": "единственный",
+      "pos": "прил."
+    },
+    "entscheiden": {
+      "ru": "решать",
+      "pos": "гл.",
+      "forms": "entschied · hat entschieden"
+    },
+    "Ergebnis": {
+      "ru": "результат",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Ergebnisse"
+    },
+    "erklären": {
+      "ru": "объявлять; объяснять",
+      "pos": "гл.",
+      "forms": "erklärte · hat erklärt"
+    },
+    "erscheinen": {
+      "ru": "появляться; выходить (о публикации)",
+      "pos": "гл.",
+      "forms": "erschien · ist erschienen"
+    },
+    "es": {
+      "ru": "оно; это",
+      "pos": "мест."
+    },
+    "etwa": {
+      "ru": "примерно, около",
+      "pos": "нареч."
+    },
+    "Fachzeitschrift": {
+      "ru": "научный (специальный) журнал",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Fachzeitschriften"
+    },
+    "Federdieb": {
+      "ru": "вор с перьями",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Federdiebe"
+    },
+    "Forschende": {
+      "ru": "исследователь; исследователи",
+      "pos": "субст. прил.",
+      "decl": "der/die Forschende · ein Forschender / eine Forschende · die Forschenden"
+    },
+    "Fossil": {
+      "ru": "ископаемое, окаменелость",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Fossilien"
+    },
+    "früher (прежний)": {
+      "ru": "прежний, более ранний",
+      "pos": "прил."
+    },
+    "für": {
+      "ru": "для, за",
+      "pos": "предл."
+    },
+    "galtuul": {
+      "ru": "галтуул (часть научного названия)",
+      "pos": "имя собств.",
+      "note": "от монгольского слова «вулкан»"
+    },
+    "Gattung": {
+      "ru": "род (в биологии)",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Gattungen"
+    },
+    "Gattungsname": {
+      "ru": "название рода",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Gattungsnamen"
+    },
+    "gehören": {
+      "ru": "принадлежать, относиться",
+      "pos": "гл.",
+      "forms": "gehörte · hat gehört",
+      "note": "zu etwas gehören — относиться к чему-то, входить в"
+    },
+    "Gobi": {
+      "ru": "Гоби (пустыня)",
+      "pos": "геогр."
+    },
+    "haben": {
+      "ru": "иметь; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "hatte · hat gehabt"
+    },
+    "halten": {
+      "ru": "держать",
+      "pos": "гл.",
+      "forms": "hielt · hat gehalten",
+      "note": "halten für — считать кем/чем-л."
+    },
+    "helfen": {
+      "ru": "помогать",
+      "pos": "гл.",
+      "forms": "half · hat geholfen"
+    },
+    "in": {
+      "ru": "в (im = in dem, ins = in das)",
+      "pos": "предл."
+    },
+    "Irrtum": {
+      "ru": "заблуждение, ошибка",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Irrtümer"
+    },
+    "James": {
+      "ru": "Джеймс",
+      "pos": "имя собств."
+    },
+    "Kampf": {
+      "ru": "борьба, схватка",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Kämpfe"
+    },
+    "klein": {
+      "ru": "маленький",
+      "pos": "прил."
+    },
+    "kämpfen": {
+      "ru": "сражаться, бороться",
+      "pos": "гл.",
+      "forms": "kämpfte · hat gekämpft",
+      "note": "es wird gekämpft — идут бои"
+    },
+    "Leopard": {
+      "ru": "леопард",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Leoparden"
+    },
+    "Löwe": {
+      "ru": "лев",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Löwen"
+    },
+    "man": {
+      "ru": "неопределённое «кто-то, люди, мы»",
+      "pos": "мест."
+    },
+    "Merkmal": {
+      "ru": "признак",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Merkmale"
+    },
+    "Methode": {
+      "ru": "метод",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Methoden"
+    },
+    "mit": {
+      "ru": "с",
+      "pos": "предл.",
+      "note": "Тж. отделяемая приставка: mitgehen «пойти вместе»"
+    },
+    "Mongolei": {
+      "ru": "Монголия",
+      "pos": "геогр.",
+      "note": "всегда с артиклем: die Mongolei"
+    },
+    "Name": {
+      "ru": "имя",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Namen",
+      "decl": "des Namens · dem/den Namen (особое склонение)"
+    },
+    "Napoli": {
+      "ru": "Наполи (фамилия)",
+      "pos": "имя собств."
+    },
+    "Nerv": {
+      "ru": "нерв",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Nerven"
+    },
+    "neu": {
+      "ru": "новый",
+      "pos": "прил."
+    },
+    "nun": {
+      "ru": "теперь; ну",
+      "pos": "нареч."
+    },
+    "ob": {
+      "ru": "ли (в косвенном вопросе)",
+      "pos": "союз"
+    },
+    "PNAS": {
+      "ru": "PNAS (научный журнал, США)",
+      "pos": "имя собств."
+    },
+    "Protoceratops": {
+      "ru": "протоцератопс",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": null
+    },
+    "Pterolestes": {
+      "ru": "птеролестес (новый род динозавров)",
+      "pos": "имя собств."
+    },
+    "Schädel": {
+      "ru": "череп",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Schädel"
+    },
+    "sein": {
+      "ru": "быть; вспомог. глагол",
+      "pos": "гл.",
+      "forms": "war · ist gewesen"
+    },
+    "sein (его, свой)": {
+      "ru": "его, свой",
+      "pos": "мест."
+    },
+    "so": {
+      "ru": "так; такой; то (в главном предложении)",
+      "pos": "нареч."
+    },
+    "sogar": {
+      "ru": "даже",
+      "pos": "частица"
+    },
+    "stammen": {
+      "ru": "происходить, быть родом",
+      "pos": "гл.",
+      "forms": "stammte · hat gestammt",
+      "note": "aus etwas stammen — быть родом из, относиться к"
+    },
+    "statistisch": {
+      "ru": "статистический",
+      "pos": "прил."
+    },
+    "Studie": {
+      "ru": "исследование",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Studien"
+    },
+    "Team": {
+      "ru": "команда",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Teams"
+    },
+    "Tier": {
+      "ru": "животное, зверь",
+      "pos": "сущ.",
+      "art": "das",
+      "pl": "die Tiere"
+    },
+    "Tiger": {
+      "ru": "тигр",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Tiger"
+    },
+    "um": {
+      "ru": "вокруг, в (о времени)",
+      "pos": "предл.",
+      "note": "um … zu — чтобы. Тж. отделяемая приставка: sich umsehen «оглядеться»"
+    },
+    "und": {
+      "ru": "и, а",
+      "pos": "союз"
+    },
+    "untersuchen": {
+      "ru": "исследовать, изучать",
+      "pos": "гл.",
+      "forms": "untersuchte · hat untersucht"
+    },
+    "Velociraptor": {
+      "ru": "велоцираптор",
+      "pos": "сущ.",
+      "art": "der",
+      "pl": "die Velociraptoren"
+    },
+    "vergleichen": {
+      "ru": "сравнивать",
+      "pos": "гл.",
+      "forms": "verglich · hat verglichen"
+    },
+    "verschieden": {
+      "ru": "разный, различный",
+      "pos": "прил."
+    },
+    "vier": {
+      "ru": "четыре",
+      "pos": "числ."
+    },
+    "viert": {
+      "ru": "четвёртый",
+      "pos": "числ."
+    },
+    "weit": {
+      "ru": "далёкий, далеко",
+      "pos": "прил.",
+      "forms": "weit · weiter · am weitesten",
+      "note": "weiter — дальше, далее; von weitem — издали"
+    },
+    "Welt": {
+      "art": "die",
+      "pl": "die Welten",
+      "pos": "сущ.",
+      "ru": "мир, свет"
+    },
+    "werden": {
+      "ru": "становиться",
+      "pos": "гл.",
+      "forms": "wurde · ist geworden",
+      "note": "Вспомогательный глагол будущего времени и пассива"
+    },
+    "wohl": {
+      "ru": "хорошо; пожалуй, вероятно",
+      "pos": "нареч."
+    },
+    "wollen": {
+      "ru": "хотеть",
+      "pos": "гл.",
+      "forms": "wollte · hat gewollt"
+    },
+    "Wüste": {
+      "ru": "пустыня",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Wüsten"
+    },
+    "zeigen": {
+      "ru": "показывать; sich zeigen — появиться",
+      "pos": "гл.",
+      "forms": "zeigte · hat gezeigt"
+    },
+    "zu": {
+      "ru": "к, в; слишком",
+      "pos": "предл.",
+      "note": "zur = zu der, zum = zu dem"
+    },
+    "zuordnen": {
+      "ru": "относить (к группе)",
+      "pos": "гл.",
+      "forms": "ordnete zu · hat zugeordnet"
+    },
+    "zwei": {
+      "ru": "два",
+      "pos": "числ."
+    },
+    "zählen (относить)": {
+      "ru": "считать; относить(ся)",
+      "pos": "гл.",
+      "forms": "zählte · hat gezählt",
+      "note": "zu etwas zählen — относить(ся) к чему-то"
+    },
+    "Öffnung": {
+      "ru": "отверстие, проём",
+      "pos": "сущ.",
+      "art": "die",
+      "pl": "die Öffnungen"
+    }
+  }
+}
