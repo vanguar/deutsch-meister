@@ -21,7 +21,8 @@ a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
 бесплатных тем A1), a2-adjein, a2-sich, a2-wannwo, a2-ob, a2-deshalb.
 Этап 6 (B1): b1-relativ, b1-zuinf, b1-umzu, b1-praep, b1-wuerde, b1-passiv.
 Этап 7: a2-vergleich, a2-futur, b1-genitiv, b1-ndekl, b1-ohneart, b1-woerter.
-Все 42 озвучены двумя голосами. Порядок
+Этап 8: b1-zeit, b1-praet, b2-je, b2-partizip, b2-laesst, b2-nomenverb.
+Все 48 озвучены двумя голосами. Порядок
 прохождения — TOPICS в `build.js`.
 
 ## Решения
@@ -37,8 +38,8 @@ a2-mein, a2-fuerohne, a2-wenn, a2-adjektiv. Этап 5: a1-vokal (в конце
   и раньше: «Oft hilft mir mein Mann». Образец лучше начинать с «кто» или
   «когда»: порядок его середины считается обычным.
 - Уровни A1–B2 — вкладки в ряд, как в курсе (просьба пользователя: не удлинять
-  страницу). Открывается уровень следующей темы, после темы — её уровень. В B2
-  тем пока нет, там подпись «готовятся».
+  страницу). Открывается уровень следующей темы, после темы — её уровень. Уровень
+  без тем показывает подпись «готовятся».
 - Экран (этап 2, просьба пользователя «без лабиринтов»): в уровне одна дорожка, сверху одна большая карточка «что делать сейчас» (подошёл срок —
   разминка, иначе следующая тема). В занятии над заданием написано, что нажать;
   главная кнопка одна и всегда внизу; «Правило» (подсказка, мультик, «Подробнее»)
@@ -93,12 +94,17 @@ Koffer» тоже верно) и региональные слова (Taglicht).
 
 ## Дальше
 
-Первоначальный план от A1 до B1 закрыт этапом 7. Чего ещё нет: als, nachdem,
-bevor, während (урок b1-11); Präteritum кроме war и hatte; B2 (Partizip как
-определение, je … desto, sowohl … als auch); арабский перевод раздела.
+Первоначальный план от A1 до B1 закрыт этапом 7, этап 8 добавил времена и
+начал B2. Чего ещё нет:
+
+- B2: hätte gemacht (Konjunktiv II в прошлом); er sagt, er sei (Konjunktiv I);
+  doch, mal, ja (Modalpartikeln); er muss krank sein (догадка); indem, sodass,
+  falls; Nominalisierung (beim Kochen, nach dem Essen).
+- Арабский перевод раздела.
 
 ## Откат
 
+Этап 8 — слияние «Merge grammar section, stage 8», тег `before-grammar-8`.
 Вкладки уровней — слияние «Merge grammar level tabs», тег `before-grammar-tabs`.
 Этап 7 — слияние «Merge grammar section, stage 7», тег `before-grammar-7`.
 Этап 6 — слияние «Merge grammar section, stage 6», тег `before-grammar-6`.

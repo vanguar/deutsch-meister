@@ -1,0 +1,82 @@
+group: words
+lessons: b2-10 b2-12
+mark: eine Entscheidung treffen
+title: Принять решение: слова, которые ходят парой | Ухвалити рішення: слова, які ходять парою
+rule: Слово и глагол живут парой. Учите их вместе: eine Entscheidung treffen. | Слово і дієслово живуть парою. Вчіть їх разом: eine Entscheidung treffen.
+note: Перевод обманывает: решение по-немецки «встречают», а вопрос «ставят». | Переклад обманює: рішення німецькою «зустрічають», а запитання «ставлять».
+term: Устойчивые сочетания (Nomen-Verb-Verbindungen) | Сталі сполучення (Nomen-Verb-Verbindungen)
+more: Правила нет, почему именно treffen или stellen. Помогает только запоминать целиком. | Правила немає, чому саме treffen або stellen. Допомагає лише запам'ятовувати цілком.
+more: Часто есть и короткий глагол: eine Entscheidung treffen = entscheiden, eine Frage stellen = fragen. | Часто є й коротке дієслово: eine Entscheidung treffen = entscheiden, eine Frage stellen = fragen.
+more: Пары звучат официальнее. Они нужны в письмах, на работе и на экзамене. | Пари звучать офіційніше. Вони потрібні в листах, на роботі та на іспиті.
+more: Лекарства по-немецки «берут»: Tabletten nehmen, а не trinken. | Ліки німецькою «беруть»: Tabletten nehmen, а не trinken.
+table: глагол ; пары | дієслово ; пари
+table: treffen ; eine Entscheidung, eine Wahl, Vorbereitungen | treffen ; eine Entscheidung, eine Wahl, Vorbereitungen
+table: stellen ; eine Frage, einen Antrag, eine Aufgabe | stellen ; eine Frage, einen Antrag, eine Aufgabe
+table: nehmen ; Abschied, Platz, Rücksicht, Tabletten | nehmen ; Abschied, Platz, Rücksicht, Tabletten
+table: machen ; eine Pause, einen Fehler, eine Ausbildung | machen ; eine Pause, einen Fehler, eine Ausbildung
+table: geben ; Bescheid, einen Rat, eine Antwort | geben ; Bescheid, einen Rat, eine Antwort
+pat treffen: Решение и выбор — treffen: eine Entscheidung, eine Wahl. | Рішення і вибір — treffen: eine Entscheidung, eine Wahl.
+pat stellen: Вопрос, заявление, задание — stellen. | Запитання, заява, завдання — stellen.
+pat nehmen: Abschied, Platz, Rücksicht, Tabletten — nehmen. | Abschied, Platz, Rücksicht і Tabletten — nehmen.
+pat machen: Пауза, ошибка, поездка, учёба на профессию — machen. | Пауза, помилка, поїздка, навчання професії — machen.
+pat geben: Совет, ответ, Bescheid — geben. | Порада, відповідь, Bescheid — geben.
+
+== toon
+i=Ich t.v=treffe e=Anna | Ich treffe Anna. | Treffen — встречать. | Treffen — зустрічати.
+i=Ich t.v=treffe e=eine_Entscheidung | Ich treffe eine Entscheidung. | Решение по-немецки тоже «встречают». | Рішення німецькою теж «зустрічають».
+i=Ich t.v=stelle e=eine_Frage | Ich stelle eine Frage. | А вопрос «ставят». | А запитання «ставлять».
+i=Ich t.v=gebe e=Bescheid | Ich gebe Bescheid. | «Дам знать» — Bescheid geben. | «Дам знати» — Bescheid geben.
+
+== repeat
+treffen | Wir müssen eine Entscheidung {treffen|nehmen|geben}. | Нам надо принять решение. | Нам треба ухвалити рішення.
+stellen | Darf ich eine Frage {stellen|machen|geben}? | Можно задать вопрос? | Можна поставити запитання?
+machen | Jeder {macht|tut|nimmt} mal Fehler. | Каждый иногда ошибается. | Кожен іноді помиляється.
+
+== carousel
+stellen | Ich möchte eine Frage {stellen|machen|geben}. | Я хочу задать вопрос. | Я хочу поставити запитання.
+stellen | Ich muss eine Frage {stellen|machen|geben}. | Мне надо задать вопрос. | Мені треба поставити запитання.
+treffen | Ich muss eine Entscheidung {treffen|nehmen|geben}. | Мне надо принять решение. | Мені треба ухвалити рішення.
+treffen | Ich muss eine Wahl {treffen|nehmen|geben}. | Мне надо сделать выбор. | Мені треба зробити вибір.
+machen | Ich muss eine Pause {machen|nehmen|stellen}. | Мне нужен перерыв. | Мені потрібна перерва.
+machen | Ich muss eine Ausbildung {machen|nehmen|stellen}. | Мне надо выучиться на профессию. | Мені треба здобути професію.
+geben | Ich muss eine Antwort {geben|machen|stellen}. | Мне надо дать ответ. | Мені треба дати відповідь.
+geben | Ich muss Bescheid {geben|machen|stellen}. | Мне надо дать знать. | Мені треба дати знати.
+nehmen | Ich muss Abschied {nehmen|machen|geben}. | Мне пора прощаться. | Мені час прощатися.
+nehmen | Ich muss Rücksicht {nehmen|machen|geben}. | Мне надо считаться с другими. | Мені треба зважати на інших.
+nehmen | Ich muss Tabletten {nehmen|trinken|essen}. | Мне надо принимать таблетки. | Мені треба приймати таблетки.
+
+== mix
+nehmen | ? Nehmen Sie bitte Platz! | О чём просят? ; Сесть ; Освободить место | Про що просять? ; Сісти ; Звільнити місце
+machen | {Mach|Nimm|Gib} dir keine Sorgen! | Не волнуйся! | Не хвилюйся!
+geben | {Gib|Mach|Stell} mir bitte Bescheid! | Дай мне, пожалуйста, знать! | Дай мені, будь ласка, знати!
+b2-laesst:sich | Das Problem {lässt sich|lässt|lassen sich} lösen. | Эту проблему можно решить. | Цю проблему можна вирішити.
+b1-praep:an | Denkst du {an|auf|für} den Termin? | Ты помнишь о встрече? | Ти пам'ятаєш про зустріч?
+
+== solo
+treffen | Die Firma {trifft|nimmt|gibt} heute eine wichtige Entscheidung. | Фирма сегодня принимает важное решение. | Фірма сьогодні ухвалює важливе рішення.
+stellen | Wir {stellen|geben|nehmen} einen Antrag auf Kindergeld. | Мы подаём заявление на детское пособие. | Ми подаємо заяву на дитячу допомогу.
+nehmen | Bitte {nehmen|machen|geben} Sie Rücksicht auf die Nachbarn! | Пожалуйста, считайтесь с соседями! | Будь ласка, зважайте на сусідів!
+machen | Am Sonntag {machen|nehmen|geben} wir einen Ausflug. | В воскресенье мы едем на прогулку за город. | У неділю ми їдемо на прогулянку за місто.
+geben | Sie {gibt|nimmt|stellt} sich viel Mühe. | Она очень старается. | Вона дуже старається.
+
+== extra
+treffen | Haben Sie schon eine Wahl {getroffen|genommen|gegeben}? | Вы уже сделали выбор? | Ви вже зробили вибір?
+treffen | Meine Eltern haben die Entscheidung {getroffen|genommen|gegeben}. | Решение приняли мои родители. | Рішення ухвалили мої батьки.
+treffen | Wir haben eine Vereinbarung {getroffen|genommen|gestellt}. | Мы заключили соглашение. | Ми уклали угоду.
+treffen | Vor der Reise {treffen|nehmen|geben} wir Vorbereitungen. | Перед поездкой мы готовимся. | Перед поїздкою ми готуємося.
+stellen | Die Kinder {stellen|geben|nehmen} viele Fragen. | Дети задают много вопросов. | Діти ставлять багато запитань.
+stellen | Der Lehrer hat eine schwere Aufgabe {gestellt|genommen|getroffen}. | Учитель дал трудное задание. | Учитель дав важке завдання.
+stellen | Wo kann ich den Antrag {stellen|geben|nehmen}? | Где можно подать заявление? | Де можна подати заяву?
+stellen | Ich {stelle|gebe|nehme} den Wecker auf sechs Uhr. | Я ставлю будильник на шесть часов. | Я ставлю будильник на шосту годину.
+nehmen | Wir {nehmen|machen|treffen} Abschied von unserem Lehrer. | Мы прощаемся с нашим учителем. | Ми прощаємося з нашим учителем.
+nehmen | Wie oft {nehmen|trinken|essen} Sie die Tabletten? | Как часто Вы принимаете таблетки? | Як часто Ви приймаєте таблетки?
+nehmen | {Nimm|Mach|Stell} dir Zeit für die Kinder! | Найди время для детей! | Знайди час для дітей!
+nehmen | Ich {nehme|gebe|stelle} heute ein Bad. | Я сегодня принимаю ванну. | Я сьогодні приймаю ванну.
+machen | {Machen|Nehmen|Geben} wir eine Pause? | Сделаем перерыв? | Зробимо перерву?
+machen | Wir haben einen Fehler {gemacht|getan|gegeben}. | Мы сделали ошибку. | Ми зробили помилку.
+machen | Das Kochen {macht|gibt|nimmt} mir Spaß. | Мне нравится готовить. | Мені подобається готувати.
+machen | Meine Tochter {macht|nimmt|gibt} eine Ausbildung. | Моя дочь учится на профессию. | Моя донька здобуває професію.
+geben | Können Sie mir einen Rat {geben|machen|stellen}? | Вы можете дать мне совет? | Ви можете дати мені пораду?
+geben | Er hat mir keine Antwort {gegeben|gemacht|gestellt}. | Он не дал мне ответа. | Він не дав мені відповіді.
+geben | Wir {geben|machen|stellen} unser Bestes. | Мы стараемся изо всех сил. | Ми стараємося щосили.
+geben | ? Ich gebe dir morgen Bescheid. | Что будет завтра? ; Тебе сообщат ; К тебе приедут | Що буде завтра? ; Тобі повідомлять ; До тебе приїдуть

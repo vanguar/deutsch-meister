@@ -1,0 +1,82 @@
+group: complex
+lessons: b2-03
+mark: je mehr, desto besser
+title: Чем больше, тем лучше: je … desto | Що більше, то краще: je … desto
+rule: После je глагол в самом конце. После desto besser — сразу глагол. | Після je дієслово в самому кінці. Після desto besser — одразу дієслово.
+note: «И то, и другое» — sowohl … als auch. «Ни то, ни другое» — weder … noch. | «І те, і інше» — sowohl … als auch. «Ні те, ні інше» — weder … noch.
+term: Парные союзы (zweiteilige Konnektoren) | Парні сполучники (zweiteilige Konnektoren)
+more: В обеих частях стоит форма сравнения: je älter, desto ruhiger. Не je alt. | В обох частинах стоїть форма порівняння: je älter, desto ruhiger. Не je alt.
+more: Вместо desto можно сказать umso: Je mehr, umso besser. | Замість desto можна сказати umso: Je mehr, umso besser.
+more: В weder … noch уже есть «не», второе nicht или kein не нужно: Ich habe weder Zeit noch Geld. | У weder … noch вже є «не», друге nicht або kein не потрібне: Ich habe weder Zeit noch Geld.
+more: Entweder … oder — «или … или»: Entweder heute oder morgen. | Entweder … oder — «або … або»: Entweder heute oder morgen.
+table: пара ; перевод | пара ; переклад
+table: je … desto ; чем … тем | je … desto ; що … то
+table: sowohl … als auch ; и … и | sowohl … als auch ; і … і
+table: weder … noch ; ни … ни | weder … noch ; ні … ні
+table: entweder … oder ; или … или | entweder … oder ; або … або
+pat je: После je — форма сравнения: je länger. Глагол в самом конце. | Після je — форма порівняння: je länger. Дієслово в самому кінці.
+pat desto: Desto и форма сравнения вместе, за ними сразу глагол. | Desto і форма порівняння разом, за ними одразу дієслово.
+pat sowohl: И то, и другое — sowohl … als auch. | І те, і інше — sowohl … als auch.
+pat weder: Ни то, ни другое — weder … noch. | Ні те, ні інше — weder … noch.
+pat entweder: Или одно, или другое — entweder … oder. | Або одне, або інше — entweder … oder.
+
+== toon
+a=Ich l.v=lese m=mehr. b=Ich v.v=verstehe n=mehr. | - | Больше читаю — больше понимаю. | Більше читаю — більше розумію.
+j.p=Je m=mehr a=ich l.v:конец/кінець=lese, d.p=desto n=mehr v.v=verstehe b=ich | Je mehr ich lese, desto mehr verstehe ich. | После je глагол в конце, после desto mehr — сразу. | Після je дієслово в кінці, після desto mehr — одразу.
+a=Er l.v=spielt j.p=sowohl m=Tennis d.p=als_auch n=Fußball | Er spielt sowohl Tennis als auch Fußball. | И то, и другое: sowohl … als auch. | І те, і інше: sowohl … als auch.
+a=Er l.v=spielt j.p=weder m=Tennis d.p=noch n=Fußball | Er spielt weder Tennis noch Fußball. | Ни то, ни другое: weder … noch. | Ні те, ні інше: weder … noch.
+
+== repeat
+desto | Je mehr ich lese, >> &desto mehr / *verstehe / ^ich. | Чем больше я читаю, тем больше понимаю. | Що більше я читаю, то більше розумію.
+sowohl | Sie spricht sowohl Deutsch {als auch|und auch|oder} Polnisch. | Она говорит и по-немецки, и по-польски. | Вона говорить і німецькою, і польською.
+weder | Ich habe weder Zeit {noch|oder|und} Geld. | У меня нет ни времени, ни денег. | У мене немає ні часу, ні грошей.
+
+== carousel
+desto | Je älter ich werde, >> &desto mehr / *lese / ^ich. | Чем старше я становлюсь, тем больше читаю. | Що старше я стаю, то більше читаю.
+desto | Je älter ich werde, >> &desto mehr / *lerne / ^ich. | Чем старше я становлюсь, тем больше учусь. | Що старше я стаю, то більше вчуся.
+desto | Je älter ich werde, >> &desto weniger / *lerne / ^ich. | Чем старше я становлюсь, тем меньше учусь. | Що старше я стаю, то менше вчуся.
+desto | Je älter ich werde, >> &desto weniger / *schlafe / ^ich. | Чем старше я становлюсь, тем меньше сплю. | Що старше я стаю, то менше сплю.
+je | Je {länger|lang|am längsten} ich warte, desto müder werde ich. | Чем дольше я жду, тем больше устаю. | Що довше я чекаю, то більше втомлююся.
+je | Je {länger|lang|am längsten} ich arbeite, desto müder werde ich. | Чем дольше я работаю, тем больше устаю. | Що довше я працюю, то більше втомлююся.
+je | Je {mehr|viel|am meisten} ich arbeite, desto müder werde ich. | Чем больше я работаю, тем больше устаю. | Що більше я працюю, то більше втомлююся.
+sowohl | Er spielt sowohl Fußball {als auch|und auch|oder} Tennis. | Он играет и в футбол, и в теннис. | Він грає і у футбол, і в теніс.
+sowohl | Er spielt sowohl Volleyball {als auch|und auch|oder} Tennis. | Он играет и в волейбол, и в теннис. | Він грає і у волейбол, і в теніс.
+weder | Er spielt weder Volleyball {noch|oder|und} Tennis. | Он не играет ни в волейбол, ни в теннис. | Він не грає ні у волейбол, ні в теніс.
+weder | Er mag weder Volleyball {noch|oder|und} Tennis. | Он не любит ни волейбол, ни теннис. | Він не любить ні волейбол, ні теніс.
+entweder | Er spielt entweder Fußball {oder|noch|und} Tennis. | Он играет или в футбол, или в теннис. | Він грає або у футбол, або в теніс.
+
+== mix
+weder | ? Weder Anna noch Peter kommt. | Кто придёт? ; Никто из двоих ; Оба | Хто прийде? ; Ніхто з двох ; Обоє
+je | Je {schneller|schnell|am schnellsten} du fährst, desto gefährlicher ist es. | Чем быстрее ты едешь, тем опаснее. | Що швидше ти їдеш, то небезпечніше.
+entweder | Wir fahren entweder mit dem Bus {oder|noch|und} mit dem Zug. | Мы поедем или на автобусе, или на поезде. | Ми поїдемо або автобусом, або потягом.
+b1-praet:stark | Er {kam|kommte|gekommen} gestern spät nach Hause. | Он вчера поздно пришёл домой. | Він учора пізно прийшов додому.
+a2-vergleich:als | Heute ist es wärmer {als|wie|dass} gestern. | Сегодня теплее, чем вчера. | Сьогодні тепліше, ніж учора.
+
+== solo
+desto | Je kälter es ist, >> &desto wärmer / *ziehe / ^ich / mich / +an. | Чем холоднее, тем теплее я одеваюсь. | Що холодніше, то тепліше я одягаюся. | x=anziehe
+je | Je {öfter|oft|am öftesten} ich übe, desto besser spreche ich. | Чем чаще я тренируюсь, тем лучше говорю. | Що частіше я тренуюся, то краще говорю.
+sowohl | Das Hotel ist sowohl schön {als auch|und auch|aber} billig. | Гостиница и красивая, и недорогая. | Готель і гарний, і недорогий.
+weder | Er ruft weder an, {noch|oder|und} schreibt er. | Он не звонит и не пишет. | Він не телефонує і не пише.
+entweder | Entweder du kommst jetzt, {oder|noch|und} wir gehen allein! | Или ты сейчас идёшь, или мы уходим без тебя! | Або ти зараз ідеш, або ми йдемо без тебе!
+
+== extra
+desto | Je weniger du schläfst, >> &desto müder / *bist / ^du. | Чем меньше ты спишь, тем меньше у тебя сил. | Що менше ти спиш, то менше в тебе сил.
+desto | Je näher das Meer ist, >> &desto teurer / *ist / ^die Wohnung. | Чем ближе море, тем дороже квартира. | Що ближче море, то дорожча квартира.
+desto | Je mehr Gäste kommen, desto {lustiger wird es|lustiger es wird}. | Чем больше придёт гостей, тем веселее будет. | Що більше прийде гостей, то веселіше буде.
+desto | Je früher wir losfahren, desto {früher sind wir|früher wir sind} da. | Чем раньше мы выедем, тем раньше приедем. | Що раніше ми виїдемо, то раніше приїдемо.
+je | Je {größer|groß|am größten} die Stadt ist, desto teurer sind die Wohnungen. | Чем больше город, тем дороже квартиры. | Що більше місто, то дорожчі квартири.
+je | Je mehr Sport {ich mache|mache ich}, desto besser geht es mir. | Чем больше я занимаюсь спортом, тем лучше мне. | Що більше я займаюся спортом, то краще мені.
+je | Je {älter|alt|am ältesten} der Käse ist, desto stärker schmeckt er. | Чем старше сыр, тем сильнее вкус. | Що старший сир, то сильніший смак.
+je | Je lauter {du sprichst|sprichst du}, desto weniger hören sie zu. | Чем громче ты говоришь, тем меньше они слушают. | Що голосніше ти говориш, то менше вони слухають.
+sowohl | Ich mag sowohl Kaffee {als auch|und auch|oder} Tee. | Я люблю и кофе, и чай. | Я люблю і каву, і чай.
+sowohl | Sowohl mein Bruder {als auch|und auch|oder} meine Schwester wohnen hier. | И мой брат, и моя сестра живут здесь. | І мій брат, і моя сестра живуть тут.
+sowohl | Der Kurs ist sowohl online {als auch|und auch|oder} vor Ort möglich. | Курс можно пройти и онлайн, и на месте. | Курс можна пройти і онлайн, і на місці.
+sowohl | ? Er hat sowohl einen Hund als auch eine Katze. | Сколько у него животных? ; Два ; Одно | Скільки в нього тварин? ; Дві ; Одна
+weder | Das ist weder gut {noch|oder|und} schlecht. | Это ни хорошо, ни плохо. | Це ні добре, ні погано.
+weder | Ich trinke weder Bier {noch|oder|und} Wein. | Я не пью ни пиво, ни вино. | Я не п'ю ні пива, ні вина.
+weder | Sie hat weder geschrieben {noch|oder|und} angerufen. | Она не написала и не позвонила. | Вона не написала і не подзвонила.
+weder | Wir haben weder ein Auto {noch|oder|und} ein Fahrrad. | У нас нет ни машины, ни велосипеда. | У нас немає ні машини, ні велосипеда.
+entweder | Ich komme entweder heute {oder|noch|und} morgen. | Я приду или сегодня, или завтра. | Я прийду або сьогодні, або завтра.
+entweder | Du kannst entweder kochen {oder|noch|und} abwaschen. | Ты можешь или готовить, или мыть посуду. | Ти можеш або готувати, або мити посуд.
+entweder | Entweder Peter {oder|noch|und} Anna holt dich ab. | Тебя заберёт или Петер, или Анна. | Тебе забере або Петер, або Анна.
+entweder | ? Zum Menü gibt es entweder Suppe oder Salat. | Что можно взять к меню? ; Что-то одно ; И суп, и салат | Що можна взяти до меню? ; Щось одне ; І суп, і салат
