@@ -1,0 +1,79 @@
+group: articles
+lessons: a2-05
+mark: dieser Zug, jeder Tag
+title: Этот, каждый, какой: dieser, jeder, welcher | Цей, кожен, який: dieser, jeder, welcher
+rule: Конец — как у der, die, das: der Zug — dieser Zug, jeder Zug. | Кінець — як у der, die, das: der Zug — dieser Zug, jeder Zug.
+note: Выучили der, die, das — значит, знаете и эти слова. | Вивчили der, die, das — отже, знаєте і ці слова.
+term: Указательные и вопросительные слова (Artikelwörter) | Вказівні та питальні слова (Artikelwörter)
+more: Das превращается в -es: das Buch — dieses Buch, welches Buch. | Das перетворюється на -es: das Buch — dieses Buch, welches Buch.
+more: Jeder бывает только об одном. О многих говорят alle: jeder Tag, но alle Tage. | Jeder буває лише про одне. Про багатьох кажуть alle: jeder Tag, але alle Tage.
+more: Где den, там -en: Ich nehme den Zug — Ich nehme diesen Zug. Где dem, там -em: mit diesem Zug. | Де den, там -en: Ich nehme den Zug — Ich nehme diesen Zug. Де dem, там -em: mit diesem Zug.
+table: слово ; dieser ; welcher | слово ; dieser ; welcher
+table: der Zug ; dieser Zug ; welcher Zug? | der Zug ; dieser Zug ; welcher Zug?
+table: die Jacke ; diese Jacke ; welche Jacke? | die Jacke ; diese Jacke ; welche Jacke?
+table: das Buch ; dieses Buch ; welches Buch? | das Buch ; dieses Buch ; welches Buch?
+table: много: die Schuhe ; diese Schuhe ; welche Schuhe? | багато: die Schuhe ; diese Schuhe ; welche Schuhe?
+pat wer: Кто или что — конец как у der, die, das. | Хто або що — кінець як у der, die, das.
+pat wen: Кого или что берём — der меняется на den, значит -en. | Кого або що беремо — der змінюється на den, отже -en.
+pat mit: После mit, in, an на вопрос «где» — как dem и der. | Після mit, in, an на запитання «де» — як dem і der.
+pat viele: Много — конец -e: diese Schuhe, welche Schuhe. Jeder — только об одном. | Багато — кінець -e: diese Schuhe, welche Schuhe. Jeder — лише про одне.
+
+== toon
+d.der=der k.der=Zug | der Zug | Смотрим на конец слова der. | Дивимося на кінець слова der.
+d.der=dieser k.der=Zug | dieser Zug | Конец тот же: dieser. | Кінець той самий: dieser.
+d.das=dieses k.das=Buch | dieses Buch | Das даёт -es: dieses. | Das дає -es: dieses.
+i=Ich n.v=nehme d.der=diesen k.der=Zug | Ich nehme diesen Zug. | Den даёт -en: diesen. | Den дає -en: diesen.
+
+== repeat
+wer | {Dieser|Diese|Dieses} Zug fährt nach Köln. | Этот поезд идёт в Кёльн. | Цей потяг їде до Кельна.
+wen | Ich nehme {diesen|dieser|dieses} Mantel. | Я возьму это пальто. | Я візьму це пальто.
+viele | {Diese|Dieser|Dieses} Schuhe sind neu. | Эти туфли новые. | Ці туфлі нові.
+
+== carousel
+wer | {Dieser|Diese|Dieses} Mantel ist schön. | Это пальто красивое. | Це пальто гарне.
+wer | {Dieser|Diese|Dieses} Tisch ist schön. | Этот стол красивый. | Цей стіл гарний.
+wer | {Diese|Dieser|Dieses} Lampe ist schön. | Эта лампа красивая. | Ця лампа гарна.
+wer | {Diese|Dieser|Dieses} Stadt ist schön. | Этот город красивый. | Це місто гарне.
+wer | {Dieses|Dieser|Diese} Haus ist schön. | Этот дом красивый. | Цей будинок гарний.
+wer | {Dieses|Dieser|Diese} Auto ist schön. | Эта машина красивая. | Ця машина гарна.
+viele | {Diese|Dieser|Dieses} Schuhe sind schön. | Эти туфли красивые. | Ці туфлі гарні.
+viele | {Diese|Dieser|Dieses} Häuser sind schön. | Эти дома красивые. | Ці будинки гарні.
+viele | {Diese|Dieser|Dieses} Häuser sind alt. | Эти дома старые. | Ці будинки старі.
+viele | {Diese|Dieser|Dieses} Bücher sind alt. | Эти книги старые. | Ці книжки старі.
+viele | {Diese|Dieser|Dieses} Bücher sind neu. | Эти книги новые. | Ці книжки нові.
+
+== mix
+wer | ? Jeder Schüler hat ein Buch. | У скольких учеников есть книга? ; У всех ; У одного | У скількох учнів є книжка? ; В усіх ; В одного
+wen | {Welchen|Welcher|Welches} Bus nimmst du? | На каком автобусе ты поедешь? | Яким автобусом ти поїдеш?
+mit | Wir fahren mit {diesem|dieser|diesen} Zug. | Мы поедем этим поездом. | Ми поїдемо цим потягом.
+a2-adjektiv:e | Der {neue|neuer|neues} Lehrer ist nett. | Новый учитель приятный. | Новий учитель приємний.
+a2-modal:er | Er {kann|kannt|können} gut kochen. | Он умеет хорошо готовить. | Він уміє добре готувати.
+
+== solo
+wer | {Welches|Welcher|Welche} Auto gehört dir? | Какая машина твоя? | Яка машина твоя?
+wen | Ich kenne {diesen|dieser|dieses} Mann nicht. | Я не знаю этого мужчину. | Я не знаю цього чоловіка.
+mit | In {dieser|diesem|diesen} Stadt wohnen viele Studenten. | В этом городе живёт много студентов. | У цьому місті живе багато студентів.
+viele | {Welche|Welcher|Welches} Schuhe nimmst du? | Какие туфли ты возьмёшь? | Які туфлі ти візьмеш?
+wer | {Jedes|Jeder|Jede} Kind bekommt ein Eis. | Каждый ребёнок получит мороженое. | Кожна дитина отримає морозиво.
+
+== extra
+wer | {Jeder|Jede|Jedes} Tag ist anders. | Каждый день другой. | Кожен день інший.
+wer | {Welcher|Welche|Welches} Zug fährt nach Bonn? | Какой поезд идёт в Бонн? | Який потяг їде до Бонна?
+wer | {Welche|Welcher|Welches} Jacke ist warm? | Какая куртка тёплая? | Яка куртка тепла?
+wer | {Dieses|Dieser|Diese} Restaurant ist teuer. | Этот ресторан дорогой. | Цей ресторан дорогий.
+wer | {Jede|Jeder|Jedes} Wohnung hat einen Balkon. | В каждой квартире есть балкон. | У кожній квартирі є балкон.
+wen | Wir kaufen {diesen|dieser|dieses} Tisch. | Мы купим этот стол. | Ми купимо цей стіл.
+wen | {Welchen|Welcher|Welches} Kuchen möchtest du? | Какой пирог ты хочешь? | Який пиріг ти хочеш?
+wen | Ich lese {jeden|jeder|jedes} Brief. | Я читаю каждое письмо. | Я читаю кожен лист.
+wen | Anna trinkt {jeden|jeder|jedes} Tag Kaffee. | Анна пьёт кофе каждый день. | Анна п'є каву щодня.
+wen | Nehmen Sie {dieses|dieser|diesen} Zimmer? | Вы берёте эту комнату? | Ви берете цю кімнату?
+mit | Ich wohne in {diesem|dieser|diesen} Haus. | Я живу в этом доме. | Я живу в цьому будинку.
+mit | Mit {welchem|welcher|welchen} Bus fährst du? | Каким автобусом ты едешь? | Яким автобусом ти їдеш?
+mit | In {jedem|jeder|jeden} Zimmer steht ein Bett. | В каждой комнате стоит кровать. | У кожній кімнаті стоїть ліжко.
+mit | Mit {dieser|diesem|diesen} Karte fahren Sie billiger. | С этой картой вы едете дешевле. | Із цією карткою ви їдете дешевше.
+mit | In {welcher|welchem|welchen} Stadt wohnst du? | В каком городе ты живёшь? | У якому місті ти живеш?
+viele | {Diese|Dieser|Dieses} Kinder spielen gern. | Эти дети любят играть. | Ці діти люблять гратися.
+viele | Ich mag {diese|dieser|dieses} Leute. | Мне нравятся эти люди. | Мені подобаються ці люди.
+viele | {Welche|Welcher|Welches} Bücher liest du? | Какие книги ты читаешь? | Які книжки ти читаєш?
+viele | {Alle|Jeder|Jede} Kinder lernen schwimmen. | Все дети учатся плавать. | Усі діти вчаться плавати.
+viele | ? Alle Läden sind zu. | Какие магазины открыты? ; Никакие ; Все | Які крамниці відчинені? ; Жодні ; Усі

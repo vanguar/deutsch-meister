@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const LIMIT = 1400000;      // characters, ever
-const TOTAL_USD = 37;       // speech and recognition together, ever
+const TOTAL_USD = 38;       // speech and recognition together, ever
 // Prices of swedencentral, USD per million characters.
 const USD_PER_MILLION = 15;      // Neural
 const USD_PER_MILLION_HD = 22;   // Neural HD and MAI-Voice

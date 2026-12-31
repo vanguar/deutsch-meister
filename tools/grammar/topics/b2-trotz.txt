@@ -1,0 +1,82 @@
+group: words
+lessons: b1-10 b2-04
+mark: trotz des Regens
+title: Несмотря на дождь, во время еды: trotz, während | Попри дощ, під час їжі: trotz, während
+rule: После trotz, während, statt и innerhalb — des или der. | Після trotz, während, statt і innerhalb — des або der.
+note: Со словами на der и das — des и -s в конце: des Regens. | Зі словами на der і das — des і -s у кінці: des Regens.
+term: Предлоги с родительным падежом (Präpositionen mit Genitiv) | Прийменники з родовим відмінком (Präpositionen mit Genitiv)
+more: Короткие слова получают -es: des Tages, des Films или des Filmes. | Короткі слова отримують -es: des Tages, des Films або des Filmes.
+more: В разговоре слышно и trotz dem Regen. В письме и на экзамене лучше des Regens. | У розмові чути й trotz dem Regen. На письмі та на іспиті краще des Regens.
+more: Während бывает и с целой фразой: während ich esse. Здесь после него только предмет: während des Essens. | Während буває і з цілою фразою: während ich esse. Тут після нього лише предмет: während des Essens.
+more: Aufgrund — то же, что wegen, но строже. Так пишут в письмах и документах. | Aufgrund — те саме, що wegen, але суворіше. Так пишуть у листах і документах.
+table: слово ; перевод ; пример | слово ; переклад ; приклад
+table: trotz ; несмотря на ; trotz des Regens | trotz ; попри ; trotz des Regens
+table: während ; во время ; während des Essens | während ; під час ; während des Essens
+table: statt ; вместо ; statt des Autos | statt ; замість ; statt des Autos
+table: innerhalb ; в течение ; innerhalb einer Woche | innerhalb ; протягом ; innerhalb einer Woche
+table: aufgrund ; по причине ; aufgrund der Krankheit | aufgrund ; через ; aufgrund der Krankheit
+pat trotz: Мешает, но не остановило — trotz. | Заважає, але не зупинило — trotz.
+pat waehrend: Во время чего-то — während. | Під час чогось — während.
+pat statt: Одно вместо другого — statt. | Одне замість іншого — statt.
+pat des: Слово на der или das — des, и к слову -s. | Слово на der або das — des, і до слова -s.
+pat der: Слово на die или много — der. Само слово не меняется. | Слово на die або багато — der. Саме слово не змінюється.
+
+== toon
+d.der=der k.der=Regen | der Regen | Идёт дождь. | Іде дощ.
+t.p=trotz d.der=des k.der=Regens | trotz des Regens | Несмотря на дождь: des, и в конце -s. | Попри дощ: des, і в кінці -s.
+d.die=die k.die=Kälte | die Kälte | А теперь слово с die. | А тепер слово з die.
+t.p=trotz d.die=der k.die=Kälte | trotz der Kälte | Die превратилось в der, слово прежнее. | Die перетворилося на der, слово те саме.
+
+== repeat
+trotz | {Trotz|Wegen|Statt} des Regens gehen wir spazieren. | Несмотря на дождь, мы идём гулять. | Попри дощ, ми йдемо гуляти.
+waehrend | {Während|Trotz|Statt} des Essens klingelt das Telefon. | Во время еды звонит телефон. | Під час їжі дзвонить телефон.
+der | Trotz {der|des|den} Kälte schwimmt er. | Несмотря на холод, он плавает. | Попри холод, він плаває.
+
+== carousel
+des | Trotz {des|der|den} Regens spielen wir. | Несмотря на дождь, мы играем. | Попри дощ, ми граємо.
+des | Trotz {des|der|den} Windes spielen wir. | Несмотря на ветер, мы играем. | Попри вітер, ми граємо.
+des | Trotz {des|der|den} Wetters spielen wir. | Несмотря на погоду, мы играем. | Попри погоду, ми граємо.
+der | Trotz {der|des|den} Kälte spielen wir. | Несмотря на холод, мы играем. | Попри холод, ми граємо.
+der | Trotz {der|des|den} Hitze spielen wir. | Несмотря на жару, мы играем. | Попри спеку, ми граємо.
+der | Während {der|des|den} Hitze spielen wir. | Во время жары мы играем. | Під час спеки ми граємо.
+der | Während {der|des|den} Pause spielen wir. | Во время перерыва мы играем. | Під час перерви ми граємо.
+der | Während {der|des|den} Fahrt spielen wir. | Во время поездки мы играем. | Під час поїздки ми граємо.
+des | Während {des|der|den} Urlaubs spielen wir. | Во время отпуска мы играем. | Під час відпустки ми граємо.
+des | Während {des|der|den} Urlaubs lesen wir. | Во время отпуска мы читаем. | Під час відпустки ми читаємо.
+des | Während {des|der|den} Fluges lesen wir. | Во время полёта мы читаем. | Під час польоту ми читаємо.
+
+== mix
+trotz | ? Trotz der Krankheit ging er zur Arbeit. | Что сделал этот человек? ; Пошёл на работу ; Остался дома | Що зробила ця людина? ; Пішла на роботу ; Залишилася вдома
+statt | {Statt|Trotz|Während} eines Autos kaufen wir ein Fahrrad. | Вместо машины мы купим велосипед. | Замість машини ми купимо велосипед.
+der | Bitte zahlen Sie innerhalb {einer|eines|einem} Woche! | Пожалуйста, оплатите в течение недели! | Будь ласка, сплатіть протягом тижня!
+b2-nominal:nach | Nach {dem|der|den} Lesen mache ich das Licht aus. | После чтения я выключаю свет. | Після читання я вимикаю світло.
+b2-indem:falls | {Falls|Sodass|Indem} es schneit, bleiben wir hier. | Если вдруг пойдёт снег, мы останемся здесь. | Якщо раптом піде сніг, ми залишимося тут.
+
+== solo
+trotz | {Trotz|Wegen|Statt} der Schmerzen arbeitet sie. | Несмотря на боли, она работает. | Попри біль, вона працює.
+waehrend | {Während|Trotz|Statt} des Films schläft er immer ein. | Во время фильма он всегда засыпает. | Під час фільму він завжди засинає.
+statt | {Statt|Trotz|Während} des Briefes schickte er eine Karte. | Вместо письма он послал открытку. | Замість листа він надіслав листівку.
+des | Aufgrund {des|der|den} Streiks fahren keine Züge. | Из-за забастовки поезда не ходят. | Через страйк потяги не ходять.
+der | Während {der|des|den} Prüfung darf man nicht sprechen. | Во время экзамена нельзя разговаривать. | Під час іспиту не можна розмовляти.
+
+== extra
+trotz | {Trotz|Wegen|Statt} des Staus waren wir pünktlich. | Несмотря на пробку, мы успели вовремя. | Попри затор, ми встигли вчасно.
+trotz | {Trotz|Wegen|Statt} der Brille sieht Opa schlecht. | Несмотря на очки, дедушка плохо видит. | Попри окуляри, дідусь погано бачить.
+trotz | Er ist {trotz|wegen|statt} seines Alters sehr fit. | Несмотря на возраст, он в отличной форме. | Попри вік, він у чудовій формі.
+trotz | {Trotz|Wegen|Statt} des Lärms schläft das Baby. | Несмотря на шум, малыш спит. | Попри шум, малюк спить.
+waehrend | {Während|Trotz|Statt} der Woche habe ich wenig Zeit. | В течение недели у меня мало времени. | Протягом тижня в мене мало часу.
+waehrend | {Während|Trotz|Statt} des Krieges lebten sie auf dem Land. | Во время войны они жили в деревне. | Під час війни вони жили в селі.
+waehrend | Bitte {während|trotz|statt} der Fahrt nicht aufstehen! | Пожалуйста, не вставайте во время поездки! | Будь ласка, не вставайте під час поїздки!
+waehrend | {Während|Trotz|Statt} des Unterrichts ist das Handy aus. | Во время урока телефон выключен. | Під час уроку телефон вимкнений.
+statt | Nehmen Sie {statt|trotz|während} des Aufzugs die Treppe! | Идите по лестнице вместо лифта! | Ідіть сходами замість ліфта!
+statt | {Statt|Trotz|Während} der Suppe nehme ich einen Salat. | Вместо супа я возьму салат. | Замість супу я візьму салат.
+statt | Heute kommt {statt|trotz|während} des Chefs seine Kollegin. | Сегодня вместо начальника придёт его коллега. | Сьогодні замість начальника прийде його колега.
+statt | {Statt|Trotz|Während} der Blumen bekam sie ein Buch. | Вместо цветов она получила книгу. | Замість квітів вона отримала книжку.
+des | Trotz {des|der|den} Schnees fährt der Bus. | Несмотря на снег, автобус ходит. | Попри сніг, автобус їздить.
+des | Innerhalb {des|der|den} Hauses ist es warm. | Внутри дома тепло. | Усередині будинку тепло.
+des | Während {des|der|den} Spiels regnete es. | Во время игры шёл дождь. | Під час гри йшов дощ.
+des | Aufgrund {des|der|den} Wetters fällt der Flug aus. | Из-за погоды рейс отменяется. | Через погоду рейс скасовується.
+der | Innerhalb {der|des|den} Stadt fährt man langsam. | В пределах города ездят медленно. | У межах міста їздять повільно.
+der | Aufgrund {der|des|den} Krankheit bleibt er zu Hause. | По причине болезни он остаётся дома. | Через хворобу він залишається вдома.
+der | Während {der|des|den} Ferien ist die Schule zu. | Во время каникул школа закрыта. | Під час канікул школа зачинена.
+der | ? Der Brief kommt innerhalb einer Woche. | Когда придёт письмо? ; Не позже чем через неделю ; Не раньше чем через неделю | Коли прийде лист? ; Не пізніше ніж за тиждень ; Не раніше ніж за тиждень

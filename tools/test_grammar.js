@@ -24,6 +24,7 @@ const MORE = {
   die: 'Chefin Gesundheit Rechnung Möglichkeit Lieferung Arbeit Lust Tüte Karte Katze Zeit Milch Heizung Zeitung Information Sicherheit Einladung Reinigung Adresse Versicherung Universität Prüfung Krankheit Station Tasche Waschmaschine Brille Quittung Haustür Wohnungstür Handtasche Bushaltestelle Kinderärztin Einladungskarte Straßenbahn Zeitungsseite Gesundheitskarte Versicherungsnummer Arbeitszeit Hundehütte Kuchengabel Mülltonne Nachbarin Wand Stadt Post Apotheke U-Bahn Küche Tür Tochter Tante Freundin Lehrerin Schule Oma Mutter Bahn Frau Lampe Wohnung Frage Idee Schwester',
   das: 'Essen Spielzeug Öl Brötchen Tässchen Restaurant Buch Problem Fleisch Fahrrad Brot Mädchen Päckchen Kätzchen Häuschen Märchen Büchlein Kaninchen Ende Stadion Radio Autoradio Küchenradio Kinderzimmer Fahrradschloss Tageslicht Wörterbuch Arbeitsamt Krankenhaus Tischchen Sofa Meer Eis Foto Bett Kind Jahr Haus Kino Auto Baby Kleid Fenster Zimmer Handy'
 };
+MORE.die += ' Hitze Fahrt'; MORE.das += ' Alter'; MORE.der += ' Krieg';
 // Действие стало предметом — всегда das
 for (const w of 'Kochen Essen Rauchen Schwimmen Tanzen Putzen Lernen Trinken Waschen Lesen Warten Laufen Schlafen Schreiben Üben Wandern Parken Arbeiten Autofahren Umziehen Einkaufen Aufstehen Öffnen Backen Schneiden Zuhören'.split(' ')) MORE.das += ' ' + w;
 for (const [a, words] of Object.entries(MORE)) for (const w of words.split(' ')) {
@@ -98,7 +99,7 @@ topics.forEach((t, n) => {
     }
     // артикль в пропуске совпадает с родом слова, и только один вариант подходит
     // («который» смотрит назад, на слово перед запятой: проверка ниже)
-    if (x.k === 'f' && !/^b1-(relativ|genitiv):/.test(x.p.includes(':') ? x.p : `${where}:${x.p}`)) {
+    if (x.k === 'f' && !/^(b1-(relativ|genitiv|waswo)|a1-uhr|a2-dieser|b2-trotz|b2-stolz):/.test(x.p.includes(':') ? x.p : `${where}:${x.p}`)) {
       const noun = /^ ?([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)?.[1], word = o => o.toLowerCase().split(' ').pop(), bareArt = o => GLUED[word(o)] || likeEin(word(o)), art = bareArt(x.o[0]);
       const own = x.p.split(':').pop(), home = x.p.includes(':') ? x.p : `${where}:${x.p}`, base = DATIV.test(home) || /^b2-nominal:(beim|nach|zum)$/.test(home) ? DAT : /^(a1-(akkusativ|nicht)|a2-(wowohin|perfekt|fuerohne|mein:wen))/.test(home) ? AKK : NOM, after = PREP.find(p => p[0].test(x.a));
       const map = after && !/wowohin/.test(home) ? { DAT, AKK }[after[1]] : base;
@@ -193,6 +194,46 @@ topics.forEach((t, n) => {
   if (where === 'b2-konj1') for (const x of own(t).filter(x => x.k === 'f')) {
     const ok = { sei: /^sei$/, habe: /^habe$/, e: /e$/, wie: /^(seien|hätten|kämen)$/, war: /^(sei|habe|ge.+)$/ }[x.p];
     assert(ok.test(x.o[0]), `${where}: ${x.de} — форма`);
+  }
+
+  // Час — um, день — am, месяц и время года — im
+  if (where === 'a1-uhr') for (const x of own(t).filter(x => x.k === 'f')) {
+    const next = /^ ([A-Za-zäöüß]+)/.exec(x.z)[1], say = `${where}: ${x.de}`, o = x.o[0].toLowerCase();
+    if (x.p === 'am') assert(o === 'am' && /(tag|woch|Abend|Morgen|Wochenende)/.test(next), say);
+    if (x.p === 'im') assert(o === 'im' && /^(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Frühling|Sommer|Herbst|Winter)$/.test(next), say);
+    if (x.p === 'um') assert(o === 'um' && /^(eins|acht|neun|zehn|zwölf|halb|wie)$/.test(next), say);
+    if (x.p === 'nacht') assert(o === 'in der' && next === 'Nacht', say);
+  }
+  // Dieser, jeder, welcher: конец как у der, die, das
+  if (where === 'a2-dieser') for (const x of own(t).filter(x => x.k === 'f')) {
+    const noun = /^ ([A-ZÄÖÜ][a-zäöüß]+)/.exec(x.z)[1], say = `${where}: ${x.de}`, g = [...gender[noun] || []][0], end = /(er|es|en|em|e)$/.exec(x.o[0])[1];
+    if (x.p === 'viele') { assert(end === 'e', say); continue; }
+    const want = { wer: { der: 'er', die: 'e', das: 'es' }, wen: { der: 'en', die: 'e', das: 'es' }, mit: { der: 'em', die: 'er', das: 'em' } }[x.p][g];
+    assert.equal(end, want, say + ' — нет рода или не тот конец');
+  }
+  // Trotz, während, statt: des со словом на -s, der со словом на die и с «много»
+  if (where === 'b2-trotz') for (const x of own(t).filter(x => x.k === 'f')) {
+    const m = /(?:trotz|während|statt|innerhalb|aufgrund) (des|der|eines|einer|seines) ([A-ZÄÖÜ][a-zäöüß]+)/i.exec(x.de), say = `${where}: ${x.de}`;
+    assert(m, say);
+    if (/s$/.test(m[1])) assert(/s$/.test(m[2]) && [m[2].slice(0, -1), m[2].slice(0, -2)].some(w => gender[w] && !gender[w].has('die')), say + ' — des');
+    else assert(gender[m[2]]?.has('die') || /^(Schmerzen|Blumen|Ferien)$/.test(m[2]), say + ' — der');
+  }
+  // Чей: хозяин он или das — dessen, она или их много — deren
+  if (where === 'b1-waswo') for (const x of own(t).filter(x => x.k === 'f' && /^(dessen|deren|was|wo)$/.test(x.p))) {
+    const say = `${where}: ${x.de}`, noun = /([A-ZÄÖÜ][a-zäöüß]+), $/.exec(x.a)?.[1];
+    assert.equal(x.o[0], x.p, say);
+    if (x.p === 'dessen') assert(gender[noun] && !gender[noun].has('die') && !/^Die /.test(x.a), say + ' — хозяин');
+    if (x.p === 'deren') assert(gender[noun]?.has('die') || /^(Die|Das ist die) /.test(x.a), say + ' — хозяин');
+  }
+  // Уже готово — ist, как раз сейчас — wird
+  if (where === 'b2-zustand') for (const x of own(t).filter(x => x.k === 'f')) {
+    const want = { ist: /^(ist|sind)$/, wird: /^(wird|werden)$/, war: /^(war|waren)$/, wurde: /^(wurde|wurden)$/ }[x.p];
+    assert(want.test(x.o[0]) && (x.p === 'ist') <= !/gerade/.test(x.de) && (x.p === 'wird') <= !/schon/.test(x.de), `${where}: ${x.de} — готово или делают`);
+  }
+  // Слово и предлог: пара всегда одна и та же
+  if (where === 'b2-stolz') for (const x of own(t).filter(x => x.k === 'f')) {
+    const pair = { auf: /stolz|neugierig|Lust/, mit: /zufrieden|fertig|verheiratet/, vor: /Angst/, fuer: /wichtig|bekannt|verantwortlich/, von: /abhängig|begeistert|müde/, an: /Interesse|reich|schuld/ }[x.p];
+    assert(pair.test(x.a) && x.o[0] === x.p.replace('ue', 'ü'), `${where}: ${x.de} — пара`);
   }
 
   // «Который»: род — у слова перед запятой, форма — по роли внутри
