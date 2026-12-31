@@ -37,6 +37,9 @@ const GrammarModel = (() => {
     return list.flatMap((one, i) => permutations(list.filter((_, j) => j !== i)).map(rest => [one, ...rest]));
   }
 
+  // «Wenn es regnet, …»: придаточное уже заняло первое место, дальше глагол
+  const opened = x => /^(Wenn|Als|Weil) .*,$/.test(x.pre || '');
+
   /* Верные порядки одной фразы. good — без оговорок: порядок середины как в
      образце, «свободные» куски где угодно. loose — середина переставлена
      иначе: поймут, но обычно говорят не так. */
@@ -61,7 +64,7 @@ const GrammarModel = (() => {
       }
     } else if (ask.length) add([...ask, ...verb, ...who], mid);
     // вопрос «да или нет» и просьба начинаются с глагола
-    else if (x.end !== '.') add([...verb, ...who], mid);
+    else if (x.end !== '.' || opened(x)) add([...verb, ...who], mid);
     else {
       add([...who, ...verb], mid);
       for (const first of mid) if (!has(first, 'n')) add([first, ...verb, ...who], mid.filter(p => p !== first));
@@ -123,6 +126,6 @@ const GrammarModel = (() => {
   // Другая фраза того же узора, которой в этом занятии ещё не было
   const another = (topic, pat, used) => pool(topic, pat).find(x => !used.has(x.de)) || null;
 
-  return { KEY, WARM, RETURN_AFTER, STEPS, cap, join, orders, own, judge, read, write, answer, pool, warmup, another };
+  return { KEY, WARM, RETURN_AFTER, STEPS, cap, join, opened, orders, own, judge, read, write, answer, pool, warmup, another };
 })();
 if (typeof module !== 'undefined') module.exports = GrammarModel;

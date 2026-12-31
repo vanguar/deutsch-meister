@@ -12,7 +12,8 @@ const GROUPS = [['order', 'Порядок слов', 'Порядок слів'],
   ['cases', 'Падежи и окончания', 'Відмінки й закінчення'], ['verbs', 'Глаголы', 'Дієслова'], ['complex', 'Сложные предложения', 'Складні речення']];
 // Порядок тем: так их и проходят
 const TOPICS = ['a1-verb2', 'a1-endungen', 'a1-seinhaben', 'a1-wfragen', 'a1-klammer', 'a1-trennbar', 'a1-artikel', 'a1-plural', 'a1-akkusativ', 'a1-nicht', 'a1-komposita', 'a1-bitte',
-  'a2-perfekt', 'a2-perfektsein', 'a2-dativ', 'a2-mirmich', 'a2-wowohin', 'a2-weildass'];
+  'a2-perfekt', 'a2-perfektsein', 'a2-dativ', 'a2-mirmich', 'a2-wowohin', 'a2-weildass',
+  'a2-modal', 'a2-warhatte', 'a2-mein', 'a2-fuerohne', 'a2-wenn', 'a2-adjektiv'];
 const PARTS = ['repeat', 'carousel', 'mix', 'solo', 'extra'];
 const WRONG = { ru: /[іїєґ]/i, uk: /[ыэъё]/i };
 
@@ -67,7 +68,7 @@ function frame(line, lang, where) {
     const m = /^(\+?)([a-z]+)(?:\.([a-z]+))?(?::([^=]+))?=(.+)$/.exec(s);
     need(m, `${where}: плашка «${s}»`);
     const tag = m[4] && m[4].includes('/') ? m[4].split('/')[LANGS.indexOf(lang)] : m[4];
-    return { id: m[2], s: m[5].replace(/_/g, ' '), ...(m[3] && { r: m[3] }), ...(tag && { g: tag }), ...(m[1] && { j: 1 }) };
+    return { id: m[2], s: m[5].replace(/_/g, ' '), ...(m[3] && { r: m[3] }), ...(tag && { g: tag.replace(/_/g, ' ') }), ...(m[1] && { j: 1 }) };
   });
   need(new Set(t.map(x => x.id)).size === t.length, `${where}: плашки с одним id`);
   return { t, ...(de !== '-' && { de }), c: pick([ru, uk], lang, where) };

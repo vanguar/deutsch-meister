@@ -1,0 +1,84 @@
+group: verbs
+lessons: a1-17 a2-03 a2-07
+mark: ich kann, er kann
+title: Могу, надо, можно, нельзя | Можу, треба, можна, не можна
+rule: Ich и er — одинаково и без хвостика: ich kann, er kann. | Ich та er — однаково й без хвостика: ich kann, er kann.
+note: Можно — darf, нельзя — darf nicht. Musst nicht — «не обязательно». | Можна — darf, не можна — darf nicht. Musst nicht — «не обов'язково».
+term: Модальные глаголы: können, müssen, dürfen, sollen, wollen | Модальні дієслова: können, müssen, dürfen, sollen, wollen
+more: Когда один, гласная обычно меняется: können — ich kann, müssen — ich muss, dürfen — ich darf. Только sollen не меняется. | Коли один, голосна зазвичай змінюється: können — ich kann, müssen — ich muss, dürfen — ich darf. Лише sollen не змінюється.
+more: Darf — разрешено. Kann — получается или умею. В разговоре kann часто говорят и про разрешение: Kann ich hier sitzen? | Darf — дозволено. Kann — виходить або вмію. У розмові kann часто кажуть і про дозвіл: Kann ich hier sitzen?
+more: Muss — без этого никак. Soll — так сказал кто-то другой: врач, начальник, мама. | Muss — без цього ніяк. Soll — так сказав хтось інший: лікар, начальник, мама.
+more: Ich will звучит твёрдо. В магазине и в кафе вежливее ich möchte. | Ich will звучить твердо. У магазині та в кафе ввічливіше ich möchte.
+table: кто ; können ; müssen ; dürfen ; sollen | хто ; können ; müssen ; dürfen ; sollen
+table: ich, er, sie, es ; kann ; muss ; darf ; soll | ich, er, sie, es ; kann ; muss ; darf ; soll
+table: du ; kannst ; musst ; darfst ; sollst | du ; kannst ; musst ; darfst ; sollst
+table: ihr ; könnt ; müsst ; dürft ; sollt | ihr ; könnt ; müsst ; dürft ; sollt
+table: wir, sie, Sie ; können ; müssen ; dürfen ; sollen | wir, sie, Sie ; können ; müssen ; dürfen ; sollen
+pat er: Ich и er — одинаково, без хвостика: kann, muss, darf. | Ich та er — однаково, без хвостика: kann, muss, darf.
+pat du: У du в конце -st: kannst, darfst, musst. | У du наприкінці -st: kannst, darfst, musst.
+pat wir: Wir können, а ihr könnt. Точки над буквой возвращаются. | Wir können, а ihr könnt. Крапки над літерою повертаються.
+pat darf: Разрешено — darf. Без этого никак — muss. | Дозволено — darf. Без цього ніяк — muss.
+pat soll: Так сказал кто-то другой — значит, soll. | Так сказав хтось інший — отже, soll.
+pat nicht: Нельзя — darf nicht. Не обязательно — muss nicht. | Не можна — darf nicht. Не обов'язково — muss nicht.
+
+== toon
+wer=Wir kann.v=können hier=hier parken.e=parken | Wir können hier parken. | Нас много: können. | Нас багато: können.
+wer=Ich kann.v=kann hier=hier parken.e=parken | Ich kann hier parken. | Я один: kann, без хвостика. | Я один: kann, без хвостика.
+wer=Er kann.v=kann hier=hier parken.e=parken | Er kann hier parken. | Он — точно так же. Никакого -t. | Він — так само. Жодного -t.
+wer=Er kann.v=darf hier=hier nicht=nicht parken.e=parken | Er darf hier nicht parken. | Darf nicht — нельзя, запрещено. | Darf nicht — не можна, заборонено.
+wer=Er kann.v=muss hier=hier nicht=nicht parken.e=parken | Er muss hier nicht parken. | Muss nicht — не обязательно. Может, но не должен. | Muss nicht — не обов'язково. Може, але не мусить.
+
+== repeat
+er | Er {kann|kannst|können} gut kochen. | Он умеет хорошо готовить. | Він уміє добре готувати.
+darf | Hier {darf|muss|will} man sitzen. | Здесь можно сидеть. | Тут можна сидіти.
+nicht | Hier {darf|muss} man nicht rauchen. | Здесь нельзя курить. | Тут не можна курити.
+
+== carousel
+er | Ich {kann|kannst|können} heute kommen. | Я могу сегодня прийти. | Я можу сьогодні прийти.
+er | Er {kann|kannst|können} heute kommen. | Он может сегодня прийти. | Він може сьогодні прийти.
+er | Er {muss|musst|müssen} heute arbeiten. | Ему надо сегодня работать. | Йому треба сьогодні працювати.
+er | Anna {muss|musst|müssen} heute arbeiten. | Анне надо сегодня работать. | Анні треба сьогодні працювати.
+du | Du {musst|muss|müssen} heute arbeiten. | Тебе надо сегодня работать. | Тобі треба сьогодні працювати.
+du | Du {kannst|kann|könnt} heute arbeiten. | Ты можешь сегодня работать. | Ти можеш сьогодні працювати.
+wir | Wir {können|kann|könnt} heute arbeiten. | Мы можем сегодня работать. | Ми можемо сьогодні працювати.
+wir | Ihr {könnt|kannst|können} heute arbeiten. | Вы, друзья, можете сегодня работать. | Ви, друзі, можете сьогодні працювати.
+darf | Hier {darf|muss|will} man arbeiten. | Здесь разрешено работать. | Тут дозволено працювати.
+darf | Hier {darf|muss|will} man parken. | Здесь разрешено парковаться. | Тут дозволено паркуватися.
+nicht | Hier {darf|muss} man nicht parken. | Здесь нельзя парковаться. | Тут не можна паркуватися.
+nicht | Hier {muss|darf} man nicht bezahlen. | Здесь не обязательно платить. | Тут не обов'язково платити.
+
+== mix
+nicht | ? Du musst heute nicht kochen. | Что это значит? ; Можешь не готовить ; Готовить запрещено | Що це означає? ; Можеш не готувати ; Готувати заборонено
+soll | Mein Chef sagt, ich {soll|darf|will} mehr arbeiten. | Начальник говорит, что мне надо больше работать. | Начальник каже, що мені треба більше працювати.
+wir | ^ihr / *könnt / morgen / +ausschlafen. | Вы, друзья, можете завтра выспаться. | Ви, друзі, можете завтра виспатися.
+a1-klammer:vorn | am Montag / *muss / ^ich / +arbeiten. | В понедельник мне надо работать. | У понеділок мені треба працювати.
+a2-weildass:zwei | Ich komme nicht, >> &weil / ^ich / +arbeiten / $muss. | Я не приду, потому что мне надо работать. | Я не прийду, бо мені треба працювати.
+
+== solo
+er | ^meine Tochter / *kann / _schon / +schwimmen. | Моя дочка уже умеет плавать. | Моя донька вже вміє плавати. | x=können
+du | *kannst / ^du / mir / +helfen? | Ты можешь мне помочь? | Ти можеш мені допомогти? | x=kann
+darf | *darf / ^ich / hier / +fotografieren? | Здесь разрешено фотографировать? | Тут дозволено фотографувати? | x=muss
+nicht | ^du / *darfst / hier / _nicht / +telefonieren. | Тебе нельзя здесь говорить по телефону. | Тобі не можна тут говорити по телефону. | x=musst
+soll | Der Arzt sagt, ich {soll|darf|will} im Bett bleiben. | Врач велел мне лежать в постели. | Лікар сказав мені лежати в ліжку.
+
+== extra
+er | Mein Bruder {will|wollen|willst} in Köln wohnen. | Мой брат хочет жить в Кёльне. | Мій брат хоче жити в Кельні.
+er | Ich {will|wollen|willst} Deutsch lernen. | Я хочу учить немецкий. | Я хочу вчити німецьку.
+er | Das Kind {muss|musst|müssen} jetzt schlafen. | Ребёнку пора спать. | Дитині час спати.
+du | {Darfst|Darf|Dürft} du heute ins Kino gehen? | Тебе сегодня разрешили пойти в кино? | Тобі сьогодні дозволили піти в кіно?
+du | Du {musst|muss|müsst} zum Arzt gehen. | Тебе надо пойти к врачу. | Тобі треба піти до лікаря.
+du | {Willst|Will|Wollt} du einen Tee trinken? | Хочешь выпить чаю? | Хочеш випити чаю?
+wir | Wir {müssen|muss|müsst} heute einkaufen. | Нам надо сегодня сходить за покупками. | Нам треба сьогодні піти по покупки.
+wir | {Könnt|Kannst|Können} ihr uns helfen? | Вы, друзья, можете нам помочь? | Ви, друзі, можете нам допомогти?
+wir | Die Kinder {dürfen|darf|dürft} draußen spielen. | Детям разрешают играть на улице. | Дітям дозволяють гратися надворі.
+wir | {Können|Kannst|Kann} Sie das bitte wiederholen? | Вы можете это повторить? | Ви можете це повторити?
+darf | {Darf|Muss} ich die Tür zumachen? | Вы не против, если я закрою дверь? | Ви не проти, якщо я зачиню двері?
+darf | Kinder {dürfen|müssen} hier spielen, es ist erlaubt. | Детям здесь можно играть, это разрешено. | Дітям тут можна гратися, це дозволено.
+darf | Bei Rot {muss|darf} man stehen bleiben. | На красный надо остановиться. | На червоний треба зупинитися.
+nicht | Sonntag {muss|darf} ich nicht arbeiten, ich habe frei. | В воскресенье мне не надо работать, у меня выходной. | У неділю мені не треба працювати, у мене вихідний.
+nicht | Kinder {dürfen|müssen} keinen Alkohol trinken. | Детям нельзя пить алкоголь. | Дітям не можна пити алкоголь.
+nicht | ? Sie müssen nicht warten. | Что это значит? ; Можно не ждать ; Ждать запрещено | Що це означає? ; Можна не чекати ; Чекати заборонено
+nicht | ? Hier dürfen Sie nicht warten. | Что это значит? ; Ждать здесь запрещено ; Ждать не обязательно | Що це означає? ; Чекати тут заборонено ; Чекати не обов'язково
+soll | Meine Mutter sagt, ich {soll|darf|will} sie anrufen. | Мама просит меня ей позвонить. | Мама просить мене їй подзвонити.
+soll | Die Lehrerin sagt, wir {sollen|dürfen|wollen} mehr lesen. | Учительница говорит, чтобы мы больше читали. | Учителька каже, щоб ми більше читали.
+soll | Wann {soll|will} ich kommen? | Когда мне прийти? | Коли мені прийти?
