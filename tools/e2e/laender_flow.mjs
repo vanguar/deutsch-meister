@@ -43,7 +43,7 @@ ok(await waitFor(`!!document.getElementById('readLaender') && typeof openLaender
 ok(await waitFor(`!!document.getElementById('readHistory')`, 8000), 'главная: плитка «История» появилась');
 await waitFor(`!document.getElementById('reviewCard').hidden`, 8000);
 const order = await c.ev(`[...document.querySelectorAll('.read-grid .read')].filter(b => !b.hidden).map(b => b.id).join()`);
-ok(order === 'reviewCard,readDialogs,readIdioms,readLaender,readHistory,readBooks,readNews,readFahrschule,readHolidays,readLid', `главная: порядок плиток ${order}`);
+ok(order === 'reviewCard,readDialogs,readKino,readIdioms,readLaender,readHistory,readBooks,readNews,readFahrschule,readHolidays,readLid', `главная: порядок плиток ${order}`);
 await c.ev(`document.getElementById('readLaender').click()`);
 ok(await waitFor(`/laender\\.html/.test(location.pathname)`, 8000), 'главная → laender.html');
 collect();

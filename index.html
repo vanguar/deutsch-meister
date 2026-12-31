@@ -24,10 +24,8 @@
   <script src="js/i18n.js?v=305"></script>
   <!-- платный доступ: сразу после языка, до данных и первой отрисовки -->
   <script src="js/access.js?v=305"></script>
-  <!-- цвета темы Telegram — до первой отрисовки (js/tg-theme.js) -->
+  <!-- тема (светлая/тёмная) и цвета Telegram — до первой отрисовки, выше стилей -->
   <script src="js/tg-theme.js?v=305"></script>
-  <!-- тема до первой отрисовки: без вспышки тёмного фона в светлой теме -->
-  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('dm_theme') || 'dark'); } catch (e) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/base.css?v=305">
@@ -123,15 +121,11 @@
       </span>
     </div>
     <!-- Порядок — от самого нужного: живая речь, страна, чтение, узкая тема -->
-    <template id="historyHomeTemplate">
-      <a class="read" id="readHistory" href="history.html" style="text-decoration:none">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-        <span class="read-title"></span><span class="read-sub"></span>
-      </a>
-    </template>
     <div class="read-grid" id="readGrid">
-      <!-- Повторение слов: появляется после первых карточек (js/home.js renderReview) -->
-      <a class="read review-card" id="reviewCard" href="review.html" hidden>
+      <!-- Все плитки стоят в разметке сразу: ничего не вставлять и не показывать позже,
+           иначе сетка перестраивается на глазах (tools/test_first_paint.js).
+           Подпись и счётчик «Повторения» дописывает js/home.js renderReview -->
+      <a class="read review-card" id="reviewCard" href="review.html">
         <svg class="ico"><use href="#i-repeat"/></svg>
         <span class="rc-count" id="reviewCount" hidden></span>
         <span class="read-title">Повторение слов</span>
@@ -157,6 +151,11 @@
         <span class="read-title">Земли Германии</span>
         <span class="read-sub">История, экономика и жизнь</span>
       </button>
+      <a class="read" id="readHistory" href="history.html">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+        <span class="read-title">Краткая история Германии</span>
+        <span class="read-sub">От античности до наших дней · B1</span>
+      </a>
       <button type="button" class="read" id="readBooks" onclick="openBooksModal()">
         <svg class="ico"><use href="#i-book"/></svg>
         <span class="read-title">Книги</span>
@@ -179,7 +178,7 @@
         <span class="read-sub" id="holidayHomeDate">Календарь и обычаи</span>
       </a>
       <!-- финал: тест на гражданство — последней плиткой сетки -->
-      <a class="read" id="readLid" href="lid.html">
+      <a class="read is-wide" id="readLid" href="lid.html">
         <svg class="ico"><use href="#i-flag"/></svg>
         <span class="read-title">Тест «Жизнь в Германии»</span>
         <span class="read-sub">Leben in Deutschland и тест на гражданство</span>

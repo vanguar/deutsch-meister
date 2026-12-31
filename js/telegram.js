@@ -28,9 +28,10 @@ loadTelegramSdk().then(TG => {
   // грузится асинхронно и раньше перебивал его на каждой странице.
   let savedTheme = null;
   try { savedTheme = localStorage.getItem('dm_theme'); } catch (e) { /* приватный режим */ }
-  if (!savedTheme && TG.colorScheme === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    document.querySelectorAll('#themeToggle, #themeToggle2').forEach(b => { b.textContent = '🌙'; });
+  if (!savedTheme && TG.colorScheme) {
+    const scheme = TG.colorScheme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', scheme);
+    document.querySelectorAll('#themeToggle, #themeToggle2').forEach(b => { b.textContent = scheme === 'dark' ? '☀️' : '🌙'; });
   }
 
   // Кнопка "назад" (только Telegram 6.1+)

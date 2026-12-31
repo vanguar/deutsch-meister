@@ -1,9 +1,10 @@
 /* ═══════════════════════════════════════════════
-   js/tg-theme.js — палитра темы Telegram на всех страницах
+   js/tg-theme.js — тема до первой отрисовки + палитра Telegram
 
    Грузится в <head> сразу после js/i18n.js на каждой странице
-   (главная, 68 уроков, книги, новости, диалоги). Вне Telegram не
-   делает ничего: остаётся общая палитра base.css.
+   (главная, 68 уроков, книги, новости, диалоги) и до стилей: ставит
+   data-theme (светлая/тёмная), иначе страница успевает мигнуть
+   тёмной. Вне Telegram на этом всё: остаётся палитра base.css.
 
    В мини-аппе раскладывает Telegram.WebApp.themeParams по общим
    токенам base.css (--bg, --surface*, --text*, --accent2…) — так
@@ -18,8 +19,9 @@
    на фонах, где он стоит.
 
    SDK Telegram грузится асинхронно (js/telegram.js), поэтому
-   готовая палитра кэшируется в sessionStorage и ставится сразу при
-   загрузке следующей страницы — без вспышки чужих цветов.
+   палитра первой страницы берётся из адреса (#tgWebAppThemeParams),
+   а готовая кэшируется в sessionStorage и ставится сразу при
+   загрузке следующей — без вспышки чужих цветов.
    ═══════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -130,10 +132,27 @@
     try { sessionStorage.setItem(CACHE, JSON.stringify({ scheme: scheme, vals: vals })); } catch (e) {}
   }
 
-  // 1) сразу — палитра с прошлой страницы этой сессии мини-аппа
+  // 1) сразу, до первой отрисовки. Telegram передаёт свои цвета в адресе
+  // первой страницы, дальше — палитра с прошлой страницы этой сессии
+  function fromHash() {
+    try {
+      var p = JSON.parse(new URLSearchParams(location.hash.slice(1)).get('tgWebAppThemeParams') || 'null');
+      var bg = p && hexRgb(p.bg_color);
+      return bg ? { scheme: lum(bg) < 0.5 ? 'dark' : 'light', params: p } : null;
+    } catch (e) { return null; }
+  }
+  var early = fromHash();
+  if (!early) { try { early = JSON.parse(sessionStorage.getItem(CACHE) || 'null'); } catch (e) {} }
+  // выбор человека главнее; без выбора — схема Telegram; иначе тёмная.
+  // Не сохраняем: dm_theme пишется только при явном выборе (js/theme.js)
+  var chosen = null;
+  try { chosen = localStorage.getItem('dm_theme'); } catch (e) {}
+  root.setAttribute('data-theme', (chosen || (early && early.scheme)) === 'light' ? 'light' : 'dark');
   try {
-    var cached = JSON.parse(sessionStorage.getItem(CACHE) || 'null');
-    if (cached && cached.vals && cached.scheme === theme()) set(cached.vals);
+    if (early && early.scheme === theme()) {
+      var first = early.vals || compute(early.params);
+      if (first) set(first);
+    }
   } catch (e) {}
 
   // 2) когда SDK готов — по живым themeParams, и дальше при смене темы

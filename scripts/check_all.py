@@ -46,6 +46,7 @@ commands = [
     ['node', 'tools/test_flashcards.js'],
     ['node', 'tools/test_progress.js'],
     ['node', 'tools/test_storage.js'],
+    ['node', 'tools/test_first_paint.js'],
     ['node', 'tools/test_review.js'],
     ['node', 'tools/test_referral.js'],
     PY + ['tools/lid/build.py', '--check'],

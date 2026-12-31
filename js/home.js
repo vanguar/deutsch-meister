@@ -320,7 +320,8 @@ const Home = (() => {
 
   /* Плашка «Повторение слов» (review.html, план — js/review.js).
      Новичку она предлагает слово дня; словарь курса (~140 КБ) Review.load
-     берёт, только когда пройдены первые карточки. Грузим, когда страница
+     берёт, только когда пройдены первые карточки. Сама плашка видна сразу
+     (index.html), здесь меняются только подпись и счётчик. Грузим, когда страница
      уже отрисована, дальше план считается из памяти за доли мс.     */
   let reviewItems = null, reviewWait = false;
   function renderReview() {
@@ -331,13 +332,13 @@ const Home = (() => {
       reviewWait = true;
       const run = () => Review.load()
         .then(items => { reviewItems = items; renderReview(); })
-        .catch(() => { /* без сети плашка просто не появится */ })
+        .catch(() => { /* без сети остаётся подпись из разметки */ })
         .finally(() => { reviewWait = false; });
       if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 2000 }); else setTimeout(run, 600);
       return;
     }
     const p = Review.plan(reviewItems);
-    if (!p.total && !p.tracked) { if (!el.hidden) { el.hidden = true; layoutGrid(); } return; }
+    if (!p.total && !p.tracked) return;      // предложить нечего — остаётся подпись из разметки
     const count = $('reviewCount');
     if (p.total) {
       setText($('reviewSub'), p.word && p.total === 1 ? 'Слово дня: ' + p.word.w : `около ${Review.minutes(p.total)} мин на сегодня`);
@@ -347,18 +348,6 @@ const Home = (() => {
     }
     count.hidden = !p.total;
     el.classList.toggle('is-clear', !p.total);
-    if (el.hidden) { el.hidden = false; layoutGrid(); }
-  }
-
-  /* Плитки идут парами. Число видимых меняется (история приходит из
-     сети, «Повторение» — после первых карточек): при нечётном последняя
-     плитка встаёт на всю ширину, чтобы в сетке не было дыры. */
-  function layoutGrid() {
-    const grid = $('readGrid');
-    if (!grid) return;
-    const tiles = Array.from(grid.children).filter(t => !t.hidden);
-    tiles.forEach(t => t.classList.remove('is-wide'));
-    if (tiles.length % 2) tiles[tiles.length - 1].classList.add('is-wide');
   }
 
   /* Водяной знак — слово урока целиком: уменьшаем кегль, пока оно не
@@ -488,28 +477,8 @@ const Home = (() => {
     });
   }
 
-  // The fetch wrapper selects the catalog for the current interface language.
-  function initHistory() {
-    const template = $('historyHomeTemplate');
-    const anchor = $('readLaender');
-    if (!template || !anchor) return;
-    fetch('data/history/index.json', { cache: 'no-cache' }).then(r => {
-      if (!r.ok) throw new Error('History catalog: HTTP ' + r.status);
-      return r.json();
-    }).then(data => {
-      if (!data.titleRu || !data.teaserRu || $('readHistory')) return;
-      const tile = template.content.firstElementChild.cloneNode(true);
-      tile.querySelector('.read-title').textContent = data.titleRu;
-      tile.querySelector('.read-sub').textContent = data.teaserRu;
-      anchor.after(tile);
-      layoutGrid();
-    }).catch(err => console.warn('[History]', err));
-  }
-
   function init() {
     initShare();
-    initHistory();
-    layoutGrid();
     document.querySelectorAll('[data-tab-btn]').forEach(b => b.addEventListener('click', () => go(b.dataset.tabBtn)));
     document.querySelectorAll('[data-level-btn]').forEach(b => b.addEventListener('click', () => pickLevel(b.dataset.levelBtn)));
     buildLevelNext();
